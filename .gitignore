@@ -1,0 +1,64 @@
+# =============================================
+# Vigilant Minds V2.7b — .gitignore
+# =============================================
+
+# --- Large data files (too big for GitHub, regenerate via pipeline) ---
+data/bengaluru_routing_graph.graphml
+data/bengaluru_network.graphml
+data/bengaluru_network_with_influence.graphml
+data/bengaluru_network_fully_weighted.graphml
+data/southern-zone-latest.osm.pbf
+data/bengaluru_crop.osm.pbf
+data/bengaluru_edges.geojson
+data/bengaluru_nodes.geojson
+
+# --- Keep these (small, essential) ---
+# data/bengaluru_crimes_2023_raw.csv      ✅ tracked
+# data/bengaluru_crimes_2023_cleaned.csv  ✅ tracked
+# data/bengaluru_crimes_2023_geocoded.csv ✅ tracked
+# data/crime_edge_influence.csv           ✅ tracked
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# --- Virtual environments ---
+env/
+venv/
+.venv/
+ENV/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*.ipynb
+
+# --- IDE ---
+.idea/
+idea/
+.vscode/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Cache ---
+cache/
+*.cache
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Database ---
+*.db
+*.sqlite

@@ -1,0 +1,1260 @@
+crime_id,crime_type,severity_score,police_station,date_reported,status
+FIR-2023-134142,Murder,10,"Ashok Nagar Police Station, Bengaluru",2023-10-13 22:57:49,Detected
+FIR-2023-551566,Murder,10,"Chickpet Police Station, Bengaluru",2023-04-27 13:06:03,Detected
+FIR-2023-687532,Murder,10,"Halasuru Police Station, Bengaluru",2023-02-20 04:37:52,Detected
+FIR-2023-571021,Murder,10,"Halasuru Police Station, Bengaluru",2023-06-13 05:17:36,Detected
+FIR-2023-518960,Murder,10,"Madiwala Police Station, Bengaluru",2023-01-27 15:23:26,Detected
+FIR-2023-720712,Murder,10,"Viveknagar Police Station, Bengaluru",2023-11-08 15:40:57,Detected
+FIR-2023-250813,Murder,10,"Cottonpet Police Station, Bengaluru",2023-09-01 01:16:17,Detected
+FIR-2023-311261,Murder,10,"Ashok Nagar Police Station, Bengaluru",2023-12-13 18:31:25,Detected
+FIR-2023-136698,Murder,10,"Majestic Police Station, Bengaluru",2023-01-18 16:33:53,Detected
+FIR-2023-551328,Murder,10,"Cubbon Park Police Station, Bengaluru",2023-05-08 23:52:06,Detected
+FIR-2023-696774,Murder,10,"Seshadripuram Police Station, Bengaluru",2023-06-17 23:17:26,Detected
+FIR-2023-703393,Murder,10,"Viveknagar Police Station, Bengaluru",2023-02-24 11:12:27,Detected
+FIR-2023-452505,Murder,10,"Cottonpet Police Station, Bengaluru",2023-07-01 08:23:34,Detected
+FIR-2023-542754,Murder,10,"Ashok Nagar Police Station, Bengaluru",2023-11-06 19:17:08,Detected
+FIR-2023-486736,Murder,10,"Seshadripuram Police Station, Bengaluru",2023-12-19 05:58:30,Detected
+FIR-2023-257657,Murder,10,"Koramangala Police Station, Bengaluru",2023-11-28 10:45:57,Detected
+FIR-2023-634161,Murder,10,"Indiranagar Police Station, Bengaluru",2023-07-23 11:24:46,Detected
+FIR-2023-956732,Murder,10,"Ashok Nagar Police Station, Bengaluru",2023-08-09 08:15:22,Detected
+FIR-2023-990342,Murder,10,"Ashok Nagar Police Station, Bengaluru",2023-04-20 01:37:04,Detected
+FIR-2023-840963,Murder,10,"Indiranagar Police Station, Bengaluru",2023-10-11 09:57:56,Detected
+FIR-2023-852328,Murder (Gain),10,"Viveknagar Police Station, Bengaluru",2023-10-23 09:23:09,Detected
+FIR-2023-189887,Dacoity,9,"Chickpet Police Station, Bengaluru",2023-08-13 11:56:27,Detected
+FIR-2023-324013,Dacoity,9,"Halasuru Police Station, Bengaluru",2023-02-07 03:42:27,Detected
+FIR-2023-295941,Dacoity,9,"Ashok Nagar Police Station, Bengaluru",2023-03-28 17:36:51,Detected
+FIR-2023-939346,Robbery,8,"Majestic Police Station, Bengaluru",2023-12-28 09:40:51,Detected
+FIR-2023-674203,Robbery,8,"Indiranagar Police Station, Bengaluru",2023-06-02 21:39:33,Detected
+FIR-2023-504754,Robbery,8,"Koramangala Police Station, Bengaluru",2023-08-02 15:54:15,Detected
+FIR-2023-810903,Robbery,8,"Cottonpet Police Station, Bengaluru",2023-12-07 01:26:26,Detected
+FIR-2023-192653,Robbery,8,"Seshadripuram Police Station, Bengaluru",2023-09-23 04:07:57,Detected
+FIR-2023-443623,Robbery,8,"Indiranagar Police Station, Bengaluru",2023-02-25 12:50:01,Undetected
+FIR-2023-998362,Robbery,8,"Koramangala Police Station, Bengaluru",2023-07-29 10:23:21,Detected
+FIR-2023-963305,Robbery,8,"Cottonpet Police Station, Bengaluru",2023-12-18 04:13:47,Undetected
+FIR-2023-622408,Robbery,8,"Cottonpet Police Station, Bengaluru",2023-09-15 02:51:43,Detected
+FIR-2023-151842,Robbery,8,"Seshadripuram Police Station, Bengaluru",2023-07-29 23:33:08,Detected
+FIR-2023-927185,Robbery,8,"Viveknagar Police Station, Bengaluru",2023-09-24 14:39:57,Detected
+FIR-2023-175142,Robbery,8,"Adugodi Police Station, Bengaluru",2023-03-19 14:23:13,Detected
+FIR-2023-612239,Robbery,8,"Majestic Police Station, Bengaluru",2023-06-15 14:26:56,Undetected
+FIR-2023-706365,Robbery,8,"Majestic Police Station, Bengaluru",2023-05-02 01:40:47,Detected
+FIR-2023-662182,Robbery,8,"Adugodi Police Station, Bengaluru",2023-05-10 11:58:22,Undetected
+FIR-2023-914901,Robbery,8,"Halasuru Police Station, Bengaluru",2023-05-10 08:12:55,Detected
+FIR-2023-845838,Robbery,8,"Majestic Police Station, Bengaluru",2023-01-02 21:58:08,Detected
+FIR-2023-135135,Robbery,8,"Cottonpet Police Station, Bengaluru",2023-05-28 04:52:14,Undetected
+FIR-2023-744634,Robbery,8,"Viveknagar Police Station, Bengaluru",2023-01-21 04:00:42,Undetected
+FIR-2023-199498,Robbery,8,"Koramangala Police Station, Bengaluru",2023-03-11 04:10:11,Detected
+FIR-2023-183382,Robbery,8,"Viveknagar Police Station, Bengaluru",2023-10-07 01:33:06,Detected
+FIR-2023-466992,Robbery,8,"Halasuru Police Station, Bengaluru",2023-12-14 14:00:39,Undetected
+FIR-2023-338594,Robbery,8,"Koramangala Police Station, Bengaluru",2023-06-08 07:01:28,Detected
+FIR-2023-119590,Robbery,8,"Majestic Police Station, Bengaluru",2023-07-25 06:29:01,Detected
+FIR-2023-570816,Robbery,8,"Ashok Nagar Police Station, Bengaluru",2023-10-20 14:12:54,Detected
+FIR-2023-408724,Robbery,8,"Seshadripuram Police Station, Bengaluru",2023-04-18 14:10:33,Undetected
+FIR-2023-908376,Robbery,8,"Indiranagar Police Station, Bengaluru",2023-03-04 17:34:34,Undetected
+FIR-2023-328916,Robbery,8,"Chickpet Police Station, Bengaluru",2023-09-24 16:50:26,Detected
+FIR-2023-422111,Robbery,8,"Cubbon Park Police Station, Bengaluru",2023-02-03 07:28:08,Undetected
+FIR-2023-316270,Robbery,8,"Madiwala Police Station, Bengaluru",2023-05-18 04:41:36,Undetected
+FIR-2023-193786,Robbery,8,"Koramangala Police Station, Bengaluru",2023-07-15 06:52:24,Detected
+FIR-2023-432763,Robbery,8,"Chickpet Police Station, Bengaluru",2023-11-20 13:12:23,Detected
+FIR-2023-448761,Robbery,8,"Cubbon Park Police Station, Bengaluru",2023-11-10 00:43:51,Undetected
+FIR-2023-888449,Robbery,8,"Indiranagar Police Station, Bengaluru",2023-10-07 05:44:20,Undetected
+FIR-2023-630950,Robbery,8,"Majestic Police Station, Bengaluru",2023-02-01 07:13:51,Undetected
+FIR-2023-453465,Robbery,8,"Majestic Police Station, Bengaluru",2023-10-21 14:13:28,Detected
+FIR-2023-479342,Robbery,8,"Seshadripuram Police Station, Bengaluru",2023-07-11 13:35:41,Detected
+FIR-2023-339354,Robbery,8,"Cottonpet Police Station, Bengaluru",2023-03-01 04:42:28,Undetected
+FIR-2023-387580,Robbery,8,"Adugodi Police Station, Bengaluru",2023-01-21 19:34:40,Detected
+FIR-2023-713944,Robbery,8,"Cottonpet Police Station, Bengaluru",2023-03-29 01:49:39,Undetected
+FIR-2023-963407,Robbery,8,"Adugodi Police Station, Bengaluru",2023-07-16 05:25:18,Detected
+FIR-2023-411685,Robbery,8,"Chickpet Police Station, Bengaluru",2023-03-20 10:58:56,Detected
+FIR-2023-885125,Robbery,8,"Ashok Nagar Police Station, Bengaluru",2023-10-23 21:28:20,Detected
+FIR-2023-733764,Robbery,8,"Majestic Police Station, Bengaluru",2023-10-31 08:08:55,Detected
+FIR-2023-925067,Robbery,8,"Indiranagar Police Station, Bengaluru",2023-07-15 17:54:16,Detected
+FIR-2023-451275,Robbery,8,"Seshadripuram Police Station, Bengaluru",2023-01-27 17:05:59,Detected
+FIR-2023-503258,Robbery,8,"Ashok Nagar Police Station, Bengaluru",2023-03-18 23:57:24,Detected
+FIR-2023-863536,Robbery,8,"Halasuru Police Station, Bengaluru",2023-09-22 09:55:20,Detected
+FIR-2023-579497,Robbery,8,"Cubbon Park Police Station, Bengaluru",2023-07-12 16:18:11,Detected
+FIR-2023-458358,Robbery,8,"Cottonpet Police Station, Bengaluru",2023-12-02 14:20:09,Detected
+FIR-2023-937360,Robbery,8,"Ashok Nagar Police Station, Bengaluru",2023-09-24 01:03:59,Detected
+FIR-2023-731441,Robbery,8,"Adugodi Police Station, Bengaluru",2023-05-07 14:10:33,Undetected
+FIR-2023-530848,Robbery,8,"Seshadripuram Police Station, Bengaluru",2023-04-30 09:31:45,Detected
+FIR-2023-319289,Robbery,8,"Viveknagar Police Station, Bengaluru",2023-05-23 21:38:52,Detected
+FIR-2023-688911,Robbery,8,"Cubbon Park Police Station, Bengaluru",2023-11-27 22:44:50,Detected
+FIR-2023-259602,Robbery,8,"Cottonpet Police Station, Bengaluru",2023-12-13 22:40:27,Undetected
+FIR-2023-872506,Robbery,8,"Koramangala Police Station, Bengaluru",2023-09-18 02:49:07,Undetected
+FIR-2023-120013,Robbery,8,"Adugodi Police Station, Bengaluru",2023-05-08 01:01:05,Detected
+FIR-2023-699725,Robbery,8,"Cottonpet Police Station, Bengaluru",2023-05-24 04:28:42,Detected
+FIR-2023-909413,Robbery,8,"Chickpet Police Station, Bengaluru",2023-08-08 22:21:02,Detected
+FIR-2023-154501,Robbery,8,"Halasuru Police Station, Bengaluru",2023-06-29 15:28:21,Detected
+FIR-2023-859840,Robbery,8,"Madiwala Police Station, Bengaluru",2023-07-26 12:57:15,Detected
+FIR-2023-668832,Robbery,8,"Chickpet Police Station, Bengaluru",2023-01-01 13:16:40,Detected
+FIR-2023-435164,Robbery,8,"Seshadripuram Police Station, Bengaluru",2023-03-04 00:35:05,Detected
+FIR-2023-803295,Robbery,8,"Cubbon Park Police Station, Bengaluru",2023-05-15 18:19:56,Detected
+FIR-2023-760700,Robbery,8,"Koramangala Police Station, Bengaluru",2023-09-18 21:07:58,Detected
+FIR-2023-392856,Robbery,8,"Majestic Police Station, Bengaluru",2023-07-10 10:55:39,Detected
+FIR-2023-477993,Chain Snatching,7,"Madiwala Police Station, Bengaluru",2023-09-17 04:07:15,Detected
+FIR-2023-494923,Chain Snatching,7,"Ashok Nagar Police Station, Bengaluru",2023-04-04 20:01:34,Detected
+FIR-2023-801457,Chain Snatching,7,"Indiranagar Police Station, Bengaluru",2023-05-03 02:48:33,Detected
+FIR-2023-804612,Chain Snatching,7,"Majestic Police Station, Bengaluru",2023-04-16 10:44:04,Detected
+FIR-2023-264138,Chain Snatching,7,"Majestic Police Station, Bengaluru",2023-05-31 01:31:26,Detected
+FIR-2023-224148,Chain Snatching,7,"Majestic Police Station, Bengaluru",2023-12-30 20:24:56,Detected
+FIR-2023-326426,Chain Snatching,7,"Adugodi Police Station, Bengaluru",2023-07-03 23:47:20,Detected
+FIR-2023-659102,Chain Snatching,7,"Cubbon Park Police Station, Bengaluru",2023-10-18 17:34:37,Detected
+FIR-2023-617912,Chain Snatching,7,"Halasuru Police Station, Bengaluru",2023-07-15 03:31:13,Detected
+FIR-2023-306767,Chain Snatching,7,"Seshadripuram Police Station, Bengaluru",2023-10-27 01:38:03,Detected
+FIR-2023-506129,Chain Snatching,7,"Ashok Nagar Police Station, Bengaluru",2023-09-29 17:17:28,Detected
+FIR-2023-412843,Chain Snatching,7,"Majestic Police Station, Bengaluru",2023-03-09 13:00:37,Detected
+FIR-2023-482065,Chain Snatching,7,"Halasuru Police Station, Bengaluru",2023-06-23 04:28:42,Detected
+FIR-2023-703014,Chain Snatching,7,"Madiwala Police Station, Bengaluru",2023-08-26 14:06:54,Detected
+FIR-2023-180589,Chain Snatching,7,"Cubbon Park Police Station, Bengaluru",2023-07-09 02:59:02,Detected
+FIR-2023-136641,HBT (Day),5,"Cottonpet Police Station, Bengaluru",2023-04-14 20:55:35,Detected
+FIR-2023-215431,HBT (Day),5,"Majestic Police Station, Bengaluru",2023-08-03 21:40:59,Detected
+FIR-2023-894062,HBT (Day),5,"Indiranagar Police Station, Bengaluru",2023-02-17 10:04:20,Detected
+FIR-2023-248687,HBT (Day),5,"Ashok Nagar Police Station, Bengaluru",2023-10-26 15:40:31,Undetected
+FIR-2023-214454,HBT (Day),5,"Adugodi Police Station, Bengaluru",2023-03-27 04:08:43,Undetected
+FIR-2023-741874,HBT (Day),5,"Chickpet Police Station, Bengaluru",2023-12-26 19:03:47,Detected
+FIR-2023-957257,HBT (Day),5,"Ashok Nagar Police Station, Bengaluru",2023-08-02 15:26:50,Detected
+FIR-2023-240137,HBT (Day),5,"Cottonpet Police Station, Bengaluru",2023-12-11 16:56:50,Undetected
+FIR-2023-515697,HBT (Day),5,"Viveknagar Police Station, Bengaluru",2023-04-01 06:23:17,Detected
+FIR-2023-413867,HBT (Day),5,"Adugodi Police Station, Bengaluru",2023-04-18 19:31:11,Detected
+FIR-2023-789980,HBT (Day),5,"Koramangala Police Station, Bengaluru",2023-05-15 22:33:47,Undetected
+FIR-2023-473917,HBT (Day),5,"Halasuru Police Station, Bengaluru",2023-03-22 04:53:26,Undetected
+FIR-2023-298478,HBT (Day),5,"Madiwala Police Station, Bengaluru",2023-08-16 00:50:34,Detected
+FIR-2023-673863,HBT (Day),5,"Halasuru Police Station, Bengaluru",2023-02-02 22:56:41,Undetected
+FIR-2023-643546,HBT (Day),5,"Ashok Nagar Police Station, Bengaluru",2023-09-27 00:35:04,Undetected
+FIR-2023-718903,HBT (Day),5,"Madiwala Police Station, Bengaluru",2023-06-04 12:18:39,Undetected
+FIR-2023-176059,HBT (Day),5,"Adugodi Police Station, Bengaluru",2023-05-08 21:09:10,Detected
+FIR-2023-746811,HBT (Day),5,"Madiwala Police Station, Bengaluru",2023-09-27 06:16:57,Detected
+FIR-2023-555740,HBT (Day),5,"Adugodi Police Station, Bengaluru",2023-03-16 09:15:21,Detected
+FIR-2023-372608,HBT (Day),5,"Viveknagar Police Station, Bengaluru",2023-02-02 20:19:05,Detected
+FIR-2023-484989,HBT (Day),5,"Koramangala Police Station, Bengaluru",2023-09-20 17:46:13,Undetected
+FIR-2023-461332,HBT (Day),5,"Indiranagar Police Station, Bengaluru",2023-10-25 10:08:34,Undetected
+FIR-2023-296372,HBT (Day),5,"Halasuru Police Station, Bengaluru",2023-09-17 11:26:59,Undetected
+FIR-2023-104498,HBT (Day),5,"Halasuru Police Station, Bengaluru",2023-01-17 14:08:57,Detected
+FIR-2023-417528,HBT (Day),5,"Adugodi Police Station, Bengaluru",2023-06-03 02:28:17,Detected
+FIR-2023-957338,HBT (Day),5,"Madiwala Police Station, Bengaluru",2023-04-20 20:17:04,Undetected
+FIR-2023-894227,HBT( Night),6,"Adugodi Police Station, Bengaluru",2023-09-30 04:38:51,Undetected
+FIR-2023-539505,HBT( Night),6,"Chickpet Police Station, Bengaluru",2023-12-19 04:33:55,Undetected
+FIR-2023-842773,HBT( Night),6,"Cubbon Park Police Station, Bengaluru",2023-08-13 22:19:51,Undetected
+FIR-2023-898905,HBT( Night),6,"Cubbon Park Police Station, Bengaluru",2023-05-07 13:04:36,Undetected
+FIR-2023-425865,HBT( Night),6,"Adugodi Police Station, Bengaluru",2023-05-09 22:17:50,Undetected
+FIR-2023-531623,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-01-05 16:46:27,Undetected
+FIR-2023-636713,HBT( Night),6,"Cubbon Park Police Station, Bengaluru",2023-01-28 10:50:53,Undetected
+FIR-2023-407447,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-09-01 11:03:44,Detected
+FIR-2023-141265,HBT( Night),6,"Ashok Nagar Police Station, Bengaluru",2023-04-10 05:57:39,Undetected
+FIR-2023-411894,HBT( Night),6,"Ashok Nagar Police Station, Bengaluru",2023-11-11 08:36:39,Undetected
+FIR-2023-748459,HBT( Night),6,"Chickpet Police Station, Bengaluru",2023-11-28 20:43:03,Detected
+FIR-2023-873513,HBT( Night),6,"Cubbon Park Police Station, Bengaluru",2023-04-12 23:04:10,Undetected
+FIR-2023-997071,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-03-04 23:34:52,Detected
+FIR-2023-241783,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-05-03 16:40:54,Detected
+FIR-2023-624826,HBT( Night),6,"Madiwala Police Station, Bengaluru",2023-02-02 11:54:27,Undetected
+FIR-2023-515316,HBT( Night),6,"Cubbon Park Police Station, Bengaluru",2023-03-08 03:37:26,Undetected
+FIR-2023-809586,HBT( Night),6,"Halasuru Police Station, Bengaluru",2023-05-17 12:50:58,Undetected
+FIR-2023-349431,HBT( Night),6,"Cottonpet Police Station, Bengaluru",2023-01-17 14:41:48,Undetected
+FIR-2023-964836,HBT( Night),6,"Cubbon Park Police Station, Bengaluru",2023-05-27 12:22:52,Undetected
+FIR-2023-612539,HBT( Night),6,"Ashok Nagar Police Station, Bengaluru",2023-11-14 13:11:27,Undetected
+FIR-2023-180937,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-01-14 01:20:27,Detected
+FIR-2023-314233,HBT( Night),6,"Koramangala Police Station, Bengaluru",2023-11-15 23:11:18,Detected
+FIR-2023-692373,HBT( Night),6,"Indiranagar Police Station, Bengaluru",2023-11-16 15:45:46,Undetected
+FIR-2023-119523,HBT( Night),6,"Chickpet Police Station, Bengaluru",2023-03-05 01:23:11,Detected
+FIR-2023-898158,HBT( Night),6,"Chickpet Police Station, Bengaluru",2023-11-28 19:15:05,Undetected
+FIR-2023-273440,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-02-26 01:31:14,Detected
+FIR-2023-317593,HBT( Night),6,"Madiwala Police Station, Bengaluru",2023-08-07 20:03:56,Undetected
+FIR-2023-642983,HBT( Night),6,"Ashok Nagar Police Station, Bengaluru",2023-06-02 00:41:08,Detected
+FIR-2023-522809,HBT( Night),6,"Cottonpet Police Station, Bengaluru",2023-03-08 03:21:38,Undetected
+FIR-2023-421480,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-08-22 19:40:48,Detected
+FIR-2023-331952,HBT( Night),6,"Indiranagar Police Station, Bengaluru",2023-02-01 02:06:12,Undetected
+FIR-2023-931513,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-03-24 17:38:37,Detected
+FIR-2023-337252,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-08-07 05:21:16,Undetected
+FIR-2023-563525,HBT( Night),6,"Madiwala Police Station, Bengaluru",2023-07-06 04:30:51,Undetected
+FIR-2023-817151,HBT( Night),6,"Cubbon Park Police Station, Bengaluru",2023-10-18 23:52:34,Undetected
+FIR-2023-775974,HBT( Night),6,"Chickpet Police Station, Bengaluru",2023-02-01 20:22:18,Undetected
+FIR-2023-260964,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-09-16 15:02:04,Undetected
+FIR-2023-908187,HBT( Night),6,"Ashok Nagar Police Station, Bengaluru",2023-10-04 03:32:53,Detected
+FIR-2023-438647,HBT( Night),6,"Halasuru Police Station, Bengaluru",2023-03-25 19:17:19,Undetected
+FIR-2023-698234,HBT( Night),6,"Cubbon Park Police Station, Bengaluru",2023-03-06 13:12:54,Detected
+FIR-2023-666771,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-10-05 20:52:04,Undetected
+FIR-2023-241279,HBT( Night),6,"Adugodi Police Station, Bengaluru",2023-01-20 16:16:45,Undetected
+FIR-2023-851108,HBT( Night),6,"Indiranagar Police Station, Bengaluru",2023-01-22 04:18:07,Undetected
+FIR-2023-398527,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-10-19 16:17:00,Undetected
+FIR-2023-407223,HBT( Night),6,"Indiranagar Police Station, Bengaluru",2023-05-01 05:52:08,Undetected
+FIR-2023-684306,HBT( Night),6,"Chickpet Police Station, Bengaluru",2023-04-06 18:58:48,Undetected
+FIR-2023-842295,HBT( Night),6,"Cottonpet Police Station, Bengaluru",2023-05-15 13:55:00,Undetected
+FIR-2023-746778,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-05-27 01:40:43,Detected
+FIR-2023-528210,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-08-29 18:52:33,Undetected
+FIR-2023-295046,HBT( Night),6,"Adugodi Police Station, Bengaluru",2023-02-14 04:31:47,Undetected
+FIR-2023-457371,HBT( Night),6,"Chickpet Police Station, Bengaluru",2023-12-27 09:24:24,Undetected
+FIR-2023-630905,HBT( Night),6,"Cottonpet Police Station, Bengaluru",2023-04-12 03:18:01,Undetected
+FIR-2023-594889,HBT( Night),6,"Madiwala Police Station, Bengaluru",2023-08-08 02:27:32,Undetected
+FIR-2023-788452,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-03-26 15:56:09,Undetected
+FIR-2023-584236,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-05-28 11:51:14,Undetected
+FIR-2023-399762,HBT( Night),6,"Indiranagar Police Station, Bengaluru",2023-08-16 22:07:51,Detected
+FIR-2023-385381,HBT( Night),6,"Majestic Police Station, Bengaluru",2023-06-30 18:17:21,Undetected
+FIR-2023-350517,HBT( Night),6,"Koramangala Police Station, Bengaluru",2023-07-05 21:29:22,Detected
+FIR-2023-193301,HBT( Night),6,"Cottonpet Police Station, Bengaluru",2023-05-12 10:46:54,Detected
+FIR-2023-864284,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-11-24 06:19:20,Undetected
+FIR-2023-494616,HBT( Night),6,"Majestic Police Station, Bengaluru",2023-04-21 01:28:54,Undetected
+FIR-2023-934003,HBT( Night),6,"Ashok Nagar Police Station, Bengaluru",2023-02-25 18:41:00,Detected
+FIR-2023-399438,HBT( Night),6,"Majestic Police Station, Bengaluru",2023-09-25 20:14:32,Undetected
+FIR-2023-968387,HBT( Night),6,"Majestic Police Station, Bengaluru",2023-06-29 00:52:16,Detected
+FIR-2023-286337,HBT( Night),6,"Ashok Nagar Police Station, Bengaluru",2023-09-18 03:44:07,Undetected
+FIR-2023-151729,HBT( Night),6,"Adugodi Police Station, Bengaluru",2023-08-10 04:17:19,Detected
+FIR-2023-978145,HBT( Night),6,"Majestic Police Station, Bengaluru",2023-07-05 13:27:33,Undetected
+FIR-2023-753424,HBT( Night),6,"Koramangala Police Station, Bengaluru",2023-04-26 07:39:39,Undetected
+FIR-2023-451201,HBT( Night),6,"Adugodi Police Station, Bengaluru",2023-09-30 22:35:41,Undetected
+FIR-2023-211299,HBT( Night),6,"Adugodi Police Station, Bengaluru",2023-02-25 11:34:37,Undetected
+FIR-2023-339476,HBT( Night),6,"Adugodi Police Station, Bengaluru",2023-05-10 10:35:01,Undetected
+FIR-2023-821571,HBT( Night),6,"Koramangala Police Station, Bengaluru",2023-02-08 06:29:51,Undetected
+FIR-2023-776439,HBT( Night),6,"Viveknagar Police Station, Bengaluru",2023-06-22 15:55:26,Undetected
+FIR-2023-120840,HBT( Night),6,"Indiranagar Police Station, Bengaluru",2023-10-14 23:33:47,Detected
+FIR-2023-951674,HBT( Night),6,"Ashok Nagar Police Station, Bengaluru",2023-09-05 18:05:19,Detected
+FIR-2023-163273,HBT( Night),6,"Madiwala Police Station, Bengaluru",2023-08-23 02:38:50,Undetected
+FIR-2023-291714,HBT( Night),6,"Indiranagar Police Station, Bengaluru",2023-06-17 21:44:10,Undetected
+FIR-2023-117951,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-07-20 05:45:52,Undetected
+FIR-2023-682471,HBT( Night),6,"Majestic Police Station, Bengaluru",2023-01-13 12:39:29,Undetected
+FIR-2023-315875,HBT( Night),6,"Majestic Police Station, Bengaluru",2023-12-24 12:05:39,Detected
+FIR-2023-694316,HBT( Night),6,"Seshadripuram Police Station, Bengaluru",2023-10-26 10:44:31,Undetected
+FIR-2023-884983,HBT( Night),6,"Cubbon Park Police Station, Bengaluru",2023-10-25 10:42:39,Undetected
+FIR-2023-413665,HBT( Night),6,"Majestic Police Station, Bengaluru",2023-06-04 09:12:30,Detected
+FIR-2023-465481,HBT( Night),6,"Halasuru Police Station, Bengaluru",2023-04-12 11:38:04,Undetected
+FIR-2023-273279,HBT( Night),6,"Majestic Police Station, Bengaluru",2023-06-20 17:57:03,Detected
+FIR-2023-283000,HBT( Night),6,"Halasuru Police Station, Bengaluru",2023-10-02 06:37:10,Detected
+FIR-2023-743585,HBT( Night),6,"Koramangala Police Station, Bengaluru",2023-05-15 21:18:12,Undetected
+FIR-2023-260076,House Thefts,4,"Ashok Nagar Police Station, Bengaluru",2023-05-25 04:47:14,Undetected
+FIR-2023-673732,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-02-01 11:35:47,Undetected
+FIR-2023-581426,House Thefts,4,"Ashok Nagar Police Station, Bengaluru",2023-10-20 18:43:09,Undetected
+FIR-2023-596556,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-12-30 22:15:54,Undetected
+FIR-2023-164865,House Thefts,4,"Ashok Nagar Police Station, Bengaluru",2023-09-26 23:22:43,Undetected
+FIR-2023-189196,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-06-21 02:54:28,Undetected
+FIR-2023-938405,House Thefts,4,"Indiranagar Police Station, Bengaluru",2023-08-31 17:00:03,Undetected
+FIR-2023-640345,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-12-23 11:45:10,Undetected
+FIR-2023-846762,House Thefts,4,"Majestic Police Station, Bengaluru",2023-02-12 01:17:10,Undetected
+FIR-2023-134428,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-12-14 16:18:11,Undetected
+FIR-2023-780391,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-04-28 01:01:59,Undetected
+FIR-2023-188420,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-01-01 20:46:03,Detected
+FIR-2023-325030,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-05-11 20:51:30,Undetected
+FIR-2023-182872,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-03-03 15:09:13,Undetected
+FIR-2023-310806,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-08-31 19:49:59,Undetected
+FIR-2023-142953,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-08-19 21:54:11,Undetected
+FIR-2023-856021,House Thefts,4,"Ashok Nagar Police Station, Bengaluru",2023-07-11 14:14:06,Undetected
+FIR-2023-871696,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-11-16 02:42:21,Undetected
+FIR-2023-808364,House Thefts,4,"Majestic Police Station, Bengaluru",2023-10-02 15:18:23,Detected
+FIR-2023-514972,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-01-28 21:22:49,Undetected
+FIR-2023-382550,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-12-04 10:19:49,Undetected
+FIR-2023-216904,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-11-17 10:26:25,Undetected
+FIR-2023-488935,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-01-15 11:59:18,Undetected
+FIR-2023-316528,House Thefts,4,"Majestic Police Station, Bengaluru",2023-07-31 07:29:37,Undetected
+FIR-2023-914426,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-08-31 07:26:31,Undetected
+FIR-2023-135450,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-03-31 01:43:13,Undetected
+FIR-2023-540589,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-04-08 14:19:51,Detected
+FIR-2023-453840,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-11-22 03:17:24,Undetected
+FIR-2023-796507,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-09-05 18:52:14,Detected
+FIR-2023-369106,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-09-10 21:17:05,Detected
+FIR-2023-679516,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-06-14 13:57:18,Undetected
+FIR-2023-279574,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-03-25 00:48:18,Undetected
+FIR-2023-752902,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-04-04 19:36:09,Detected
+FIR-2023-449973,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-12-11 01:55:10,Undetected
+FIR-2023-234630,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-04-04 06:37:16,Detected
+FIR-2023-816652,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-11-03 10:33:38,Undetected
+FIR-2023-861346,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-08-08 03:34:34,Undetected
+FIR-2023-767543,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-09-02 22:06:54,Undetected
+FIR-2023-283265,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-06-09 00:41:52,Undetected
+FIR-2023-836094,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-01-21 23:29:16,Undetected
+FIR-2023-342130,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-04-08 03:55:50,Undetected
+FIR-2023-571502,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-09-16 00:42:17,Undetected
+FIR-2023-779718,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-02-27 08:55:15,Undetected
+FIR-2023-536015,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-08-21 20:32:49,Undetected
+FIR-2023-432001,House Thefts,4,"Ashok Nagar Police Station, Bengaluru",2023-08-08 16:20:32,Detected
+FIR-2023-449355,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-02-15 20:13:02,Undetected
+FIR-2023-218568,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-04-19 14:44:46,Detected
+FIR-2023-986658,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-10-26 11:37:46,Undetected
+FIR-2023-364130,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-10-09 17:23:27,Detected
+FIR-2023-783039,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-04-04 04:47:27,Undetected
+FIR-2023-480855,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-09-16 02:42:40,Undetected
+FIR-2023-937506,House Thefts,4,"Majestic Police Station, Bengaluru",2023-11-09 16:30:18,Detected
+FIR-2023-692114,House Thefts,4,"Majestic Police Station, Bengaluru",2023-09-13 12:00:17,Undetected
+FIR-2023-939670,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-05-29 13:45:16,Undetected
+FIR-2023-697956,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-07-25 06:36:41,Undetected
+FIR-2023-510727,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-04-30 05:44:13,Detected
+FIR-2023-331740,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-01-05 21:38:22,Detected
+FIR-2023-575011,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-10-14 21:17:52,Undetected
+FIR-2023-910846,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-03-03 00:44:43,Undetected
+FIR-2023-994120,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-11-24 05:14:05,Undetected
+FIR-2023-898254,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-11-02 16:09:09,Undetected
+FIR-2023-859312,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-04-01 23:51:01,Undetected
+FIR-2023-202354,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-02-20 12:25:34,Undetected
+FIR-2023-456676,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-03-13 13:00:55,Undetected
+FIR-2023-773773,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-11-18 09:29:27,Undetected
+FIR-2023-173265,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-01-22 20:33:36,Detected
+FIR-2023-558518,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-11-09 04:47:16,Undetected
+FIR-2023-263759,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-03-15 01:05:18,Undetected
+FIR-2023-400196,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-12-16 08:56:35,Undetected
+FIR-2023-122356,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-02-05 13:34:44,Undetected
+FIR-2023-460999,House Thefts,4,"Ashok Nagar Police Station, Bengaluru",2023-04-24 20:46:35,Detected
+FIR-2023-609280,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-05-10 17:20:01,Undetected
+FIR-2023-409727,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-11-01 15:19:09,Undetected
+FIR-2023-134399,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-03-17 02:52:19,Undetected
+FIR-2023-715515,House Thefts,4,"Majestic Police Station, Bengaluru",2023-08-29 15:48:28,Undetected
+FIR-2023-689530,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-07-30 19:53:41,Undetected
+FIR-2023-873564,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-01-21 11:01:36,Undetected
+FIR-2023-523567,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-08-28 07:55:54,Undetected
+FIR-2023-793203,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-03-23 15:26:56,Detected
+FIR-2023-446664,House Thefts,4,"Ashok Nagar Police Station, Bengaluru",2023-08-18 14:06:11,Undetected
+FIR-2023-269822,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-11-23 03:35:04,Undetected
+FIR-2023-751589,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-04-18 01:26:21,Undetected
+FIR-2023-822969,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-09-14 14:58:50,Undetected
+FIR-2023-369782,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-12-26 01:43:15,Detected
+FIR-2023-827996,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-11-28 09:04:50,Undetected
+FIR-2023-978659,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-04-07 17:13:33,Undetected
+FIR-2023-570375,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-01-19 16:01:40,Undetected
+FIR-2023-389391,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-04-30 18:21:27,Undetected
+FIR-2023-681032,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-09-10 13:49:00,Undetected
+FIR-2023-252466,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-08-12 20:14:09,Detected
+FIR-2023-182062,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-12-12 08:32:26,Undetected
+FIR-2023-133013,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-04-15 18:55:42,Undetected
+FIR-2023-175413,House Thefts,4,"Majestic Police Station, Bengaluru",2023-07-23 16:19:08,Undetected
+FIR-2023-609211,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-03-15 00:24:26,Undetected
+FIR-2023-543343,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-10-22 03:30:14,Undetected
+FIR-2023-417366,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-06-08 22:43:06,Detected
+FIR-2023-714771,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-03-25 23:09:54,Detected
+FIR-2023-299426,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-05-01 19:26:52,Detected
+FIR-2023-512115,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-10-12 08:33:03,Undetected
+FIR-2023-712084,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-12-10 22:19:47,Detected
+FIR-2023-610955,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-11-10 02:49:32,Undetected
+FIR-2023-931548,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-08-18 03:30:11,Undetected
+FIR-2023-908178,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-11-20 17:30:46,Detected
+FIR-2023-986768,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-12-02 13:06:00,Undetected
+FIR-2023-507917,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-09-07 01:05:44,Undetected
+FIR-2023-985577,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-02-24 22:03:46,Undetected
+FIR-2023-562051,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-09-29 21:57:32,Undetected
+FIR-2023-523810,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-10-10 22:15:55,Undetected
+FIR-2023-367463,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-05-28 21:05:35,Undetected
+FIR-2023-574083,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-09-25 17:09:49,Detected
+FIR-2023-115658,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-10-14 04:17:33,Undetected
+FIR-2023-512675,House Thefts,4,"Indiranagar Police Station, Bengaluru",2023-12-03 10:21:40,Undetected
+FIR-2023-399504,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-09-13 23:48:54,Undetected
+FIR-2023-903438,House Thefts,4,"Ashok Nagar Police Station, Bengaluru",2023-12-04 16:53:20,Undetected
+FIR-2023-225282,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-08-09 23:05:52,Undetected
+FIR-2023-201587,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-08-02 06:34:44,Undetected
+FIR-2023-112185,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-02-22 02:23:00,Detected
+FIR-2023-472305,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-03-05 21:28:23,Undetected
+FIR-2023-669888,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-12-03 11:06:36,Undetected
+FIR-2023-821463,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-02-15 09:16:51,Undetected
+FIR-2023-724404,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-03-10 16:59:55,Detected
+FIR-2023-826456,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-10-02 11:26:01,Undetected
+FIR-2023-419621,House Thefts,4,"Indiranagar Police Station, Bengaluru",2023-04-18 05:32:52,Undetected
+FIR-2023-790161,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-03-13 16:59:34,Detected
+FIR-2023-858170,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-12-12 00:54:09,Undetected
+FIR-2023-943313,House Thefts,4,"Majestic Police Station, Bengaluru",2023-05-25 04:25:02,Undetected
+FIR-2023-702960,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-08-18 01:30:03,Detected
+FIR-2023-424699,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-10-02 17:59:58,Undetected
+FIR-2023-527366,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-11-23 23:13:52,Undetected
+FIR-2023-342642,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-03-24 18:51:37,Undetected
+FIR-2023-664927,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-05-05 14:32:28,Undetected
+FIR-2023-519764,House Thefts,4,"Majestic Police Station, Bengaluru",2023-03-22 17:41:27,Undetected
+FIR-2023-386197,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-02-26 04:16:36,Undetected
+FIR-2023-770398,House Thefts,4,"Ashok Nagar Police Station, Bengaluru",2023-10-08 08:52:28,Undetected
+FIR-2023-746241,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-07-21 05:27:45,Undetected
+FIR-2023-675238,House Thefts,4,"Majestic Police Station, Bengaluru",2023-08-29 05:44:09,Undetected
+FIR-2023-870687,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-05-12 03:28:40,Undetected
+FIR-2023-887408,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-11-21 21:11:20,Detected
+FIR-2023-118817,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-11-08 15:48:07,Undetected
+FIR-2023-350705,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-11-10 08:32:59,Detected
+FIR-2023-924507,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-01-14 11:51:24,Undetected
+FIR-2023-183060,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-06-02 07:23:13,Undetected
+FIR-2023-724137,House Thefts,4,"Majestic Police Station, Bengaluru",2023-07-31 04:13:49,Detected
+FIR-2023-229348,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-10-25 03:48:46,Undetected
+FIR-2023-171630,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-11-02 09:07:11,Detected
+FIR-2023-674160,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-04-06 07:46:37,Detected
+FIR-2023-682088,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-09-11 12:57:41,Undetected
+FIR-2023-456093,House Thefts,4,"Indiranagar Police Station, Bengaluru",2023-07-30 00:17:27,Undetected
+FIR-2023-333780,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-02-18 06:18:26,Detected
+FIR-2023-683917,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-08-11 06:52:33,Detected
+FIR-2023-102617,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-02-22 18:27:39,Undetected
+FIR-2023-913709,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-06-03 03:00:18,Undetected
+FIR-2023-672256,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-08-12 09:39:08,Detected
+FIR-2023-994341,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-03-20 16:15:27,Undetected
+FIR-2023-644358,House Thefts,4,"Majestic Police Station, Bengaluru",2023-09-12 03:31:24,Detected
+FIR-2023-418127,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-04-14 13:09:39,Detected
+FIR-2023-682564,House Thefts,4,"Chickpet Police Station, Bengaluru",2023-07-01 10:18:12,Undetected
+FIR-2023-843222,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-03-30 05:00:42,Undetected
+FIR-2023-894590,House Thefts,4,"Seshadripuram Police Station, Bengaluru",2023-08-13 02:44:48,Undetected
+FIR-2023-602054,House Thefts,4,"Madiwala Police Station, Bengaluru",2023-02-09 10:34:40,Undetected
+FIR-2023-200090,House Thefts,4,"Cubbon Park Police Station, Bengaluru",2023-11-19 22:20:08,Undetected
+FIR-2023-158615,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-08-31 23:25:39,Undetected
+FIR-2023-231145,House Thefts,4,"Halasuru Police Station, Bengaluru",2023-06-03 16:20:43,Undetected
+FIR-2023-235124,House Thefts,4,"Cottonpet Police Station, Bengaluru",2023-05-12 06:25:27,Undetected
+FIR-2023-457190,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-12-17 19:11:17,Undetected
+FIR-2023-723669,House Thefts,4,"Viveknagar Police Station, Bengaluru",2023-02-03 04:50:02,Undetected
+FIR-2023-928384,House Thefts,4,"Adugodi Police Station, Bengaluru",2023-08-26 14:38:08,Undetected
+FIR-2023-428797,House Thefts,4,"Koramangala Police Station, Bengaluru",2023-12-06 08:10:35,Detected
+FIR-2023-465584,House Thefts,4,"Indiranagar Police Station, Bengaluru",2023-06-01 18:42:58,Undetected
+FIR-2023-675064,Servant Thefts,2,"Viveknagar Police Station, Bengaluru",2023-01-05 19:40:41,Detected
+FIR-2023-853843,Servant Thefts,2,"Madiwala Police Station, Bengaluru",2023-11-10 02:48:59,Undetected
+FIR-2023-811011,Servant Thefts,2,"Adugodi Police Station, Bengaluru",2023-03-06 14:45:22,Undetected
+FIR-2023-667867,Servant Thefts,2,"Chickpet Police Station, Bengaluru",2023-04-18 20:46:05,Undetected
+FIR-2023-636854,Servant Thefts,2,"Viveknagar Police Station, Bengaluru",2023-02-20 11:04:38,Undetected
+FIR-2023-262364,Servant Thefts,2,"Madiwala Police Station, Bengaluru",2023-02-20 19:12:32,Undetected
+FIR-2023-195659,Servant Thefts,2,"Chickpet Police Station, Bengaluru",2023-02-04 16:19:13,Undetected
+FIR-2023-983065,Servant Thefts,2,"Indiranagar Police Station, Bengaluru",2023-09-05 06:50:42,Detected
+FIR-2023-721928,Servant Thefts,2,"Chickpet Police Station, Bengaluru",2023-03-14 20:47:37,Detected
+FIR-2023-426856,Servant Thefts,2,"Madiwala Police Station, Bengaluru",2023-05-10 13:04:21,Detected
+FIR-2023-109335,Servant Thefts,2,"Cottonpet Police Station, Bengaluru",2023-01-26 02:09:57,Undetected
+FIR-2023-162745,Servant Thefts,2,"Adugodi Police Station, Bengaluru",2023-06-11 05:23:02,Undetected
+FIR-2023-465794,Servant Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-02-11 01:44:06,Detected
+FIR-2023-750140,Servant Thefts,2,"Viveknagar Police Station, Bengaluru",2023-11-09 00:37:26,Detected
+FIR-2023-427843,Servant Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-01-02 10:54:25,Detected
+FIR-2023-639533,Servant Thefts,2,"Madiwala Police Station, Bengaluru",2023-05-01 17:38:23,Detected
+FIR-2023-518903,Servant Thefts,2,"Indiranagar Police Station, Bengaluru",2023-05-19 00:53:39,Undetected
+FIR-2023-267025,Servant Thefts,2,"Koramangala Police Station, Bengaluru",2023-12-04 20:26:07,Undetected
+FIR-2023-301856,Servant Thefts,2,"Halasuru Police Station, Bengaluru",2023-10-04 10:18:00,Detected
+FIR-2023-410706,Servant Thefts,2,"Majestic Police Station, Bengaluru",2023-09-17 00:25:29,Undetected
+FIR-2023-219204,Servant Thefts,2,"Koramangala Police Station, Bengaluru",2023-03-23 02:34:39,Undetected
+FIR-2023-125857,Servant Thefts,2,"Majestic Police Station, Bengaluru",2023-10-30 23:10:50,Detected
+FIR-2023-660031,Servant Thefts,2,"Majestic Police Station, Bengaluru",2023-12-23 01:23:35,Detected
+FIR-2023-673062,Servant Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-11-18 05:38:26,Detected
+FIR-2023-423431,Servant Thefts,2,"Halasuru Police Station, Bengaluru",2023-09-26 19:31:05,Detected
+FIR-2023-367417,Servant Thefts,2,"Cottonpet Police Station, Bengaluru",2023-02-06 18:37:21,Detected
+FIR-2023-468789,Servant Thefts,2,"Halasuru Police Station, Bengaluru",2023-07-15 13:10:25,Undetected
+FIR-2023-684722,Servant Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-12-06 10:38:07,Detected
+FIR-2023-515300,Servant Thefts,2,"Indiranagar Police Station, Bengaluru",2023-05-31 00:13:05,Undetected
+FIR-2023-947669,Servant Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-10-31 17:56:43,Detected
+FIR-2023-625028,Servant Thefts,2,"Koramangala Police Station, Bengaluru",2023-08-13 16:29:49,Undetected
+FIR-2023-805762,Servant Thefts,2,"Viveknagar Police Station, Bengaluru",2023-11-07 23:57:18,Undetected
+FIR-2023-943916,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-11-02 23:27:38,Undetected
+FIR-2023-557588,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-02-09 16:27:43,Undetected
+FIR-2023-827139,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-04-10 00:36:07,Undetected
+FIR-2023-670045,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-03-22 09:39:43,Undetected
+FIR-2023-596646,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-01-01 05:33:02,Undetected
+FIR-2023-967139,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-09-08 02:01:17,Undetected
+FIR-2023-103578,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-06-27 13:26:09,Undetected
+FIR-2023-868003,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-03-23 06:25:27,Undetected
+FIR-2023-101440,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-10-04 01:36:36,Undetected
+FIR-2023-409420,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-03-08 09:34:26,Undetected
+FIR-2023-314156,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-11-04 17:08:51,Undetected
+FIR-2023-927587,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-04-28 04:16:14,Undetected
+FIR-2023-533703,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-09-21 15:16:55,Undetected
+FIR-2023-817353,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-11-15 02:02:09,Undetected
+FIR-2023-311699,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-08-23 00:04:52,Undetected
+FIR-2023-213202,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-10-15 20:43:31,Undetected
+FIR-2023-339833,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-04-09 22:39:15,Undetected
+FIR-2023-352575,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-08-03 22:02:23,Undetected
+FIR-2023-700389,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-11-26 16:24:03,Undetected
+FIR-2023-867112,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-07-10 06:21:04,Undetected
+FIR-2023-413338,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-02-10 13:00:50,Undetected
+FIR-2023-352548,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-02-14 06:07:18,Undetected
+FIR-2023-268191,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-10-30 22:21:03,Detected
+FIR-2023-145895,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-04-11 09:40:59,Undetected
+FIR-2023-746966,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-09-13 06:34:39,Detected
+FIR-2023-346607,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-11-26 05:32:39,Undetected
+FIR-2023-712297,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-06-05 06:46:55,Undetected
+FIR-2023-577697,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-10-05 06:03:42,Undetected
+FIR-2023-255676,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-02-23 10:46:19,Undetected
+FIR-2023-138582,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-02-12 18:13:04,Undetected
+FIR-2023-494882,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-11-02 17:53:51,Undetected
+FIR-2023-748562,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-05-22 22:39:25,Undetected
+FIR-2023-935153,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-09-01 13:21:34,Undetected
+FIR-2023-714648,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-09-25 01:01:08,Undetected
+FIR-2023-565576,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-10-27 20:57:19,Undetected
+FIR-2023-920632,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-03-27 08:08:38,Detected
+FIR-2023-128883,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-06-05 21:42:09,Undetected
+FIR-2023-874338,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-10-19 00:18:16,Undetected
+FIR-2023-581363,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-08-29 05:52:38,Undetected
+FIR-2023-237141,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-06-25 15:09:31,Undetected
+FIR-2023-954122,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-08-19 06:38:51,Detected
+FIR-2023-968551,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-11-20 09:21:49,Undetected
+FIR-2023-640482,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-02-07 14:44:14,Undetected
+FIR-2023-509536,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-05-06 08:19:19,Undetected
+FIR-2023-762752,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-07-01 20:20:49,Undetected
+FIR-2023-117895,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-04-08 22:00:32,Undetected
+FIR-2023-250225,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-04-24 12:45:54,Detected
+FIR-2023-129846,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-01-06 11:09:22,Detected
+FIR-2023-146754,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-11-11 06:43:43,Undetected
+FIR-2023-359515,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-03-10 19:52:18,Detected
+FIR-2023-241098,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-11-10 08:58:44,Detected
+FIR-2023-259096,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-02-16 19:21:33,Undetected
+FIR-2023-120623,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-02-22 20:22:50,Undetected
+FIR-2023-662019,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-11-18 12:35:00,Undetected
+FIR-2023-340796,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-06-26 09:33:06,Undetected
+FIR-2023-240095,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-11-11 18:16:08,Undetected
+FIR-2023-680431,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-04-08 10:43:16,Undetected
+FIR-2023-117890,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-08-17 22:17:20,Undetected
+FIR-2023-513911,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-05-03 16:09:13,Undetected
+FIR-2023-219218,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-01-21 23:39:22,Undetected
+FIR-2023-395535,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-03-14 17:57:04,Undetected
+FIR-2023-778999,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-10-01 03:32:28,Undetected
+FIR-2023-683069,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-11-22 10:55:45,Detected
+FIR-2023-190269,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-01-20 12:58:40,Undetected
+FIR-2023-155786,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-07-08 06:02:29,Undetected
+FIR-2023-441207,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-01-27 02:40:54,Undetected
+FIR-2023-170565,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-06-13 02:35:57,Undetected
+FIR-2023-937753,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-10-09 01:50:36,Undetected
+FIR-2023-387856,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-05-18 12:20:11,Undetected
+FIR-2023-979429,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-12-06 15:22:48,Undetected
+FIR-2023-574989,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-07-11 14:43:00,Undetected
+FIR-2023-487499,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-11-25 11:01:22,Undetected
+FIR-2023-804683,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-08-25 16:08:16,Undetected
+FIR-2023-174682,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-11-24 13:04:45,Undetected
+FIR-2023-641362,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-07-18 06:07:42,Detected
+FIR-2023-394167,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-03-01 02:53:07,Undetected
+FIR-2023-922976,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-01-09 16:24:32,Undetected
+FIR-2023-100355,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-10-15 22:24:50,Undetected
+FIR-2023-233588,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-09-22 13:15:41,Undetected
+FIR-2023-657537,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-04-20 21:21:10,Undetected
+FIR-2023-755030,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-07-20 17:21:57,Detected
+FIR-2023-510520,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-09-06 06:18:25,Undetected
+FIR-2023-615865,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-09-21 04:03:14,Undetected
+FIR-2023-388753,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-11-27 04:32:58,Undetected
+FIR-2023-679000,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-08-31 21:40:48,Detected
+FIR-2023-183752,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-12-05 10:37:45,Undetected
+FIR-2023-837375,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-03-14 10:11:52,Undetected
+FIR-2023-873942,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-07-09 14:59:58,Undetected
+FIR-2023-981892,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-07-14 09:49:26,Undetected
+FIR-2023-136241,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-08-18 05:37:14,Undetected
+FIR-2023-884952,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-08-30 19:17:44,Undetected
+FIR-2023-752166,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-07-05 20:56:37,Undetected
+FIR-2023-452684,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-06-10 14:33:28,Undetected
+FIR-2023-932330,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-09-01 20:34:21,Detected
+FIR-2023-575152,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-10-15 06:15:06,Undetected
+FIR-2023-925517,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-12-24 13:48:36,Detected
+FIR-2023-581884,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-08-08 03:50:58,Undetected
+FIR-2023-651965,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-06-20 16:52:10,Undetected
+FIR-2023-612724,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-12-28 17:55:14,Undetected
+FIR-2023-780482,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-01-18 23:17:15,Undetected
+FIR-2023-643651,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-12-22 03:16:19,Detected
+FIR-2023-167625,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-04-07 06:05:30,Undetected
+FIR-2023-661367,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-04-23 03:06:14,Undetected
+FIR-2023-353069,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-10-27 22:16:52,Undetected
+FIR-2023-454177,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-06-29 12:07:11,Detected
+FIR-2023-308340,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-04-19 23:32:05,Undetected
+FIR-2023-214286,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-04-23 00:46:00,Undetected
+FIR-2023-411143,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-01-30 02:39:05,Undetected
+FIR-2023-847844,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-09-09 04:10:30,Detected
+FIR-2023-427072,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-02-22 14:31:15,Detected
+FIR-2023-313694,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-08-20 13:54:44,Detected
+FIR-2023-278484,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-07-14 22:32:05,Detected
+FIR-2023-645045,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-08-11 14:55:56,Undetected
+FIR-2023-472515,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-08-03 09:37:02,Detected
+FIR-2023-234349,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-08-27 17:19:31,Detected
+FIR-2023-563138,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-08-22 11:48:04,Undetected
+FIR-2023-459756,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-12-04 20:16:08,Undetected
+FIR-2023-834071,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-11-28 02:52:42,Undetected
+FIR-2023-711865,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-06-07 16:17:57,Undetected
+FIR-2023-156033,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-06-03 04:05:53,Undetected
+FIR-2023-697511,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-11-21 09:40:14,Detected
+FIR-2023-357611,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-03-07 20:35:19,Detected
+FIR-2023-715655,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-05-08 08:36:23,Undetected
+FIR-2023-479593,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-09-14 03:33:31,Undetected
+FIR-2023-285723,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-09-24 04:18:34,Undetected
+FIR-2023-283581,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-06-01 04:51:33,Undetected
+FIR-2023-743294,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-08-10 21:22:10,Undetected
+FIR-2023-853294,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-05-06 15:57:54,Undetected
+FIR-2023-547233,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-08-25 03:59:16,Undetected
+FIR-2023-628984,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-10-26 22:43:44,Undetected
+FIR-2023-832452,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-05-21 16:06:14,Undetected
+FIR-2023-413838,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-11-13 07:00:32,Undetected
+FIR-2023-138304,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-01-20 05:21:15,Detected
+FIR-2023-462127,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-12-24 22:42:30,Undetected
+FIR-2023-798300,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-09-15 04:18:41,Undetected
+FIR-2023-999976,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-04-11 23:36:26,Undetected
+FIR-2023-179021,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-05-31 09:00:31,Undetected
+FIR-2023-502323,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-10-05 15:07:20,Undetected
+FIR-2023-926387,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-01-22 02:57:26,Undetected
+FIR-2023-468759,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-02-28 11:37:14,Undetected
+FIR-2023-940578,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-01-28 03:47:15,Undetected
+FIR-2023-540093,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-11-05 18:33:13,Undetected
+FIR-2023-822764,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-06-19 02:14:34,Detected
+FIR-2023-617802,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-10-03 05:45:06,Undetected
+FIR-2023-832479,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-03-28 03:44:33,Undetected
+FIR-2023-721161,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-02-20 00:59:53,Undetected
+FIR-2023-144641,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-03-03 20:41:50,Undetected
+FIR-2023-716557,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-05-05 15:53:35,Detected
+FIR-2023-508072,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-06-21 06:26:41,Undetected
+FIR-2023-664387,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-05-20 03:15:49,Undetected
+FIR-2023-404432,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-07-22 17:57:41,Undetected
+FIR-2023-180530,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-06-10 14:19:57,Detected
+FIR-2023-706661,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-03-31 07:19:06,Detected
+FIR-2023-558962,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-12-26 16:11:22,Undetected
+FIR-2023-170291,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-02-09 12:53:14,Undetected
+FIR-2023-928803,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-06-14 06:39:14,Undetected
+FIR-2023-389727,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-12-26 16:15:26,Undetected
+FIR-2023-384319,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-10-15 10:03:15,Undetected
+FIR-2023-511457,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-01-23 13:22:06,Undetected
+FIR-2023-697380,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-10-16 02:55:07,Undetected
+FIR-2023-193192,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-10-06 08:06:34,Undetected
+FIR-2023-275812,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-05-07 13:31:36,Detected
+FIR-2023-285538,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-01-12 15:12:01,Undetected
+FIR-2023-340919,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-03-02 17:32:56,Detected
+FIR-2023-783947,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-06-19 17:19:41,Detected
+FIR-2023-720408,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-06-08 04:01:36,Detected
+FIR-2023-599995,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-05-26 21:28:14,Undetected
+FIR-2023-370169,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-11-14 12:11:37,Undetected
+FIR-2023-574638,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-07-01 16:50:17,Undetected
+FIR-2023-624794,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-07-03 15:50:59,Undetected
+FIR-2023-816444,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-08-12 09:27:52,Undetected
+FIR-2023-971758,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-11-04 10:25:22,Undetected
+FIR-2023-582332,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-11-04 19:31:26,Undetected
+FIR-2023-891349,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-09-07 12:51:24,Undetected
+FIR-2023-814433,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-09-08 15:53:56,Detected
+FIR-2023-773206,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-02-03 04:00:56,Undetected
+FIR-2023-867983,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-08-03 07:11:33,Undetected
+FIR-2023-305565,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-04-02 03:44:37,Detected
+FIR-2023-701143,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-06-15 08:56:32,Detected
+FIR-2023-580904,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-05-20 11:29:01,Undetected
+FIR-2023-601145,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-12-14 09:25:50,Undetected
+FIR-2023-192490,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-07-26 00:01:21,Undetected
+FIR-2023-973234,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-05-29 06:33:20,Undetected
+FIR-2023-662318,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-06-12 09:55:27,Detected
+FIR-2023-726822,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-10-26 16:17:12,Detected
+FIR-2023-502239,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-01-31 17:35:49,Detected
+FIR-2023-770542,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-01-15 17:35:10,Undetected
+FIR-2023-818956,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-02-26 09:49:24,Detected
+FIR-2023-869644,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-06-20 05:39:32,Undetected
+FIR-2023-907710,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-07-08 02:30:17,Undetected
+FIR-2023-693042,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-03-15 21:38:49,Undetected
+FIR-2023-738949,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-02-16 03:09:52,Undetected
+FIR-2023-564989,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-09-20 19:38:53,Detected
+FIR-2023-833057,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-12-05 17:48:39,Undetected
+FIR-2023-667857,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-10-21 10:07:55,Undetected
+FIR-2023-107355,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-02-14 09:59:03,Undetected
+FIR-2023-870096,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-08-03 07:47:16,Undetected
+FIR-2023-666558,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-01-05 17:04:32,Undetected
+FIR-2023-898156,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-03-15 16:18:25,Detected
+FIR-2023-768238,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-08-01 10:31:06,Undetected
+FIR-2023-671415,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-03-10 09:38:27,Undetected
+FIR-2023-964212,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-03-18 11:37:44,Undetected
+FIR-2023-251306,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-06-29 20:52:21,Undetected
+FIR-2023-196640,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-05-13 20:32:24,Undetected
+FIR-2023-942824,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-03-15 07:42:38,Detected
+FIR-2023-205913,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-09-26 23:15:20,Undetected
+FIR-2023-665804,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-06-23 19:10:49,Undetected
+FIR-2023-234643,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-09-29 00:00:28,Undetected
+FIR-2023-342828,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-11-29 05:37:34,Undetected
+FIR-2023-309888,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-07-22 16:58:01,Undetected
+FIR-2023-503303,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-08-11 17:38:51,Undetected
+FIR-2023-308254,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-11-12 14:22:45,Undetected
+FIR-2023-788612,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-06-04 09:39:47,Undetected
+FIR-2023-567543,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-08-21 15:56:02,Undetected
+FIR-2023-357107,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-02-12 01:03:24,Detected
+FIR-2023-507486,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-01-02 11:54:40,Undetected
+FIR-2023-806874,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-06-22 14:56:21,Undetected
+FIR-2023-147246,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-10-01 02:40:02,Undetected
+FIR-2023-445741,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-03-31 14:40:31,Undetected
+FIR-2023-160108,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-12-22 02:06:03,Undetected
+FIR-2023-966601,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-04-18 10:03:45,Undetected
+FIR-2023-582652,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-02-06 21:52:29,Undetected
+FIR-2023-347419,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-05-14 21:32:23,Undetected
+FIR-2023-678677,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-11-25 13:45:58,Undetected
+FIR-2023-814720,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-03-05 02:18:54,Undetected
+FIR-2023-574846,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-02-01 06:59:59,Undetected
+FIR-2023-521676,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-08-15 19:11:33,Detected
+FIR-2023-344745,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-01-29 12:41:07,Undetected
+FIR-2023-994694,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-12-05 02:26:53,Undetected
+FIR-2023-865451,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-02-16 16:34:50,Undetected
+FIR-2023-915401,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-11-03 16:31:53,Detected
+FIR-2023-670218,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-11-10 01:44:54,Undetected
+FIR-2023-551368,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-10-08 23:20:18,Detected
+FIR-2023-501838,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-07-11 17:03:17,Detected
+FIR-2023-374269,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-06-07 03:21:40,Detected
+FIR-2023-675899,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-09-05 17:28:04,Undetected
+FIR-2023-416122,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-06-25 20:55:26,Undetected
+FIR-2023-895549,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-10-01 08:33:26,Undetected
+FIR-2023-529775,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-07-12 15:11:30,Detected
+FIR-2023-839550,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-05-27 12:45:55,Undetected
+FIR-2023-403127,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-08-14 22:04:38,Detected
+FIR-2023-539659,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-09-12 12:13:06,Undetected
+FIR-2023-922546,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-08-19 22:26:38,Detected
+FIR-2023-739422,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-06-14 23:00:10,Detected
+FIR-2023-507501,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-05-21 11:29:25,Undetected
+FIR-2023-236097,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-03-27 06:26:46,Detected
+FIR-2023-134773,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-07-11 16:17:29,Undetected
+FIR-2023-653032,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-05-04 14:16:05,Undetected
+FIR-2023-287625,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-05-03 12:01:57,Undetected
+FIR-2023-949482,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-04-10 10:21:32,Detected
+FIR-2023-461869,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-12-22 05:51:11,Undetected
+FIR-2023-882704,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-11-20 16:28:59,Undetected
+FIR-2023-820321,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-03-01 05:04:31,Undetected
+FIR-2023-398600,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-01-30 11:25:55,Undetected
+FIR-2023-791910,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-04-24 04:35:48,Undetected
+FIR-2023-941506,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-04-13 01:51:45,Detected
+FIR-2023-988001,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-03-30 04:25:23,Undetected
+FIR-2023-246355,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-07-21 09:59:23,Undetected
+FIR-2023-703225,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-06-27 11:54:30,Detected
+FIR-2023-382196,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-04-24 02:00:19,Undetected
+FIR-2023-680496,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-08-28 10:29:44,Undetected
+FIR-2023-712410,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-11-21 15:56:10,Detected
+FIR-2023-460935,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-01-20 14:07:13,Detected
+FIR-2023-136758,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-07-20 18:25:24,Undetected
+FIR-2023-703486,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-07-11 01:28:45,Undetected
+FIR-2023-857648,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-12-23 18:24:57,Detected
+FIR-2023-967870,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-07-10 00:44:05,Detected
+FIR-2023-662426,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-08-30 15:32:16,Undetected
+FIR-2023-184236,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-09-20 09:34:03,Undetected
+FIR-2023-588331,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-06-28 11:10:27,Detected
+FIR-2023-287235,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-08-21 12:15:29,Undetected
+FIR-2023-967127,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-01-21 16:41:02,Undetected
+FIR-2023-122625,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-07-15 08:30:33,Undetected
+FIR-2023-644413,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-06-02 03:02:27,Detected
+FIR-2023-400231,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-03-30 22:52:37,Undetected
+FIR-2023-430821,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-12-17 22:16:11,Undetected
+FIR-2023-713805,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-03-02 06:49:10,Undetected
+FIR-2023-703428,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-03-07 16:45:16,Undetected
+FIR-2023-302366,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-06-12 21:39:19,Undetected
+FIR-2023-408288,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-06-19 06:50:45,Undetected
+FIR-2023-167895,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-04-28 19:20:06,Undetected
+FIR-2023-221530,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-09-24 18:03:08,Detected
+FIR-2023-210248,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-05-15 23:58:46,Undetected
+FIR-2023-512095,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-08-30 08:29:51,Detected
+FIR-2023-775732,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-11-22 14:35:28,Detected
+FIR-2023-523722,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-05-13 00:54:21,Detected
+FIR-2023-947992,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-12-30 10:21:01,Undetected
+FIR-2023-735835,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-08-06 04:22:06,Undetected
+FIR-2023-976060,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-08-04 07:40:01,Detected
+FIR-2023-787366,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-03-20 18:49:44,Detected
+FIR-2023-133109,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-06-17 14:11:51,Undetected
+FIR-2023-621430,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-03-11 16:46:24,Undetected
+FIR-2023-604297,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-09-14 22:07:46,Undetected
+FIR-2023-641713,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-12-02 00:08:56,Undetected
+FIR-2023-975373,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-04-24 07:00:54,Undetected
+FIR-2023-365112,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-12-04 14:48:08,Undetected
+FIR-2023-428047,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-12-12 14:23:00,Undetected
+FIR-2023-624677,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-06-18 08:20:44,Detected
+FIR-2023-189891,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-01-16 06:20:14,Undetected
+FIR-2023-818027,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-06-22 04:31:10,Detected
+FIR-2023-146060,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-06-17 04:43:38,Detected
+FIR-2023-408409,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-09-26 15:36:33,Undetected
+FIR-2023-119943,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-09-27 20:49:12,Undetected
+FIR-2023-100670,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-12-10 22:24:52,Undetected
+FIR-2023-151419,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-08-11 09:55:17,Detected
+FIR-2023-142328,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-08-28 20:38:38,Undetected
+FIR-2023-565321,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-08-12 11:30:39,Detected
+FIR-2023-166547,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-06-08 16:29:28,Undetected
+FIR-2023-214358,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-11-05 05:40:57,Undetected
+FIR-2023-594440,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-11-15 16:05:49,Undetected
+FIR-2023-854658,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-07-17 16:42:03,Undetected
+FIR-2023-285687,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-05-31 12:13:42,Detected
+FIR-2023-924278,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-01-28 16:57:33,Undetected
+FIR-2023-241740,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-05-09 14:47:27,Undetected
+FIR-2023-574725,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-08-21 06:18:32,Detected
+FIR-2023-145862,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-09-30 20:41:38,Detected
+FIR-2023-630652,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-05-19 13:25:17,Detected
+FIR-2023-736900,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-08-28 01:04:29,Undetected
+FIR-2023-609204,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-03-24 23:31:57,Undetected
+FIR-2023-574459,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-09-23 12:53:28,Undetected
+FIR-2023-936190,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-09-29 01:43:46,Detected
+FIR-2023-722638,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-12-20 05:54:45,Undetected
+FIR-2023-280449,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-10-21 10:09:11,Detected
+FIR-2023-603671,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-12-10 20:37:33,Undetected
+FIR-2023-499485,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-04-30 09:42:24,Undetected
+FIR-2023-675673,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-05-07 02:54:34,Undetected
+FIR-2023-986552,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-03-10 06:44:55,Undetected
+FIR-2023-875241,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-12-17 02:34:56,Undetected
+FIR-2023-960941,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-06-23 23:28:24,Undetected
+FIR-2023-352059,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-04-16 22:36:01,Undetected
+FIR-2023-536103,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-09-06 01:50:30,Undetected
+FIR-2023-584276,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-04-02 21:07:16,Undetected
+FIR-2023-580564,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-02-12 13:35:21,Detected
+FIR-2023-757296,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-07-18 12:34:40,Detected
+FIR-2023-454669,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-08-31 00:54:57,Undetected
+FIR-2023-301681,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-07-31 18:32:19,Undetected
+FIR-2023-185685,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-02-26 17:48:17,Undetected
+FIR-2023-586291,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-03-01 04:50:58,Detected
+FIR-2023-217257,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-03-04 01:03:02,Undetected
+FIR-2023-339015,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-04-22 20:44:01,Undetected
+FIR-2023-681015,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-11-23 15:13:55,Undetected
+FIR-2023-788981,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-12-15 22:59:52,Undetected
+FIR-2023-659835,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-01-22 18:56:37,Undetected
+FIR-2023-681043,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-01-21 21:36:26,Undetected
+FIR-2023-395144,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-09-01 20:38:31,Undetected
+FIR-2023-891526,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-07-26 11:08:18,Undetected
+FIR-2023-197221,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-08-26 16:35:02,Detected
+FIR-2023-910749,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-07-11 14:07:19,Detected
+FIR-2023-546270,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-01-02 19:32:18,Undetected
+FIR-2023-565705,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-09-05 23:38:25,Detected
+FIR-2023-774869,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-11-26 03:44:56,Undetected
+FIR-2023-623186,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-08-20 09:14:02,Undetected
+FIR-2023-839601,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-01-03 16:37:26,Detected
+FIR-2023-336945,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-06-11 12:25:56,Undetected
+FIR-2023-446546,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-08-17 01:55:02,Undetected
+FIR-2023-828067,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-12-13 22:25:30,Undetected
+FIR-2023-954825,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-11-18 03:04:17,Undetected
+FIR-2023-295699,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-12-29 04:52:29,Undetected
+FIR-2023-155349,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-02-20 05:04:19,Detected
+FIR-2023-817194,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-09-28 12:11:29,Detected
+FIR-2023-637152,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-05-29 18:23:03,Detected
+FIR-2023-398625,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-08-19 10:15:28,Undetected
+FIR-2023-495767,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-06-18 19:52:19,Undetected
+FIR-2023-116352,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-06-13 13:37:46,Undetected
+FIR-2023-336531,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-07-22 02:51:26,Detected
+FIR-2023-228449,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-04-08 19:41:23,Undetected
+FIR-2023-337869,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-11-16 07:35:04,Undetected
+FIR-2023-178326,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-04-05 18:15:12,Undetected
+FIR-2023-496834,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-08-05 11:25:58,Undetected
+FIR-2023-193524,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-11-05 16:57:48,Detected
+FIR-2023-253915,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-11-10 19:40:36,Undetected
+FIR-2023-427458,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-03-22 19:23:45,Detected
+FIR-2023-381166,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-07-22 02:05:13,Detected
+FIR-2023-794098,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-05-21 09:49:37,Undetected
+FIR-2023-438524,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-09-25 05:01:19,Undetected
+FIR-2023-903993,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-04-11 09:03:37,Undetected
+FIR-2023-525615,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-04-27 08:20:03,Undetected
+FIR-2023-650645,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-04-21 06:22:07,Detected
+FIR-2023-758159,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-07-21 02:51:14,Undetected
+FIR-2023-740938,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-03-09 18:33:42,Detected
+FIR-2023-249176,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-03-10 02:58:33,Detected
+FIR-2023-914660,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-02-06 11:24:57,Undetected
+FIR-2023-281713,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-05-01 17:23:15,Undetected
+FIR-2023-993998,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-11-21 19:03:11,Detected
+FIR-2023-708027,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-10-17 00:57:27,Detected
+FIR-2023-491672,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-04-07 01:14:01,Undetected
+FIR-2023-140523,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-05-13 18:49:08,Undetected
+FIR-2023-382435,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-09-04 15:31:46,Undetected
+FIR-2023-519314,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-08-08 00:54:52,Undetected
+FIR-2023-544308,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-03-30 03:35:19,Undetected
+FIR-2023-327100,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-03-03 10:14:00,Detected
+FIR-2023-478378,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-08-09 11:43:18,Undetected
+FIR-2023-691932,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-12-26 03:27:25,Undetected
+FIR-2023-768419,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-02-02 23:04:59,Detected
+FIR-2023-203678,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-01-20 09:02:13,Undetected
+FIR-2023-374513,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-12-29 19:23:02,Detected
+FIR-2023-466616,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-07-20 17:15:24,Detected
+FIR-2023-320352,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-01-02 00:33:36,Undetected
+FIR-2023-206745,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-06-15 17:46:31,Undetected
+FIR-2023-535423,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-11-24 23:04:48,Undetected
+FIR-2023-666702,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-01-02 00:18:05,Undetected
+FIR-2023-830430,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-10-13 14:42:03,Undetected
+FIR-2023-700766,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-12-23 12:14:54,Undetected
+FIR-2023-672125,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-02-28 06:40:52,Detected
+FIR-2023-817025,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-08-07 15:51:50,Undetected
+FIR-2023-214297,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-09-17 02:56:34,Detected
+FIR-2023-124412,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-12-04 12:19:02,Undetected
+FIR-2023-746944,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-02-19 09:48:22,Detected
+FIR-2023-206017,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-01-18 22:20:14,Undetected
+FIR-2023-288756,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-05-17 15:52:38,Undetected
+FIR-2023-284785,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-12-15 21:50:24,Undetected
+FIR-2023-323944,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-12-06 14:53:12,Undetected
+FIR-2023-475648,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-02-02 14:09:43,Undetected
+FIR-2023-477220,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-02-07 17:19:42,Undetected
+FIR-2023-748574,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-03-13 02:40:16,Undetected
+FIR-2023-187951,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-06-21 20:56:28,Undetected
+FIR-2023-220030,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-06-08 19:52:38,Undetected
+FIR-2023-298208,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-04-08 03:23:25,Undetected
+FIR-2023-104758,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-07-26 16:00:42,Undetected
+FIR-2023-921502,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-10-09 10:57:52,Undetected
+FIR-2023-894276,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-11-13 06:31:56,Undetected
+FIR-2023-517605,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-01-27 17:50:58,Detected
+FIR-2023-981019,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-11-09 21:27:21,Detected
+FIR-2023-813214,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-03-25 17:55:49,Undetected
+FIR-2023-563154,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-11-26 15:43:58,Undetected
+FIR-2023-194942,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-06-23 12:18:25,Detected
+FIR-2023-226635,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-08-23 15:42:54,Detected
+FIR-2023-142377,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-01-28 03:45:58,Detected
+FIR-2023-472983,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-03-12 04:33:06,Undetected
+FIR-2023-219114,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-05-26 13:37:12,Detected
+FIR-2023-256003,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-07-19 18:11:54,Undetected
+FIR-2023-330324,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-10-28 16:54:43,Undetected
+FIR-2023-699423,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-05-17 09:48:28,Detected
+FIR-2023-434089,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-07-15 14:12:07,Undetected
+FIR-2023-773306,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-04-27 17:58:39,Undetected
+FIR-2023-450888,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-01-04 12:51:49,Undetected
+FIR-2023-838213,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-06-08 15:29:23,Undetected
+FIR-2023-930451,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-04-11 14:22:30,Undetected
+FIR-2023-970255,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-08-23 01:49:39,Undetected
+FIR-2023-187366,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-07-17 08:29:48,Undetected
+FIR-2023-657988,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-06-16 02:54:22,Detected
+FIR-2023-682946,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-11-16 01:57:55,Undetected
+FIR-2023-135481,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-08-18 10:04:39,Undetected
+FIR-2023-530323,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-06-07 14:08:18,Undetected
+FIR-2023-360754,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-12-04 23:47:07,Undetected
+FIR-2023-162820,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-10-09 16:59:50,Detected
+FIR-2023-934947,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-04-19 17:37:33,Detected
+FIR-2023-345643,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-10-29 13:42:36,Detected
+FIR-2023-703577,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-12-30 09:12:45,Undetected
+FIR-2023-969201,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-11-24 10:39:56,Detected
+FIR-2023-454804,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-03-24 12:32:35,Undetected
+FIR-2023-631803,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-06-11 17:06:41,Undetected
+FIR-2023-432625,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-07-17 01:35:17,Undetected
+FIR-2023-666055,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-05-19 17:00:19,Detected
+FIR-2023-572359,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-11-06 05:18:34,Undetected
+FIR-2023-801961,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-09-05 13:01:33,Detected
+FIR-2023-352595,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-08-27 23:35:15,Detected
+FIR-2023-783313,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-05-31 08:32:27,Undetected
+FIR-2023-606571,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-08-08 13:48:34,Undetected
+FIR-2023-519615,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-07-26 09:02:20,Undetected
+FIR-2023-481382,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-09-23 02:19:38,Undetected
+FIR-2023-169517,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-12-19 12:11:44,Undetected
+FIR-2023-521892,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-04-04 18:44:24,Undetected
+FIR-2023-887538,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-07-02 14:06:44,Undetected
+FIR-2023-770493,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-05-13 00:31:12,Undetected
+FIR-2023-513917,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-02-12 11:34:32,Undetected
+FIR-2023-982851,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-09-26 02:31:06,Undetected
+FIR-2023-850510,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-12-19 15:28:28,Detected
+FIR-2023-267293,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-07-02 12:48:07,Undetected
+FIR-2023-815694,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-09-02 11:00:21,Detected
+FIR-2023-151456,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-12-15 11:16:16,Undetected
+FIR-2023-832123,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-03-29 20:56:32,Undetected
+FIR-2023-746035,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-07-16 21:53:50,Undetected
+FIR-2023-219530,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-06-07 06:44:59,Detected
+FIR-2023-282060,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-10-01 07:16:06,Undetected
+FIR-2023-795858,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-11-29 16:20:14,Undetected
+FIR-2023-683364,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-12-03 18:03:48,Undetected
+FIR-2023-367432,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-03-06 02:27:47,Undetected
+FIR-2023-706897,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-07-28 13:18:30,Undetected
+FIR-2023-661285,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-04-13 13:24:20,Detected
+FIR-2023-807520,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-09-26 16:48:18,Undetected
+FIR-2023-505354,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-04-20 11:24:17,Undetected
+FIR-2023-803542,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-09-14 16:11:28,Detected
+FIR-2023-752281,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-01-24 04:40:06,Detected
+FIR-2023-148324,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-05-12 04:33:25,Detected
+FIR-2023-598435,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-10-27 11:33:54,Detected
+FIR-2023-190269,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-01-08 22:41:30,Undetected
+FIR-2023-999596,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-08-30 19:46:56,Undetected
+FIR-2023-327642,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-05-16 09:36:47,Undetected
+FIR-2023-339813,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-03-26 04:43:53,Detected
+FIR-2023-263282,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-03-01 12:34:09,Undetected
+FIR-2023-343900,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-07-29 03:37:03,Undetected
+FIR-2023-231470,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-04-08 15:19:58,Undetected
+FIR-2023-434211,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-12-09 20:58:42,Undetected
+FIR-2023-718218,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-08-05 06:54:52,Undetected
+FIR-2023-108138,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-04-17 19:56:30,Undetected
+FIR-2023-994799,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-12-22 11:19:13,Undetected
+FIR-2023-116963,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-06-16 01:12:27,Detected
+FIR-2023-588899,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-05-11 20:55:31,Undetected
+FIR-2023-235777,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-01-09 09:48:46,Undetected
+FIR-2023-956367,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-06-25 08:07:12,Detected
+FIR-2023-183878,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-12-11 08:40:34,Detected
+FIR-2023-821730,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-05-30 15:41:41,Undetected
+FIR-2023-657940,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-05-25 07:03:39,Undetected
+FIR-2023-606449,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-07-11 07:21:36,Undetected
+FIR-2023-450824,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-06-09 17:59:30,Undetected
+FIR-2023-496508,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-07-07 13:40:19,Undetected
+FIR-2023-205177,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-07-10 08:33:03,Detected
+FIR-2023-666664,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-01-31 07:58:31,Detected
+FIR-2023-796557,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-01-12 14:29:44,Undetected
+FIR-2023-957717,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-05-30 03:59:59,Undetected
+FIR-2023-488187,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-12-19 16:29:28,Detected
+FIR-2023-783612,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-05-13 00:41:50,Undetected
+FIR-2023-601765,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-03-03 20:37:34,Undetected
+FIR-2023-515847,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-03-28 09:57:22,Undetected
+FIR-2023-368612,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-08-07 21:30:14,Undetected
+FIR-2023-547325,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-12-12 11:27:30,Undetected
+FIR-2023-239657,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-09-10 16:33:52,Undetected
+FIR-2023-590775,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-12-28 13:29:10,Undetected
+FIR-2023-843559,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-05-03 09:45:21,Undetected
+FIR-2023-183502,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-08-24 09:20:10,Undetected
+FIR-2023-645094,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-05-31 14:37:38,Undetected
+FIR-2023-974225,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-06-07 17:37:08,Undetected
+FIR-2023-239809,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-10-30 05:06:41,Undetected
+FIR-2023-715799,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-04-23 02:54:54,Undetected
+FIR-2023-738991,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-05-22 11:11:29,Undetected
+FIR-2023-738829,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-02-04 04:47:27,Detected
+FIR-2023-132036,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-05-24 05:40:08,Undetected
+FIR-2023-731447,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-03-29 06:00:53,Undetected
+FIR-2023-152926,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-04-27 22:19:54,Undetected
+FIR-2023-929982,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-05-05 14:19:32,Undetected
+FIR-2023-133807,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-11-08 01:08:52,Undetected
+FIR-2023-400633,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-10-26 02:19:48,Detected
+FIR-2023-165650,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-03-23 21:50:25,Undetected
+FIR-2023-553499,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-02-28 11:18:30,Undetected
+FIR-2023-256660,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-05-23 15:43:54,Undetected
+FIR-2023-239942,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-08-09 05:15:24,Undetected
+FIR-2023-916667,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-06-25 06:08:45,Undetected
+FIR-2023-534927,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-11-15 17:41:54,Undetected
+FIR-2023-924362,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-10-02 07:57:25,Detected
+FIR-2023-425055,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-09-03 10:26:05,Undetected
+FIR-2023-929316,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-03-08 09:58:23,Undetected
+FIR-2023-729162,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-09-09 04:20:37,Undetected
+FIR-2023-659962,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-07-08 04:43:37,Detected
+FIR-2023-971543,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-03-14 05:20:29,Undetected
+FIR-2023-227092,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-04-18 08:27:41,Undetected
+FIR-2023-813916,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-04-27 01:59:03,Undetected
+FIR-2023-154413,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-01-31 14:46:13,Undetected
+FIR-2023-501840,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-08-31 23:44:48,Undetected
+FIR-2023-620685,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-05-19 22:21:09,Undetected
+FIR-2023-433298,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-07-03 07:15:48,Detected
+FIR-2023-362664,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-04-08 23:24:26,Undetected
+FIR-2023-258733,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-08-17 14:40:19,Undetected
+FIR-2023-691797,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-06-14 05:43:13,Detected
+FIR-2023-362231,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-04-05 04:18:01,Undetected
+FIR-2023-815959,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-10-17 00:28:53,Detected
+FIR-2023-561127,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-08-23 10:16:21,Undetected
+FIR-2023-329948,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-07-22 10:33:37,Detected
+FIR-2023-919085,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-05-26 02:58:07,Detected
+FIR-2023-491922,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-05-29 05:01:48,Undetected
+FIR-2023-385933,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-04-23 08:51:53,Undetected
+FIR-2023-197412,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-05-03 07:58:37,Undetected
+FIR-2023-547967,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-03-20 20:01:14,Undetected
+FIR-2023-778191,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-01-28 12:34:29,Undetected
+FIR-2023-891405,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-04-02 07:08:50,Undetected
+FIR-2023-701163,M.V.Thefts,3,"Cottonpet Police Station, Bengaluru",2023-03-13 00:23:25,Detected
+FIR-2023-626567,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-09-26 01:38:01,Undetected
+FIR-2023-939020,M.V.Thefts,3,"Adugodi Police Station, Bengaluru",2023-02-18 02:46:08,Undetected
+FIR-2023-967539,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-03-09 12:43:48,Undetected
+FIR-2023-598799,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-12-28 04:41:12,Undetected
+FIR-2023-662538,M.V.Thefts,3,"Ashok Nagar Police Station, Bengaluru",2023-12-21 06:11:38,Undetected
+FIR-2023-532166,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-05-12 19:09:05,Detected
+FIR-2023-471026,M.V.Thefts,3,"Madiwala Police Station, Bengaluru",2023-10-31 14:44:59,Undetected
+FIR-2023-997274,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-05-07 12:34:52,Detected
+FIR-2023-538119,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-07-03 03:46:14,Undetected
+FIR-2023-743631,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-09-28 06:40:34,Undetected
+FIR-2023-645864,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-10-16 08:06:04,Undetected
+FIR-2023-777216,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-08-08 18:34:51,Detected
+FIR-2023-104028,M.V.Thefts,3,"Halasuru Police Station, Bengaluru",2023-05-30 22:33:02,Undetected
+FIR-2023-373239,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-03-22 02:18:25,Detected
+FIR-2023-867776,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-07-10 01:16:32,Detected
+FIR-2023-731945,M.V.Thefts,3,"Indiranagar Police Station, Bengaluru",2023-03-07 09:54:03,Detected
+FIR-2023-454561,M.V.Thefts,3,"Chickpet Police Station, Bengaluru",2023-04-01 01:16:09,Undetected
+FIR-2023-547302,M.V.Thefts,3,"Koramangala Police Station, Bengaluru",2023-10-23 05:27:58,Detected
+FIR-2023-615826,M.V.Thefts,3,"Majestic Police Station, Bengaluru",2023-05-07 01:24:33,Detected
+FIR-2023-662393,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-04-23 18:17:30,Undetected
+FIR-2023-270589,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-02-02 04:01:34,Undetected
+FIR-2023-722197,M.V.Thefts,3,"Viveknagar Police Station, Bengaluru",2023-12-02 04:12:46,Undetected
+FIR-2023-230081,M.V.Thefts,3,"Seshadripuram Police Station, Bengaluru",2023-06-18 21:12:29,Undetected
+FIR-2023-900980,M.V.Thefts,3,"Cubbon Park Police Station, Bengaluru",2023-07-12 16:27:45,Undetected
+FIR-2023-249738,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-04-01 14:33:52,Undetected
+FIR-2023-978473,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-04-27 23:59:34,Undetected
+FIR-2023-488716,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-07-12 12:44:55,Undetected
+FIR-2023-775835,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-07-31 22:53:42,Undetected
+FIR-2023-208120,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-09-04 06:42:22,Detected
+FIR-2023-767303,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-06-09 04:37:19,Undetected
+FIR-2023-881656,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-07-09 01:19:19,Undetected
+FIR-2023-203701,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-09-29 03:12:00,Undetected
+FIR-2023-539470,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-02-22 13:10:49,Undetected
+FIR-2023-693988,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-11-16 20:53:53,Undetected
+FIR-2023-268422,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-12-19 12:09:42,Undetected
+FIR-2023-508731,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-09-07 19:19:35,Undetected
+FIR-2023-880258,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-02-22 07:31:52,Undetected
+FIR-2023-348801,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-12-17 15:27:09,Detected
+FIR-2023-153705,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-08-17 20:34:35,Undetected
+FIR-2023-995159,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-06-26 12:07:43,Undetected
+FIR-2023-827167,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-03-12 18:22:19,Undetected
+FIR-2023-618829,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-11-29 03:36:12,Detected
+FIR-2023-492861,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-04-02 09:02:13,Undetected
+FIR-2023-962848,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-05-13 18:58:52,Detected
+FIR-2023-570859,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-07-06 06:13:34,Undetected
+FIR-2023-889368,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-08-25 14:42:15,Detected
+FIR-2023-940785,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-05-08 07:01:51,Undetected
+FIR-2023-394391,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-05-19 12:54:00,Detected
+FIR-2023-662687,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-07-06 03:11:10,Undetected
+FIR-2023-237084,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-08-23 21:40:12,Undetected
+FIR-2023-653754,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-09-13 01:07:11,Detected
+FIR-2023-763392,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-08-06 14:03:09,Undetected
+FIR-2023-354480,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-10-13 03:26:03,Detected
+FIR-2023-212904,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-01-03 16:20:09,Undetected
+FIR-2023-936388,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-02-20 06:11:54,Detected
+FIR-2023-258166,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-06-15 00:58:51,Undetected
+FIR-2023-238144,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-07-22 19:23:34,Undetected
+FIR-2023-256981,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-06-13 01:43:08,Undetected
+FIR-2023-348231,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-08-13 22:33:50,Undetected
+FIR-2023-540045,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-02-05 08:44:22,Detected
+FIR-2023-444655,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-11-02 07:42:43,Undetected
+FIR-2023-257618,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-09-10 04:27:00,Undetected
+FIR-2023-694760,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-02-10 16:11:20,Undetected
+FIR-2023-611288,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-09-25 12:03:49,Undetected
+FIR-2023-417245,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-10-09 23:20:57,Detected
+FIR-2023-554292,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-07-21 00:07:03,Detected
+FIR-2023-420209,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-09-11 18:54:52,Undetected
+FIR-2023-596315,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-03-19 12:48:41,Undetected
+FIR-2023-630639,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-10-31 02:59:55,Undetected
+FIR-2023-864917,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-12-23 13:48:35,Detected
+FIR-2023-940298,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-04-01 17:03:28,Undetected
+FIR-2023-295181,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-10-26 21:21:35,Undetected
+FIR-2023-749443,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-12-09 07:51:48,Undetected
+FIR-2023-710269,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-10-11 13:29:20,Detected
+FIR-2023-884017,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-05-05 02:25:48,Undetected
+FIR-2023-518597,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-08-28 00:40:09,Undetected
+FIR-2023-185388,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-02-28 21:43:34,Undetected
+FIR-2023-783569,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-01-09 12:07:54,Undetected
+FIR-2023-210187,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-10-23 12:37:27,Undetected
+FIR-2023-111471,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-07-28 12:41:43,Undetected
+FIR-2023-609032,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-04-21 20:50:51,Undetected
+FIR-2023-483783,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-07-06 02:46:10,Undetected
+FIR-2023-661036,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-05-18 21:52:49,Undetected
+FIR-2023-508337,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-08-18 03:34:05,Undetected
+FIR-2023-629043,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-04-20 07:45:12,Undetected
+FIR-2023-772814,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-07-20 14:35:39,Undetected
+FIR-2023-258375,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-11-17 20:23:50,Undetected
+FIR-2023-836873,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-05-13 05:07:29,Undetected
+FIR-2023-825530,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-04-03 00:50:53,Detected
+FIR-2023-616703,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-04-12 18:06:43,Undetected
+FIR-2023-127840,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-03-10 23:58:24,Detected
+FIR-2023-791646,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-09-18 10:20:56,Undetected
+FIR-2023-818764,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-02-03 02:51:17,Undetected
+FIR-2023-537626,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-02-03 17:22:38,Undetected
+FIR-2023-449448,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-09-11 13:47:25,Undetected
+FIR-2023-884015,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-08-03 14:12:54,Undetected
+FIR-2023-627813,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-09-20 08:56:26,Undetected
+FIR-2023-817175,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-05-25 13:49:58,Detected
+FIR-2023-664254,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-12-12 22:56:47,Undetected
+FIR-2023-352153,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-11-06 09:56:02,Undetected
+FIR-2023-472313,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-04-14 19:06:07,Undetected
+FIR-2023-651441,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-03-17 19:20:40,Undetected
+FIR-2023-282538,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-07-28 18:38:29,Undetected
+FIR-2023-510740,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-03-28 10:30:21,Detected
+FIR-2023-972200,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-04-13 11:49:36,Detected
+FIR-2023-571800,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-08-27 18:13:29,Undetected
+FIR-2023-886932,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-11-19 17:16:44,Detected
+FIR-2023-560893,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-10-21 09:16:58,Undetected
+FIR-2023-505279,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-10-26 07:51:16,Undetected
+FIR-2023-215682,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-06-15 17:51:58,Undetected
+FIR-2023-379518,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-07-17 09:12:57,Undetected
+FIR-2023-647711,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-06-07 18:34:01,Undetected
+FIR-2023-364435,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-07-26 16:47:55,Undetected
+FIR-2023-373383,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-05-26 09:51:54,Undetected
+FIR-2023-309332,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-06-14 02:39:17,Undetected
+FIR-2023-248121,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-01-15 14:20:07,Undetected
+FIR-2023-867152,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-10-06 14:11:29,Undetected
+FIR-2023-843874,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-06-12 05:35:40,Detected
+FIR-2023-969515,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-12-22 19:13:03,Detected
+FIR-2023-356603,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-07-04 20:08:40,Undetected
+FIR-2023-767866,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-04-28 03:15:08,Detected
+FIR-2023-642771,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-09-24 09:39:56,Detected
+FIR-2023-771393,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-06-06 21:31:03,Detected
+FIR-2023-952380,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-11-30 09:09:26,Undetected
+FIR-2023-633760,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-08-26 20:02:56,Undetected
+FIR-2023-896568,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-07-25 16:01:17,Undetected
+FIR-2023-974907,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-11-25 10:39:07,Undetected
+FIR-2023-150550,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-03-03 15:06:56,Detected
+FIR-2023-538843,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-06-29 19:22:37,Detected
+FIR-2023-897264,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-03-11 14:23:54,Undetected
+FIR-2023-972825,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-12-14 02:15:43,Undetected
+FIR-2023-513015,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-01-24 02:56:09,Undetected
+FIR-2023-830334,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-07-12 03:28:52,Undetected
+FIR-2023-566410,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-06-09 00:48:20,Undetected
+FIR-2023-498737,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-12-04 07:57:15,Undetected
+FIR-2023-509284,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-12-16 18:27:01,Undetected
+FIR-2023-405782,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-05-29 21:47:06,Undetected
+FIR-2023-560859,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-05-07 15:26:47,Undetected
+FIR-2023-206945,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-09-06 14:21:07,Undetected
+FIR-2023-103269,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-11-15 20:41:29,Detected
+FIR-2023-242833,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-11-16 16:23:37,Detected
+FIR-2023-591652,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-12-22 10:16:57,Undetected
+FIR-2023-941823,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-01-17 21:27:56,Undetected
+FIR-2023-615235,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-07-24 17:09:16,Undetected
+FIR-2023-443398,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-10-18 14:35:07,Undetected
+FIR-2023-243646,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-12-03 03:38:45,Undetected
+FIR-2023-343580,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-01-25 07:57:46,Undetected
+FIR-2023-310021,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-10-16 05:00:45,Undetected
+FIR-2023-504420,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-06-21 15:03:56,Detected
+FIR-2023-224318,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-01-27 11:03:36,Undetected
+FIR-2023-691258,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-01-23 20:59:05,Undetected
+FIR-2023-933110,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-10-16 00:47:02,Undetected
+FIR-2023-745582,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-04-07 16:18:05,Undetected
+FIR-2023-383435,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-01-11 00:34:05,Detected
+FIR-2023-935688,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-09-14 16:21:56,Undetected
+FIR-2023-822522,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-08-15 19:41:06,Undetected
+FIR-2023-897565,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-07-02 20:19:42,Undetected
+FIR-2023-467727,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-04-27 21:09:43,Undetected
+FIR-2023-388897,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-10-30 08:34:49,Undetected
+FIR-2023-912765,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-01-17 05:42:14,Undetected
+FIR-2023-347673,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-07-17 18:01:59,Undetected
+FIR-2023-264598,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-10-06 12:16:27,Undetected
+FIR-2023-103905,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-06-30 23:05:46,Undetected
+FIR-2023-773365,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-01-22 07:00:49,Undetected
+FIR-2023-218110,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-11-29 08:52:48,Undetected
+FIR-2023-152853,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-08-15 14:19:03,Undetected
+FIR-2023-384784,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-09-01 14:22:51,Undetected
+FIR-2023-503227,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-05-10 02:30:15,Undetected
+FIR-2023-412546,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-08-15 14:15:48,Undetected
+FIR-2023-257422,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-08-30 22:40:00,Undetected
+FIR-2023-833761,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-09-25 11:13:03,Undetected
+FIR-2023-292833,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-01-30 10:11:53,Undetected
+FIR-2023-488386,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-02-06 08:40:37,Undetected
+FIR-2023-679109,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-09-03 14:45:08,Undetected
+FIR-2023-981976,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-09-09 22:19:38,Detected
+FIR-2023-854179,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-08-30 10:40:00,Undetected
+FIR-2023-753467,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-03-31 09:13:13,Undetected
+FIR-2023-644984,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-10-16 19:33:27,Detected
+FIR-2023-875878,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-01-26 20:36:49,Undetected
+FIR-2023-243191,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-04-27 11:46:50,Undetected
+FIR-2023-252738,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-11-28 12:14:05,Undetected
+FIR-2023-687101,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-09-12 10:13:14,Detected
+FIR-2023-815492,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-06-28 11:39:52,Undetected
+FIR-2023-605784,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-05-16 08:12:09,Detected
+FIR-2023-324511,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-10-29 05:28:04,Undetected
+FIR-2023-645935,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-02-05 22:48:08,Detected
+FIR-2023-329633,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-02-07 03:25:35,Undetected
+FIR-2023-712650,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-06-07 20:44:20,Undetected
+FIR-2023-583885,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-04-02 22:38:26,Undetected
+FIR-2023-373259,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-02-09 17:17:36,Undetected
+FIR-2023-685323,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-04-05 14:30:28,Undetected
+FIR-2023-286027,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-10-03 11:23:25,Undetected
+FIR-2023-798859,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-04-24 03:44:35,Undetected
+FIR-2023-927734,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-10-20 09:05:28,Undetected
+FIR-2023-485730,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-02-18 23:03:00,Undetected
+FIR-2023-782356,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-05-19 17:00:02,Undetected
+FIR-2023-205963,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-02-23 13:02:25,Undetected
+FIR-2023-583090,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-11-09 12:39:42,Undetected
+FIR-2023-832175,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-09-20 08:56:27,Undetected
+FIR-2023-965622,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-11-09 09:26:46,Undetected
+FIR-2023-175896,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-11-21 01:19:18,Detected
+FIR-2023-156471,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-12-24 04:31:24,Detected
+FIR-2023-464810,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-03-03 20:58:34,Undetected
+FIR-2023-791266,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-06-26 14:52:39,Undetected
+FIR-2023-201974,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-06-14 23:35:04,Undetected
+FIR-2023-230009,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-08-17 03:26:32,Undetected
+FIR-2023-234407,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-03-23 01:15:16,Detected
+FIR-2023-547476,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-05-02 18:37:22,Undetected
+FIR-2023-238327,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-04-08 10:40:05,Undetected
+FIR-2023-545888,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-06-14 20:48:23,Undetected
+FIR-2023-247460,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-02-06 18:02:10,Undetected
+FIR-2023-551745,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-06-01 14:29:58,Detected
+FIR-2023-624210,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-08-08 05:08:42,Undetected
+FIR-2023-743602,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-12-10 00:42:59,Detected
+FIR-2023-101739,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-02-24 17:19:10,Undetected
+FIR-2023-439323,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-10-23 23:23:53,Undetected
+FIR-2023-675116,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-07-03 09:22:14,Undetected
+FIR-2023-697809,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-04-28 16:19:58,Undetected
+FIR-2023-787953,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-12-06 22:00:03,Detected
+FIR-2023-222251,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-05-24 02:48:46,Detected
+FIR-2023-643808,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-10-02 19:35:29,Detected
+FIR-2023-438095,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-10-05 16:51:58,Undetected
+FIR-2023-583290,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-08-21 03:58:23,Undetected
+FIR-2023-645245,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-11-03 22:42:32,Undetected
+FIR-2023-236986,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-04-11 11:03:34,Undetected
+FIR-2023-823458,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-12-30 11:39:45,Undetected
+FIR-2023-373274,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-10-28 09:11:11,Undetected
+FIR-2023-687819,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-02-13 00:19:22,Undetected
+FIR-2023-549645,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-08-01 04:56:40,Undetected
+FIR-2023-963309,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-05-26 22:00:25,Undetected
+FIR-2023-806741,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-09-24 04:44:25,Undetected
+FIR-2023-760562,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-04-08 03:32:22,Undetected
+FIR-2023-890459,Ordinary Thefts,2,"Madiwala Police Station, Bengaluru",2023-01-22 06:14:56,Detected
+FIR-2023-965133,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-09-17 12:00:51,Undetected
+FIR-2023-470068,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-11-21 05:53:49,Detected
+FIR-2023-354884,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-08-01 13:52:36,Undetected
+FIR-2023-993850,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-08-23 08:14:13,Undetected
+FIR-2023-732641,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-08-07 02:28:58,Undetected
+FIR-2023-617388,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-08-09 09:06:36,Undetected
+FIR-2023-999882,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-10-17 04:52:19,Undetected
+FIR-2023-912975,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-12-30 07:31:48,Detected
+FIR-2023-382474,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-09-26 12:05:14,Undetected
+FIR-2023-407228,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-01-27 17:14:42,Undetected
+FIR-2023-529942,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-10-20 07:26:22,Detected
+FIR-2023-815553,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-05-25 20:27:27,Undetected
+FIR-2023-696538,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-04-09 10:00:31,Undetected
+FIR-2023-684344,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-01-06 18:32:28,Undetected
+FIR-2023-741977,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-12-22 16:49:37,Undetected
+FIR-2023-867311,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-07-16 00:33:50,Undetected
+FIR-2023-684095,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-09-16 03:13:42,Undetected
+FIR-2023-678510,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-12-30 03:31:36,Undetected
+FIR-2023-299214,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-03-20 16:19:57,Undetected
+FIR-2023-658698,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-09-17 04:39:03,Undetected
+FIR-2023-391250,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-10-19 14:47:56,Undetected
+FIR-2023-988939,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-04-26 12:39:07,Undetected
+FIR-2023-478339,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-01-25 21:44:46,Undetected
+FIR-2023-659843,Ordinary Thefts,2,"Halasuru Police Station, Bengaluru",2023-08-02 17:06:08,Undetected
+FIR-2023-984170,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-08-09 02:38:31,Undetected
+FIR-2023-189829,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-09-10 14:27:21,Undetected
+FIR-2023-119995,Ordinary Thefts,2,"Seshadripuram Police Station, Bengaluru",2023-12-05 03:52:54,Detected
+FIR-2023-389996,Ordinary Thefts,2,"Koramangala Police Station, Bengaluru",2023-01-11 22:44:13,Undetected
+FIR-2023-713763,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-06-25 08:51:30,Undetected
+FIR-2023-823867,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-03-03 05:25:24,Detected
+FIR-2023-750214,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-09-08 19:07:14,Undetected
+FIR-2023-738679,Ordinary Thefts,2,"Adugodi Police Station, Bengaluru",2023-09-14 20:24:59,Undetected
+FIR-2023-115032,Ordinary Thefts,2,"Majestic Police Station, Bengaluru",2023-02-19 23:52:45,Detected
+FIR-2023-845912,Ordinary Thefts,2,"Indiranagar Police Station, Bengaluru",2023-07-30 15:30:38,Detected
+FIR-2023-986037,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-08-14 09:08:17,Detected
+FIR-2023-559703,Ordinary Thefts,2,"Viveknagar Police Station, Bengaluru",2023-02-13 07:12:19,Undetected
+FIR-2023-157306,Ordinary Thefts,2,"Chickpet Police Station, Bengaluru",2023-12-24 03:00:51,Undetected
+FIR-2023-646212,Ordinary Thefts,2,"Cubbon Park Police Station, Bengaluru",2023-01-30 22:43:19,Undetected
+FIR-2023-428129,Ordinary Thefts,2,"Cottonpet Police Station, Bengaluru",2023-02-25 01:56:17,Undetected
+FIR-2023-215278,Ordinary Thefts,2,"Ashok Nagar Police Station, Bengaluru",2023-06-23 19:51:05,Undetected
