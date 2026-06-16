@@ -114,19 +114,57 @@ SEVERITY_MAP = {
 
 
 # ── LLM EXTRACTION ────────────────────────────────────────────────────────────
+# Cities outside Bengaluru -- if these appear in title, location must be null
+NEGATIVE_CITIES = [
+    "delhi", "mumbai", "chennai", "kolkata", "hyderabad", "pune",
+    "bihar", "kerala", "rajasthan", "gujarat", "madhya pradesh",
+    "uttar pradesh", "west bengal", "odisha", "assam", "jharkhand",
+    "manipur", "nagaland", "goa", "himachal", "uttarakhand",
+    "muzaffarpur", "patna", "lucknow", "agra", "jaipur", "ahmedabad",
+    "surat", "faridabad", "noida", "gurgaon", "kanpur", "varanasi",
+    "bhopal", "indore", "nagpur", "visakhapatnam", "coimbatore",
+    "kanakagiri", "ballari",
+]
+
+
+def is_bengaluru_article(title: str, description: str) -> bool:
+    """Returns False if article is clearly about a non-Bengaluru location."""
+    text = (title + " " + description).lower()
+    # Must mention Bengaluru/Karnataka to be in scope
+    blr_keywords = ["bengaluru", "bangalore", "karnataka", "ksp",
+                    "koramangala", "indiranagar", "majestic", "whitefield",
+                    "yelahanka", "hebbal", "btm", "hsr", "jayanagar"]
+    has_blr = any(kw in text for kw in blr_keywords)
+    # Reject if explicitly about another major city
+    has_other = any(city in text for city in NEGATIVE_CITIES)
+    # If has Bengaluru keyword → always in scope
+    # If has other city but no Bengaluru → out of scope
+    if has_blr:
+        return True
+    if has_other and not has_blr:
+        return False
+    return True  # ambiguous → keep
+
+
 def build_prompt(title: str, description: str) -> str:
-    """Build a tightly-constrained prompt for tinyllama."""
+    """Build a tightly-constrained prompt. Explicitly forbids guessing."""
     locations = ", ".join(list(LOCATION_MAP.keys())[:20])
     crime_types = "homicide, robbery, theft, assault, sexual_assault, kidnapping, fraud, general_crime"
 
-    prompt = f"""Extract crime info. Reply ONLY with JSON, nothing else.
+    prompt = f"""You are extracting structured data from a crime news headline.
+Reply ONLY with a JSON object. No explanation. No extra text.
 
-News: "{title[:200]}"
+Headline: "{title[:200]}"
 
-Rules:
-- location: exact area in Bengaluru from this list: {locations}, or null
+Strict rules:
+- location: ONLY if the exact area name is stated in the headline above.
+  Choose from: {locations}
+  If the location is NOT explicitly mentioned, set to null. DO NOT GUESS.
 - crime_type: one of: {crime_types}
 - severity: high, medium, or low
+
+Example (location mentioned): {{"location": "koramangala", "crime_type": "robbery", "severity": "medium"}}
+Example (location unclear):   {{"location": null, "crime_type": "homicide", "severity": "high"}}
 
 JSON:"""
     return prompt
@@ -374,8 +412,11 @@ def run_llm_consumer(input_path:  str = "data/crime_events_stream.json",
 
         extracted = None
 
-        # Try LLM first
-        if llm_available:
+        # NEGATIVE FILTER: skip LLM if article is clearly not about Bengaluru
+        blr_article = is_bengaluru_article(title, desc)
+
+        # Try LLM first (only for Bengaluru-scope articles)
+        if llm_available and blr_article:
             prompt   = build_prompt(title, desc)
             response = call_ollama(prompt)
             if response:
