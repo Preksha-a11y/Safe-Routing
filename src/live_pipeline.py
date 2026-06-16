@@ -176,52 +176,137 @@ def fetch_rss(source_id: str, url: str,
 
 
 # ── GDELT SOURCE ──────────────────────────────────────────────────────────────
-GDELT_API = ("https://api.gdeltproject.org/api/v2/doc/doc"
-             "?query=bangalore+crime&mode=artlist&maxrecords=25"
-             "&format=json&timespan=1d&sourcelang=english")
+# Multiple India-focused GDELT queries (mirrors our 4-query RSS strategy)
+# BUG FIXED: was using 'socialimage' (image URL) as description -- now uses
+# domain as context + title only. GDELT basic API has no article body text.
+GDELT_QUERIES = [
+    # Primary: Bengaluru crime, Indian English sources only
+    ("GDELT_BLR",
+     "https://api.gdeltproject.org/api/v2/doc/doc"
+     "?query=bangalore+OR+bengaluru+crime+arrested"
+     "&mode=artlist&maxrecords=25&format=json"
+     "&timespan=3d&sourcelang=english&sourcecountry=IN"),
+    # Secondary: Karnataka police, broader
+    ("GDELT_KSP",
+     "https://api.gdeltproject.org/api/v2/doc/doc"
+     "?query=karnataka+police+murder+robbery+rape"
+     "&mode=artlist&maxrecords=25&format=json"
+     "&timespan=3d&sourcelang=english&sourcecountry=IN"),
+    # Tertiary: global English (catches BBC/Reuters Bengaluru coverage)
+    ("GDELT_GLB",
+     "https://api.gdeltproject.org/api/v2/doc/doc"
+     "?query=bengaluru+crime&mode=artlist&maxrecords=15"
+     "&format=json&timespan=3d&sourcelang=english"),
+]
+
+
+def _parse_gdelt_date(seendate: str, fallback: str) -> str:
+    """Convert GDELT seendate (20240616T120000Z) to ISO 8601."""
+    try:
+        # GDELT format: YYYYMMDDTHHmmssZ
+        dt = datetime.strptime(seendate, "%Y%m%dT%H%M%SZ")
+        return dt.replace(tzinfo=timezone.utc).isoformat()
+    except Exception:
+        return fallback
+
 
 def fetch_gdelt(timeout: int = 15) -> List[CrimeNewsEvent]:
-    """Fetch crime news from GDELT v2 DocSearch API."""
+    """Fetch crime news from GDELT v2 DocSearch API (multiple queries).
+
+    GDELT API fields used:
+      title      -- article headline (primary text for LLM)
+      url        -- article URL (dedup key)
+      seendate   -- when GDELT first saw it (YYYYMMDDTHHmmssZ format)
+      domain     -- source domain e.g. 'timesofindia.com' (used as context)
+      sourcecountry -- ISO country code (IN = India)
+
+    Fields NOT used:
+      socialimage -- this is an image URL, NOT article text (was a bug)
+    """
     now_iso = datetime.now(timezone.utc).isoformat()
-    try:
-        req = urllib.request.Request(GDELT_API, headers={
-            "User-Agent": "VigilantMinds/2.7b Research"
-        })
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    all_events: List[CrimeNewsEvent] = []
+    seen_urls: set = set()
+
+    for i, (query_id, api_url) in enumerate(GDELT_QUERIES):
+        # Delay between queries to respect GDELT rate limits
+        # GDELT free API: ~1 req/s sustained, bursts cause HTTP 429
+        if i > 0:
+            time.sleep(3)
+
+        fetched = False
+        for attempt in range(2):  # 1 retry with backoff
+            try:
+                req = urllib.request.Request(api_url, headers={
+                    "User-Agent": "Mozilla/5.0 (compatible; VigilantMinds/2.7b Research)"
+                })
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    data = json.loads(resp.read().decode("utf-8", errors="replace"))
+                fetched = True
+                break
+
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    wait = 15 * (attempt + 1)  # 15s, then 30s
+                    print(f"    [{query_id}] Rate limited (429). Waiting {wait}s...")
+                    time.sleep(wait)
+                else:
+                    print(f"    [{query_id}] HTTP error {e.code}: {e.reason}")
+                    break
+            except urllib.error.URLError as e:
+                if "Too Many Requests" in str(e.reason):
+                    wait = 15 * (attempt + 1)
+                    print(f"    [{query_id}] Rate limited. Waiting {wait}s...")
+                    time.sleep(wait)
+                else:
+                    print(f"    [{query_id}] Network error: {e.reason}")
+                    break
+            except Exception as e:
+                print(f"    [{query_id}] Error: {e}")
+                break
+
+        if not fetched:
+            continue
 
         articles = data.get("articles", [])
-        events = []
+        new_events = 0
+
         for art in articles:
-            title       = art.get("title", "")[:200]
-            url         = art.get("url", "")
-            pub_date    = art.get("seendate", now_iso)
-            description = art.get("socialimage", "")[:200]
+            title    = art.get("title", "").strip()[:300]
+            url      = art.get("url", "").strip()
+            domain   = art.get("domain", "").strip()
+            country  = art.get("sourcecountry", "")
+            seendate = art.get("seendate", "")
 
-            keywords = score_relevance(title, description)
+            if not title or not url:
+                continue
+            if url in seen_urls:
+                continue
+            seen_urls.add(url)
 
-            event_id = hashlib.sha256(url.encode()).hexdigest()[:16]
-            events.append(CrimeNewsEvent(
+            description = f"[{domain} / {country}]"
+            raw_text    = title  # GDELT basic API has no body text
+            keywords    = score_relevance(title, raw_text)
+            pub_date    = _parse_gdelt_date(seendate, now_iso)
+            event_id    = hashlib.sha256(url.encode()).hexdigest()[:16]
+
+            all_events.append(CrimeNewsEvent(
                 event_id=event_id,
-                source="GDELT",
+                source=query_id,
                 title=title,
                 description=description,
                 url=url,
                 published_at=pub_date,
                 fetched_at=now_iso,
                 keywords_hit=keywords,
-                raw_text=f"{title}. {description}",
+                raw_text=raw_text,
             ))
+            new_events += 1
 
-        print(f"    [GDELT] Fetched {len(events)} articles")
-        return events
+        print(f"    [{query_id}] Fetched {new_events} new articles"
+              f" (total so far: {len(all_events)})")
 
-    except urllib.error.URLError as e:
-        print(f"    [GDELT] Network error: {e.reason}")
-        return []
-    except Exception as e:
-        print(f"    [GDELT] Error: {e}")
-        return []
+    print(f"    [GDELT] Total unique articles: {len(all_events)}")
+    return all_events
 
 
 # ── KAFKA ADAPTER (optional) ──────────────────────────────────────────────────
