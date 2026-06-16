@@ -171,7 +171,16 @@ JSON:"""
 
 
 def parse_llm_response(response: str) -> Optional[Dict]:
-    """Extract JSON from LLM output with regex guardrail."""
+    """Extract JSON from LLM output with regex guardrail.
+    Handles reasoning model output (deepseek-r1) that wraps answers in
+    <think>...</think> blocks before the actual JSON."""
+    if not response:
+        return None
+
+    # Strip <think>...</think> blocks (deepseek-r1, qwen-thinking, etc.)
+    if "</think>" in response:
+        response = response.split("</think>")[-1].strip()
+
     # Try to find JSON block in response
     patterns = [
         r'\{[^{}]+\}',           # simple JSON object
@@ -285,8 +294,8 @@ def call_ollama(prompt: str) -> Optional[str]:
         "stream": False,
         "options": {
             "temperature":  0.0,
-            "num_predict":  200,   # extra tokens for reasoning models (deepseek-r1 think tags)
-            "stop":         ["\n\n\n", "News:", "Extract", "Headline:"],
+            "num_predict":  400,   # 400 tokens: enough for deepseek-r1 <think> + JSON
+            "stop":         ["\n\n\nHeadline:", "\n\nHeadline:", "Extract crime info"],
         }
     }).encode("utf-8")
 
