@@ -12,13 +12,13 @@
       "bangalore"
     ],
     "raw_text": "Crime Files - Bangalore Mirror. <a href=\"https://news.google.com/rss/articles/CBMilwFBVV95cUxPR01pdXZibDVXdTV2UjRKTFNRYXJ1RXlKaHR1U3Z3MTFDWVBPYlJlY1JUcXlZSmpFOWF1YVp5SU5ob3pMX1VBQko1YWZiMmZqNHY0MlE1dUhwQ05BellHeEdTdE1wdzJVRUVYeFhRR0NUaFl0cFpJSldyVUMxM2psR2JfVzQyTEFxWks1b0E0cTZjM1RPX19Z0gGcAUFVX3lxTE9xa2JzdDE2V0Jtai13VjRIQW91aXNjRTdORDV4T0xLSEhvZmpWSi1BQVRSRXdmVWpwUERWOExlam9fTDh2QTlkV1hueG1KaGtidFl0UU52SldLQUU5eldid09XRXk0RmhJNjJYd1ltMkJCME5Sc2NzQ3FhTlNYLW9jRHVIWVNTRDZ5ME1PVUZNbVZramU3MEJTaV9Peg?oc=5\" target=\"_blank\">Crime Fil",
-    "location": "bangalore",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "3cb066e52e4d17b3",
@@ -38,7 +38,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "e94345eb01288fcc",
@@ -53,13 +53,13 @@
       "bangalore"
     ],
     "raw_text": "Crime Files - Bangalore Mirror. <a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxQLUxpcEtEczNac0xUY0lZbURFNkVicjBSVE1fMUV4Y1p3MjBkck5xZlEwM2hQdzc2SGZhRVZEQkhUR1FiajhLLVJsTnVZSU1iZGY3WS1KSlg4MXoyelpXRVNmRm1WZVJGX1NSbXVrZ25uOXNWSjVmUFhiVHg1dGJLOWZhWDhseTUwYUo1QmZVVEotSVFzRFQ2bjFjV3XSAZwBQVVfeXFMUC1MaXBLRHMzWnNMVGNJWW1ERTZFYnIwUlRNXzFFeGNadzIwZHJOcWZRMDNoUHc3NkhmYUVWREJIVEdRYmo4Sy1SbE51WUlNYmRmN1ktSkpYODF6MnpaV0VTZkZtVmVSRl9TUm11a2dubjlzVko1ZlBYYlR4NXRiSzlmYVg4bHk1MGFKNUJmVVRKLUlRc0RUNm4xY1d1?oc=5\" target=\"_blank\">Cri",
-    "location": "bangalore",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "d5fdf3c332006ed1",
@@ -73,13 +73,13 @@
       "bengaluru"
     ],
     "raw_text": "Country facing not just fiscal deficit, but also trust deficit: Wangchuk at CJP’s Bengaluru protest - The Hindu. <a href=\"https://news.google.com/rss/articles/CBMi-wFBVV95cUxOWm94SGNBZERjbXZJc2YwX3dUbDJvclA2ZU1XMVFCdTBzbXQ1dXlPRmlmdFJ6MXF6Mjc0RHdzX1NBOFluS1lOeTdUdDBob1lwSmZJajhLOFZJaEE5c1ZSdmZoRFgtWjl0eGtYRE9rVGxmS2IyNjhJeWpKSF9pQnRUMWRwdG1PS1ZKeTlXMkI1cDh3bFRuUkdsSDlxVFJ4ZERRSkJaOFVjRTBBdFVOVThma2dBNlhtSlZhSkZzSVU0V180ZjVNd3hsdGVLcWNhQU0zTGZkUzVaRW1rRGdyZ1pzYzJ3OHFwaFMtUEM2MGNldFhLWmdFLWRZU1NmSdIBggJBVV95cUxNcDRBTk9tNFphT05kN2c5ZVU2Rlp4RGo2azJhaVlHVnJEM0hpNldoUmJ6ZENWMW1DNEVfU3FkdFFISVJURDQwZ0JIcVVGZTY1Yk",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "75de9a6abeefaa3b",
@@ -94,13 +94,13 @@
       "bengaluru"
     ],
     "raw_text": "An Instagram story, a locked door, and the chilling Bengaluru murder plot that unravelled in hours - The Indian Express. <a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZVFxNkdiZEx5clVPSWZIWks5VmNuNHpCQi1uNExUUFU4c0lMd3ZOZ1N0bC1xTzB5b1ZHVmFqX1NWcjJub1kxTTZnTUo1Mll6ZlRMMkFfTUVwSmNCSF9YczZoUGloMHdsNHFrLUZPUVpQSFcwX0d1YURKNEc2OWw0dU5EcU5TYVJydG4yNGhuMXJpSFJwN2RjREZXaFQtckd0NmIxaTJtSlJISGNNajhseWU1Ni1xWWE4ZXBmektTTGUtZ9IByAFBVV95cUxNX3RFaXR2RmxNZVlPSE1BX3ItZEMxM0Z5cmNOMFZhNGRpUkJMUFkyRVFfSHZDTUIxMHBUU2FoNFNKNzFfMTV1czMtRnI1Vnc5ajJMd3BzNzNoRWFvT0Qyd05IdjFCeWhfMDB5REFHd0FaM1NzMVJtQ2MxQXNOM011bEhxMGRaS2ZuSD",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "homicide",
     "severity": "high",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "9b5fed6070ec1b15",
@@ -116,12 +116,12 @@
     ],
     "raw_text": "Bengaluru: Live-in partner kills woman over alleged infidelity - The Siasat Daily. <a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxNYjNiQ1RYVzgyNjFoNmw5SHRob0psTERBcTFZcW94LTlERERqUnJrOUFCWkpuN1FpcS1WNkpUNmE5NTd0eDdzN2U5S3FCakJqOHBuZ0JTaUZ0ck5WQmVmNk1EQ3JTSVROZ0E0SEpHLXlnSnU1QkIwTkFIR00xNnpreTlSV2ZmTWVkZWxUcHZYQm55MmFzVmgyMTUyck9YZ9IBngFBVV95cUxNYjNiQ1RYVzgyNjFoNmw5SHRob0psTERBcTFZcW94LTlERERqUnJrOUFCWkpuN1FpcS1WNkpUNmE5NTd0eDdzN2U5S3FCakJqOHBuZ0JTaUZ0ck5WQmVmNk1EQ3JTSVROZ0E0SEpHLXlnSnU1QkIwTkFIR00xNnpreTlSV2ZmTWVkZWxUcHZYQm55MmFzVmgyMTUyck9YZw?oc=5\" target=\"_blan",
     "location": "bengaluru",
-    "crime_type": "general_crime",
-    "severity": "low",
+    "crime_type": "homicide",
+    "severity": "high",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "cc8821d175d49c0e",
@@ -136,13 +136,13 @@
       "bengaluru"
     ],
     "raw_text": "Sent to Jaipur to probe dowry harassment case, 3 Bengaluru cops arrested over bribery charges - The Indian Express. <a href=\"https://news.google.com/rss/articles/CBMi7wFBVV95cUxQbmpCNm9PUGhmN25BX0lhZ3BCNXBMRVpiMl96Q01PTWlLdmNEUjk1WWR4eWo5bVVtamlhRUpqeU9faTNZM09MMkVkSVE2bWEwTVJwZHg3MUpiVEx6Tnc0NGVlc00xSmMyVnlIaUFSYnh1Vk5yVGRRNEJnRXJvVGdVMWJiUE1zZE1EWV9FV2h4cTRWX0ktQm1sWmhVeWl1azgzYVRUU1RYbVFfS3lfTHg2STVscG5uYlgteUVjV2ZkUHR4ejZCcjlybEFCbURNby10R193OXFfWnpaZnZlay1jZkxYanZCQ09ZNElIa1ZxTdIB7wFBVV95cUxQbmpCNm9PUGhmN25BX0lhZ3BCNXBMRVpiMl96Q01PTWlLdmNEUjk1WWR4eWo5bVVtamlhRUpqeU9faTNZM09MMkVkSVE2bWEwTVJwZHg3MUpiVEx6Tn",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "82c845251423b6fa",
@@ -156,13 +156,13 @@
       "bangalore"
     ],
     "raw_text": "ED flags Rs 95-crore Maoist link - Bangalore Mirror. <a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxPXzdHZGlLbE9kc0hocWgwNWVUNS1DVzZkMFhWbHk4V0p0TWVXSmJ1eGtfUjlpX0g5SUV3ZU1Xb0xONWRnajJLOTlHSk1CdjJJSlVrdnA4NXJiU0ZCZWZxMkN4WHBKaHZPSGRuaGFfVm9zY3FDa0lob1luNzBwYndNMkVTQnQ1a0hYcDVLNFVCU3BnRlpPM1VKVFl1U2lpVFJfejNuSE1RejQzZjBGV3J2ZzExd9IBuAFBVV95cUxOUmk3VW95Z0ZrSEo1SWE5UVphbmQzbjlUMUwwYlEwd000MWhjTnlyZUVpT0JQLTZudE1RN1dEZU5FUHVEWURNZWVoQzlJS2I4QVBaTmhPdFlvQlUzTF9CWGl6ZURELVVqT0NCXzVhb3o3N2p0Yl9vLU9wYjZqX0JJT2VPTEJpUHhfUlFHdGlkTE9iVjBoTmxHbm",
-    "location": "bangalore",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "a4500ee5e60a1406",
@@ -177,12 +177,12 @@
     ],
     "raw_text": "Thane Crime: Man Booked for Secretly Filming Women Through Bathroom Window - lokmattimes.com. <a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxQTTNmanJJeXNBQkFiVUpsSUFBLVdBc2p0OFk5TUt1YTVUSHBlN1RVRDZCRVBhRmFVa2VnVmNWU3J2eWFaZm5OTjVMRnpTZXZFSzBFTkRQTFpEOUdUU0taUXBWUFJFUzV3ZDFxMWVDWXh0aFRwTHF4ekhud002d0FVRDE2T0RKZU5TVFBYbEYxLWtLTzJPNmM2bWtUOG5zTEpESEppVFJocGtqVXlqLXBhT01jNNIBuAFBVV95cUxOVlNhTDlLNUtzU1MxbVphdko1eGFnZVBSNkNndzVDN2RRdEhIbWVrQnVEdE8zQXpQRXFySkplRGVGV0tlODc3dFNPeWtjN1ZQSnJ3d1lBdlJZeG11M2FDOFVuYVBvck9lQmNuUUVBT0RvdWlyeDdjdjJEQjd4Q0tubjJHU3lCMGh3d3kxdk9kX1BlNmtabDUyS2",
     "location": null,
-    "crime_type": "general_crime",
+    "crime_type": "sexual_assault",
     "severity": "low",
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "5e1811717d6e8281",
@@ -197,12 +197,12 @@
     ],
     "raw_text": "Betting addiction turns deadly: Home Guard woman stabbed to death by husband in front of children - NewsFirst Prime. <a href=\"https://news.google.com/rss/articles/CBMi2gFBVV95cUxQRlI4SjZYX2xRNV91M29PQnhDa2FOU1FVc1dQTl9MMVp0U3FuaVJ3S1psa2ZkUlhFclNNZzlMSXUyaUxDUldNdmp1aTVRU1Z6dDNKM3drZGlpMGhDYnBSdGNDYU5MRTllbXNzTWJFUHNpeXh0dDdYdndCUG1HVWJpMnFqdWRxbTItTFE3Z0daU0VCSXpXbUxpMHM1Si1OdnhKZUtJSS1VT0s1WEZOZWNYLWpCcXR6ckRHRVZtN1NROS10Wm1RSFd3XzRfWWxKdDZOS1dBZEstX3lWQQ?oc=5\" target=\"_blank\">Betting addiction turns deadly: Home Guard woman stabbed to death by husband in front of children</a>&nbsp;&nbsp;<font color=\"#6f6f6f",
     "location": null,
-    "crime_type": "general_crime",
-    "severity": "low",
+    "crime_type": "homicide",
+    "severity": "high",
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "bcfe0ddf1f1a2420",
@@ -218,12 +218,12 @@
     ],
     "raw_text": "Vasai Crime: Football Coach Arrested in Vasai for Abducting, Abusing 17‑Year‑Old Trainee - lokmattimes.com. <a href=\"https://news.google.com/rss/articles/CBMizAFBVV95cUxOZnNVRHdXblVwMUhqQ1p1MmFIUXgwdFJXU0ZubVZSVVJMaUxCeGYxQ0tKWjVjcnljZWZPYUpVcXZPQTdoSHBnSDVXeUNQa3pOZ1BWc3ZaS3pUNFMxMW94TjhpUXNiR282c19qV215Mk00eTJJem1RSjBIZF94QnVGejhfaWZnam9sRlctLXVtS3ZIaXowaGQyOEFrNExDVUZiZExsLWFtRHp3MHNMLXpmaTlCdjI4aWQyUTdyeG1zR2VrTnBDMndYS0RYcWzSAdIBQVVfeXFMT1hac09WMjZ5WmRRbG1vR083eVFBWkxWckl5R2wzV1MyOU0wZTZCRUxTNWVydjd0RzE0MFBWVERXWEJFYmVEVVJyYzlqTWFYWlpGaTRmU2FoMWhZTjhYb3FFN1Z0VWI4c3lBM1h5bjVGYWRQd19WQm1UeXRSOVd5Wn",
     "location": null,
-    "crime_type": "general_crime",
-    "severity": "low",
+    "crime_type": "kidnapping",
+    "severity": "high",
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "c4afc4a2a1c05147",
@@ -243,7 +243,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "a0fc01b26cc43d77",
@@ -258,13 +258,13 @@
       "bengaluru"
     ],
     "raw_text": "Bengaluru targets record green cover: BDA to plant 15 lakh saplings in a single day across three major layouts - NewsFirst Prime. <a href=\"https://news.google.com/rss/articles/CBMi6wFBVV95cUxOb0ZHWFNoYzd3UUpBb0VsY0RtX2VLbGxyS3ktQ2NveGxyMkpLM0hRZ0ZjbGk5MDJtTC1pR2h4NWFEVnpiS0dWNG1MTHE1NmlnN2EycE82eEhTR1BPSVlqUXRLb1NsZ2FndTNQOHE5M1ZtS0E3bnc4S0JlVHpaQVRrckxtY0NRZ3VxTEVTeWJHTFlJZ0N0cGdiQ1FPcS1ZV2FfUzZRdjlfb3pQdS02S1VhUFEwWHpCQVliRldNd0JTd2VXd0lPQ0lwQVJ5NEZFbjdOejBKcTNkdmJabmRXQXU5NTdKYXVGM0VOaDlV?oc=5\" target=\"_blank\">Bengaluru targets record green cover: BDA to plant 15 lakh saplings in a single day across three major layouts<",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "bc3f223e40fd17bd",
@@ -282,12 +282,12 @@
     ],
     "raw_text": "Bengaluru: Woman allegedly sexually assaulted by cab driver at midnight; Accused arrested - NewsFirst Prime. <a href=\"https://news.google.com/rss/articles/CBMizgFBVV95cUxOUGtQQ2lUM1NES3hrN0VRV3JmbzJoOVUzNFprZmhEMXhKU21Hd2xIRUV3c1daa0hyZklIRGNXaERxWGQ4MHVjMGd0SW81WER1d0Rha3ZxTW1DSTBsdjFvSmlUOTgxaXFTVzJlTHFIeEE5Zi01akNQcDJVZHdCQml1UHRmLUZXczFDSGlYZ3JrUXAwYU9FWkJhNjdEbnFIeVVCUWtxWEpvaUw2cldJX293M21PN29vVV83dHZLallxVUpDRzBkTjBubkFIcTJ1Zw?oc=5\" target=\"_blank\">Bengaluru: Woman allegedly sexually assaulted by cab driver at midnight; Accused arrested</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">NewsFirst Prime</font>",
     "location": "bengaluru",
-    "crime_type": "assault",
-    "severity": "medium",
+    "crime_type": "sexual_assault",
+    "severity": "low",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "74366bba792e95a6",
@@ -303,12 +303,12 @@
     ],
     "raw_text": "Young woman stabbed to death by boyfriend in Bengaluru's Bellandur - NewsFirst Prime. <a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxPSGhha1NxUk93LTJvdjhFRGl6WmFsd1BZa3Y4dHE2ZE5xcEdiZmlWVTBzdVNlNFFHQWZmSDZJNEVkSjNvWWtSMjEzSjdKODQzdk01bVo2VHJoWFNXekRsTXVrSVJlazN6TURKZmJNTWh0REZfTmlkcUFTUDQ3VVlkaHVEaXY0UHRBSzFKeWZaSzE4UU9Ed0ZiN0tUbm5iU0dEVXFCdnZjTEI3dFF4VUdHYQ?oc=5\" target=\"_blank\">Young woman stabbed to death by boyfriend in Bengaluru's Bellandur</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">NewsFirst Prime</font>",
     "location": "bellandur",
-    "crime_type": "general_crime",
-    "severity": "low",
+    "crime_type": "homicide",
+    "severity": "high",
     "lat": 12.9257,
     "lon": 77.6791,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "d918139a59d8fd7e",
@@ -328,7 +328,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "9a0ab0c40eeb4e86",
@@ -342,13 +342,13 @@
       "bengaluru"
     ],
     "raw_text": "Bengaluru Weather Today June 14: IMD Predicts Heavy Rain, Thunderstorms; Check Latest Forecast, Temperature And Advisory - NewsX. <a href=\"https://news.google.com/rss/articles/CBMi3wFBVV95cUxQNmY3OU8yeTN1aGQzdzVBQTFCcDVRX2F2bHl4bXlPRWI0eHQtZ25xN3dhSkFWVHE2WUpTanlDT2kteHVWamQtdlZqZU9TSUpkSkVZMnhTVjhkeHZfU0c1aGpYNno0MnFMSHRBQi1sRjBJSE5KWmJkM0lreW9JN1hVNi1aVzJOSjFSaXZyendpWUpNcHVBUG1QZ3hwemlfQXZRX2JTaHhIZXlHZGc0WEx2VmhWNXE3ai1fRFhEZ3hVV2p2YTNxTWt0cW9fblVYRVRjcUlnanN4YlZua1A1UC1Z0gHkAUFVX3lxTE8wREwyYmw1V1hJQnJYbE9JZWtZYU82TzcxSlhTQUNhUnVoTkpBa1Q5QVFvUDUxZW9tUXNmR3pQTm9jUkxWdkp5MkNoYmd2SUhiVl93ZXVqWmhJS0hxVXB4dTdReFZkT1Ryc0RLUD",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "0367f90793ed0c9c",
@@ -362,13 +362,13 @@
       "bangalore"
     ],
     "raw_text": "Bangalore Weather Today (June 14, 2026): IMD Issues Yellow Alert, Rain, Thunderstorms Likely; Check 15-Day Forecast - NewsX. <a href=\"https://news.google.com/rss/articles/CBMi4gFBVV95cUxQWDhoZlpOYjBreENEalVrT0hXcFprUWNVNF9sR1dQbEZUV1dOeVpYMEFMcmdzS1YzV0xUa29XM3pLNURrWl9VZ1ZId0NpY0VMdG9NNGlaX2YzMDRvVUwtTDY4QmpoTC1Tc0VCRHUwVmdObjhyRlRXTU5qZ0VSd2h2bE81cjQyQnZaTnY4YWFkOXRmUlVtSkI0YjJkTkpUZmJIYjZteHlTd1J6Tl84ZnlRM1pkejVVV3hnZWNuZmY5THZZblgyS0ZiVTJVQTkwSDFHTzNEUTRRVENGRzVLajA1bjhB0gHnAUFVX3lxTE5kUURqclpRaTZwYXMyRmFlaVpnbDhieXdldjVVdDdEYlZyVHlaYXl3UnViN1FhWXRaWmRLajRpMjkxeGlfUFhJbmNyM3lhcTdCRTNtemI5cTlVam9RUnhMTzBMVFNiR3lqSl",
-    "location": "bangalore",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "011318ec5801a827",
@@ -390,7 +390,7 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "2d084398cc4f3243",
@@ -406,13 +406,13 @@
       "btm"
     ],
     "raw_text": "Blown by call records: Ballari woman, husband arrested in Bengaluru for killing man - The Indian Express. <a href=\"https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZGN1aHVmQ2xGeS1lTDB2aGoyeWEtbWdMaHpHenQzdUMwRjkweEpNYktIOURYTW5zZ3ZHV0lzZFBrQWtBTnlwX2NzRklwMUpsbkFTbVBTM1R2ZWY3S2VRVEVqUExsRkRnXzJvcVU3R2kzclRBZmMwcGV1RnJ3SzgwVGRxOVFVX1RPb3F4TXdRekRCczFrU0hyWTVtOGk3NkJ6V1hZWkVvX2pvQXluN3RTcndFdktGNFBOUUZOdERKQnRLQnVMRUNQRG5DXzVLRGs0cHhoaUlYQdIB1wFBVV95cUxNZGN1aHVmQ2xGeS1lTDB2aGoyeWEtbWdMaHpHenQzdUMwRjkweEpNYktIOURYTW5zZ3ZHV0lzZFBrQWtBTnlwX2NzRklwMUpsbkFTbVBTM1R2ZWY3S2VRVEVqUExsRkRnXzJvcVU3R2kzclRBZm",
-    "location": "bengaluru",
-    "crime_type": "general_crime",
-    "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "location": null,
+    "crime_type": "homicide",
+    "severity": "high",
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "646e5587ca371f85",
@@ -427,13 +427,13 @@
       "bengaluru"
     ],
     "raw_text": "3 Bengaluru cops arrested in Rajasthan for taking bribe in dowry harassment case - Deccan Herald. <a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxQYURvbWNTemxQeFdIamkyMkFxRkxrWkVJNTBuaUV6NmZmeE1GSEpYemNMQXdVM1hFR0Y4c1k2ZktFeEF4SGFyZWJRLTg3WkpqZm55ZmpZclkzOXVqUFNJSVdRYTBYUmNDVnVmYXRObWpjQ1dsbmhjcHpKeFo2V0FIZlExSHVHUkFQY3FIOEZodmNOd0RUcEhVV3VpN25Bcmw2ZVdvdjlIcDRpLUFENmx5VE9HZDZFenViSWRNXzFpMHdiV1VBQmZ0YWpna3prWm5JbTIwWlktOFBZVk0?oc=5\" target=\"_blank\">3 Bengaluru cops arrested in Rajasthan for taking bribe in dowry harassment case</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Deccan Herald<",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "d58bd8b73ed80e70",
@@ -448,13 +448,13 @@
       "bengaluru"
     ],
     "raw_text": "Rajasthan ACB arrests three Bengaluru Police officials for accepting Rs 40,000 bribe - ThePrint. <a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxPbzZ3U09tSmVhYlV1Skc1aGpJQVVvX09FQlE0TkV0bUFUM3h3VnRMamlLeHQwdWJUTDE3ci1RTV9rUDU0TnRnbzlMRHBWMGVrVUNSelBXOTB6akhhcU04TlpjaklYNnIwQUN0QjRXQVVheF9vY0xqNVFfbkozT2FVRWpEUm9EWDBIaWJlX2MwSmlhSVZGV29ZN0FPQ0lESnV4ZEI3Q2xsS0xLQjNtTGdteHo3d3Joczh4RFHSAb8BQVVfeXFMT0RFcmtaQm5vM2JaMFlfREx3TjBiODg5cVZXQmVPMVd1SVpWZnlUcUJZdzZXdzJKd1BGa24xal9CalJSNmFZb0g3MGhjNTdyN0d2NlZZYmZ6VlRLT1dOSzFlSXR4allVMkRqZGxSeGJMWVgwMjkyQ1QwMUJQRTlrejR5bkZqOVZ2VUh3OURHMFB0Rm",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "0f7961e228a77a26",
@@ -470,13 +470,13 @@
       "bengaluru"
     ],
     "raw_text": "3 police personnel including Bengaluru woman sub-inspector, arrested in Jaipur: Came to investigate dowry c... - Bhaskar English. <a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxOTTVZR1JiZ3NGd1V6M2FwQmVkb1F0SGtCR0Fqa2RuQzdDOE1zTFAzOHZMdHhZTHQ5UllrZk9nWndVR3FzZVVmUk1FOFZ0WkdsdUwxQlNySFpHZjR4ZlBjSzJHMEc2Zy1tajhSSER2TnNlcm5kTDQ3UElYSGt6U2c4TExHcmZmTllTekFmTTJFZC1jNjA0WUMzNjFwenpJM2w0MTFhdUxrbmI5MjJrNFU4MVFGdFg0SngzR0Q2SkhyNEJkb3JhOUHSAcsBQVVfeXFMTTJFa21CT280MzVBTGtKUVJkUW9vZWZ1czNub1MwbU0tVVRKRmdyaDVZSW5hbER3VDk5bVBSMVVwT19JWTBmZ2xjbkhITEk1bWxoNmZQQ2tFb2hFMjFVdUlrMmhYZ0xVTG9INjVMeFFOU1lWTl9WT1pZMDhFWFk5a0Y4NXotZU",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "04ccce27f6f5ab55",
@@ -492,12 +492,12 @@
     ],
     "raw_text": "Man Addicted To Online Betting Kills Home Guard Wife In Front Of Children In Bengaluru; Arrested - ETV Bharat. <a href=\"https://news.google.com/rss/articles/CBMi3gFBVV95cUxNNjUxQ1NaVXhEdlR2UVVWMzFRZVlLR2pOeWw4bHRGYjIydWZrMm1ReUNlWlFibWNjd2R2eHNnUTFDbDY2QTdEZllLUnBDLXZaUkphbDBVZWNaQ09kdzBidG5MUnVBQk9IYTBUb2VXZk51czA4X0pvMzdnc3lSZUNrYzBIQjJySktMZHBJeHNhb05LVDBmUWUzT2x3eTdmSUNUT1AwWTFKN1MxNWNXc2hNUi1ISUJOZ2o2OEtTUFlwOFlTY0hyVzZZVW5tVUZrZWhMWjJuMjZCTzdGaHJfN3fSAeMBQVVfeXFMUExIUUkySHdnLXZRYXI5M0hKNzVoenIza2FmUzNPZGJlZHRXc0xOOWRnbXNiM2NtR3RjVS01WHNQNGFCeVBqTl80aDNDQnRrSFA5cFBvY0JTN0REdnNjY2pkMEtNd0xnLV83M0hkaj",
     "location": "bengaluru",
-    "crime_type": "general_crime",
-    "severity": "low",
+    "crime_type": "homicide",
+    "severity": "high",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "baa3e58453af9165",
@@ -519,7 +519,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "690d7bec314cb1d7",
@@ -534,13 +534,13 @@
       "bengaluru"
     ],
     "raw_text": "Bengaluru woman PSI, two constables arrested in Jaipur over allegedly accepting Rs 40,000 bribe - The New Indian Express. <a href=\"https://news.google.com/rss/articles/CBMi-AFBVV95cUxPeElZUUJfWWRKSUpEZGFpV1ZrNWNJekNLTDNMQXloOVVlV0hDTW9VX2lVSWlMam9HMnJEbzdBc3FWMU9OZy1QMDFoUmZNSUt0TERFQXVHZ3pzdDdPSWFUWGp5alRoR21RaW1hdTRxMnU1Vno0NEh5OUc0UmZ5N0J1OS1VMGk2dnplbzlrV0J0Q2hoTzVKb2ZEQ2VjQzY0R2hsOTVTdXJPelA0TWMtWFVGWmtNT0xfbU1zZjVSZW9tU0RVZ0E0MEN3Z2JVVWFldXdqNEhma2I3Q1YyY1JmWWEtYWQtcm0xNnpmaGhCT3RvTkpFX2szRUlSbNIB-AFBVV95cUxPeElZUUJfWWRKSUpEZGFpV1ZrNWNJekNLTDNMQXloOVVlV0hDTW9VX2lVSWlMam9HMnJEbzdBc3FWMU9OZy1QMDFoUmZNSUt0TERFQX",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "6dbd477949416a96",
@@ -555,13 +555,13 @@
       "bengaluru"
     ],
     "raw_text": "Rajasthan ACB arrests three Bengaluru Police officials for accepting Rs 40,000 bribe - Udayavani. <a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxQN09pTkhWVmdaYU00X2R4dnh1RzM3NHVXQUpwTm1wTWZURUZneWE4Y1BobzIxNDZjaFdHYjVZTy1NeDlYQXBoMXFTUnVITGs4T1dkMW1RemctSHZleDFxbDg4TzFFSWpCV3piRkJCWGVCVlI0NU1aUW9HaDROeXIxd1hDSmNrLUFKY2VPYUpsVEg3Z3FMejNuWVhwUlhXUjRQUWo3b0FSb3ZCa08tTWEwX2JnN1NRRGpnUEF2dDhKT0pDRlNaTFZLdw?oc=5\" target=\"_blank\">Rajasthan ACB arrests three Bengaluru Police officials for accepting Rs 40,000 bribe</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Udayavani</font>",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "df13f94ea11e1f14",
@@ -578,12 +578,12 @@
     ],
     "raw_text": "Bengaluru Horror: Ola Driver Arrested For Sexually Assaulting Woman Passenger - News18. <a href=\"https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYi11S19qa2pZeHJobTdvUktlQjZOXzMwQXVNTHllNkR1emtVSXBkRS1ZTUN2bWY5MFl0WE10UTV2cmxuaXY5em1QSkZhbEdRRXNWLXl1c0NRYnBrNTF0d1NuVUJGWXJ0djlIdnBULTJzTDZtREFFRUc0VDBiSTJ2OGtKYV9zd3ZCSHI3OVAteG81M0lFQV9vUzFta0V2WjlWai1sNTNSeXVDeHJYLWlURXU1TW5NOTlCelhXSjJrUXZxSVFvUFhVWDNVaTc1LXQ3MkFrT3dpS0VZOEVi0gHcAUFVX3lxTE5iLXVLX2prall4cmhtN29SS2VCNk5fMzBBdU1MeWU2RHV6a1VJcGRFLVlNQ3ZtZjkwWXRYTXRRNXZybG5pdjl6bVBKRmFsR1FFc1YteXVzQ1FicGs1MXR3U25VQkZZcnR2OUh2cFQtMn",
     "location": "bengaluru",
-    "crime_type": "assault",
-    "severity": "medium",
+    "crime_type": "sexual_assault",
+    "severity": "high",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "763360a570498d6d",
@@ -604,7 +604,7 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "31190df2a4b36dd2",
@@ -639,13 +639,13 @@
       "bengaluru"
     ],
     "raw_text": "Sent to Jaipur to probe dowry harassment case, 3 Bengaluru cops arrested over bribery charges - The Indian Express. <a href=\"https://news.google.com/rss/articles/CBMi6AFBVV95cUxQNTdDQWJUbmlPcDBod2FHazJiZEZMYXA3WENienFxejhVT0I1SkJ5V1QyaXd6WTdPOFo1czhjZElJaGw2N2hMMEVKbzFwWHZwcHFGUWRWZEVId2FQRUh3Y3VkNklGNUdkYjVnZnlOcUdMOGlOcjVIbE1MTzN5amg2NC1RZDcyQmo2TGFIeTVMdDk1R05qS0w2V2hwVjlqSzY5Qy1vTTByejVZVzFrblZPemJ0N0gyUnZsaUtuRTVCX0VaUGtwVGRxTjMtamdpQTl1N0hDemlfc05wTXBpdHBuTDRiM3Vfbkw5?oc=5\" target=\"_blank\">Sent to Jaipur to probe dowry harassment case, 3 Bengaluru cops arrested over bribery charges</a>&nbsp;&nbsp;<font ",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "4db917074961e8dc",
@@ -659,13 +659,13 @@
       "bengaluru"
     ],
     "raw_text": "Three Bengaluru cops caught taking bribe in Rajasthan - The New Indian Express. <a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxNMUVwUVdNRFdrejk5UEYzOVZ4RlhsNExzaUpzQjRrV1ZKT0NXeDE1cnRIaWhfSlZxYXY3dTgyVHE1RDhzM3B2LUtPTnZEcGlPUGIxQnp2dlJseXg5OXpRU3hZdWlac0RHMndrV1hXQmFWcjNjTGc3SE9PWVdubWgtbWRjMkpHRFNOTjZiZkZwYUlVRlk5aC00YWdlNXFuS2hZRUhsMlBDcUs3RDFiLVRLVUtudmgwUdIBwwFBVV95cUxOdzlVcS1MWmVqZ0NxUUJUa0JqZ1FvTllmRmJZaEEzMUpFbC14bEJfTHFZUUEwZ2daZVBManVrdGROVmE3TkdabWh4aTRDa1NVdE5SZ2dCWUdFYno4aENUVGN0cV9rMlRHTktra0lrdHRleTZzZ0RFam1Dd1FKenV2RXYwZmM0RHc4UFdTTm8zQ1B0YXFwS3",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "8316830cb4fca12c",
@@ -687,7 +687,7 @@
     "lat": 12.9257,
     "lon": 77.6791,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "04765b44d5eda46b",
@@ -708,7 +708,7 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "cf13bf213b24897a",
@@ -722,13 +722,13 @@
       "bengaluru"
     ],
     "raw_text": "Bengaluru cops go to Jaipur to make arrest, get caught for bribe - The Siasat Daily. <a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxNVE85RGNpUFQ4NEs1MXhFZHAtRVRhTGN1UzlLOHhLUlUxRDhDTkkxbmRvb1RpSnFvWTdFZEZZSGpPVGd4cGx0X2tIcG5vOU91WWt1Z2FoQnNSeDZOQl9BOFdvMHpIanlsWGtDZzdQRUl0OW9WUF9aenpUN2xBMmRkVEpUR29kWTluUFE4OW5CaXJ3T1pWQnlNUnllUdIBoAFBVV95cUxNSy1yRDhBT29GVEh4cS0xNlMycUY5U2lsVmJLalB0dVlaV2wzSURxblVWcjhKbS1vTy1xS29SbVl1WlRLblRQcU54YnYteUNEOGFvOFQtbU1vZF9TYlRfVDc5dENmQXlQLXpKUUszcU44QTg2VXBGSG1UZzMwMkZ6cm9pQUlQQkRHT2JkWWVISmwxa3JPX1RodjhYYjBkVmxB?oc=5\" target=\"_blank\"",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "421e5092a8c6f7a6",
@@ -750,7 +750,7 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "3d7f1b3b3d716565",
@@ -766,13 +766,13 @@
       "bengaluru"
     ],
     "raw_text": "Bengaluru Police Officials Arrested In Jaipur For Demanding ₹2 Lakh Bribe In Dowry Case – ACB Traps Trio - Free Press Journal. <a href=\"https://news.google.com/rss/articles/CBMi5AFBVV95cUxPaGFoQ25iVXk1NVRqSkdpZ1FNOXFfdF9YSzZ4UHJ5Nld1YjlyRXNFZ2N6WDRBNUhPOVl0ZDR5eUFKZlpwb2xwZ2NTbU1vVUkzRC1fLXVQU2U0MzQwQ1lYcHNMMmRoWXhtT2tYVkN2TGFuaTlxeWw3aVBWS19ST0NmVllnODJsNG9GT2hlQlJQejFNdXhOTk9FVnhMaFIwNWNNeldWQnBlRkw1Vy1mZTcxMGhfN0h1d21YZWtmbzJRLTM0NlJDd2E1NkZjcWNWSndSdkdFdXNwdXcwZnd4S3hvQUtOZXTSAeoBQVVfeXFMTnZ6eXJnSkhscm9OdWhId29uNk1kMEdvOXNkMDgxeXVaMTN1U1JMT2lYemkwVWI4M3k2d2hSeVNkMi1ILUY2eUVVX0ZRcUU5eXVXZlpvdTk4R3hrUVRHOVd4WVhDWG5VcT",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "03c4acd21e26d154",
@@ -788,12 +788,12 @@
     ],
     "raw_text": "Bengaluru Shocker: Live-In Partner Kills Sikkim Woman Over Suspicion of Male Friendship; Accused Arrested - Republic World. <a href=\"https://news.google.com/rss/articles/CBMi6gFBVV95cUxPMlRKejVoMk4zSXpTcGpGV3I4cWZLV0VFLVhDSmxBZVQ3NDVNdmhXdThwQ1ZCanBZdzNDRnFrSWdLY2w0RlB4bC1wdzV4OWtaYnZiTVljajFHT2hieGJiVkFKRGUxcm16OEtGbjB2aGlUU1lFTXdLekNqVHkwcFB2ck9MM2tZVDNkb1UwY0FORTM0eHZXdkl5dzlDWlVIc2J2VUdQU3o2dm50cHZHSUI1aDF5X2ExRmNqYTZTV1phMkg3dWpsQVkwRmdGZG9QelZ4SGRTbU9kaDFNa0VYZGpNWENSemtobzlHRGfSAe8BQVVfeXFMTjUwNHg2Y3FDUV9xQzlNbVZHclNmRW1zaEY2M0hXRFRfb19jYkQxS3ZxT1pBMlZzb1M3UGhKMFItdndWajRjdTJZSWtid1hfWWxNWl9tcXVTYlctTVNGS1k4WD",
     "location": "bengaluru",
-    "crime_type": "general_crime",
-    "severity": "low",
+    "crime_type": "homicide",
+    "severity": "high",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "18557129d1c55d0d",
@@ -815,7 +815,7 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "9648331a3cbcba79",
@@ -852,13 +852,13 @@
       "karnataka"
     ],
     "raw_text": "Bengaluru PSI, two constables arrested in Jaipur bribery trap - newskarnataka.com. <a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQakJLT1luM3hqMkhMTDVyXzFRSHhyem9UVnZHRGt5clk3NmRUXzdTa0M2VnR5U0dCV0FEb3dmRWUxS3BHZTBXeFRTYXBVdUliU09rNExybmpPRmtEdVY5X1VLX3FXR2RYV1lJU3pMRXgtNWtCT1hKWmRGOHNaZnA3S19lRjFFZlJtS2xPamJtNmVvM1l2RlY4NHJVYy1xd09IdFJxUHRkOHowZw?oc=5\" target=\"_blank\">Bengaluru PSI, two constables arrested in Jaipur bribery trap</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">newskarnataka.com</font>",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "general_crime",
     "severity": "low",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "21d90296e25f4bf8",
@@ -874,12 +874,12 @@
     ],
     "raw_text": "Bengaluru fake call centre racket busted; 2 arrested for targeting US citizens - MSN. <a href=\"https://news.google.com/rss/articles/CBMi2wJBVV95cUxNRHA4SFZMNWVuRUdlOVRoMllmNFAtb3RlbE1VQUhKOGdHY0ZfTHl2MzJUS2EycXhVMWd3N1NFTHpLWFJQeVlHWS1HMWJJQ3k1enZKVUV4dmZOQ2VqV040XzBWNGFaMmZTNW42ZGdZdW42Ql9SdzFfMTlDb29HYkdwTWVjeWRPbjM4YkYxMUEyc0RMYzZrQk9sRzcwXzdMQW1FeDZQc21GaExLRnZmTXg5LXFZNElyNF9jNXBjSThMSWZpdE9nZDFkSDBjUWZ4UFMyQi1nQ1lXNU9tQTQxanFYOEZVX3F2dmp4c09UX09pb0VZV3libUNaU1kzOE1HVXQ4aGgzLUVmQVFZNUdSMFVhb3FhS0ZTZUJtVWhfTnVBMVJ4a045ZG1nQVJhLTlKSENHVnBqa0VoZVdTc3JjOE5BVERfZGlMSDgwQ1p5NFZiTl",
     "location": "bengaluru",
-    "crime_type": "general_crime",
+    "crime_type": "fraud",
     "severity": "low",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "1beb3b9ec5ffed46",
@@ -895,12 +895,12 @@
     ],
     "raw_text": "Bengaluru: Nepali couple arrested for stealing ₹25 lakh from contractor’s house, cash recovered - MSN. <a href=\"https://news.google.com/rss/articles/CBMi2AFBVV95cUxOaW01QkhKYjFxVHJRa0lBSHk3NUlqbmlWeXdaSXN5UW1pTGt0WTh4Mkdsem96clF6dVF1bERCbWlsZzFHRjNLNFZvWjdfNWVMS0p0aXJvc2RSQmo1Tng5Vy16YzQ3SWJIb0tfLVNLX3B0bDl6STVxdldBenBsdC1VZ1ZVaU1sQWs2elhQUUpDNDZmdWVob0lOam9ELW9lNGRmVm5kckNObDNOZzViMGk4N3lkOXFMeFcxb3U2ZWFtSTR2U3hyNEZTSmZ6OGo3WllGZDFvbVNKQ0w?oc=5\" target=\"_blank\">Bengaluru: Nepali couple arrested for stealing ₹25 lakh from contractor’s house, cash recovered</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">MSN",
     "location": "bengaluru",
-    "crime_type": "general_crime",
-    "severity": "low",
+    "crime_type": "robbery",
+    "severity": "high",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "79b54722e541b4b5",
@@ -921,7 +921,7 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "570b92d5f8dd431c",
@@ -942,7 +942,7 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "da8bfc659bb25765",
@@ -962,7 +962,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "dd989fdd10de0b38",
@@ -981,11 +981,11 @@
     "raw_text": "Bengaluru: Robbery accused shot in leg after attacking police with dagger during arrest attempt - MSN. <a href=\"https://news.google.com/rss/articles/CBMi8gJBVV95cUxPcU9RdGpSa2R4X1JYZkoxSm5jeTBKMWtoczVfWkdhdHVETXRfZEw3blRmSWQ5VEl5cmRzbHNYNXBrVU9YNGo4SS1JLUQ0YklFMFlqU0I4bFJsVHQ1ejZSRHZEU2NZWVZPVEdxVmNvdjlTSWZNMVRWb1hodlpkNHVfQzhsZmJZb1pTNXdSRUctSVJsVzdUc0R6bGgtdXdHNWNLMEdFYTlQNmNhd3AyVGdNeWJHQWt0SjJKcXhnc1hkMjJiMHpvWG1FTlNvSVUwZmhaNDRxYnVhZ3RUaFZCMlFoWG96WjZZZ0pCWVhhMHlDcGpMZEVEWWY1VW1vWmhBTVY4TjlwN3d4S3JrMDlHYUY0b25Ra2JuM0FtUWQ4emxxNlpzQzVya2QwQnFCRFJzTjhpSTlhOFVEaVJYT01TczFiZVY3czdpS09Ia205WTIydV",
     "location": "bengaluru",
     "crime_type": "robbery",
-    "severity": "medium",
+    "severity": "high",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "a0c5d02a28449c2b",
@@ -1003,11 +1003,11 @@
     "raw_text": "Man arrested for robbery after entering lone woman's house in Bengaluru - MSN. <a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbzVZeS1sUFIySExnUkl5VjdQbjFJWXFJRDNRRUkwaFdKVDZabWJfWVBlTDd4QXJJZXBXSV9xcnpXdkl2QW92NW9JXzFTdjVXdFNtOFJjTUdYYzRfazRKTG5wZ0U4NVJFbDBobDlFcW5EM2JueEFNWU1EZzNWUldHRGJoZ2dmdnFoV3ZxQUlQSlBwMEt4TmJzLS1TVGUzbEx4SXNzTEZGeXB3bDJ2dGsxanh2Vk95SG5NTUxr?oc=5\" target=\"_blank\">Man arrested for robbery after entering lone woman's house in Bengaluru</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">MSN</font>",
     "location": "bengaluru",
     "crime_type": "robbery",
-    "severity": "medium",
+    "severity": "low",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "e5f2b3784da24869",
@@ -1023,13 +1023,13 @@
       "hsr"
     ],
     "raw_text": "Woman advocate arrested for daughter's murder; 3 cops suspended - MSN. <a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQVmszTjFtVVVZZms1bmJhREpXekVaZHV1WEdObG0wQXBzQUtGN2VWOUhzZDNRano5UkhiVGNEUVdjZFdZb1p4cHE2d2N4c2JWZ1Q4anhsRjB1WmNPYXpVUU54SnQyb0ZxbjJqMjVjbEw5QUhadmFUMnlOcHVlMDF0UWNRazVjem9nWk1wdTdqd0FQeERSLUdtamJWRDVBeDdUbnR2Qy1WZUQwbnVIc3U0cg?oc=5\" target=\"_blank\">Woman advocate arrested for daughter's murder; 3 cops suspended</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">MSN</font>",
-    "location": "hsr",
+    "location": null,
     "crime_type": "homicide",
     "severity": "high",
-    "lat": 12.9116,
-    "lon": 77.6389,
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "fa5e88509063d35a",
@@ -1051,7 +1051,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "56b8f231ba2fc869",
@@ -1071,7 +1071,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "c171e61e4570bb68",
@@ -1093,7 +1093,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "5bf2816b7e19c44c",
@@ -1115,7 +1115,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "f915892d1f0f930e",
@@ -1135,7 +1135,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "26048e6de3a3944f",
@@ -1155,7 +1155,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "2c1b9b09fa500ce0",
@@ -1175,7 +1175,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "13231aa67cd50b1c",
@@ -1195,7 +1195,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "b5d00751d8269dca",
@@ -1209,11 +1209,11 @@
       "karnataka"
     ],
     "raw_text": "Did Siddaramaiah sanction Rs 71 cr for private community halls before stepping down as Karnataka CM? Here’s what BJP alleges - MSN. <a href=\"https://news.google.com/rss/articles/CBMiggJBVV95cUxNODV2eHlCNXVveEp2WW1jSEVjZ1ZCUWV6V3pDVktTYWJ5dEV2S3JYUkZFdk1vTzZCRUpGX1JsTU9vT3FoUnh6OThqSnFTNGtTQTBrNUpGbDJrTm9DNm5vR3ZScjE1RXhfVjFfOGNyTW4xTGZ2NTRCbDRiMVdJd2RRRVpxRDdYaGZaUjlIVjNWU0djWkJaMHU1cE00a1BhOXFGQ2JNRDhRX1kwa2RRelhOLVppOVE1NE92bkpNRFBaaThaY25LYkxOemZiWGRRbjVfRVA4NHh4YjRLWC11cW1DYVpEOEk3LUNkRllZampzTXZMWF9pRWcxRXc5T2ctUlNMUUE?oc=5\" target=\"_blank\">Did Siddaramaiah sanction Rs 71 cr for private community halls before stepping d",
-    "location": "majestic",
-    "crime_type": "homicide",
-    "severity": "high",
-    "lat": 12.9775,
-    "lon": 77.5716,
+    "location": null,
+    "crime_type": "general_crime",
+    "severity": "low",
+    "lat": null,
+    "lon": null,
     "processed": true,
     "extract_method": "llm"
   },
@@ -1235,7 +1235,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "3042d7c59ba40d63",
@@ -1255,7 +1255,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "33aa2638a9c74bd3",
@@ -1276,7 +1276,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "ee3241b66c82c0da",
@@ -1292,12 +1292,12 @@
     ],
     "raw_text": "Two killed, six injured in fire at resto-bar in Karnataka's Mysuru | Video - India TV News. <a href=\"https://news.google.com/rss/articles/CBMi3wFBVV95cUxPd2lmQ0N3bms2SXJDeVltRUNLVU0tbzdPenQzUGVBOXRnc0V4MUVGWVBCbHA4QmN0MHB1bndaV1d2Q3ZIWjUtXzFtNVdZUEVudkQxNDRibksxNkRnXzM5LVZocUIwQzNncXhYOHdibmR4NE9wR29JUk5CZnc2S3hoclVvNGRsbjlXNWh4QU40N0szSkJ4QTViMUNEOHJHd3BBZkxEYjZWOWxWeXUyNF91bEdicmFUR2MzcWl2eUVRYUxkTUFWaEdROFdiUlJld0IzSHpidm9uWkV6NjNsLWZv0gHkAUFVX3lxTE9zQlktcGMzaVFjTUVqeDMxYVFucE1VQXh4SE5GbnhEWGZjdTA4YXZZODhodVI4dlcyMEJJRE1yeFFVQU9JcWpwdUxTVzlpcmVKbXY5RmM1VkZLeXZCSllqYnZKSnpyd3B1U1c0Vz",
     "location": null,
-    "crime_type": "homicide",
+    "crime_type": "general_crime",
     "severity": "high",
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "7f2bebd3717a69d6",
@@ -1312,12 +1312,12 @@
     ],
     "raw_text": "3-year-old cancer patient dies after alleged chemical injection - newskarnataka.com. <a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbjhDelBuTWg5d0hvcllXcld5UFlqcFkyOHR4UzZQcUVUdXFjM2NpdzhIS255OGluZk9jZUNUNHN5UHladV9RWVc5YzNuZTd4ZmxxZlZubUh0emJNUzhqMGkxMWtzY2VRTHJEU2czbFgteUVucUNoOGMzLTRJd1hxUFJGQjdYcDZyRFZXUmRIUkpiSS1yMFc4enVhcUZCalctZ3loSmhmTlU?oc=5\" target=\"_blank\">3-year-old cancer patient dies after alleged chemical injection</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">newskarnataka.com</font>",
     "location": null,
-    "crime_type": "general_crime",
-    "severity": "low",
+    "crime_type": "homicide",
+    "severity": "high",
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "71e10e22e5f195c4",
@@ -1333,12 +1333,12 @@
     ],
     "raw_text": "Karnataka High Court orders Rs 1 lakh fine on police official for kicking a lawyer - MSN. <a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxObk5OOWotWnpaSmNJU1hjQkVKQU15c1RjeFZFN05zVHpGM0dVZTdhOFJpTnN3TkIzdTZoVE81eWR4QmpDUWZLSTE5X3VuMW55SGEwb1phekROczEtRXg3aWk1emtmNjRsWWZzOGNwVlU1TUhPM2c3ajIwRXBORGlONzFTYS1DQmtSYjB3X1VDbXA3VjdvMURJQnpHR0VpWF9aTzBEN0N6eTBKcEkxRmpHaHpGNVBvV1pLdi1qNnhSQWJYeE1wRlVzdGVBVTV6ZnpHajNCdENrMVh1Qk0?oc=5\" target=\"_blank\">Karnataka High Court orders Rs 1 lakh fine on police official for kicking a lawyer</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">MSN</font>",
     "location": null,
-    "crime_type": "general_crime",
+    "crime_type": "assault",
     "severity": "low",
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "f7ddead48ec37faa",
@@ -1359,7 +1359,7 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "746c5266f56877a9",
@@ -1420,7 +1420,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "84042205904192cf",
@@ -1435,13 +1435,13 @@
       "bengaluru"
     ],
     "raw_text": "Bengaluru Latest News Today on June 15th, 2026: Home Guard Murder, Flooding & Skill Summit - LatestLY. <a href=\"https://news.google.com/rss/articles/CBMi1AFBVV95cUxQYjEyQzhjeVV0MnB1MUs3aHZNcW1tMlN3TDBNakMyQ0o0dWhKSWJOVWx1MktGaXRQSHhILUtidmg0NUVFcHVMM2dtcnRVR2dqRXJ1NnpPdk0zbmhGcUp3MmhKQlUwTkdSc1REVERmd21qSjRsekFSNllIVHR0VW5EWmRsZXN0SjEtWWV6dzBOdlVXeDFNb0NIbVl1a0lRc2d6SWJEQ0tEMFRSaHJ6T21yeWN2NzlfaWpJUGNyMmE3YTNZVW52UTFrS04xQkhUbGluaWJsMdIB1AFBVV95cUxQYjEyQzhjeVV0MnB1MUs3aHZNcW1tMlN3TDBNakMyQ0o0dWhKSWJOVWx1MktGaXRQSHhILUtidmg0NUVFcHVMM2dtcnRVR2dqRXJ1NnpPdk0zbmhGcUp3MmhKQlUwTkdSc1REVERmd21qSjRsekFSNl",
-    "location": "bengaluru",
+    "location": null,
     "crime_type": "homicide",
-    "severity": "high",
-    "lat": 12.9716,
-    "lon": 77.5946,
+    "severity": "low",
+    "lat": null,
+    "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "dea50d169da94403",
@@ -1461,7 +1461,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "005b8b1f850c9d79",
@@ -1481,7 +1481,7 @@
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "deaad92374c59abf",
@@ -1497,11 +1497,11 @@
     "raw_text": "Bengaluru student forced to hold drugs and lethal weapon, blackmailed with video by junior and gang - MSN. <a href=\"https://news.google.com/rss/articles/CBMi8AFBVV95cUxNaXFiQllSS3ZEVm5oa0g3UHhpUnRVNDdsc1J2TTZnTUt1UjNVMjVfTktZTlpxV05KLXNzeUNRUGxObFNrVkVpajBZWWRLUTJNbXY2XzQ0dm1lbjFVR1J1SW95em0tbFYtRDdtazEwdng5UXA4Tmlub25pRGJsME43aHhscWVMdFEyNUpqR1licktDU1ZHSEZWYmJramhnUXhSaVAzNFZhcHZwVG1XdWRkNW1XME5zNDI1RUc1cS1fOXhBSlJtWU9QcWJJbGxwVmVlSk9Ja3RHbUdoLVhUU1NHX3VQVXV3eHFGeHhUOS13LTU?oc=5\" target=\"_blank\">Bengaluru student forced to hold drugs and lethal weapon, blackmailed with video by junior and gang</a>&",
     "location": "bengaluru",
     "crime_type": "general_crime",
-    "severity": "low",
+    "severity": "high",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "8a292c3eef6b8c76",
@@ -1519,12 +1519,12 @@
     ],
     "raw_text": "Robbery accused shot in leg after attacking police with dagger - Dailyhunt. <a href=\"https://news.google.com/rss/articles/CBMi6AFBVV95cUxOcTl3LUdiMWFiRkpmclpMTG0yX2xhd2I4UTFRV1dTNDdDX0E1dkQyZVhGTHBxaFEtc0xUbFFsODVUMnlpWEI3YkJRR2h2c1pseW9NV1laa3BwSS1ZTjhnWFBqMU5UUUl0Y0RMSU5HUzBPZ3pxWWdpSnUtYTlGbjNZTEpsS0ptcDVLM0ZjaFVrUnhXZVk1Y2w4YW5UaFRURzBhYXJUY2dpaXJfX1B3eWJ3VjdiMWpHNmJTbkl1dm55NGV4c3gwd3JTNFhqNXNUNlFIeFJTeW5pQlM3LXpfTU1FUzhmRlVaZ09D?oc=5\" target=\"_blank\">Robbery accused shot in leg after attacking police with dagger</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Dailyhunt</font",
     "location": null,
-    "crime_type": "robbery",
-    "severity": "medium",
+    "crime_type": "assault",
+    "severity": "high",
     "lat": null,
     "lon": null,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   },
   {
     "event_id": "89211a695b7df1a5",
@@ -1539,11 +1539,11 @@
     ],
     "raw_text": "Watch: Bike-borne gang stops, robs Bengaluru man on his two-wheeler early morning - MSN. <a href=\"https://news.google.com/rss/articles/CBMinwNBVV95cUxPUG5DS1ViRzNyQmRpN24zZ2doVTRnZXdmcGpDVktqb1ZiaDU5NmFacS1RNm5yaG80eGVJbUxITVZwZHBlWl83NlNUSUtLQ0VoNHdfOTRfUk9CSXpxLUx4cmRuSEV0MzMxOW4zaEdkTHJrODJNRks0cElvbUlEeVhjcnFqVkZSa253bkxtWFl6enVoVWNrR19FTWRHYmpsUGpFQXlRWjBSUmxUSm93N0JPVW1rY1Y3Q1MxSUtVczBDM0Zpb2dLbnl2bVJKN1hmeURCb05Qc19mWF9haHJqSDcyQm94RXRFM3hqcFd5bXkxa0trc2hTWHZjbU80NXM4S2k1VFFmU01RQnhkaVlFS0VSX3RzeklKaXFUZk5CUjNRQnpIUy1RS0dqbml1M3dVQXhINkl3NnZPWTBqZUVwWTlWV3JKekVvdDJxd2hOczhqY1",
     "location": "bengaluru",
-    "crime_type": "general_crime",
+    "crime_type": "robbery",
     "severity": "low",
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true,
-    "extract_method": "rule_based"
+    "extract_method": "llm"
   }
 ]
