@@ -1,0 +1,534 @@
+"""
+live_pipeline.py -- Crime News Streaming Pipeline (Day 13)
+
+Architecture:
+  RSS Feeds  --[Producer]--> [Kafka Topic: crime_news_raw]  --[Consumer]--> LLM (Day 14)
+  GDELT API  --[Producer]--> [Kafka Topic: crime_news_raw]
+
+Fallback (no Kafka broker needed):
+  RSS + GDELT --> InMemoryQueue --> Consumer (same interface as Kafka consumer)
+
+Sources:
+  - Times of India Bangalore RSS
+  - Deccan Herald Karnataka RSS
+  - NDTV India News RSS
+  - GDELT v2 DocSearch API (bangalore crime)
+
+Day 13 deliverable: Producer side + event filtering + queue
+Day 14 deliverable: LLM extraction consumer side
+"""
+
+import sys
+import os
+import time
+import json
+import queue
+import hashlib
+import urllib.request
+import urllib.parse
+import urllib.error
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from dataclasses import dataclass, field, asdict
+from typing import List, Optional, Dict
+from threading import Thread, Event
+
+# ── CRIME NEWS EVENT SCHEMA ───────────────────────────────────────────────────
+@dataclass
+class CrimeNewsEvent:
+    """Structured event extracted from an RSS or GDELT item.
+
+    This is the message that flows through the pipeline (Kafka message value).
+    Day 14's LLM consumer receives this and populates location/crime_type.
+    """
+    event_id:       str             # SHA256 of url (deduplication key)
+    source:         str             # "RSS_TOI" | "RSS_DH" | "GDELT" | ...
+    title:          str
+    description:    str             # truncated to 500 chars
+    url:            str
+    published_at:   str             # ISO 8601
+    fetched_at:     str             # ISO 8601
+    keywords_hit:   List[str]       # which crime keywords matched
+    raw_text:       str             # title + description for LLM
+    # Populated by Day 14 LLM consumer:
+    location:       Optional[str]   = None
+    crime_type:     Optional[str]   = None
+    severity:       Optional[str]   = None
+    lat:            Optional[float] = None
+    lon:            Optional[float] = None
+    processed:      bool            = False
+
+    def to_json(self) -> str:
+        return json.dumps(asdict(self), ensure_ascii=False)
+
+    @classmethod
+    def from_json(cls, s: str) -> "CrimeNewsEvent":
+        return cls(**json.loads(s))
+
+
+# ── CRIME KEYWORD FILTER ──────────────────────────────────────────────────────
+# Bengaluru-specific crime keywords for relevance filtering
+CRIME_KEYWORDS = [
+    "murder", "robbery", "theft", "rape", "assault", "arrested",
+    "attack", "crime", "criminal", "police", "FIR", "stabbing",
+    "dacoity", "chain snatching", "eve teasing", "kidnap", "fraud",
+    "bangalore", "bengaluru", "karnataka", "HSR", "Koramangala",
+    "Indiranagar", "Whitefield", "Majestic", "Jayanagar", "BTM",
+    "Yelahanka", "Hebbal", "Electronic City", "Marathahalli"
+]
+CRIME_KEYWORDS_LOWER = [k.lower() for k in CRIME_KEYWORDS]
+
+def score_relevance(title: str, desc: str) -> List[str]:
+    """Return list of matched keywords; empty = not crime-related."""
+    text = (title + " " + desc).lower()
+    return [kw for kw in CRIME_KEYWORDS_LOWER if kw in text]
+
+
+# ── RSS SOURCES ───────────────────────────────────────────────────────────────
+RSS_SOURCES = {
+    # Google News RSS -- Bengaluru-specific crime queries (verified working)
+    "GNews_BLR_crime":   ("https://news.google.com/rss/search"
+                          "?q=bangalore+crime+when:3d&hl=en-IN&gl=IN&ceid=IN:en"),
+    "GNews_BLR_police":  ("https://news.google.com/rss/search"
+                          "?q=bengaluru+police+arrested+when:3d&hl=en-IN&gl=IN&ceid=IN:en"),
+    "GNews_KSP":         ("https://news.google.com/rss/search"
+                          "?q=karnataka+crime+FIR+when:2d&hl=en-IN&gl=IN&ceid=IN:en"),
+    "GNews_BLR_robbery": ("https://news.google.com/rss/search"
+                          "?q=bengaluru+robbery+theft+assault+when:3d&hl=en-IN&gl=IN&ceid=IN:en"),
+}
+
+def parse_rss(xml_text: str, source_id: str) -> List[CrimeNewsEvent]:
+    """Parse RSS XML and return CrimeNewsEvents for crime-relevant items."""
+    events = []
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as e:
+        print(f"    [WARN] RSS parse error ({source_id}): {e}")
+        return []
+
+    # Handle both RSS 2.0 and Atom feeds
+    namespace = ""
+    if root.tag.startswith("{"):
+        namespace = root.tag.split("}")[0] + "}"
+
+    items = (root.findall(f".//{namespace}item") or
+             root.findall(".//item") or
+             root.findall(f".//{namespace}entry") or
+             root.findall(".//entry"))
+
+    now_iso = datetime.now(timezone.utc).isoformat()
+
+    for item in items:
+        def get(tag):
+            el = item.find(tag)
+            if el is None:
+                el = item.find(f"{namespace}{tag}")
+            return (el.text or "").strip() if el is not None else ""
+
+        title       = get("title")[:200]
+        description = get("description")[:500] or get("summary")[:500]
+        url         = get("link") or get("guid") or get("id")
+        pub_date    = get("pubDate") or get("published") or now_iso
+
+        if not title:
+            continue
+
+        keywords = score_relevance(title, description)
+        if not keywords:
+            continue
+
+        event_id = hashlib.sha256(url.encode()).hexdigest()[:16]
+        raw_text = f"{title}. {description}"
+
+        events.append(CrimeNewsEvent(
+            event_id=event_id,
+            source=source_id,
+            title=title,
+            description=description,
+            url=url,
+            published_at=pub_date,
+            fetched_at=now_iso,
+            keywords_hit=keywords,
+            raw_text=raw_text,
+        ))
+
+    return events
+
+
+def fetch_rss(source_id: str, url: str,
+              timeout: int = 10) -> List[CrimeNewsEvent]:
+    """Fetch one RSS feed and return crime-relevant events."""
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "VigilantMinds/2.7b Research (+github.com)"
+        })
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            content = resp.read().decode("utf-8", errors="replace")
+        events = parse_rss(content, source_id)
+        print(f"    [{source_id}] Fetched {len(events)} crime-relevant items")
+        return events
+    except urllib.error.URLError as e:
+        print(f"    [{source_id}] Network error: {e.reason}")
+        return []
+    except Exception as e:
+        print(f"    [{source_id}] Error: {e}")
+        return []
+
+
+# ── GDELT SOURCE ──────────────────────────────────────────────────────────────
+GDELT_API = ("https://api.gdeltproject.org/api/v2/doc/doc"
+             "?query=bangalore+crime&mode=artlist&maxrecords=25"
+             "&format=json&timespan=1d&sourcelang=english")
+
+def fetch_gdelt(timeout: int = 15) -> List[CrimeNewsEvent]:
+    """Fetch crime news from GDELT v2 DocSearch API."""
+    now_iso = datetime.now(timezone.utc).isoformat()
+    try:
+        req = urllib.request.Request(GDELT_API, headers={
+            "User-Agent": "VigilantMinds/2.7b Research"
+        })
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+
+        articles = data.get("articles", [])
+        events = []
+        for art in articles:
+            title       = art.get("title", "")[:200]
+            url         = art.get("url", "")
+            pub_date    = art.get("seendate", now_iso)
+            description = art.get("socialimage", "")[:200]
+
+            keywords = score_relevance(title, description)
+
+            event_id = hashlib.sha256(url.encode()).hexdigest()[:16]
+            events.append(CrimeNewsEvent(
+                event_id=event_id,
+                source="GDELT",
+                title=title,
+                description=description,
+                url=url,
+                published_at=pub_date,
+                fetched_at=now_iso,
+                keywords_hit=keywords,
+                raw_text=f"{title}. {description}",
+            ))
+
+        print(f"    [GDELT] Fetched {len(events)} articles")
+        return events
+
+    except urllib.error.URLError as e:
+        print(f"    [GDELT] Network error: {e.reason}")
+        return []
+    except Exception as e:
+        print(f"    [GDELT] Error: {e}")
+        return []
+
+
+# ── KAFKA ADAPTER (optional) ──────────────────────────────────────────────────
+class KafkaAdapter:
+    """Wraps kafka-python producer/consumer. Falls back to in-memory if unavailable."""
+
+    TOPIC = "crime_news_raw"
+
+    def __init__(self, bootstrap_servers: str = "localhost:9092"):
+        self.bootstrap_servers = bootstrap_servers
+        self._producer = None
+        self._consumer = None
+        self._available = False
+        self._try_connect()
+
+    def _try_connect(self):
+        try:
+            from kafka import KafkaProducer
+            self._producer = KafkaProducer(
+                bootstrap_servers=self.bootstrap_servers,
+                value_serializer=lambda v: v.encode("utf-8"),
+                request_timeout_ms=3000,
+                api_version_auto_timeout_ms=3000,
+            )
+            self._available = True
+            print(f"  [Kafka] Connected to {self.bootstrap_servers}")
+        except ImportError:
+            print("  [Kafka] kafka-python not installed. Using in-memory queue.")
+        except Exception as e:
+            print(f"  [Kafka] Broker unavailable ({e}). Using in-memory queue.")
+
+    @property
+    def available(self) -> bool:
+        return self._available
+
+    def publish(self, event: CrimeNewsEvent):
+        if self._available and self._producer:
+            self._producer.send(self.TOPIC, event.to_json())
+
+
+# ── IN-MEMORY QUEUE (Kafka fallback) ─────────────────────────────────────────
+class InMemoryQueue:
+    """Thread-safe FIFO queue that mimics Kafka topic semantics."""
+
+    def __init__(self, maxsize: int = 10000):
+        self._q = queue.Queue(maxsize=maxsize)
+        self._published = 0
+        self._consumed  = 0
+        self._seen_ids  = set()
+
+    def publish(self, event: CrimeNewsEvent) -> bool:
+        """Publish event. Returns False if duplicate (deduplication by event_id)."""
+        if event.event_id in self._seen_ids:
+            return False
+        self._seen_ids.add(event.event_id)
+        self._q.put(event, block=False)
+        self._published += 1
+        return True
+
+    def consume(self, timeout: float = 1.0) -> Optional[CrimeNewsEvent]:
+        """Consume next event. Returns None if timeout exceeded."""
+        try:
+            event = self._q.get(timeout=timeout)
+            self._consumed += 1
+            return event
+        except queue.Empty:
+            return None
+
+    def stats(self) -> dict:
+        return {
+            "published": self._published,
+            "consumed":  self._consumed,
+            "pending":   self._q.qsize(),
+            "unique_ids": len(self._seen_ids),
+        }
+
+
+# ── PRODUCER ─────────────────────────────────────────────────────────────────
+class CrimeNewsProducer:
+    """Fetches RSS + GDELT, publishes crime events to queue/Kafka."""
+
+    def __init__(self, event_queue: InMemoryQueue,
+                 kafka: Optional[KafkaAdapter] = None):
+        self.queue  = event_queue
+        self.kafka  = kafka
+        self._total_published = 0
+        self._total_fetched   = 0
+
+    def fetch_and_publish(self) -> int:
+        """One poll cycle: fetch all sources, publish new events. Returns # published."""
+        published = 0
+
+        # RSS sources
+        for source_id, url in RSS_SOURCES.items():
+            events = fetch_rss(source_id, url)
+            self._total_fetched += len(events)
+            for ev in events:
+                if self.queue.publish(ev):
+                    if self.kafka and self.kafka.available:
+                        self.kafka.publish(ev)
+                    published += 1
+
+        # GDELT
+        gdelt_events = fetch_gdelt()
+        self._total_fetched += len(gdelt_events)
+        for ev in gdelt_events:
+            if self.queue.publish(ev):
+                if self.kafka and self.kafka.available:
+                    self.kafka.publish(ev)
+                published += 1
+
+        self._total_published += published
+        return published
+
+    def run_loop(self, poll_interval_s: int = 300, max_polls: int = 1,
+                 stop_event: Event = None) -> int:
+        """Background polling loop. Returns total events published."""
+        total = 0
+        for poll_num in range(max_polls):
+            print(f"\n  [Producer] Poll {poll_num + 1}/{max_polls}...")
+            n = self.fetch_and_publish()
+            total += n
+            print(f"  [Producer] Published {n} new events | "
+                  f"Total: {self._total_published} | "
+                  f"Queue size: {self.queue.stats()['pending']}")
+
+            if stop_event and stop_event.is_set():
+                break
+            if poll_num < max_polls - 1:
+                print(f"  [Producer] Sleeping {poll_interval_s}s...")
+                time.sleep(poll_interval_s)
+        return total
+
+
+# ── CONSUMER (Day 13 placeholder, Day 14 adds LLM) ───────────────────────────
+class CrimeNewsConsumer:
+    """Reads events from queue, applies basic rule-based extraction.
+
+    Day 13: Regex + keyword rules only.
+    Day 14: Replaces with Ollama LLM extraction.
+    """
+
+    # Bengaluru area mapping (rough bounding boxes)
+    AREA_COORDS = {
+        "majestic":      (12.9775, 77.5716),
+        "koramangala":   (12.9350, 77.6245),
+        "indiranagar":   (12.9784, 77.6408),
+        "whitefield":    (12.9698, 77.7500),
+        "yelahanka":     (13.1005, 77.5963),
+        "hebbal":        (13.0353, 77.5969),
+        "electronic city": (12.8399, 77.6770),
+        "marathahalli":  (12.9591, 77.6972),
+        "hsr layout":    (12.9116, 77.6389),
+        "btm layout":    (12.9165, 77.6101),
+        "jayanagar":     (12.9250, 77.5938),
+        "jp nagar":      (12.9062, 77.5855),
+        "cubbon park":   (12.9763, 77.5929),
+        "shivajinagar":  (12.9830, 77.6000),
+        "domlur":        (12.9600, 77.6500),
+    }
+
+    CRIME_TYPES = {
+        "murder":         "homicide",
+        "stabbing":       "homicide",
+        "rape":           "sexual_assault",
+        "assault":        "assault",
+        "robbery":        "robbery",
+        "theft":          "theft",
+        "chain snatching": "theft",
+        "dacoity":        "robbery",
+        "kidnap":         "kidnapping",
+        "fraud":          "fraud",
+        "arrested":       "general_crime",
+        "FIR":            "general_crime",
+    }
+
+    def process(self, event: CrimeNewsEvent) -> CrimeNewsEvent:
+        """Apply rule-based extraction to populate location/crime_type."""
+        text_lower = event.raw_text.lower()
+
+        # Location extraction
+        for area, coords in self.AREA_COORDS.items():
+            if area in text_lower:
+                event.location = area.title()
+                event.lat, event.lon = coords
+                break
+
+        # Crime type extraction
+        for keyword, crime_type in self.CRIME_TYPES.items():
+            if keyword.lower() in text_lower:
+                event.crime_type = crime_type
+                break
+
+        # Severity (placeholder logic)
+        if any(k in text_lower for k in ["murder", "rape", "kidnap"]):
+            event.severity = "high"
+        elif any(k in text_lower for k in ["robbery", "assault", "stabbing"]):
+            event.severity = "medium"
+        else:
+            event.severity = "low"
+
+        event.processed = True
+        return event
+
+    def consume_all(self, event_queue: InMemoryQueue,
+                     max_events: int = 200) -> List[CrimeNewsEvent]:
+        """Drain the queue and process all events."""
+        processed = []
+        while len(processed) < max_events:
+            ev = event_queue.consume(timeout=0.5)
+            if ev is None:
+                break
+            processed.append(self.process(ev))
+        return processed
+
+
+# ── PIPELINE STATS ────────────────────────────────────────────────────────────
+def print_pipeline_stats(events: List[CrimeNewsEvent], queue_stats: dict):
+    """Print pipeline statistics for Day 13 report."""
+    total = len(events)
+    located   = sum(1 for e in events if e.location)
+    typed     = sum(1 for e in events if e.crime_type)
+    processed = sum(1 for e in events if e.processed)
+
+    # Source breakdown
+    source_counts: Dict[str, int] = {}
+    for e in events:
+        source_counts[e.source] = source_counts.get(e.source, 0) + 1
+
+    # Crime type breakdown
+    crime_counts: Dict[str, int] = {}
+    for e in events:
+        if e.crime_type:
+            crime_counts[e.crime_type] = crime_counts.get(e.crime_type, 0) + 1
+
+    print(f"\n{'='*60}")
+    print(f"PIPELINE STATS (Day 13)")
+    print(f"{'='*60}")
+    print(f"\n  Queue metrics:")
+    for k, v in queue_stats.items():
+        print(f"    {k:15s}: {v}")
+
+    print(f"\n  Events processed: {processed}/{total}")
+    print(f"  Location found:   {located}/{total} ({located/max(total,1)*100:.0f}%)")
+    print(f"  Crime type found: {typed}/{total} ({typed/max(total,1)*100:.0f}%)")
+
+    print(f"\n  Source breakdown:")
+    for src, cnt in sorted(source_counts.items(), key=lambda x: -x[1]):
+        print(f"    {src:<15s}: {cnt}")
+
+    print(f"\n  Crime type breakdown:")
+    for ct, cnt in sorted(crime_counts.items(), key=lambda x: -x[1]):
+        print(f"    {ct:<20s}: {cnt}")
+
+    # Sample events
+    located_events = [e for e in events if e.location and e.crime_type]
+    if located_events:
+        print(f"\n  Sample geocoded events (first 5):")
+        for e in located_events[:5]:
+            print(f"    [{e.crime_type}/{e.severity}] {e.title[:60]}...")
+            print(f"      Location: {e.location} ({e.lat:.4f}, {e.lon:.4f})")
+            print(f"      Source: {e.source} | ID: {e.event_id}")
+
+    # Save events for Day 14
+    output_path = "data/crime_events_stream.json"
+    os.makedirs("data", exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump([asdict(e) for e in events], f, indent=2, ensure_ascii=False)
+    print(f"\n  Events saved to {output_path} ({len(events)} total)")
+
+
+# ── MAIN: Run Day 13 pipeline ─────────────────────────────────────────────────
+if __name__ == "__main__":
+    print("Day 13: Live Crime News Pipeline")
+    print("Vigilant Minds V2.7b")
+    print("Architecture: RSS + GDELT --> InMemoryQueue --> Consumer\n")
+
+    # Try Kafka (graceful fallback)
+    kafka = KafkaAdapter("localhost:9092")
+    mode = "Kafka" if kafka.available else "InMemoryQueue (Kafka fallback)"
+    print(f"  Queue mode: {mode}\n")
+
+    # Create queue + producer + consumer
+    event_queue = InMemoryQueue(maxsize=5000)
+    producer    = CrimeNewsProducer(event_queue, kafka=kafka if kafka.available else None)
+    consumer    = CrimeNewsConsumer()
+
+    # Phase 1: Fetch and publish (one poll cycle)
+    print("PHASE 1: Fetching crime news from RSS + GDELT...")
+    t0 = time.time()
+    n_published = producer.run_loop(max_polls=1)
+    fetch_time = time.time() - t0
+    print(f"\n  Fetch complete in {fetch_time:.1f}s | {n_published} new events published")
+
+    # Phase 2: Consume and extract
+    print("\nPHASE 2: Processing events (rule-based extraction)...")
+    t0 = time.time()
+    events = consumer.consume_all(event_queue, max_events=500)
+    process_time = time.time() - t0
+    print(f"  Processed {len(events)} events in {process_time:.2f}s")
+
+    # Phase 3: Report
+    print_pipeline_stats(events, event_queue.stats())
+
+    print(f"\n{'='*60}")
+    print(f"Day 13 complete.")
+    print(f"  Total pipeline time: {fetch_time + process_time:.1f}s")
+    print(f"  Events ready for Day 14 LLM extraction: data/crime_events_stream.json")
+    print(f"  Next: Day 14 -- Ollama LLM consumer replaces rule-based extraction")
+    print(f"{'='*60}")

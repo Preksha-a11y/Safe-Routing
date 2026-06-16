@@ -1,0 +1,483 @@
+"""
+llm_consumer.py -- Ollama LLM Crime Intelligence Extractor (Day 14)
+
+Reads crime news events from data/crime_events_stream.json
+Uses tinyllama via Ollama to extract:
+  - Specific Bengaluru location (neighbourhood level)
+  - Structured crime type
+  - Severity (high/medium/low)
+  - Lat/lon coordinates (looked up from location)
+
+Pipeline:
+  crime_events_stream.json
+    --> LLM Extraction (tinyllama via Ollama)
+    --> Regex Guardrail (validate output)
+    --> Fallback (enhanced rule-based if LLM fails)
+    --> crime_events_extracted.json
+    --> Risk Score Overlay (data/risk_overlay.json)
+
+The risk overlay is a lightweight {node_id: delta} dict that the
+router adds to base risk scores for near-real-time updates.
+"""
+
+import sys
+import os
+import json
+import re
+import time
+import math
+import urllib.request
+import urllib.error
+from dataclasses import dataclass, asdict
+from typing import Optional, List, Dict, Tuple
+from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(__file__))
+from live_pipeline import CrimeNewsEvent
+
+
+# ── OLLAMA CONFIG ─────────────────────────────────────────────────────────────
+# Reads from env vars so docker-compose.yml just sets OLLAMA_URL / OLLAMA_MODEL
+# Local default: localhost:11434  |  Docker: http://ollama:11434
+OLLAMA_URL   = os.getenv("OLLAMA_URL", "http://localhost:11434") + "/api/generate"
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "tinyllama")   # upgrade to llama3.2:3b in Docker
+OLLAMA_TIMEOUT = 15
+
+
+# ── BENGALURU LOCATION MAP ─────────────────────────────────────────────────────
+# All areas within our 65 sq km study zone + wider Bengaluru
+LOCATION_MAP = {
+    # Study zone (Majestic -> Koramangala -> Indiranagar)
+    "majestic":          (12.9775, 77.5716),
+    "ksr":               (12.9775, 77.5716),
+    "kempegowda":        (12.9775, 77.5716),
+    "koramangala":       (12.9350, 77.6245),
+    "indiranagar":       (12.9784, 77.6408),
+    "cubbon park":       (12.9763, 77.5929),
+    "cubbon":            (12.9763, 77.5929),
+    "halasuru":          (12.9825, 77.6149),
+    "ulsoor":            (12.9798, 77.6189),
+    "shivajinagar":      (12.9830, 77.6000),
+    "richmond town":     (12.9638, 77.6001),
+    "richmond":          (12.9638, 77.6001),
+    "domlur":            (12.9600, 77.6500),
+    "hsr layout":        (12.9116, 77.6389),
+    "hsr":               (12.9116, 77.6389),
+    "btm layout":        (12.9165, 77.6101),
+    "btm":               (12.9165, 77.6101),
+    "jayanagar":         (12.9250, 77.5938),
+    "jp nagar":          (12.9062, 77.5855),
+    "basavanagudi":      (12.9422, 77.5741),
+    "malleswaram":       (13.0033, 77.5655),
+    "rajajinagar":       (12.9920, 77.5530),
+    # Wider Bengaluru (outside study zone)
+    "whitefield":        (12.9698, 77.7500),
+    "yelahanka":         (13.1005, 77.5963),
+    "hebbal":            (13.0353, 77.5969),
+    "electronic city":   (12.8399, 77.6770),
+    "marathahalli":      (12.9591, 77.6972),
+    "bellandur":         (12.9257, 77.6791),
+    "sarjapur":          (12.9010, 77.6820),
+    "kr puram":          (13.0079, 77.6917),
+    "bannerghatta":      (12.8640, 77.5755),
+    "kengeri":           (12.9032, 77.4877),
+    "yeshwanthpur":      (13.0263, 77.5493),
+    "peenya":            (13.0288, 77.5165),
+    "nagarbhavi":        (12.9690, 77.5058),
+    "banashankari":      (12.9250, 77.5467),
+    "vijayanagar":       (12.9672, 77.5339),
+    "bengaluru":         (12.9716, 77.5946),   # city center fallback
+    "bangalore":         (12.9716, 77.5946),
+}
+
+# Crime type normalisation
+CRIME_TYPE_MAP = {
+    "murder": "homicide", "killed": "homicide", "stabbing": "homicide",
+    "stabbed": "homicide", "dead": "homicide", "death": "homicide",
+    "rape": "sexual_assault", "sexual assault": "sexual_assault",
+    "molestation": "sexual_assault",
+    "robbery": "robbery", "dacoity": "robbery", "looted": "robbery",
+    "theft": "theft", "stolen": "theft", "chain snatching": "theft",
+    "pickpocket": "theft", "burglary": "theft",
+    "assault": "assault", "beaten": "assault", "attack": "assault",
+    "kidnapping": "kidnapping", "kidnap": "kidnapping", "abducted": "kidnapping",
+    "fraud": "fraud", "cheated": "fraud", "scam": "fraud",
+    "arrested": "general_crime", "fir": "general_crime", "police": "general_crime",
+}
+
+# Severity by crime type
+SEVERITY_MAP = {
+    "homicide": "high", "sexual_assault": "high", "kidnapping": "high",
+    "robbery": "medium", "assault": "medium",
+    "theft": "low", "fraud": "low", "general_crime": "low",
+}
+
+
+# ── LLM EXTRACTION ────────────────────────────────────────────────────────────
+def build_prompt(title: str, description: str) -> str:
+    """Build a tightly-constrained prompt for tinyllama."""
+    locations = ", ".join(list(LOCATION_MAP.keys())[:20])
+    crime_types = "homicide, robbery, theft, assault, sexual_assault, kidnapping, fraud, general_crime"
+
+    prompt = f"""Extract crime info. Reply ONLY with JSON, nothing else.
+
+News: "{title[:200]}"
+
+Rules:
+- location: exact area in Bengaluru from this list: {locations}, or null
+- crime_type: one of: {crime_types}
+- severity: high, medium, or low
+
+JSON:"""
+    return prompt
+
+
+def parse_llm_response(response: str) -> Optional[Dict]:
+    """Extract JSON from LLM output with regex guardrail."""
+    # Try to find JSON block in response
+    patterns = [
+        r'\{[^{}]+\}',           # simple JSON object
+        r'\{.*?\}',              # any JSON-like block
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, response, re.DOTALL)
+        if match:
+            try:
+                data = json.loads(match.group())
+                # Validate required fields
+                if "location" in data or "crime_type" in data:
+                    return data
+            except json.JSONDecodeError:
+                continue
+    return None
+
+
+def guardrail(extracted: Dict) -> Dict:
+    """Validate and normalise LLM output. Enforces schema constraints."""
+    valid_types = {"homicide", "robbery", "theft", "assault",
+                   "sexual_assault", "kidnapping", "fraud", "general_crime"}
+    valid_sevs  = {"high", "medium", "low"}
+
+    # Normalise location
+    loc = (extracted.get("location") or "").lower().strip()
+    if loc not in LOCATION_MAP and loc:
+        # Fuzzy match -- find closest
+        for key in LOCATION_MAP:
+            if key in loc or loc in key:
+                loc = key
+                break
+        else:
+            loc = None
+    extracted["location"] = loc if loc in LOCATION_MAP else None
+
+    # Normalise crime_type
+    ct = (extracted.get("crime_type") or "").lower().strip()
+    if ct not in valid_types:
+        # Try to map via keyword
+        for kw, mapped in CRIME_TYPE_MAP.items():
+            if kw in ct:
+                ct = mapped
+                break
+        else:
+            ct = "general_crime"
+    extracted["crime_type"] = ct
+
+    # Normalise severity
+    sev = (extracted.get("severity") or "").lower().strip()
+    if sev not in valid_sevs:
+        sev = SEVERITY_MAP.get(extracted["crime_type"], "low")
+    extracted["severity"] = sev
+
+    # Add coordinates
+    if extracted["location"]:
+        coords = LOCATION_MAP[extracted["location"]]
+        extracted["lat"] = coords[0]
+        extracted["lon"] = coords[1]
+    else:
+        extracted["lat"] = None
+        extracted["lon"] = None
+
+    return extracted
+
+
+def call_ollama(prompt: str) -> Optional[str]:
+    """Call Ollama API. Returns raw text response or None on failure."""
+    payload = json.dumps({
+        "model":  OLLAMA_MODEL,
+        "prompt": prompt,
+        "stream": False,
+        "options": {
+            "temperature":  0.0,   # deterministic output
+            "num_predict":  80,    # max tokens (short JSON response)
+            "stop":         ["\n\n", "News:", "Extract"],
+        }
+    }).encode("utf-8")
+
+    try:
+        req = urllib.request.Request(
+            OLLAMA_URL,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=OLLAMA_TIMEOUT) as resp:
+            result = json.loads(resp.read())
+            return result.get("response", "").strip()
+    except Exception as e:
+        return None
+
+
+# ── ENHANCED RULE-BASED FALLBACK ──────────────────────────────────────────────
+def rule_based_extract(title: str, description: str) -> Dict:
+    """Enhanced rule-based extraction when LLM fails or is unavailable."""
+    text = (title + " " + description).lower()
+
+    # Location: scan for all known area names, pick longest match
+    found_loc = None
+    found_len = 0
+    for area in LOCATION_MAP:
+        if area in text and len(area) > found_len:
+            found_loc = area
+            found_len = len(area)
+
+    # Crime type: ordered by specificity (most specific first)
+    found_type = "general_crime"
+    for kw in ["murder", "killed", "stabbing", "rape", "sexual assault",
+                "kidnap", "robbery", "dacoity", "chain snatch",
+                "theft", "stolen", "burglary", "assault", "beaten",
+                "fraud", "cheated", "arrested", "fir"]:
+        if kw in text:
+            found_type = CRIME_TYPE_MAP.get(kw, "general_crime")
+            break
+
+    coords = LOCATION_MAP.get(found_loc, (None, None))
+    return {
+        "location":   found_loc,
+        "crime_type": found_type,
+        "severity":   SEVERITY_MAP.get(found_type, "low"),
+        "lat":        coords[0],
+        "lon":        coords[1],
+        "method":     "rule_based",
+    }
+
+
+# ── RISK OVERLAY UPDATE ───────────────────────────────────────────────────────
+def build_risk_overlay(extracted_events: List[Dict],
+                        decay_lambda: float = 0.01) -> Dict:
+    """Build a risk score overlay from extracted crime events.
+
+    Uses exponential decay: risk_delta = severity_weight * exp(-lambda * days_ago)
+    Keyed by location name → risk delta (to be added to base risk score).
+
+    The router merges this overlay at query time for near-real-time updates.
+    """
+    SEVERITY_WEIGHTS = {"high": 1.0, "medium": 0.5, "low": 0.2}
+    overlay = {}
+    now = datetime.now(timezone.utc)
+
+    for ev in extracted_events:
+        loc = ev.get("location")
+        lat = ev.get("lat")
+        lon = ev.get("lon")
+        sev = ev.get("severity", "low")
+        pub = ev.get("published_at", "")
+
+        if not loc or not lat:
+            continue
+
+        # Compute days ago from published_at
+        try:
+            # Parse various date formats
+            pub_clean = pub[:25].replace("GMT", "+0000")
+            # Try common formats
+            for fmt in ["%a, %d %b %Y %H:%M:%S %z",
+                        "%Y-%m-%dT%H:%M:%S%z",
+                        "%Y%m%dT%H%M%SZ"]:
+                try:
+                    pub_dt = datetime.strptime(pub_clean, fmt)
+                    break
+                except ValueError:
+                    continue
+            else:
+                pub_dt = now
+            days_ago = max(0, (now - pub_dt).total_seconds() / 86400)
+        except Exception:
+            days_ago = 0
+
+        weight = SEVERITY_WEIGHTS.get(sev, 0.2)
+        delta  = weight * math.exp(-decay_lambda * days_ago)
+
+        if loc not in overlay:
+            overlay[loc] = {
+                "lat": lat, "lon": lon,
+                "risk_delta": 0.0, "event_count": 0,
+                "latest_crime": ev.get("crime_type", "unknown")
+            }
+        overlay[loc]["risk_delta"]   += delta
+        overlay[loc]["event_count"]  += 1
+
+    # Normalise to [0, 1]
+    if overlay:
+        max_delta = max(v["risk_delta"] for v in overlay.values())
+        if max_delta > 0:
+            for loc in overlay:
+                overlay[loc]["risk_delta_norm"] = round(
+                    overlay[loc]["risk_delta"] / max_delta, 4
+                )
+            for loc in overlay:
+                overlay[loc]["risk_delta"] = round(overlay[loc]["risk_delta"], 4)
+
+    return overlay
+
+
+# ── MAIN CONSUMER ─────────────────────────────────────────────────────────────
+def run_llm_consumer(input_path:  str = "data/crime_events_stream.json",
+                      output_path: str = "data/crime_events_extracted.json",
+                      overlay_path: str = "data/risk_overlay.json",
+                      max_events:  int = 74,
+                      use_llm:     bool = True) -> List[Dict]:
+    """Process crime events with LLM + guardrail + fallback."""
+
+    print(f"Loading events from {input_path}...")
+    with open(input_path, encoding="utf-8") as f:
+        raw_events = json.load(f)
+    print(f"Loaded {len(raw_events)} events")
+
+    # Test Ollama connectivity
+    test_resp = call_ollama('{"test": true}') if use_llm else None
+    llm_available = test_resp is not None
+    print(f"Ollama ({OLLAMA_MODEL}): {'available' if llm_available else 'unavailable'}")
+
+    results = []
+    llm_count = 0
+    rule_count = 0
+    success_loc = 0
+
+    print(f"\nProcessing {min(len(raw_events), max_events)} events...")
+    print(f"{'='*60}")
+
+    for i, ev_dict in enumerate(raw_events[:max_events]):
+        title = ev_dict.get("title", "")
+        desc  = ev_dict.get("description", "")
+        source = ev_dict.get("source", "?")
+
+        extracted = None
+
+        # Try LLM first
+        if llm_available:
+            prompt   = build_prompt(title, desc)
+            response = call_ollama(prompt)
+            if response:
+                parsed = parse_llm_response(response)
+                if parsed:
+                    extracted = guardrail(parsed)
+                    extracted["method"] = "llm"
+                    llm_count += 1
+
+        # Fallback to rule-based
+        if not extracted:
+            extracted = rule_based_extract(title, desc)
+            rule_count += 1
+
+        # Merge into event dict
+        ev_dict.update({
+            "location":   extracted.get("location"),
+            "crime_type": extracted.get("crime_type"),
+            "severity":   extracted.get("severity"),
+            "lat":        extracted.get("lat"),
+            "lon":        extracted.get("lon"),
+            "extract_method": extracted.get("method", "rule_based"),
+            "processed":  True,
+        })
+
+        if extracted.get("location"):
+            success_loc += 1
+
+        # Progress every 10 events
+        if (i + 1) % 10 == 0 or i == 0:
+            loc_str = extracted.get("location", "null")
+            ct_str  = extracted.get("crime_type", "?")
+            method  = extracted.get("method", "rule")[:3].upper()
+            print(f"  [{i+1:3d}] [{method}] {title[:55]}...")
+            print(f"         -> loc={loc_str} | type={ct_str} | "
+                  f"sev={extracted.get('severity','?')}")
+
+        results.append(ev_dict)
+
+    print(f"\n{'='*60}")
+    print(f"EXTRACTION SUMMARY")
+    print(f"{'='*60}")
+    print(f"  Total processed:    {len(results)}")
+    print(f"  LLM extractions:    {llm_count} ({llm_count/max(len(results),1)*100:.0f}%)")
+    print(f"  Rule extractions:   {rule_count} ({rule_count/max(len(results),1)*100:.0f}%)")
+    print(f"  Location found:     {success_loc}/{len(results)} "
+          f"({success_loc/max(len(results),1)*100:.0f}%)")
+
+    # Crime type breakdown
+    ct_counts: Dict[str, int] = {}
+    for ev in results:
+        ct = ev.get("crime_type", "unknown")
+        ct_counts[ct] = ct_counts.get(ct, 0) + 1
+    print(f"\n  Crime type breakdown:")
+    for ct, cnt in sorted(ct_counts.items(), key=lambda x: -x[1]):
+        print(f"    {ct:<22s}: {cnt}")
+
+    # Location breakdown
+    loc_counts: Dict[str, int] = {}
+    for ev in results:
+        loc = ev.get("location")
+        if loc:
+            loc_counts[loc] = loc_counts.get(loc, 0) + 1
+    if loc_counts:
+        print(f"\n  Geocoded locations (top 10):")
+        for loc, cnt in sorted(loc_counts.items(), key=lambda x: -x[1])[:10]:
+            coords = LOCATION_MAP.get(loc, (0, 0))
+            in_zone = "STUDY ZONE" if coords[0] < 12.985 and coords[0] > 12.905 else "wider BLR"
+            print(f"    {loc:<22s}: {cnt} events [{in_zone}]")
+
+    # Save extracted events
+    os.makedirs("data", exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=2, ensure_ascii=False)
+    print(f"\n  Saved to {output_path}")
+
+    # Build and save risk overlay
+    overlay = build_risk_overlay(results)
+    with open(overlay_path, "w") as f:
+        json.dump(overlay, f, indent=2)
+    print(f"  Risk overlay saved to {overlay_path} ({len(overlay)} hotspots)")
+
+    # Show top risk hotspots
+    if overlay:
+        print(f"\n  TOP RISK HOTSPOTS (from today's news):")
+        sorted_hs = sorted(overlay.items(),
+                           key=lambda x: x[1]["risk_delta"], reverse=True)
+        print(f"  {'Location':<22} {'Events':<8} {'Risk Delta':<12} {'Top Crime'}")
+        print(f"  {'-'*22} {'-'*8} {'-'*12} {'-'*20}")
+        for loc, data in sorted_hs[:8]:
+            print(f"  {loc:<22} {data['event_count']:<8} "
+                  f"{data['risk_delta']:<12.3f} {data['latest_crime']}")
+
+    return results
+
+
+if __name__ == "__main__":
+    print("Day 14: Ollama LLM Crime Intelligence Extraction")
+    print("Vigilant Minds V2.7b")
+    print(f"Model: {OLLAMA_MODEL} via Ollama")
+
+    t0 = time.time()
+    results = run_llm_consumer(
+        input_path   = "data/crime_events_stream.json",
+        output_path  = "data/crime_events_extracted.json",
+        overlay_path = "data/risk_overlay.json",
+        max_events   = 74,
+        use_llm      = True,
+    )
+    elapsed = time.time() - t0
+
+    print(f"\n{'='*60}")
+    print(f"Day 14 complete in {elapsed:.1f}s")
+    print(f"Risk overlay ready for near-real-time routing updates.")
+    print(f"Week 2 pipeline fully operational.")
+    print(f"{'='*60}")

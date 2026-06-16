@@ -1,0 +1,418 @@
+"""
+router.py -- NAMOA* Bi-Objective Safe Route Navigator (Vigilant Minds V2.7b)
+
+Implements bi-objective shortest path:
+  Objective 1 (C_time): Travel time in seconds, with V2.7b crowd speed penalty
+  Objective 2 (C_safe): Safety risk accumulation (safe_weight per edge)
+
+Algorithm: NAMOA* (Network Algorithm for Multi-Objective A*)
+  - Extends Dijkstra to track Pareto-optimal label sets per node
+  - Outputs a Pareto front of non-dominated (time, safety) route options
+  - Knee-point detection selects the "best balanced" route automatically
+
+Day 8: Core implementation (zero heuristic = bi-objective Dijkstra)
+Day 9: Epsilon-dominance pruning added
+Day 10: Landmark heuristic for speedup
+"""
+
+import heapq
+import math
+import time
+import networkx as nx
+import os
+from dataclasses import dataclass, field
+from typing import Optional, List, Tuple, Dict
+
+# ── TRANSPORT MODE PROFILES ─────────────────────────────────────────────────
+# (base_speed_mps, gamma_crowd, mode_label)
+# V2.7b: speed_eff = base_speed / (1 + gamma * D^2)
+MODE_PROFILES = {
+    "pedestrian": {"speed": 1.389,  "gamma": 3.0, "label": "Walking"},     # 5 km/h
+    "cyclist":    {"speed": 4.167,  "gamma": 5.0, "label": "Cycling"},     # 15 km/h
+    "auto":       {"speed": 8.333,  "gamma": 2.0, "label": "Auto/Tuk-tuk"},# 30 km/h
+    "car":        {"speed": 11.111, "gamma": 1.5, "label": "Car"},         # 40 km/h
+}
+
+# ── WEIGHT PROFILES (8 factors x 4 modes) ───────────────────────────────────
+WEIGHT_PROFILES = {
+    "pedestrian": dict(crime=0.25, light=0.20, traffic=0.05, weather=0.05,
+                       coverage=0.15, police=0.10, hospital=0.05, crowd=0.15),
+    "cyclist":    dict(crime=0.20, light=0.15, traffic=0.15, weather=0.10,
+                       coverage=0.10, police=0.10, hospital=0.05, crowd=0.15),
+    "auto":       dict(crime=0.20, light=0.10, traffic=0.20, weather=0.10,
+                       coverage=0.10, police=0.10, hospital=0.05, crowd=0.15),
+    "car":        dict(crime=0.15, light=0.05, traffic=0.30, weather=0.15,
+                       coverage=0.10, police=0.10, hospital=0.05, crowd=0.10),
+}
+
+
+# ── LABEL CLASS ─────────────────────────────────────────────────────────────
+@dataclass
+class Label:
+    """Represents a partial path in the NAMOA* search.
+
+    Attributes:
+        node:        Current node ID (string)
+        g_time:      Accumulated travel time in seconds
+        g_safe:      Accumulated safety cost (sum of safe_weights)
+        f_time:      g_time + h_time (heuristic estimate to target)
+        f_safe:      g_safe + h_safe (heuristic estimate to target)
+        parent:      Parent Label (for path reconstruction)
+        path_nodes:  List of node IDs from source to current node
+    """
+    node:       str
+    g_time:     float
+    g_safe:     float
+    f_time:     float
+    f_safe:     float
+    parent:     Optional["Label"] = field(default=None, repr=False, compare=False)
+    path_nodes: List[str] = field(default_factory=list, repr=False, compare=False)
+
+    def __lt__(self, other: "Label") -> bool:
+        """Priority queue ordering: lexicographic on (f_time + f_safe, g_time)."""
+        self_f = self.f_time + self.f_safe
+        other_f = other.f_time + other.f_safe
+        if self_f != other_f:
+            return self_f < other_f
+        return self.g_time < other.g_time
+
+    def dominates(self, other: "Label") -> bool:
+        """True if self dominates other: <= on all objectives, < on at least one."""
+        return (self.g_time <= other.g_time and self.g_safe <= other.g_safe and
+                (self.g_time < other.g_time or self.g_safe < other.g_safe))
+
+    def reconstruct_path(self) -> List[str]:
+        """Walk parent chain to get full node list from source to this label."""
+        return self.path_nodes
+
+
+# ── HELPER: Check if cost vector is dominated by any in a set ────────────────
+def is_dominated(g_time: float, g_safe: float,
+                 cost_set: List[Tuple[float, float]]) -> bool:
+    """Returns True if (g_time, g_safe) is dominated by any vector in cost_set."""
+    for (t, s) in cost_set:
+        if t <= g_time and s <= g_safe and (t < g_time or s < g_safe):
+            return True
+    return False
+
+
+# ── EDGE COST FUNCTIONS ──────────────────────────────────────────────────────
+def edge_time_cost(edge_data: dict, mode: str, tod: str) -> float:
+    """Compute travel time in seconds for an edge, with V2.7b speed penalty.
+
+    V2.7b formula: speed_eff = base_speed / (1 + gamma * D^2)
+    where D = normalized crowd density (poi_count / max_poi_count)
+    """
+    profile = MODE_PROFILES[mode]
+    length = float(edge_data.get("length", 1.0))
+    base_speed = profile["speed"]
+    gamma = profile["gamma"]
+
+    # Crowd density (normalized, pre-computed by risk engine)
+    D = float(edge_data.get("crowd_density_norm", 0.0))
+    # Night: crowd is ~5% of day
+    if tod == "night":
+        D = D * 0.05
+
+    speed_eff = base_speed / (1.0 + gamma * D * D)
+    return length / max(speed_eff, 0.1)  # seconds, avoid div by zero
+
+
+def edge_safe_cost(edge_data: dict, tod: str) -> float:
+    """Return pre-computed safe_weight for this edge (output of risk_engine.py)."""
+    key = f"safe_weight_{tod}"
+    val = edge_data.get(key, None)
+    if val is None:
+        # Fallback: use length as minimum cost
+        return float(edge_data.get("length", 1.0))
+    return float(val)
+
+
+# ── HEURISTIC ────────────────────────────────────────────────────────────────
+def heuristic(G: nx.MultiDiGraph, node: str, target: str,
+              mode: str, tod: str) -> Tuple[float, float]:
+    """Admissible lower-bound heuristic for (time, safety) objectives.
+
+    Day 8: Zero heuristic (reduces to bi-objective Dijkstra, always correct)
+    Day 10: Replace with landmark heuristic for 5x speedup
+    """
+    return (0.0, 0.0)
+
+
+# ── NAMOA* CORE ──────────────────────────────────────────────────────────────
+def namoa_star(G: nx.MultiDiGraph,
+               source: str,
+               target: str,
+               mode: str = "pedestrian",
+               tod: str = "day",
+               epsilon: float = 0.0,
+               max_labels: int = 500000,
+               time_limit_s: float = 30.0,
+               heuristic_fn=None) -> List[Label]:
+    """Run NAMOA* bi-objective shortest path from source to target.
+
+    Args:
+        G:            NetworkX MultiDiGraph with pre-computed safety attributes
+        source:       Source node ID (string)
+        target:       Target node ID (string)
+        mode:         Transport mode: 'pedestrian' | 'cyclist' | 'auto' | 'car'
+        tod:          Time of day: 'day' | 'night'
+        epsilon:      Dominance relaxation (0.0 = exact, 0.01 = 1% tolerance)
+        max_labels:   Safety limit to prevent runaway computation
+        time_limit_s: Abort after this many seconds
+        heuristic_fn: Optional callable(node, target) -> (h_time, h_safe)
+                      If None: zero heuristic (bi-objective Dijkstra)
+                      If provided: ALT landmark heuristic (Day 10)
+
+    Returns:
+        List of Pareto-optimal Labels reaching target (non-dominated front)
+    """
+    if source not in G.nodes:
+        raise ValueError(f"Source node {source} not in graph")
+    if target not in G.nodes:
+        raise ValueError(f"Target node {target} not in graph")
+
+    start_time = time.time()
+    labels_expanded = 0
+
+    # OPEN set: min-heap of Labels
+    # Use provided heuristic or zero heuristic
+    _h = heuristic_fn if heuristic_fn is not None else lambda n, t: (0.0, 0.0)
+
+    h_s = _h(source, target)
+    init_label = Label(
+        node=source,
+        g_time=0.0, g_safe=0.0,
+        f_time=h_s[0], f_safe=h_s[1],
+        parent=None, path_nodes=[source]
+    )
+    open_set: List[Label] = [init_label]
+    heapq.heapify(open_set)
+
+    # COSTS[node] = list of non-dominated (g_time, g_safe) pairs already settled
+    costs: Dict[str, List[Tuple[float, float]]] = {source: [(0.0, 0.0)]}
+
+    # Pareto front: non-dominated Labels reaching target
+    pareto_front: List[Label] = []
+
+    while open_set:
+        # Time and label budget checks
+        if time.time() - start_time > time_limit_s:
+            print(f"  [NAMOA*] Time limit {time_limit_s}s reached. "
+                  f"Partial front: {len(pareto_front)} solutions.")
+            break
+        if labels_expanded >= max_labels:
+            print(f"  [NAMOA*] Label budget {max_labels} reached. "
+                  f"Partial front: {len(pareto_front)} solutions.")
+            break
+
+        label = heapq.heappop(open_set)
+        node = label.node
+        g_time, g_safe = label.g_time, label.g_safe
+        labels_expanded += 1
+
+        # Check if this label is still non-dominated at this node
+        node_costs = costs.get(node, [])
+        if is_dominated_eps(g_time, g_safe, node_costs, epsilon):
+            continue
+
+        # Reached target: add to Pareto front
+        if node == target:
+            # Check if this solution is non-dominated vs existing front
+            if not is_dominated_eps(g_time, g_safe,
+                                    [(l.g_time, l.g_safe) for l in pareto_front],
+                                    epsilon):
+                # Remove any existing front solutions dominated by this one
+                pareto_front = [
+                    l for l in pareto_front
+                    if not (g_time <= l.g_time and g_safe <= l.g_safe and
+                            (g_time < l.g_time or g_safe < l.g_safe))
+                ]
+                pareto_front.append(label)
+            continue
+
+        # Expand neighbors
+        for u, v, k, edge_data in G.out_edges(node, keys=True, data=True):
+            neighbor = str(v)
+
+            # Compute edge costs
+            dt = edge_time_cost(edge_data, mode, tod)
+            ds = edge_safe_cost(edge_data, tod)
+
+            new_g_time = g_time + dt
+            new_g_safe = g_safe + ds
+
+            # Prune against known costs at neighbor
+            neighbor_costs = costs.get(neighbor, [])
+            if is_dominated_eps(new_g_time, new_g_safe, neighbor_costs, epsilon):
+                continue
+
+            # Prune against Pareto front at target
+            front_costs = [(l.g_time, l.g_safe) for l in pareto_front]
+            if is_dominated_eps(new_g_time, new_g_safe, front_costs, epsilon):
+                continue
+
+            # Compute heuristic
+            h_n = _h(neighbor, target)
+            new_f_time = new_g_time + h_n[0]
+            new_f_safe = new_g_safe + h_n[1]
+
+            new_label = Label(
+                node=neighbor,
+                g_time=new_g_time, g_safe=new_g_safe,
+                f_time=new_f_time, f_safe=new_f_safe,
+                parent=label,
+                path_nodes=label.path_nodes + [neighbor]
+            )
+
+            # Update cost set at neighbor
+            if neighbor not in costs:
+                costs[neighbor] = []
+            # Remove dominated entries from neighbor's cost set
+            costs[neighbor] = [
+                (t, s) for (t, s) in costs[neighbor]
+                if not (new_g_time <= t and new_g_safe <= s and
+                        (new_g_time < t or new_g_safe < s))
+            ]
+            costs[neighbor].append((new_g_time, new_g_safe))
+
+            heapq.heappush(open_set, new_label)
+
+    elapsed = time.time() - start_time
+    print(f"  [NAMOA*] Done in {elapsed:.2f}s | Labels expanded: {labels_expanded:,} "
+          f"| Pareto solutions: {len(pareto_front)}")
+    return pareto_front
+
+
+def is_dominated_eps(g_time: float, g_safe: float,
+                     cost_set: List[Tuple[float, float]],
+                     epsilon: float = 0.0) -> bool:
+    """Epsilon-dominance check. With epsilon=0: exact dominance."""
+    for (t, s) in cost_set:
+        # Epsilon-dominance: (1+eps)*g is dominated by t
+        if t <= (1 + epsilon) * g_time and s <= (1 + epsilon) * g_safe:
+            if t < g_time or s < g_safe:
+                return True
+    return False
+
+
+# ── KNEE-POINT DETECTION ─────────────────────────────────────────────────────
+def find_knee_point(pareto_front: List[Label],
+                    alpha: float = 0.5) -> Optional[Label]:
+    """Find the knee-point: best balanced trade-off on the Pareto front.
+
+    Uses weighted Chebyshev distance from the ideal point.
+    alpha: weight on time (1-alpha = weight on safety).
+    """
+    if not pareto_front:
+        return None
+    if len(pareto_front) == 1:
+        return pareto_front[0]
+
+    times = [l.g_time for l in pareto_front]
+    safes = [l.g_safe for l in pareto_front]
+
+    t_min, t_max = min(times), max(times)
+    s_min, s_max = min(safes), max(safes)
+
+    t_range = max(t_max - t_min, 1e-9)
+    s_range = max(s_max - s_min, 1e-9)
+
+    best_label = None
+    best_score = float("inf")
+
+    for label in pareto_front:
+        t_norm = (label.g_time - t_min) / t_range
+        s_norm = (label.g_safe - s_min) / s_range
+        # Chebyshev distance from ideal (0, 0)
+        score = max(alpha * t_norm, (1 - alpha) * s_norm)
+        if score < best_score:
+            best_score = score
+            best_label = label
+
+    return best_label
+
+
+# ── RESULT FORMATTING ─────────────────────────────────────────────────────────
+def format_route_result(label: Label, route_type: str, mode: str) -> dict:
+    """Format a Label into a readable route result dict."""
+    return {
+        "route_type":    route_type,
+        "mode":          MODE_PROFILES[mode]["label"],
+        "travel_time_s": round(label.g_time, 1),
+        "travel_time_min": round(label.g_time / 60, 1),
+        "safety_cost":   round(label.g_safe, 2),
+        "num_edges":     len(label.path_nodes) - 1,
+        "path_nodes":    label.path_nodes,
+    }
+
+
+# ── MAIN ROUTER FUNCTION ──────────────────────────────────────────────────────
+def find_safe_routes(G: nx.MultiDiGraph,
+                     source: str,
+                     target: str,
+                     mode: str = "pedestrian",
+                     tod: str = "day",
+                     epsilon: float = 0.01) -> dict:
+    """Main entry point: find 3 route options (Safest, Fastest, Balanced).
+
+    Args:
+        G:       Fully-weighted routing graph (bengaluru_routing_graph.graphml)
+        source:  Source node ID
+        target:  Target node ID
+        mode:    'pedestrian' | 'cyclist' | 'auto' | 'car'
+        tod:     'day' | 'night'
+        epsilon: Epsilon-dominance tolerance (0.01 = 1%)
+
+    Returns:
+        dict with keys: safest, fastest, balanced, pareto_front_size
+    """
+    print(f"\n[Router] Source={source} -> Target={target} | Mode={mode} | ToD={tod}")
+    print(f"[Router] Running NAMOA* with epsilon={epsilon}...")
+
+    pareto = namoa_star(G, source, target, mode=mode, tod=tod, epsilon=epsilon)
+
+    if not pareto:
+        return {"error": "No path found between source and target"}
+
+    # Sort front: ascending time, descending safety
+    pareto.sort(key=lambda l: (l.g_time, -l.g_safe))
+
+    # Extract 3 canonical routes
+    safest  = min(pareto, key=lambda l: l.g_safe)
+    fastest = min(pareto, key=lambda l: l.g_time)
+    balanced = find_knee_point(pareto, alpha=0.5)
+
+    return {
+        "safest":           format_route_result(safest, "Safest", mode),
+        "fastest":          format_route_result(fastest, "Fastest", mode),
+        "balanced":         format_route_result(balanced, "Balanced", mode),
+        "pareto_front_size": len(pareto),
+        "pareto_front":     [(round(l.g_time,1), round(l.g_safe,2)) for l in pareto],
+    }
+
+
+# ── GRAPH LOADER ──────────────────────────────────────────────────────────────
+def load_routing_graph(path: str = "data/bengaluru_routing_graph.graphml") -> nx.MultiDiGraph:
+    """Load the routing graph, normalise types, precompute crowd_density_norm."""
+    print(f"Loading routing graph from {path}...")
+    G = nx.read_graphml(path, node_type=str)
+    if not isinstance(G, nx.MultiDiGraph):
+        G = nx.MultiDiGraph(G)
+
+    # Find max poi_count for normalization
+    max_poi = max(
+        (float(d.get("poi_count", 0)) for u, v, k, d in G.edges(keys=True, data=True)),
+        default=1.0
+    )
+    max_poi = max(max_poi, 1.0)
+
+    # Normalize all edge attributes
+    for u, v, k, data in G.edges(keys=True, data=True):
+        data["length"]             = float(data.get("length", 1.0))
+        data["safe_weight_day"]    = float(data.get("safe_weight_day", data["length"]))
+        data["safe_weight_night"]  = float(data.get("safe_weight_night", data["length"]))
+        data["crowd_density_norm"] = float(data.get("poi_count", 0)) / max_poi
+
+    print(f"Graph loaded: {G.number_of_nodes():,} nodes, {G.number_of_edges():,} edges")
+    return G

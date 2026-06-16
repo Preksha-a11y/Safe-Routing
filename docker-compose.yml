@@ -1,50 +1,126 @@
-version: '3.8'
+# docker-compose.yml -- Vigilant Minds V2.7b Full Stack
+#
+# Services:
+#   ollama    -- LLM inference (llama3.2:3b for production)
+#   kafka     -- Crime news event stream
+#   zookeeper -- Kafka dependency
+#   postgres  -- PostGIS crime risk database
+#   pipeline  -- Our Python pipeline (src/)
+#
+# Quick start:
+#   docker compose up -d
+#   docker exec -it vigilant-ollama ollama pull llama3.2:3b
+#   docker exec -it vigilant-pipeline python src/live_pipeline.py
+#
+# GPU (recommended for llama3.2):
+#   Add NVIDIA Container Toolkit, then uncomment deploy.resources section
+
+version: "3.9"
+
+networks:
+  vigilant_net:
+    driver: bridge
+
+volumes:
+  ollama_models:    # persists pulled LLM models
+  pgdata:           # persists PostGIS crime data
+  kafka_data:       # persists Kafka topic data
 
 services:
-  postgis:
-    image: postgis/postgis:15-3.4
-    container_name: vigilant_minds_db
-    environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=vigilant_minds
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgis_data:/var/lib/postgresql/data
 
+  # Ollama LLM Inference
+  ollama:
+    image: ollama/ollama:latest
+    container_name: vigilant-ollama
+    networks: [vigilant_net]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: "24h"
+      OLLAMA_NUM_PARALLEL: "2"
+    restart: unless-stopped
+    # Uncomment for NVIDIA GPU:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # Zookeeper (Kafka dependency)
   zookeeper:
-    image: confluentinc/cp-zookeeper:7.4.0
-    container_name: vigilant_minds_zookeeper
+    image: confluentinc/cp-zookeeper:7.6.1
+    container_name: vigilant-zookeeper
+    networks: [vigilant_net]
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
-    ports:
-      - "2181:2181"
+    volumes:
+      - kafka_data:/var/lib/zookeeper
+    restart: unless-stopped
 
+  # Kafka Broker
   kafka:
-    image: confluentinc/cp-kafka:7.4.0
-    container_name: vigilant_minds_kafka
-    depends_on:
-      - zookeeper
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: vigilant-kafka
+    networks: [vigilant_net]
+    depends_on: [zookeeper]
     ports:
       - "9092:9092"
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:9093
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    restart: unless-stopped
 
-  ollama:
-    image: ollama/ollama
-    container_name: vigilant_minds_ollama
+  # PostGIS Crime Risk Database
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: vigilant-postgres
+    networks: [vigilant_net]
     ports:
-      - "11434:11434"
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: vigilant_minds
+      POSTGRES_USER: vigilant
+      POSTGRES_PASSWORD: v1g1l4nt
     volumes:
-      - ollama_data:/root/.ollama
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vigilant -d vigilant_minds"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
-volumes:
-  postgis_data:
-  ollama_data:
+  # Vigilant Minds Pipeline
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vigilant-pipeline
+    networks: [vigilant_net]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: llama3.2:3b
+      KAFKA_BOOTSTRAP: kafka:9092
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: vigilant_minds
+      DB_USER: vigilant
+      DB_PASS: v1g1l4nt
+      POLL_INTERVAL_S: 300
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+    restart: unless-stopped

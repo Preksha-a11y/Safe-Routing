@@ -1,0 +1,42 @@
+{
+  "bangalore": {
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "risk_delta": 0.8,
+    "event_count": 4,
+    "latest_crime": "general_crime",
+    "risk_delta_norm": 0.0513
+  },
+  "bengaluru": {
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "risk_delta": 15.6,
+    "event_count": 36,
+    "latest_crime": "general_crime",
+    "risk_delta_norm": 1.0
+  },
+  "bellandur": {
+    "lat": 12.9257,
+    "lon": 77.6791,
+    "risk_delta": 1.2,
+    "event_count": 2,
+    "latest_crime": "general_crime",
+    "risk_delta_norm": 0.0769
+  },
+  "hsr": {
+    "lat": 12.9116,
+    "lon": 77.6389,
+    "risk_delta": 1.0,
+    "event_count": 1,
+    "latest_crime": "homicide",
+    "risk_delta_norm": 0.0641
+  },
+  "majestic": {
+    "lat": 12.9775,
+    "lon": 77.5716,
+    "risk_delta": 1.0,
+    "event_count": 1,
+    "latest_crime": "homicide",
+    "risk_delta_norm": 0.0641
+  }
+}
