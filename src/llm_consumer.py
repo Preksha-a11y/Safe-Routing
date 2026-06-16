@@ -152,8 +152,9 @@ def parse_llm_response(response: str) -> Optional[Dict]:
     return None
 
 
-def guardrail(extracted: Dict) -> Dict:
-    """Validate and normalise LLM output. Enforces schema constraints."""
+def guardrail(extracted: Dict, raw_text: str = "") -> Dict:
+    """Validate and normalise LLM output. Enforces schema constraints.
+    Also checks location against raw_text to prevent hallucination."""
     valid_types = {"homicide", "robbery", "theft", "assault",
                    "sexual_assault", "kidnapping", "fraud", "general_crime"}
     valid_sevs  = {"high", "medium", "low"}
@@ -168,12 +169,21 @@ def guardrail(extracted: Dict) -> Dict:
                 break
         else:
             loc = None
+
+    # HALLUCINATION GUARD: only accept location if it appears in the article text
+    if loc and raw_text:
+        text_lower = raw_text.lower()
+        if loc not in text_lower:
+            # Check partial match (e.g. "cubbon" for "cubbon park")
+            loc_parts = loc.split()
+            if not any(part in text_lower for part in loc_parts if len(part) > 4):
+                loc = None  # LLM hallucinated this location
+
     extracted["location"] = loc if loc in LOCATION_MAP else None
 
     # Normalise crime_type
     ct = (extracted.get("crime_type") or "").lower().strip()
     if ct not in valid_types:
-        # Try to map via keyword
         for kw, mapped in CRIME_TYPE_MAP.items():
             if kw in ct:
                 ct = mapped
@@ -198,6 +208,7 @@ def guardrail(extracted: Dict) -> Dict:
         extracted["lon"] = None
 
     return extracted
+
 
 
 def call_ollama(prompt: str) -> Optional[str]:
@@ -370,7 +381,7 @@ def run_llm_consumer(input_path:  str = "data/crime_events_stream.json",
             if response:
                 parsed = parse_llm_response(response)
                 if parsed:
-                    extracted = guardrail(parsed)
+                    extracted = guardrail(parsed, raw_text=ev_dict.get("raw_text",""))
                     extracted["method"] = "llm"
                     llm_count += 1
 
