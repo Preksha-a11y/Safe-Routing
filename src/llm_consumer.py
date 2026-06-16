@@ -251,12 +251,13 @@ def guardrail(extracted: Dict, raw_text: str = "") -> Dict:
 
 def warmup_ollama() -> bool:
     """Load model into VRAM before processing. Uses extended timeout (120s).
-    Large models like gemma2:9b take 30-60s to load on first call."""
+    Accepts any HTTP 200 response -- works for reasoning models (deepseek-r1)
+    that generate <think> tags before actual output."""
     payload = json.dumps({
         "model":   OLLAMA_MODEL,
         "prompt":  "Reply with: ready",
         "stream":  False,
-        "options": {"num_predict": 3, "temperature": 0.0}
+        "options": {"num_predict": 50, "temperature": 0.0}
     }).encode("utf-8")
     try:
         req = urllib.request.Request(
@@ -267,7 +268,9 @@ def warmup_ollama() -> bool:
               flush=True)
         with urllib.request.urlopen(req, timeout=OLLAMA_WARMUP_TIMEOUT) as resp:
             result = json.loads(resp.read())
-            return bool(result.get("response"))
+            # Accept any HTTP 200 -- even empty response means model is loaded
+            # deepseek-r1 may return only <think> tags with short num_predict
+            return result.get("response") is not None
     except Exception as e:
         print(f"  Warmup failed: {e}")
         return False
@@ -281,9 +284,9 @@ def call_ollama(prompt: str) -> Optional[str]:
         "prompt": prompt,
         "stream": False,
         "options": {
-            "temperature":  0.0,   # deterministic output
-            "num_predict":  80,    # max tokens (short JSON response)
-            "stop":         ["\n\n", "News:", "Extract"],
+            "temperature":  0.0,
+            "num_predict":  200,   # extra tokens for reasoning models (deepseek-r1 think tags)
+            "stop":         ["\n\n\n", "News:", "Extract", "Headline:"],
         }
     }).encode("utf-8")
 
