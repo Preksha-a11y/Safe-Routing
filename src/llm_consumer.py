@@ -40,9 +40,9 @@ from live_pipeline import CrimeNewsEvent
 # Reads from env vars so docker-compose.yml just sets OLLAMA_URL / OLLAMA_MODEL
 # Local default: localhost:11434  |  Docker: http://ollama:11434
 OLLAMA_URL   = os.getenv("OLLAMA_URL", "http://localhost:11434") + "/api/generate"
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "tinyllama")   # upgrade to llama3.2:3b in Docker
-OLLAMA_TIMEOUT = 15
-
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "tinyllama")
+OLLAMA_TIMEOUT = 60   # seconds -- large models (8-9B) need 30-60s to load into VRAM
+OLLAMA_WARMUP_TIMEOUT = 120  # extra long for first load
 
 # ── BENGALURU LOCATION MAP ─────────────────────────────────────────────────────
 # All areas within our 65 sq km study zone + wider Bengaluru
@@ -249,7 +249,32 @@ def guardrail(extracted: Dict, raw_text: str = "") -> Dict:
 
 
 
+def warmup_ollama() -> bool:
+    """Load model into VRAM before processing. Uses extended timeout (120s).
+    Large models like gemma2:9b take 30-60s to load on first call."""
+    payload = json.dumps({
+        "model":   OLLAMA_MODEL,
+        "prompt":  "Reply with: ready",
+        "stream":  False,
+        "options": {"num_predict": 3, "temperature": 0.0}
+    }).encode("utf-8")
+    try:
+        req = urllib.request.Request(
+            OLLAMA_URL, data=payload,
+            headers={"Content-Type": "application/json"}, method="POST"
+        )
+        print(f"  Warming up {OLLAMA_MODEL} (may take up to 2 min for large models)...",
+              flush=True)
+        with urllib.request.urlopen(req, timeout=OLLAMA_WARMUP_TIMEOUT) as resp:
+            result = json.loads(resp.read())
+            return bool(result.get("response"))
+    except Exception as e:
+        print(f"  Warmup failed: {e}")
+        return False
+
+
 def call_ollama(prompt: str) -> Optional[str]:
+
     """Call Ollama API. Returns raw text response or None on failure."""
     payload = json.dumps({
         "model":  OLLAMA_MODEL,
@@ -392,10 +417,13 @@ def run_llm_consumer(input_path:  str = "data/crime_events_stream.json",
         raw_events = json.load(f)
     print(f"Loaded {len(raw_events)} events")
 
-    # Test Ollama connectivity
-    test_resp = call_ollama('{"test": true}') if use_llm else None
-    llm_available = test_resp is not None
+    # Warm up Ollama -- loads model into VRAM (large models take 30-120s)
+    if use_llm:
+        llm_available = warmup_ollama()
+    else:
+        llm_available = False
     print(f"Ollama ({OLLAMA_MODEL}): {'available' if llm_available else 'unavailable'}")
+
 
     results = []
     llm_count = 0
