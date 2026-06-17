@@ -228,8 +228,14 @@ if __name__ == "__main__":
         print("No events found. Run live_pipeline.py first.")
         sys.exit(1)
 
-    # Select N articles with article_text available
-    eval_events = [e for e in events if e.get("article_text") or e.get("description")]
+    # Use any available text field — stream has raw_text, description, or article_text
+    def get_text(e):
+        return (e.get("article_text") or
+                e.get("raw_text") or
+                e.get("description") or
+                e.get("title") or "")
+
+    eval_events = [e for e in events if get_text(e).strip()]
     eval_events = eval_events[:args.n]
     print(f"Evaluating {len(eval_events)} events (max_n={args.n})")
 
@@ -264,8 +270,8 @@ if __name__ == "__main__":
     t0 = time.time()
 
     for i, event in enumerate(eval_events):
-        text = event.get("article_text") or event.get("description", "")
-        if not text:
+        text = get_text(event)
+        if not text.strip():
             continue
 
         # Ground truth (regex)
