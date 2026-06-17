@@ -1,0 +1,34 @@
+{
+  "model": "mistral:7b",
+  "ollama_url": "http://localhost:11434",
+  "articles_evaluated": 100,
+  "llm_errors": 0,
+  "evaluation_date": "2026-06-17T15:02:56.811937",
+  "total_time_s": 463.2,
+  "avg_latency_s": 4.63,
+  "location": {
+    "precision": 0.9355,
+    "recall": 1.0,
+    "f1": 0.9667,
+    "tp": 58,
+    "fp": 4,
+    "fn": 0
+  },
+  "crime_type": {
+    "precision": 0.5714,
+    "recall": 0.9655,
+    "f1": 0.7179,
+    "tp": 56,
+    "fp": 42,
+    "fn": 2
+  },
+  "severity": {
+    "precision": 0.3478,
+    "recall": 0.8,
+    "f1": 0.4848,
+    "tp": 32,
+    "fp": 60,
+    "fn": 8
+  },
+  "macro_avg_f1": 0.7231
+}
