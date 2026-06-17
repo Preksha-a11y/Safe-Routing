@@ -1,0 +1,15 @@
+{
+  "lambda_per_day": 0.01,
+  "half_life_days": 69.3,
+  "sigma_m": 500.0,
+  "reference_date": "2023-12-31",
+  "decay_type": "road_network_gaussian_x_exponential_temporal",
+  "crimes_processed": 1259,
+  "unique_nodes": 659,
+  "snap_failures": 0,
+  "total_influence": 350040.53,
+  "elapsed_s": 299.8,
+  "max_crime_influence": 145.9443,
+  "edges_updated": 93527,
+  "total_elapsed_s": 333.1
+}
