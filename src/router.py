@@ -423,7 +423,8 @@ def find_safe_routes(G: nx.MultiDiGraph,
                      mode: str = "pedestrian",
                      tod: str = None,
                      epsilon: float = 0.01,
-                     owm_api_key: str = None) -> dict:
+                     owm_api_key: str = None,
+                     pre_dyn: dict = None) -> dict:
     """Main entry point: find 3 route options (Safest, Fastest, Balanced).
 
     Args:
@@ -434,6 +435,9 @@ def find_safe_routes(G: nx.MultiDiGraph,
         tod:         'day' | 'twilight' | 'night' or None (auto-detect from clock)
         epsilon:     Epsilon-dominance tolerance (0.01 = 1%)
         owm_api_key: OpenWeatherMap API key for live weather (optional)
+        pre_dyn:     Pre-fetched dynamic factors dict (skips API call if provided).
+                     Use for batch evaluation to avoid 600 repeated API calls.
+                     Pass {} for static-only (no weather/traffic delta).
 
     Returns:
         dict with keys: safest, fastest, balanced, pareto_front_size,
@@ -448,10 +452,14 @@ def find_safe_routes(G: nx.MultiDiGraph,
         h = datetime.now().hour
         tod = "day" if 8 <= h < 17 else ("twilight" if (5 <= h < 8 or 17 <= h < 20) else "night")
 
-    # ── Fetch dynamic factors (weather + traffic) ────────────────────────────
-    if _HAS_DYNAMIC:
+    # ── Dynamic factors: use pre-fetched if provided, else fetch live ────────
+    if pre_dyn is not None:
+        # Caller provided pre-fetched factors (e.g., evaluation batch mode)
+        dyn = pre_dyn
+    elif _HAS_DYNAMIC:
         dyn = get_dynamic_factors(
             owm_api_key=owm_api_key or os.environ.get("OWM_API_KEY", ""),
+            tomtom_api_key=os.environ.get("TOMTOM_API_KEY", ""),
             verbose=True
         )
     else:
@@ -526,5 +534,5 @@ def load_routing_graph(path: str = "data/bengaluru_routing_graph.graphml") -> nx
 
     print(f"Graph loaded: {G.number_of_nodes():,} nodes, "
           f"{G.number_of_edges():,} edges | "
-          f"Periods: day / twilight / night ✓")
+          f"Periods: day / twilight / night [OK]")
     return G
