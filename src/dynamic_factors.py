@@ -2,15 +2,21 @@
 dynamic_factors.py -- Live & Time-Adaptive Safety Factors
 Vigilant Minds V2.7b
 
-Handles the 3 factors that were incorrectly static:
-  1. Weather   -- Live OpenWeatherMap API (r_weather: 0.0 clear -> 1.0 thunderstorm)
-  2. Traffic   -- Time-of-day dynamic model (rush hours 8-10am, 5-8pm)
-  3. Lighting  -- 3-period model: day / twilight / night (auto-detected from system time)
+Handles the 4 factors that were incorrectly static:
+  1. Weather         -- Live OpenWeatherMap API (r_weather: 0.0 clear -> 1.0 thunderstorm)
+  2. Traffic         -- Live TomTom Traffic Flow API (freeFlow/currentSpeed ratio)
+                        Fallback: time-of-day model (rush hours 8-10am, 5-8pm)
+  3. Network Cov.    -- Planned: OpenCelliD database (static, processed once)
+  4. Lighting        -- 3-period model: day / twilight / night (auto-detected)
 
 Usage in router.py:
     from dynamic_factors import get_dynamic_factors
-    factors = get_dynamic_factors(lat=12.9716, lon=77.5946, owm_api_key="...")
-    # factors = {"r_weather": 0.6, "traffic_mult": 1.5, "time_period": "twilight"}
+    factors = get_dynamic_factors(
+        lat=12.9716, lon=77.5946,
+        owm_api_key="...",
+        tomtom_api_key="..."
+    )
+    # factors = {"r_weather": 0.6, "traffic_mult": 1.4, "time_period": "twilight"}
 """
 
 import urllib.request
@@ -65,9 +71,26 @@ LIGHT_PERIOD_MULT = {
     "night":    1.0,   # Full static lighting risk applies
 }
 
-# ── TRAFFIC TIME-OF-DAY MODEL ─────────────────────────────────────────────────
-# Bengaluru-specific rush hours (IST)
-# Source: BBMP/BDA traffic studies; Bengaluru has 2 severe peaks
+# ── TOMTOM TRAFFIC FLOW CONFIG ───────────────────────────────────────────────
+# API: https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data
+# Endpoint: /traffic/services/4/flowSegmentData/absolute/10/json
+# Free tier: 2,500 requests/day (well above our ~1-2/day usage)
+#
+# traffic_mult mapping:
+#   freeFlow/current = 1.0  -> traffic_mult = 1.0  (no congestion, no extra risk)
+#   freeFlow/current = 1.5  -> traffic_mult = 1.5  (moderate, 50% extra traffic risk)
+#   freeFlow/current = 2.0  -> traffic_mult = 2.0  (severe gridlock)
+# Capped at 2.0 to avoid extreme outliers affecting routing stability.
+TOMTOM_BASE_URL = "https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json"
+
+TRAFFIC_LABELS = [
+    (1.0,  1.1,  "free_flow"),
+    (1.1,  1.3,  "light_traffic"),
+    (1.3,  1.6,  "moderate_traffic"),
+    (1.6,  2.01, "heavy_traffic"),
+]
+
+
 TRAFFIC_SCHEDULE = [
     # (start_hour, end_hour, multiplier, label)
     (0,  6,  0.3, "early_morning"),   # 12am-6am: minimal traffic
@@ -80,7 +103,83 @@ TRAFFIC_SCHEDULE = [
 ]
 
 
-# ── WEATHER FETCH ─────────────────────────────────────────────────────────────
+
+# ── TOMTOM LIVE TRAFFIC FETCH ─────────────────────────────────────────────────
+def fetch_traffic_tomtom(lat: float = BLR_LAT, lon: float = BLR_LON,
+                         api_key: str = None, timeout: int = 8) -> Dict:
+    """
+    Fetch live traffic flow data from TomTom Traffic Flow API.
+
+    Uses the /flowSegmentData endpoint to get current speed vs free-flow
+    speed ratio for the road nearest to (lat, lon).
+
+    Returns dict with:
+      traffic_mult  : float  1.0 (free flow) to 2.0 (gridlock)
+      traffic_label : str    human-readable label
+      current_speed : float  km/h (or None if unavailable)
+      free_flow_speed: float km/h (or None if unavailable)
+      source        : str    'live_tomtom' | 'time_of_day_fallback'
+    """
+    if not api_key:
+        return None  # Signal to caller: use fallback
+
+    try:
+        params = f"point={lat},{lon}&unit=KMPH&openLr=false&key={api_key}"
+        url = f"{TOMTOM_BASE_URL}?{params}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "VigilantMinds/2.7b traffic-monitor"}
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+
+        flow = data.get("flowSegmentData", {})
+        current_speed   = float(flow.get("currentSpeed",    0))
+        free_flow_speed = float(flow.get("freeFlowSpeed",   1))
+        road_closure    = bool(flow.get("roadClosure",       False))
+        confidence      = float(flow.get("confidence",       1.0))
+
+        if road_closure:
+            # Road closed = maximum traffic risk
+            mult  = 2.0
+            label = "road_closure"
+        elif free_flow_speed < 1.0 or current_speed < 1.0:
+            mult  = 1.0
+            label = "free_flow"
+        else:
+            # Congestion ratio: how much slower than free flow?
+            ratio = free_flow_speed / max(current_speed, 1.0)
+            mult  = round(min(2.0, max(1.0, ratio)), 2)
+            label = "free_flow"
+            for lo, hi, lbl in TRAFFIC_LABELS:
+                if lo <= mult < hi:
+                    label = lbl
+                    break
+
+        return {
+            "traffic_mult":      mult,
+            "traffic_label":     label,
+            "current_speed":     round(current_speed, 1),
+            "free_flow_speed":   round(free_flow_speed, 1),
+            "confidence":        round(confidence, 2),
+            "source":            "live_tomtom",
+        }
+
+    except urllib.error.HTTPError as e:
+        status = e.code
+        if status == 403:
+            print("  [TomTom] Auth failed (403). Check API key and Traffic Flow API enabled.")
+        elif status == 429:
+            print("  [TomTom] Rate limited (429). Using time-of-day fallback.")
+        else:
+            print(f"  [TomTom] HTTP error {status}. Using time-of-day fallback.")
+        return None
+    except Exception as e:
+        print(f"  [TomTom] Network error: {e}. Using time-of-day fallback.")
+        return None
+
+
+# ── OWM WEATHER FETCH ─────────────────────────────────────────────────────
 def _owm_code_to_risk(weather_id: int) -> float:
     """Map OpenWeatherMap condition code to r_weather [0.0, 1.0]."""
     for code_range, risk in WEATHER_RISK.items():
@@ -225,6 +324,7 @@ def get_time_period(hour: int = None) -> Dict:
 # ── COMBINED DYNAMIC FACTORS ──────────────────────────────────────────────────
 def get_dynamic_factors(lat: float = BLR_LAT, lon: float = BLR_LON,
                         owm_api_key: str = None,
+                        tomtom_api_key: str = None,
                         hour: int = None,
                         verbose: bool = True) -> Dict:
     """
@@ -234,18 +334,33 @@ def get_dynamic_factors(lat: float = BLR_LAT, lon: float = BLR_LON,
     Returns a flat dict that the router applies to all edges.
 
     Args:
-        lat, lon      : Query coordinates (used for weather fetch)
-        owm_api_key   : OpenWeatherMap API key (optional, falls back gracefully)
-        hour          : Override hour for testing (None = auto from system time)
-        verbose       : Print factors to console
+        lat, lon         : Query coordinates (used for weather + traffic fetch)
+        owm_api_key      : OpenWeatherMap API key (optional, falls back gracefully)
+        tomtom_api_key   : TomTom Traffic Flow API key (optional, falls back to
+                           time-of-day model if not provided)
+        hour             : Override hour for testing (None = auto from system time)
+        verbose          : Print factors to console
 
     Returns combined dict with all dynamic factors.
     """
     # 1. Time period (auto-detected)
     time_info = get_time_period(hour)
 
-    # 2. Traffic multiplier (auto-detected)
-    traffic_info = get_traffic_multiplier(time_info["hour"])
+    # 2. Traffic: TomTom live (preferred) -> time-of-day fallback
+    tomtom_key = tomtom_api_key or os.environ.get("TOMTOM_API_KEY", "")
+    tomtom_result = fetch_traffic_tomtom(lat, lon, api_key=tomtom_key) if tomtom_key else None
+
+    if tomtom_result is not None:
+        # Live TomTom data
+        traffic_mult  = tomtom_result["traffic_mult"]
+        traffic_label = tomtom_result["traffic_label"]
+        traffic_source = "live_tomtom"
+    else:
+        # Fallback: time-of-day model
+        traffic_info  = get_traffic_multiplier(time_info["hour"])
+        traffic_mult  = traffic_info["traffic_mult"]
+        traffic_label = traffic_info["traffic_label"]
+        traffic_source = "time_of_day"
 
     # 3. Live weather
     weather_info = fetch_weather_risk(lat, lon, owm_api_key)
@@ -255,9 +370,14 @@ def get_dynamic_factors(lat: float = BLR_LAT, lon: float = BLR_LON,
         "time_period":    time_info["time_period"],
         "r_light_mult":   time_info["r_light_mult"],
         "hour":           time_info["hour"],
-        # Traffic
-        "traffic_mult":   traffic_info["traffic_mult"],
-        "traffic_label":  traffic_info["traffic_label"],
+        # Traffic (live TomTom or time-of-day fallback)
+        "traffic_mult":   traffic_mult,
+        "traffic_label":  traffic_label,
+        "traffic_source": traffic_source,
+        # Raw TomTom data (for paper logging)
+        "tomtom_speed":     tomtom_result.get("current_speed")   if tomtom_result else None,
+        "tomtom_freeflow":  tomtom_result.get("free_flow_speed") if tomtom_result else None,
+        "tomtom_confidence":tomtom_result.get("confidence")      if tomtom_result else None,
         # Weather
         "r_weather":      weather_info["r_weather"],
         "weather_desc":   weather_info["weather_desc"],
@@ -269,8 +389,14 @@ def get_dynamic_factors(lat: float = BLR_LAT, lon: float = BLR_LON,
         print(f"  [DynamicFactors] Time: {time_info['hour']:02d}:xx IST"
               f" -> {time_info['time_period'].upper()}"
               f" (r_light x{time_info['r_light_mult']})")
-        print(f"  [DynamicFactors] Traffic: {traffic_info['traffic_label']}"
-              f" (x{traffic_info['traffic_mult']})")
+        if tomtom_result:
+            print(f"  [DynamicFactors] Traffic [TomTom LIVE]: "
+                  f"{traffic_label} (x{traffic_mult}) | "
+                  f"{tomtom_result.get('current_speed')} km/h vs "
+                  f"{tomtom_result.get('free_flow_speed')} km/h free flow")
+        else:
+            print(f"  [DynamicFactors] Traffic [time-of-day]: "
+                  f"{traffic_label} (x{traffic_mult})")
         print(f"  [DynamicFactors] Weather: {weather_info['weather_desc']}"
               f" -> r_weather={weather_info['r_weather']}"
               f" [{weather_info['source']}]")
