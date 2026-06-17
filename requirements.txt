@@ -1,33 +1,33 @@
 # Vigilant Minds V2.7b — Python Dependencies
-# Install: pip install -r requirements.txt
+# Python 3.13 compatible (no pinned old versions)
+#
+# For Day 21 LLM evaluation ONLY:
+#   → No packages needed! Just run:
+#   → python scripts/day21_llm_eval.py --n 100
+#
+# Full install (for routing engine, figures, maps):
+#   pip install -r requirements.txt
 
-# Core routing & graph
-networkx==3.2.1
-osmnx==1.7.1
+# Core routing & graph (pure Python — works on all versions)
+networkx>=3.2
 
-# Data processing
-pandas==2.1.4
-numpy==1.26.3
-scipy==1.11.4
+# Data processing (Python 3.13 compatible versions)
+pandas>=2.2.0
+numpy>=2.0.0
+scipy>=1.13.0
 
-# Visualization (for generate_route_maps.py and figure generation)
-matplotlib==3.8.2
-folium==0.15.1
+# Visualization
+matplotlib>=3.9.0
+folium>=0.17.0
 
-# HTTP & API calls
-requests==2.31.0
-urllib3==2.1.0
+# HTTP & API
+requests>=2.31.0
 
 # RSS feed parsing
-feedparser==6.0.11
+feedparser>=6.0.11
 
-# Geospatial
-pyproj==3.6.1
-shapely==2.0.2
-
-# NLP & text processing (for LLM consumer)
-# (Ollama handles the actual LLM — no torch/transformers needed)
-regex==2023.12.25
-
-# Optional: faster KDTree for node snapping (already in scipy)
-# scikit-learn==1.3.2
+# Geospatial (install separately if needed)
+# osmnx>=1.9.0        # pip install osmnx
+# contextily>=1.6.0   # pip install contextily
+# pyproj>=3.6.0       # pip install pyproj
+# shapely>=2.0.0      # pip install shapely
