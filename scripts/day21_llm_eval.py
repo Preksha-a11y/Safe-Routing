@@ -42,6 +42,7 @@ print(f"  Server : {OLLAMA_URL}")
 print("=" * 65)
 
 # ── KNOWN BENGALURU LOCATIONS (ground truth vocabulary) ────────────────────────
+# Include common spellings and aliases
 BENGALURU_AREAS = [
     "majestic", "chickpet", "shivajinagar", "indiranagar", "koramangala",
     "whitefield", "electronic city", "jayanagar", "banashankari", "hebbal",
@@ -79,11 +80,31 @@ SEVERITY_MAP = {
 
 
 # ── GROUND TRUTH EXTRACTION (regex-based, on raw article text) ────────────────
+# Extra aliases / common spellings not in the main list
+AREA_ALIASES = {
+    "bangalore": "bengaluru", "bengaluru": "bengaluru",
+    "bengalooru": "bengaluru", "blr": "bengaluru",
+    "shivaji nagar": "shivajinagar", "cubbon": "cubbon park",
+    "k.r. market": "kr market", "kr market": "kr market",
+    "s.g. palya": "koramangala", "hsr": "hsr layout",
+    "btm": "btm layout", "jp nagar": "jp nagar",
+    "j.p. nagar": "jp nagar", "rr nagar": "rajajinagar",
+    "malleshwaram": "malleswaram", "basavangudi": "basavanagudi",
+}
+
 def extract_gt_location(text: str) -> str | None:
     text_l = text.lower()
+    # Check aliases first
+    for alias, canonical in AREA_ALIASES.items():
+        if alias in text_l:
+            return canonical
+    # Check main area list
     for area in BENGALURU_AREAS:
         if area in text_l:
             return area
+    # Fallback: look for 'bengaluru' or 'bangalore' alone = city-level match
+    if "bengaluru" in text_l or "bangalore" in text_l:
+        return "bengaluru"
     return None
 
 def extract_gt_crime(text: str) -> str:
@@ -134,16 +155,16 @@ def check_ollama() -> bool:
         print(f"  Then pull model: ollama pull {OLLAMA_MODEL}")
         return False
 
-def llm_extract(text: str, timeout: int = 90) -> dict:
+def llm_extract(text: str, timeout: int = 120) -> dict:
     import urllib.request, urllib.error
-    prompt = f"""You are a crime news analyst for Bengaluru, India.
+    prompt = f"""You are a crime news analyst for Bengaluru (Bangalore), India.
 Extract ONLY these fields from the news article below. Return JSON only, no explanation.
 
-Article: {text[:600]}
+Article: {text[:800]}
 
-Return exactly this JSON format:
+Return exactly this JSON format (use null if not found):
 {{
-  "location": "neighbourhood name in Bengaluru, or null",
+  "location": "specific area/neighbourhood in Bengaluru such as Koramangala, Whitefield, Majestic, etc., or null",
   "crime_type": "one of: theft, assault, murder, fraud, drugs, harassment, burglary, accident, other",
   "severity": "one of: high, medium, low",
   "time_of_incident": "time or date mentioned, or null"
@@ -153,25 +174,57 @@ Return exactly this JSON format:
         "model":  OLLAMA_MODEL,
         "prompt": prompt,
         "stream": False,
-        "options": {"temperature": 0.0, "num_predict": 150}
+        "options": {"temperature": 0.0, "num_predict": 200}
     }).encode()
+
+    url = OLLAMA_URL
+    if not url.endswith("/api/generate"):
+        url = url.rstrip("/") + "/api/generate"
 
     try:
         req = urllib.request.Request(
-            OLLAMA_URL + "/api/generate" if not OLLAMA_URL.endswith("/api/generate")
-            else OLLAMA_URL,
-            data=payload, method="POST",
+            url, data=payload, method="POST",
             headers={"Content-Type": "application/json"}
         )
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = json.loads(resp.read())["response"].strip()
-        # Extract JSON from response
-        m = re.search(r'\{.*\}', raw, re.DOTALL)
+            body = resp.read()
+            raw = json.loads(body)["response"].strip()
+
+        # Strategy 1: find clean JSON block
+        m = re.search(r'\{[^{}]*\}', raw, re.DOTALL)
         if m:
-            return json.loads(m.group(0))
+            try:
+                return json.loads(m.group(0))
+            except json.JSONDecodeError:
+                pass
+
+        # Strategy 2: greedy match (handles nested)
+        m2 = re.search(r'\{.*\}', raw, re.DOTALL)
+        if m2:
+            try:
+                return json.loads(m2.group(0))
+            except json.JSONDecodeError:
+                pass
+
+        # Strategy 3: extract fields manually from text
+        result = {}
+        loc_m = re.search(r'"location"\s*:\s*"([^"]+)"', raw)
+        cri_m = re.search(r'"crime_type"\s*:\s*"([^"]+)"', raw)
+        sev_m = re.search(r'"severity"\s*:\s*"([^"]+)"', raw)
+        tim_m = re.search(r'"time_of_incident"\s*:\s*"([^"]+)"', raw)
+        if loc_m: result["location"]         = loc_m.group(1)
+        if cri_m: result["crime_type"]       = cri_m.group(1)
+        if sev_m: result["severity"]         = sev_m.group(1)
+        if tim_m: result["time_of_incident"] = tim_m.group(1)
+        if result:
+            return result
+
+        return {"error": "no_json", "raw": raw[:200]}
+
+    except urllib.error.URLError as e:
+        return {"error": f"network: {e}"}
     except Exception as e:
-        return {"error": str(e)}
-    return {}
+        return {"error": str(type(e).__name__) + ": " + str(e)[:100]}
 
 
 # ── EVALUATION ────────────────────────────────────────────────────────────────
