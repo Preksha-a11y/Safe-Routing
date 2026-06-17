@@ -10,9 +10,16 @@ Algorithm: NAMOA* (Network Algorithm for Multi-Objective A*)
   - Outputs a Pareto front of non-dominated (time, safety) route options
   - Knee-point detection selects the "best balanced" route automatically
 
-Day 8: Core implementation (zero heuristic = bi-objective Dijkstra)
-Day 9: Epsilon-dominance pruning added
-Day 10: Landmark heuristic for speedup
+Dynamic safety factors (integrated from dynamic_factors.py):
+  - Weather:  live OpenWeatherMap (r_weather) added as query-time safety delta
+  - Traffic:  time-of-day multiplier (rush hours 8-10am, 5-8pm)
+  - Lighting: 3 periods -- day (0.0) / twilight (0.5x) / night (1.0x)
+  - Time:     auto-detected from system clock (no manual tod needed)
+
+Day 8:  Core implementation
+Day 9:  Epsilon-dominance pruning
+Day 10: Landmark heuristic
+Day 16: Dynamic factors integration (weather, traffic, twilight, auto-time)
 """
 
 import heapq
@@ -22,6 +29,13 @@ import networkx as nx
 import os
 from dataclasses import dataclass, field
 from typing import Optional, List, Tuple, Dict
+
+# Dynamic safety factors (live weather, traffic, auto time detection)
+try:
+    from dynamic_factors import get_dynamic_factors, get_time_period
+    _HAS_DYNAMIC = True
+except ImportError:
+    _HAS_DYNAMIC = False
 
 # ── TRANSPORT MODE PROFILES ─────────────────────────────────────────────────
 # (base_speed_mps, gamma_crowd, mode_label)
@@ -102,30 +116,81 @@ def edge_time_cost(edge_data: dict, mode: str, tod: str) -> float:
 
     V2.7b formula: speed_eff = base_speed / (1 + gamma * D^2)
     where D = normalized crowd density (poi_count / max_poi_count)
+
+    Time periods:
+      day:      D unchanged  (shops open, normal activity)
+      twilight: D * 0.5      (shops closing, half crowd)
+      night:    D * 0.05     (mostly deserted)
     """
     profile = MODE_PROFILES[mode]
     length = float(edge_data.get("length", 1.0))
     base_speed = profile["speed"]
     gamma = profile["gamma"]
 
-    # Crowd density (normalized, pre-computed by risk engine)
     D = float(edge_data.get("crowd_density_norm", 0.0))
-    # Night: crowd is ~5% of day
     if tod == "night":
         D = D * 0.05
+    elif tod == "twilight":
+        D = D * 0.5   # shops closing, intermediate crowd density
 
     speed_eff = base_speed / (1.0 + gamma * D * D)
-    return length / max(speed_eff, 0.1)  # seconds, avoid div by zero
+    return length / max(speed_eff, 0.1)
 
 
 def edge_safe_cost(edge_data: dict, tod: str) -> float:
-    """Return pre-computed safe_weight for this edge (output of risk_engine.py)."""
+    """Return pre-computed safe_weight for this edge (output of risk_engine.py).
+
+    Supports 3 time periods: day | twilight | night
+    safe_weight_twilight is computed in load_routing_graph() from day/night.
+    """
     key = f"safe_weight_{tod}"
     val = edge_data.get(key, None)
     if val is None:
-        # Fallback: use length as minimum cost
-        return float(edge_data.get("length", 1.0))
+        # Fallback for unknown tod: use day weight
+        val = edge_data.get("safe_weight_day",
+               float(edge_data.get("length", 1.0)))
     return float(val)
+
+
+# ── DYNAMIC SAFETY DELTA ─────────────────────────────────────────────────────
+_PENALTY_MULT = 4.0  # Must match risk_engine.py PENALTY_MULTIPLIER
+
+def dynamic_safe_delta(edge_data: dict, mode: str, dyn: dict) -> float:
+    """Compute additional safety cost from live dynamic factors.
+
+    The pre-computed safe_weight in the graph uses:
+      r_weather = 0.0  (clear -- baked at graph build time)
+      r_traffic = highway-type static value at 1.0x multiplier
+
+    This function adds the DELTA from current live conditions:
+      weather_delta : W_weather x r_weather_live x length x PENALTY
+      traffic_delta : W_traffic x r_traffic x (mult-1) x length x PENALTY
+
+    Args:
+        edge_data : edge attribute dict from NetworkX graph
+        mode      : transport mode (determines weight profile)
+        dyn       : dict from get_dynamic_factors() with keys:
+                      r_weather    (float, 0.0-1.0)
+                      traffic_mult (float, 0.3-1.5)
+    Returns:
+        Additional safety cost (non-negative float)
+    """
+    if not dyn:
+        return 0.0
+
+    weights  = WEIGHT_PROFILES[mode]
+    length   = float(edge_data.get("length", 1.0))
+
+    # Weather delta: graph baked r_weather=0.0, live value is r_weather
+    r_weather    = float(dyn.get("r_weather", 0.0))
+    weather_delta = weights["weather"] * r_weather * length * _PENALTY_MULT
+
+    # Traffic delta: graph baked traffic at 1.0x, live multiplier changes it
+    r_traffic    = float(edge_data.get("r_traffic", 0.3))
+    traffic_mult = float(dyn.get("traffic_mult", 1.0))
+    traffic_delta = weights["traffic"] * r_traffic * (traffic_mult - 1.0) * length * _PENALTY_MULT
+
+    return max(0.0, weather_delta + traffic_delta)
 
 
 # ── HEURISTIC ────────────────────────────────────────────────────────────────
@@ -148,7 +213,8 @@ def namoa_star(G: nx.MultiDiGraph,
                epsilon: float = 0.0,
                max_labels: int = 500000,
                time_limit_s: float = 30.0,
-               heuristic_fn=None) -> List[Label]:
+               heuristic_fn=None,
+               dyn: dict = None) -> List[Label]:
     """Run NAMOA* bi-objective shortest path from source to target.
 
     Args:
@@ -156,13 +222,16 @@ def namoa_star(G: nx.MultiDiGraph,
         source:       Source node ID (string)
         target:       Target node ID (string)
         mode:         Transport mode: 'pedestrian' | 'cyclist' | 'auto' | 'car'
-        tod:          Time of day: 'day' | 'night'
+        tod:          Time period: 'day' | 'twilight' | 'night'
         epsilon:      Dominance relaxation (0.0 = exact, 0.01 = 1% tolerance)
         max_labels:   Safety limit to prevent runaway computation
         time_limit_s: Abort after this many seconds
         heuristic_fn: Optional callable(node, target) -> (h_time, h_safe)
                       If None: zero heuristic (bi-objective Dijkstra)
                       If provided: ALT landmark heuristic (Day 10)
+        dyn:          Dynamic factors dict from get_dynamic_factors().
+                      Keys: r_weather (float), traffic_mult (float).
+                      If None: static factors only (r_weather=0, traffic_mult=1).
 
     Returns:
         List of Pareto-optimal Labels reaching target (non-dominated front)
@@ -237,7 +306,7 @@ def namoa_star(G: nx.MultiDiGraph,
 
             # Compute edge costs
             dt = edge_time_cost(edge_data, mode, tod)
-            ds = edge_safe_cost(edge_data, tod)
+            ds = edge_safe_cost(edge_data, tod) + dynamic_safe_delta(edge_data, mode, dyn or {})
 
             new_g_time = g_time + dt
             new_g_safe = g_safe + ds
@@ -352,67 +421,110 @@ def find_safe_routes(G: nx.MultiDiGraph,
                      source: str,
                      target: str,
                      mode: str = "pedestrian",
-                     tod: str = "day",
-                     epsilon: float = 0.01) -> dict:
+                     tod: str = None,
+                     epsilon: float = 0.01,
+                     owm_api_key: str = None) -> dict:
     """Main entry point: find 3 route options (Safest, Fastest, Balanced).
 
     Args:
-        G:       Fully-weighted routing graph (bengaluru_routing_graph.graphml)
-        source:  Source node ID
-        target:  Target node ID
-        mode:    'pedestrian' | 'cyclist' | 'auto' | 'car'
-        tod:     'day' | 'night'
-        epsilon: Epsilon-dominance tolerance (0.01 = 1%)
+        G:           Fully-weighted routing graph
+        source:      Source node ID
+        target:      Target node ID
+        mode:        'pedestrian' | 'cyclist' | 'auto' | 'car'
+        tod:         'day' | 'twilight' | 'night' or None (auto-detect from clock)
+        epsilon:     Epsilon-dominance tolerance (0.01 = 1%)
+        owm_api_key: OpenWeatherMap API key for live weather (optional)
 
     Returns:
-        dict with keys: safest, fastest, balanced, pareto_front_size
+        dict with keys: safest, fastest, balanced, pareto_front_size,
+                        time_period, weather_desc, traffic_label
     """
-    print(f"\n[Router] Source={source} -> Target={target} | Mode={mode} | ToD={tod}")
+    # ── Auto-detect time period ──────────────────────────────────────────────
+    if tod is None and _HAS_DYNAMIC:
+        time_info = get_time_period()
+        tod = time_info["time_period"]
+    elif tod is None:
+        from datetime import datetime
+        h = datetime.now().hour
+        tod = "day" if 8 <= h < 17 else ("twilight" if (5 <= h < 8 or 17 <= h < 20) else "night")
+
+    # ── Fetch dynamic factors (weather + traffic) ────────────────────────────
+    if _HAS_DYNAMIC:
+        dyn = get_dynamic_factors(
+            owm_api_key=owm_api_key or os.environ.get("OWM_API_KEY", ""),
+            verbose=True
+        )
+    else:
+        dyn = {"r_weather": 0.0, "traffic_mult": 1.0,
+               "weather_desc": "N/A", "traffic_label": "N/A"}
+
+    print(f"\n[Router] {source} -> {target} | Mode={mode} | Period={tod.upper()}")
+    print(f"[Router] Weather: {dyn.get('weather_desc','N/A')} "
+          f"(r={dyn.get('r_weather',0)}) | "
+          f"Traffic: {dyn.get('traffic_label','N/A')} "
+          f"(x{dyn.get('traffic_mult',1.0)})")
     print(f"[Router] Running NAMOA* with epsilon={epsilon}...")
 
-    pareto = namoa_star(G, source, target, mode=mode, tod=tod, epsilon=epsilon)
+    pareto = namoa_star(G, source, target, mode=mode, tod=tod,
+                        epsilon=epsilon, dyn=dyn)
 
     if not pareto:
         return {"error": "No path found between source and target"}
 
-    # Sort front: ascending time, descending safety
     pareto.sort(key=lambda l: (l.g_time, -l.g_safe))
 
-    # Extract 3 canonical routes
-    safest  = min(pareto, key=lambda l: l.g_safe)
-    fastest = min(pareto, key=lambda l: l.g_time)
+    safest   = min(pareto, key=lambda l: l.g_safe)
+    fastest  = min(pareto, key=lambda l: l.g_time)
     balanced = find_knee_point(pareto, alpha=0.5)
 
     return {
-        "safest":           format_route_result(safest, "Safest", mode),
-        "fastest":          format_route_result(fastest, "Fastest", mode),
-        "balanced":         format_route_result(balanced, "Balanced", mode),
+        "safest":            format_route_result(safest, "Safest", mode),
+        "fastest":           format_route_result(fastest, "Fastest", mode),
+        "balanced":          format_route_result(balanced, "Balanced", mode),
         "pareto_front_size": len(pareto),
-        "pareto_front":     [(round(l.g_time,1), round(l.g_safe,2)) for l in pareto],
+        "pareto_front":      [(round(l.g_time,1), round(l.g_safe,2)) for l in pareto],
+        # Dynamic factor metadata (for paper logging)
+        "time_period":       tod,
+        "weather_desc":      dyn.get("weather_desc", "N/A"),
+        "weather_r":         dyn.get("r_weather", 0.0),
+        "traffic_label":     dyn.get("traffic_label", "N/A"),
+        "traffic_mult":      dyn.get("traffic_mult", 1.0),
     }
 
 
 # ── GRAPH LOADER ──────────────────────────────────────────────────────────────
 def load_routing_graph(path: str = "data/bengaluru_routing_graph.graphml") -> nx.MultiDiGraph:
-    """Load the routing graph, normalise types, precompute crowd_density_norm."""
+    """Load the routing graph, normalise types, precompute derived attributes.
+
+    Computes safe_weight_twilight on load (interpolated between day and night)
+    so no re-run of risk_engine.py is needed for twilight support.
+    """
     print(f"Loading routing graph from {path}...")
     G = nx.read_graphml(path, node_type=str)
     if not isinstance(G, nx.MultiDiGraph):
         G = nx.MultiDiGraph(G)
 
-    # Find max poi_count for normalization
     max_poi = max(
         (float(d.get("poi_count", 0)) for u, v, k, d in G.edges(keys=True, data=True)),
         default=1.0
     )
     max_poi = max(max_poi, 1.0)
 
-    # Normalize all edge attributes
     for u, v, k, data in G.edges(keys=True, data=True):
         data["length"]             = float(data.get("length", 1.0))
-        data["safe_weight_day"]    = float(data.get("safe_weight_day", data["length"]))
+        data["safe_weight_day"]    = float(data.get("safe_weight_day",   data["length"]))
         data["safe_weight_night"]  = float(data.get("safe_weight_night", data["length"]))
         data["crowd_density_norm"] = float(data.get("poi_count", 0)) / max_poi
+        data["r_traffic"]          = float(data.get("r_traffic", 0.3))
 
-    print(f"Graph loaded: {G.number_of_nodes():,} nodes, {G.number_of_edges():,} edges")
+        # ── Twilight: interpolate between day and night (50% lighting penalty)
+        # safe_weight_twilight = day_weight + 0.5*(night_weight - day_weight)
+        # This gives half the lighting risk of full night, matching LIGHT_PERIOD_MULT=0.5
+        w_day   = data["safe_weight_day"]
+        w_night = data["safe_weight_night"]
+        data["safe_weight_twilight"] = w_day + 0.5 * (w_night - w_day)
+
+    print(f"Graph loaded: {G.number_of_nodes():,} nodes, "
+          f"{G.number_of_edges():,} edges | "
+          f"Periods: day / twilight / night ✓")
     return G
