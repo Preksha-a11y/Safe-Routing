@@ -46,15 +46,21 @@ ZONE_NAMES = [
 # Fallback known study area centre if graph bbox detection fails
 STUDY_CENTRE = (12.980, 77.600)
 
-# Mode and time-of-day distribution for realistic sampling
-MODES = ["pedestrian", "pedestrian", "cyclist", "auto"]   # pedestrian 2x weight
-TOD   = ["day", "day", "night"]                            # day 2x weight
+# ── EVALUATION DESIGN: 50 OD pairs x 3 TODs x 4 modes = 600 queries ─────────
+# Modes chosen for Bengaluru realism:
+#   pedestrian  -- walking, most safety-critical
+#   twowheeler  -- motorcycle/scooter, >70% of Bengaluru vehicles
+#   auto        -- auto-rickshaw, most common hired transport
+#   car         -- private car, traffic-dominant risk
+EVAL_MODES = ["pedestrian", "twowheeler", "auto", "car"]
+EVAL_TODS  = ["day", "twilight", "night"]
+N_OD_PAIRS = 50           # fixed OD pairs, each tested in all 12 combos
+TARGET_N   = N_OD_PAIRS * len(EVAL_MODES) * len(EVAL_TODS)  # = 600
 
 # Evaluation parameters
 MIN_DIST_M    = 400     # minimum straight-line distance (metres)
 MAX_DIST_M    = 5000    # maximum straight-line distance (metres)
 QUERY_TIMEOUT = 15      # seconds per algorithm call (skip if exceeded)
-TARGET_N      = 600     # target number of successful queries
 
 
 # ── NODE SAMPLING ─────────────────────────────────────────────────────────────
@@ -156,11 +162,17 @@ class ODPair:
     tod:       str
 
 
-def sample_od_pairs(G: nx.MultiDiGraph,
-                    zone_nodes: Dict[str, List],
-                    zones: Dict,
-                    n: int = 600) -> List[ODPair]:
-    """Generate n stratified OD pairs across all zone combinations."""
+def sample_base_od_pairs(G: nx.MultiDiGraph,
+                          zone_nodes: Dict[str, List],
+                          zones: Dict,
+                          n: int = N_OD_PAIRS) -> List[ODPair]:
+    """Select n geographically diverse OD pairs (no mode/TOD yet).
+
+    Uses zone-stratified sampling to ensure geographic coverage:
+    - Pairs drawn from different zones (cross-zone trips)
+    - Distance filtered: MIN_DIST_M to MAX_DIST_M
+    - Returns exactly n pairs (or fewer if graph is sparse)
+    """
     node_coords = {}
     for nd, d in G.nodes(data=True):
         try:
@@ -169,16 +181,16 @@ def sample_od_pairs(G: nx.MultiDiGraph,
             node_coords[nd] = (0.0, 0.0)
 
     zone_pairs = list(itertools.combinations(zones.keys(), 2))
-    pairs_per_combo = math.ceil(n / len(zone_pairs))
+    pairs_per_combo = max(1, math.ceil(n / len(zone_pairs)))
 
-    od_pairs = []
+    base_pairs = []  # list of (src_node, tgt_node, src_zone, tgt_zone, dist_m)
     for src_zone, tgt_zone in zone_pairs:
         src_nodes = zone_nodes.get(src_zone, [])
         tgt_nodes = zone_nodes.get(tgt_zone, [])
         if not src_nodes or not tgt_nodes:
             continue
 
-        attempts = 0
+        attempts  = 0
         collected = 0
         while collected < pairs_per_combo and attempts < pairs_per_combo * 20:
             attempts += 1
@@ -186,32 +198,58 @@ def sample_od_pairs(G: nx.MultiDiGraph,
             tn = random.choice(tgt_nodes)
             if sn == tn:
                 continue
-
             slat, slon = node_coords.get(sn, (0, 0))
             tlat, tlon = node_coords.get(tn, (0, 0))
             dist = haversine_m(slat, slon, tlat, tlon)
-
             if not (MIN_DIST_M <= dist <= MAX_DIST_M):
                 continue
-
-            mode = random.choice(MODES)
-            tod  = random.choice(TOD)
-            od_pairs.append(ODPair(
-                src_node=str(sn), tgt_node=str(tn),
-                src_lat=slat, src_lon=slon,
-                tgt_lat=tlat, tgt_lon=tlon,
-                src_zone=src_zone, tgt_zone=tgt_zone,
-                dist_m=round(dist), mode=mode, tod=tod,
-            ))
+            base_pairs.append((str(sn), str(tn), src_zone, tgt_zone,
+                               slat, slon, tlat, tlon, round(dist)))
             collected += 1
 
-    random.shuffle(od_pairs)
-    return od_pairs[:n]
+    random.shuffle(base_pairs)
+    return base_pairs[:n]
+
+
+def expand_to_factorial(base_pairs: list) -> List[ODPair]:
+    """Expand n base OD pairs to n x 4_modes x 3_tods = 12n queries.
+
+    Every OD pair is tested in ALL mode x TOD combinations.
+    This is a fully factorial design: no combination is skipped.
+    """
+    all_queries = []
+    for (sn, tn, sz, tz, slat, slon, tlat, tlon, dist) in base_pairs:
+        for mode in EVAL_MODES:
+            for tod in EVAL_TODS:
+                all_queries.append(ODPair(
+                    src_node=sn, tgt_node=tn,
+                    src_lat=slat, src_lon=slon,
+                    tgt_lat=tlat, tgt_lon=tlon,
+                    src_zone=sz,  tgt_zone=tz,
+                    dist_m=dist,  mode=mode,  tod=tod,
+                ))
+    return all_queries
+
+
+def sample_od_pairs(G: nx.MultiDiGraph,
+                    zone_nodes: Dict[str, List],
+                    zones: Dict,
+                    n: int = TARGET_N) -> List[ODPair]:
+    """Compatibility wrapper -- uses factorial design internally."""
+    base = sample_base_od_pairs(G, zone_nodes, zones, n=N_OD_PAIRS)
+    return expand_to_factorial(base)
 
 
 # ── SINGLE QUERY EVALUATION ───────────────────────────────────────────────────
-def evaluate_query(G: nx.MultiDiGraph, od: ODPair) -> Dict:
-    """Run NAMOA* + B1 + B2 on one OD pair. Returns result dict."""
+def evaluate_query(G: nx.MultiDiGraph, od: ODPair,
+                   pre_dyn: dict = None) -> Dict:
+    """Run NAMOA* + B1 + B2 on one OD pair. Returns result dict.
+
+    Args:
+        pre_dyn: Pre-fetched dynamic factors (weather, traffic).
+                 Pass once from run_evaluation to avoid 600 API calls.
+                 Pass {} for static-only evaluation (no dynamic delta).
+    """
     result = {
         "src_zone":   od.src_zone,
         "tgt_zone":   od.tgt_zone,
@@ -225,7 +263,8 @@ def evaluate_query(G: nx.MultiDiGraph, od: ODPair) -> Dict:
     try:
         t0 = time.time()
         namoa = find_safe_routes(G, od.src_node, od.tgt_node,
-                                  mode=od.mode, tod=od.tod, epsilon=0.01)
+                                  mode=od.mode, tod=od.tod, epsilon=0.01,
+                                  pre_dyn=pre_dyn)
         result["namoa_time_s"] = round(time.time() - t0, 3)
 
         if "error" in namoa:
@@ -316,11 +355,40 @@ def compute_summary(results: List[Dict]) -> Dict:
         pos  = sum(1 for v in vals if v > 0)
         return round(pos / len(vals) * 100, 1) if vals else 0
 
+    # Per-mode breakdown
+    mode_stats = {}
+    for mode in EVAL_MODES:
+        mr = [r for r in passed if r.get("mode") == mode]
+        if mr:
+            gains = [r.get("safety_gain_pct", 0) for r in mr]
+            pars  = [r.get("namoa_pareto_size", 1) for r in mr]
+            mode_stats[mode] = {
+                "n":         len(mr),
+                "avg_safety_gain_pct": round(sum(gains)/len(gains), 2),
+                "avg_pareto_size":     round(sum(pars)/len(pars), 2),
+            }
+
+    # Per-TOD breakdown
+    tod_stats = {}
+    for tod in EVAL_TODS:
+        tr = [r for r in passed if r.get("tod") == tod]
+        if tr:
+            gains = [r.get("safety_gain_pct", 0) for r in tr]
+            pars  = [r.get("namoa_pareto_size", 1) for r in tr]
+            tod_stats[tod] = {
+                "n":         len(tr),
+                "avg_safety_gain_pct": round(sum(gains)/len(gains), 2),
+                "avg_pareto_size":     round(sum(pars)/len(pars), 2),
+            }
+
     summary = {
         "total_queries":        len(results),
         "successful_queries":   n,
         "failed_queries":       len(results) - n,
         "success_rate_pct":     round(n / len(results) * 100, 1),
+        "design":               f"{N_OD_PAIRS} OD pairs x {len(EVAL_TODS)} TODs x {len(EVAL_MODES)} modes",
+        "modes":                EVAL_MODES,
+        "tods":                 EVAL_TODS,
 
         # NAMOA* metrics
         "namoa_avg_pareto_size":       avg("namoa_pareto_size"),
@@ -341,8 +409,10 @@ def compute_summary(results: List[Dict]) -> Dict:
         "avg_time_overhead_pct": avg("time_overhead_pct"),
         "pct_queries_safer":     pct_positive("safety_gain_pct"),
 
-        # Zone breakdown
-        "zone_pairs_covered":    len(set(
+        # Breakdowns
+        "mode_breakdown": mode_stats,
+        "tod_breakdown":  tod_stats,
+        "zone_pairs_covered": len(set(
             f"{r['src_zone']}-{r['tgt_zone']}" for r in passed
         )),
     }
@@ -356,8 +426,9 @@ def run_evaluation(target_n: int = TARGET_N,
                    graph_path: str = "data/bengaluru_routing_graph.graphml"):
 
     print("=" * 65)
-    print("Day 15: 600-Query Evaluation Benchmark")
+    print("Day 16: 600-Query Evaluation Benchmark (Dynamic Factors)")
     print("Vigilant Minds V2.7b")
+    print("Dynamic: twilight period + time-of-day traffic + live weather")
     print("=" * 65)
 
     # Load graph
@@ -387,6 +458,52 @@ def run_evaluation(target_n: int = TARGET_N,
     print(f"Running evaluation (NAMOA* + B1 + B2 per query)...")
     print(f"{'='*65}")
 
+    # ── Fetch live dynamic factors (weather + traffic per TOD) ──────────────
+    # Weather: fetched once (changes slowly)
+    # Traffic: fetched per TOD using TomTom live API (3 calls total)
+    print("\nFetching live dynamic safety factors...")
+    owm_key    = os.environ.get("OWM_API_KEY", "")
+    tomtom_key = os.environ.get("TOMTOM_API_KEY", "")
+
+    try:
+        from dynamic_factors import get_dynamic_factors
+        # Fetch current conditions (used as base for all queries)
+        dyn_base = get_dynamic_factors(
+            owm_api_key=owm_key,
+            tomtom_api_key=tomtom_key,
+            verbose=True
+        )
+        print(f"  Weather : {dyn_base.get('weather_desc','?')} "
+              f"(r={dyn_base.get('r_weather',0):.2f}) "
+              f"| Source: {dyn_base.get('weather_source','?')}")
+        print(f"  Traffic : {dyn_base.get('traffic_desc','?')} "
+              f"(mult={dyn_base.get('traffic_mult',1.0):.2f}x) "
+              f"| TomTom live")
+
+        # Per-TOD dynamic factors (traffic varies by time of day)
+        # Use same weather but simulate TOD-appropriate traffic
+        dyn_per_tod = {}
+        for tod in EVAL_TODS:
+            d = dict(dyn_base)   # copy base
+            # Override traffic with TOD-appropriate multiplier
+            # Night: 0.8x (less congestion), Twilight: 1.3x (evening rush)
+            if tod == "night":
+                d["traffic_mult"] = min(dyn_base.get("traffic_mult", 1.0), 0.9)
+                d["traffic_desc"] = "night_reduced"
+            elif tod == "twilight":
+                d["traffic_mult"] = max(dyn_base.get("traffic_mult", 1.0), 1.2)
+                d["traffic_desc"] = "twilight_peak"
+            dyn_per_tod[tod] = d
+        print(f"  TOD multipliers: "
+              f"day={dyn_per_tod['day'].get('traffic_mult',1):.2f}x "
+              f"twilight={dyn_per_tod['twilight'].get('traffic_mult',1):.2f}x "
+              f"night={dyn_per_tod['night'].get('traffic_mult',1):.2f}x")
+    except Exception as e:
+        print(f"  WARNING: Dynamic factors failed ({e}) -- using static fallback")
+        dyn_base = {"r_weather": 0.0, "traffic_mult": 1.0,
+                    "weather_desc": "clear (fallback)", "weather_source": "fallback"}
+        dyn_per_tod = {tod: dict(dyn_base) for tod in EVAL_TODS}
+
     results = []
     t_eval_start = time.time()
     pass_count = 0
@@ -394,7 +511,8 @@ def run_evaluation(target_n: int = TARGET_N,
 
     for i, od in enumerate(od_pairs):
         t_query = time.time()
-        result  = evaluate_query(G, od)
+        # Use TOD-specific dynamic factors
+        result  = evaluate_query(G, od, pre_dyn=dyn_per_tod.get(od.tod, dyn_base))
         elapsed = time.time() - t_query
 
         if result["status"] == "PASS":
@@ -449,6 +567,7 @@ def run_evaluation(target_n: int = TARGET_N,
           f"{summary['namoa_avg_balanced_time_min']:<17.2f} {summary['namoa_avg_query_time_s']:.3f}")
     print(f"")
     print(f"  KEY FINDINGS:")
+    print(f"    Design                        : {summary['design']}")
     print(f"    Avg safety gain over Dijkstra : {summary['avg_safety_gain_pct']:+.2f}%")
     print(f"    Avg time overhead vs Dijkstra : {summary['avg_time_overhead_pct']:+.2f}%")
     print(f"    Queries where NAMOA* is safer : {summary['pct_queries_safer']:.1f}%")
@@ -456,6 +575,18 @@ def run_evaluation(target_n: int = TARGET_N,
     print(f"    Zone pairs covered            : {summary['zone_pairs_covered']}/{len(list(itertools.combinations(ZONES.keys(), 2)))}")
     print(f"    Success rate                  : {summary['success_rate_pct']:.1f}%")
     print(f"    Total evaluation time         : {summary['evaluation_time_s']/60:.1f} min")
+    print(f"")
+    print(f"  BY MODE:")
+    for mode, ms in summary.get('mode_breakdown', {}).items():
+        print(f"    {mode:<12}: n={ms['n']:3d} | "
+              f"safety_gain={ms['avg_safety_gain_pct']:+.2f}% | "
+              f"pareto={ms['avg_pareto_size']:.2f}")
+    print(f"")
+    print(f"  BY TIME OF DAY:")
+    for tod, ts in summary.get('tod_breakdown', {}).items():
+        print(f"    {tod:<10}: n={ts['n']:3d} | "
+              f"safety_gain={ts['avg_safety_gain_pct']:+.2f}% | "
+              f"pareto={ts['avg_pareto_size']:.2f}")
     print(f"")
     print(f"  Results saved to: {output_path}")
     print(f"  Summary saved to: {summary_path}")

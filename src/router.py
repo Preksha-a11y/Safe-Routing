@@ -41,20 +41,26 @@ except ImportError:
 # (base_speed_mps, gamma_crowd, mode_label)
 # V2.7b: speed_eff = base_speed / (1 + gamma * D^2)
 MODE_PROFILES = {
-    "pedestrian": {"speed": 1.389,  "gamma": 3.0, "label": "Walking"},     # 5 km/h
-    "cyclist":    {"speed": 4.167,  "gamma": 5.0, "label": "Cycling"},     # 15 km/h
-    "auto":       {"speed": 8.333,  "gamma": 2.0, "label": "Auto/Tuk-tuk"},# 30 km/h
-    "car":        {"speed": 11.111, "gamma": 1.5, "label": "Car"},         # 40 km/h
+    "pedestrian": {"speed": 1.389,  "gamma": 3.0, "label": "Walking"},       # 5 km/h
+    "twowheeler": {"speed": 8.333,  "gamma": 2.5, "label": "Two-Wheeler"},    # 30 km/h
+    "auto":       {"speed": 6.944,  "gamma": 2.0, "label": "Auto-Rickshaw"},  # 25 km/h
+    "car":        {"speed": 11.111, "gamma": 1.5, "label": "Car"},            # 40 km/h
 }
 
-# ── WEIGHT PROFILES (8 factors x 4 modes) ───────────────────────────────────
+# ── WEIGHT PROFILES (8 factors x 4 modes) ──────────────────────────────────
+# Weights reflect mode-specific vulnerability in urban Bengaluru.
+# Two-wheeler replaces cyclist (>70% of Bengaluru vehicles are two-wheelers).
 WEIGHT_PROFILES = {
+    # Pedestrian: most vulnerable, lighting + crime + crowd dominate
     "pedestrian": dict(crime=0.25, light=0.20, traffic=0.05, weather=0.05,
                        coverage=0.15, police=0.10, hospital=0.05, crowd=0.15),
-    "cyclist":    dict(crime=0.20, light=0.15, traffic=0.15, weather=0.10,
-                       coverage=0.10, police=0.10, hospital=0.05, crowd=0.15),
+    # Two-wheeler: exposed rider, high traffic accident risk, weather critical
+    "twowheeler": dict(crime=0.18, light=0.15, traffic=0.22, weather=0.12,
+                       coverage=0.10, police=0.08, hospital=0.05, crowd=0.10),
+    # Auto-rickshaw: open vehicle, moderate exposure, traffic + crime aware
     "auto":       dict(crime=0.20, light=0.10, traffic=0.20, weather=0.10,
                        coverage=0.10, police=0.10, hospital=0.05, crowd=0.15),
+    # Car: enclosed, traffic + weather dominate, lighting less critical
     "car":        dict(crime=0.15, light=0.05, traffic=0.30, weather=0.15,
                        coverage=0.10, police=0.10, hospital=0.05, crowd=0.10),
 }
