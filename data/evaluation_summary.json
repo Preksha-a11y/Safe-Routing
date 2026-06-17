@@ -4,6 +4,7 @@
   "failed_queries": 0,
   "success_rate_pct": 100.0,
   "design": "50 OD pairs x 3 TODs x 4 modes",
+  "epsilon": 0.005,
   "modes": [
     "pedestrian",
     "twowheeler",
@@ -15,58 +16,78 @@
     "twilight",
     "night"
   ],
-  "namoa_avg_pareto_size": 1.155,
-  "namoa_avg_query_time_s": 1.295,
-  "namoa_avg_safest_cost": 9764.1763,
-  "namoa_avg_balanced_time_min": 21.9685,
-  "b1_avg_query_time_s": 0.5586,
+  "namoa_avg_pareto_size": 1.33,
+  "namoa_avg_query_time_s": 1.8357,
+  "namoa_avg_safest_cost": 9717.7431,
+  "namoa_avg_balanced_time_min": 22.113,
+  "namoa_avg_safest_time_min": 22.1357,
+  "b1_avg_query_time_s": 0.5957,
   "b1_avg_safety_cost": 9701.435,
   "b1_avg_time_min": 21.9298,
-  "b2_avg_query_time_s": 0.3149,
+  "b2_avg_query_time_s": 0.3412,
   "b2_avg_safety_cost": 9619.2275,
   "b2_avg_time_min": 22.2453,
-  "avg_safety_gain_pct": -1.0167,
-  "avg_time_overhead_pct": 0.1466,
-  "pct_queries_safer": 29.3,
+  "avg_safety_gain_safest_pct": -0.1638,
+  "pct_queries_safest_safer": 40.5,
+  "avg_time_overhead_safest_pct": 0.8245,
+  "avg_safety_gain_norm_pct": 0.5822,
+  "pct_queries_norm_safer": 41.5,
+  "avg_safety_gain_pct": -0.1996,
+  "avg_time_overhead_pct": 0.7278,
+  "pct_queries_safer": 40.5,
   "mode_breakdown": {
     "pedestrian": {
       "n": 150,
-      "avg_safety_gain_pct": 0.03,
-      "avg_pareto_size": 1.17
+      "avg_safety_gain_pct": 0.48,
+      "avg_gain_safest_pct": 0.53,
+      "avg_gain_norm_pct": 1.45,
+      "avg_pareto_size": 1.35
     },
     "twowheeler": {
       "n": 150,
-      "avg_safety_gain_pct": -1.2,
-      "avg_pareto_size": 1.17
+      "avg_safety_gain_pct": -0.32,
+      "avg_gain_safest_pct": -0.27,
+      "avg_gain_norm_pct": 0.52,
+      "avg_pareto_size": 1.34
     },
     "auto": {
       "n": 150,
-      "avg_safety_gain_pct": -1.1,
-      "avg_pareto_size": 1.15
+      "avg_safety_gain_pct": -0.27,
+      "avg_gain_safest_pct": -0.25,
+      "avg_gain_norm_pct": 0.44,
+      "avg_pareto_size": 1.33
     },
     "car": {
       "n": 150,
-      "avg_safety_gain_pct": -1.79,
-      "avg_pareto_size": 1.13
+      "avg_safety_gain_pct": -0.69,
+      "avg_gain_safest_pct": -0.67,
+      "avg_gain_norm_pct": -0.08,
+      "avg_pareto_size": 1.3
     }
   },
   "tod_breakdown": {
     "day": {
       "n": 200,
-      "avg_safety_gain_pct": 0.21,
-      "avg_pareto_size": 1.25
+      "avg_safety_gain_pct": 0.71,
+      "avg_gain_safest_pct": 0.79,
+      "avg_gain_norm_pct": 2.15,
+      "avg_pareto_size": 1.39
     },
     "twilight": {
       "n": 200,
-      "avg_safety_gain_pct": -3.87,
-      "avg_pareto_size": 1.08
+      "avg_safety_gain_pct": -2.35,
+      "avg_gain_safest_pct": -2.35,
+      "avg_gain_norm_pct": -2.13,
+      "avg_pareto_size": 1.12
     },
     "night": {
       "n": 200,
-      "avg_safety_gain_pct": 0.6,
-      "avg_pareto_size": 1.14
+      "avg_safety_gain_pct": 1.04,
+      "avg_gain_safest_pct": 1.06,
+      "avg_gain_norm_pct": 1.72,
+      "avg_pareto_size": 1.48
     }
   },
   "zone_pairs_covered": 28,
-  "evaluation_time_s": 1301.6
+  "evaluation_time_s": 1664.2
 }
