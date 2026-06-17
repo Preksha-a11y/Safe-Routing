@@ -157,18 +157,16 @@ def check_ollama() -> bool:
 
 def llm_extract(text: str, timeout: int = 120) -> dict:
     import urllib.request, urllib.error
-    prompt = f"""You are a crime news analyst for Bengaluru (Bangalore), India.
-Extract ONLY these fields from the news article below. Return JSON only, no explanation.
 
-Article: {text[:800]}
-
-Return exactly this JSON format (use null if not found):
-{{
-  "location": "specific area/neighbourhood in Bengaluru such as Koramangala, Whitefield, Majestic, etc., or null",
-  "crime_type": "one of: theft, assault, murder, fraud, drugs, harassment, burglary, accident, other",
-  "severity": "one of: high, medium, low",
-  "time_of_incident": "time or date mentioned, or null"
-}}"""
+    # Short prompt = fast prefill = fast response (~5s vs 25s)
+    snippet = text[:250].replace("\n", " ").strip()
+    prompt = (
+        f'News: {snippet}\n\n'
+        f'Extract JSON with keys: location (Bengaluru area or null), '
+        f'crime_type (theft/assault/murder/fraud/drugs/harassment/burglary/accident/other), '
+        f'severity (high/medium/low), time_of_incident (or null).\n'
+        f'Respond with JSON only:'
+    )
 
     payload = json.dumps({
         "model":  OLLAMA_MODEL,
