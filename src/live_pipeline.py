@@ -30,6 +30,7 @@ Event count: ~298 unique crime events per fetch cycle (was 74 with Google News o
 
 import sys
 import os
+import re
 import time
 import json
 import queue
@@ -378,21 +379,148 @@ class KafkaAdapter:
             self._producer.send(self.TOPIC, event.to_json())
 
 
+# ── DEDUPLICATION CONSTANTS ──────────────────────────────────────────────────
+DEDUP_STORE     = os.path.join("data", "seen_events.json")
+DEDUP_TTL_HOURS = 24    # events older than 24h are expired from cache
+DEDUP_SAVE_EVERY = 20   # persist to disk every N new events
+
+# English + Hindi stopwords to ignore in title fingerprinting
+_STOPWORDS = {
+    "a","an","the","in","on","at","of","to","for","by","is","was",
+    "are","were","be","been","has","have","had","with","from","after",
+    "over","two","one","man","men","woman","police","says","say","said",
+    "new","news","india","indian","report","case","claims","after","amid",
+    "as","up","out","into","that","this","it","he","she","they","his",
+    "her","their","who","what","when","where","how","not","no","and","or",
+}
+
+
 # ── IN-MEMORY QUEUE (Kafka fallback) ─────────────────────────────────────────
 class InMemoryQueue:
-    """Thread-safe FIFO queue that mimics Kafka topic semantics."""
+    """Thread-safe FIFO queue with 3-layer persistent deduplication.
+
+    Layer 1 -- URL hash (event_id):  catches exact same article
+    Layer 2 -- Title fingerprint:    catches same crime story from different feeds
+                                     e.g. IndianExpress + Hindu + TOI + NDTV
+                                     all covering the same Koramangala murder
+    Layer 3 -- Persistent TTL store: seen_ids survive pipeline restarts
+                                     (avoids re-processing same events hourly)
+
+    Without Layer 2: same crime counted up to 4x (one per feed) -> inflated r_crime
+    Without Layer 3: all events reprocessed every hour -> LLM waste + wrong scores
+    """
 
     def __init__(self, maxsize: int = 10000):
-        self._q = queue.Queue(maxsize=maxsize)
-        self._published = 0
-        self._consumed  = 0
-        self._seen_ids  = set()
+        self._q             = queue.Queue(maxsize=maxsize)
+        self._published     = 0
+        self._consumed      = 0
+        self._dup_url       = 0   # Layer 1 duplicates caught
+        self._dup_title     = 0   # Layer 2 duplicates caught
+        self._save_counter  = 0
 
+        # {event_id: timestamp_float}       -- Layer 1 (URL dedup)
+        self._seen_ids:   Dict[str, float]      = {}
+        # {event_id: [word, word, ...]}     -- Layer 2 (Jaccard similarity)
+        self._seen_words: Dict[str, list]       = {}
+        # {event_id: timestamp_float}       -- Layer 2 TTL timestamps
+        self._seen_words_ts: Dict[str, float]   = {}
+
+        # Load persisted store + expire old entries
+        self._load_dedup_store()
+
+    # ── Title similarity (Layer 2) ────────────────────────────────
+    @staticmethod
+    def _title_words(title: str) -> list:
+        """Normalise title to a sorted list of content keywords."""
+        cleaned = re.sub(r'[^a-z0-9 ]', ' ', title.lower())
+        return sorted(w for w in cleaned.split()
+                      if w not in _STOPWORDS and len(w) > 3)
+
+    @staticmethod
+    def _jaccard(words_a: list, words_b: list) -> float:
+        """Jaccard similarity on word sets. Range [0.0, 1.0]."""
+        a, b = set(words_a), set(words_b)
+        if not a or not b:
+            return 0.0
+        return len(a & b) / len(a | b)
+
+    JACCARD_THRESHOLD = 0.3   # >= 30% word overlap -> same story
+
+    def _is_cross_feed_duplicate(self, words: list) -> bool:
+        """Check if this title overlaps enough with any stored title.
+
+        Example (threshold=0.3):
+          New:    {murder, koramangala, property, dispute, killed}
+          Stored: {murder, koramangala, property, accused, arrested, case}
+          Shared: {murder, koramangala, property}  |union|=8
+          Jaccard = 3/8 = 0.375 > 0.3  --> DUPLICATE blocked
+        """
+        for stored_words in self._seen_words.values():
+            if self._jaccard(words, stored_words) >= self.JACCARD_THRESHOLD:
+                return True
+        return False
+
+    # ── Persistence (Layer 3) ─────────────────────────────────────
+    def _load_dedup_store(self):
+        """Load seen_ids from disk and expire entries older than TTL."""
+        if os.path.exists(DEDUP_STORE):
+            try:
+                with open(DEDUP_STORE) as f:
+                    data = json.load(f)
+                self._seen_ids      = data.get("seen_ids",      {})
+                self._seen_words    = data.get("seen_words",    {})
+                self._seen_words_ts = data.get("seen_words_ts", {})
+            except (json.JSONDecodeError, IOError):
+                self._seen_ids = {}; self._seen_words = {}; self._seen_words_ts = {}
+        self._expire_old_entries()
+        print(f"  [Dedup] Loaded {len(self._seen_ids)} URL hashes + "
+              f"{len(self._seen_words)} title word sets from store")
+
+    def _save_dedup_store(self, force: bool = False):
+        """Persist to disk every DEDUP_SAVE_EVERY events."""
+        self._save_counter += 1
+        if force or self._save_counter >= DEDUP_SAVE_EVERY:
+            os.makedirs("data", exist_ok=True)
+            with open(DEDUP_STORE, "w") as f:
+                json.dump({"seen_ids":      self._seen_ids,
+                           "seen_words":    self._seen_words,
+                           "seen_words_ts": self._seen_words_ts}, f)
+            self._save_counter = 0
+
+    def _expire_old_entries(self):
+        """Remove entries older than DEDUP_TTL_HOURS. Called at startup."""
+        cutoff = time.time() - DEDUP_TTL_HOURS * 3600
+        before = len(self._seen_ids) + len(self._seen_words)
+        self._seen_ids      = {k: v for k, v in self._seen_ids.items()      if v > cutoff}
+        self._seen_words_ts = {k: v for k, v in self._seen_words_ts.items() if v > cutoff}
+        self._seen_words    = {k: v for k, v in self._seen_words.items()
+                               if k in self._seen_words_ts}
+        expired = before - len(self._seen_ids) - len(self._seen_words)
+        if expired > 0:
+            print(f"  [Dedup] Expired {expired} entries older than {DEDUP_TTL_HOURS}h")
+
+    # ── Core publish / consume ──────────────────────────────────────────
     def publish(self, event: CrimeNewsEvent) -> bool:
-        """Publish event. Returns False if duplicate (deduplication by event_id)."""
+        """Publish event. Returns False if any dedup layer catches it."""
+        now = time.time()
+
+        # Layer 1: URL deduplication (same article, same feed)
         if event.event_id in self._seen_ids:
+            self._dup_url += 1
             return False
-        self._seen_ids.add(event.event_id)
+
+        # Layer 2: Jaccard title similarity (same story, different feed)
+        words = self._title_words(event.title)
+        if words and self._is_cross_feed_duplicate(words):
+            self._dup_title += 1
+            return False
+
+        # New unique event -- record in both stores
+        self._seen_ids[event.event_id]      = now
+        self._seen_words[event.event_id]    = words
+        self._seen_words_ts[event.event_id] = now
+        self._save_dedup_store()
+
         self._q.put(event, block=False)
         self._published += 1
         return True
@@ -406,12 +534,20 @@ class InMemoryQueue:
         except queue.Empty:
             return None
 
+    def flush(self):
+        """Force-save dedup store to disk. Call at pipeline shutdown."""
+        self._save_dedup_store(force=True)
+
     def stats(self) -> dict:
         return {
-            "published": self._published,
-            "consumed":  self._consumed,
-            "pending":   self._q.qsize(),
-            "unique_ids": len(self._seen_ids),
+            "published":     self._published,
+            "consumed":      self._consumed,
+            "pending":       self._q.qsize(),
+            "dup_url":       self._dup_url,
+            "dup_title":     self._dup_title,
+            "total_blocked": self._dup_url + self._dup_title,
+            "unique_ids":    len(self._seen_ids),
+            "unique_words":  len(self._seen_words),
         }
 
 
