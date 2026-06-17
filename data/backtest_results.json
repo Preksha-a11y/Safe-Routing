@@ -1,0 +1,102 @@
+{
+  "version": "V2.7b",
+  "day": 18,
+  "task": "Historical Backtesting",
+  "dataset": {
+    "file": "bengaluru_crimes_2023_cleaned.csv",
+    "total_records": 1259,
+    "outside_bbox": 0,
+    "train_records": 1131,
+    "test_records": 128,
+    "split": "90/10",
+    "seed": 42,
+    "stratified": true
+  },
+  "bounding_box": {
+    "lat_min": 12.85,
+    "lat_max": 13.1,
+    "lon_min": 77.45,
+    "lon_max": 77.75
+  },
+  "zones": [
+    {
+      "zone": "NW",
+      "train": 0,
+      "test_obs": 0,
+      "test_exp": 0.0,
+      "chi2_contrib": 0.0
+    },
+    {
+      "zone": "NE",
+      "train": 360,
+      "test_obs": 37,
+      "test_exp": 40.7,
+      "chi2_contrib": 0.34
+    },
+    {
+      "zone": "MW",
+      "train": 141,
+      "test_obs": 18,
+      "test_exp": 16.0,
+      "chi2_contrib": 0.26
+    },
+    {
+      "zone": "ME",
+      "train": 0,
+      "test_obs": 0,
+      "test_exp": 0.0,
+      "chi2_contrib": 0.0
+    },
+    {
+      "zone": "SW",
+      "train": 0,
+      "test_obs": 0,
+      "test_exp": 0.0,
+      "chi2_contrib": 0.0
+    },
+    {
+      "zone": "SC",
+      "train": 64,
+      "test_obs": 11,
+      "test_exp": 7.2,
+      "chi2_contrib": 1.95
+    },
+    {
+      "zone": "SE",
+      "train": 566,
+      "test_obs": 62,
+      "test_exp": 64.1,
+      "chi2_contrib": 0.07
+    },
+    {
+      "zone": "EC",
+      "train": 0,
+      "test_obs": 0,
+      "test_exp": 0.0,
+      "chi2_contrib": 0.0
+    }
+  ],
+  "chi_squared": {
+    "statistic": 2.6198,
+    "df": 7,
+    "p_value": 0.45402,
+    "p_value_source": "scipy",
+    "alpha": 0.05,
+    "significant": false
+  },
+  "high_risk": {
+    "median_train_density": 32.0,
+    "high_risk_zones": [
+      "MW",
+      "NE",
+      "SC",
+      "SE"
+    ],
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  }
+}

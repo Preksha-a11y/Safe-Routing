@@ -1,0 +1,179 @@
+{
+  "baseline_mean_sw": 10.113,
+  "baseline_std_sw": 10.1671,
+  "n_edges": 500,
+  "parameters": {
+    "sigma": {
+      "label": "Spatial decay radius sigma (m)",
+      "unit": "m",
+      "values": [
+        {
+          "value": 300,
+          "is_baseline": false,
+          "mean_sw": 9.4036,
+          "std_sw": 9.5093,
+          "pct_change": -7.01
+        },
+        {
+          "value": 400,
+          "is_baseline": false,
+          "mean_sw": 9.5986,
+          "std_sw": 9.6897,
+          "pct_change": -5.09
+        },
+        {
+          "value": 500,
+          "is_baseline": true,
+          "mean_sw": 10.113,
+          "std_sw": 10.1671,
+          "pct_change": 0.0
+        },
+        {
+          "value": 600,
+          "is_baseline": false,
+          "mean_sw": 10.809,
+          "std_sw": 10.8165,
+          "pct_change": 6.88
+        },
+        {
+          "value": 700,
+          "is_baseline": false,
+          "mean_sw": 11.5205,
+          "std_sw": 11.4839,
+          "pct_change": 13.92
+        },
+        {
+          "value": 800,
+          "is_baseline": false,
+          "mean_sw": 12.1635,
+          "std_sw": 12.0896,
+          "pct_change": 20.28
+        }
+      ]
+    },
+    "lambda_t": {
+      "label": "Temporal decay lambda (per day)",
+      "unit": "/day",
+      "values": [
+        {
+          "value": 0.005,
+          "is_baseline": false,
+          "mean_sw": 10.1682,
+          "std_sw": 10.2217,
+          "pct_change": 0.55
+        },
+        {
+          "value": 0.008,
+          "is_baseline": false,
+          "mean_sw": 10.1344,
+          "std_sw": 10.1883,
+          "pct_change": 0.21
+        },
+        {
+          "value": 0.01,
+          "is_baseline": true,
+          "mean_sw": 10.113,
+          "std_sw": 10.1671,
+          "pct_change": 0.0
+        },
+        {
+          "value": 0.015,
+          "is_baseline": false,
+          "mean_sw": 10.0629,
+          "std_sw": 10.1176,
+          "pct_change": -0.5
+        },
+        {
+          "value": 0.02,
+          "is_baseline": false,
+          "mean_sw": 10.0173,
+          "std_sw": 10.0725,
+          "pct_change": -0.95
+        }
+      ]
+    },
+    "D_opt": {
+      "label": "Optimal crowd density D_opt",
+      "unit": "",
+      "values": [
+        {
+          "value": 0.3,
+          "is_baseline": false,
+          "mean_sw": 7.933,
+          "std_sw": 8.1458,
+          "pct_change": -21.56
+        },
+        {
+          "value": 0.4,
+          "is_baseline": false,
+          "mean_sw": 8.5381,
+          "std_sw": 8.7012,
+          "pct_change": -15.57
+        },
+        {
+          "value": 0.55,
+          "is_baseline": true,
+          "mean_sw": 10.113,
+          "std_sw": 10.1671,
+          "pct_change": 0.0
+        },
+        {
+          "value": 0.65,
+          "is_baseline": false,
+          "mean_sw": 11.0915,
+          "std_sw": 11.0887,
+          "pct_change": 9.68
+        },
+        {
+          "value": 0.8,
+          "is_baseline": false,
+          "mean_sw": 12.0017,
+          "std_sw": 11.9515,
+          "pct_change": 18.68
+        }
+      ]
+    },
+    "sigma_crowd": {
+      "label": "Crowd bell-curve width sigma_crowd",
+      "unit": "",
+      "values": [
+        {
+          "value": 0.15,
+          "is_baseline": false,
+          "mean_sw": 11.74,
+          "std_sw": 11.7029,
+          "pct_change": 16.09
+        },
+        {
+          "value": 0.2,
+          "is_baseline": false,
+          "mean_sw": 10.8478,
+          "std_sw": 10.8586,
+          "pct_change": 7.27
+        },
+        {
+          "value": 0.25,
+          "is_baseline": true,
+          "mean_sw": 10.113,
+          "std_sw": 10.1671,
+          "pct_change": 0.0
+        },
+        {
+          "value": 0.3,
+          "is_baseline": false,
+          "mean_sw": 9.5807,
+          "std_sw": 9.6689,
+          "pct_change": -5.26
+        },
+        {
+          "value": 0.4,
+          "is_baseline": false,
+          "mean_sw": 8.9311,
+          "std_sw": 9.0645,
+          "pct_change": -11.69
+        }
+      ]
+    }
+  },
+  "elapsed_s": 28.9
+}

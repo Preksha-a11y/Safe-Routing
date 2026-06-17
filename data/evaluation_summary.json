@@ -1,21 +1,72 @@
 {
-  "total_queries": 584,
-  "successful_queries": 584,
+  "total_queries": 600,
+  "successful_queries": 600,
   "failed_queries": 0,
   "success_rate_pct": 100.0,
-  "namoa_avg_pareto_size": 1.339,
-  "namoa_avg_query_time_s": 1.3622,
-  "namoa_avg_safest_cost": 10700.3474,
-  "namoa_avg_balanced_time_min": 34.1774,
-  "b1_avg_query_time_s": 0.5088,
-  "b1_avg_safety_cost": 10894.2821,
-  "b1_avg_time_min": 33.987,
-  "b2_avg_query_time_s": 0.3135,
-  "b2_avg_safety_cost": 10684.9561,
-  "b2_avg_time_min": 35.0467,
-  "avg_safety_gain_pct": 0.7193,
-  "avg_time_overhead_pct": 0.5272,
-  "pct_queries_safer": 40.4,
+  "design": "50 OD pairs x 3 TODs x 4 modes",
+  "modes": [
+    "pedestrian",
+    "twowheeler",
+    "auto",
+    "car"
+  ],
+  "tods": [
+    "day",
+    "twilight",
+    "night"
+  ],
+  "namoa_avg_pareto_size": 1.155,
+  "namoa_avg_query_time_s": 1.295,
+  "namoa_avg_safest_cost": 9764.1763,
+  "namoa_avg_balanced_time_min": 21.9685,
+  "b1_avg_query_time_s": 0.5586,
+  "b1_avg_safety_cost": 9701.435,
+  "b1_avg_time_min": 21.9298,
+  "b2_avg_query_time_s": 0.3149,
+  "b2_avg_safety_cost": 9619.2275,
+  "b2_avg_time_min": 22.2453,
+  "avg_safety_gain_pct": -1.0167,
+  "avg_time_overhead_pct": 0.1466,
+  "pct_queries_safer": 29.3,
+  "mode_breakdown": {
+    "pedestrian": {
+      "n": 150,
+      "avg_safety_gain_pct": 0.03,
+      "avg_pareto_size": 1.17
+    },
+    "twowheeler": {
+      "n": 150,
+      "avg_safety_gain_pct": -1.2,
+      "avg_pareto_size": 1.17
+    },
+    "auto": {
+      "n": 150,
+      "avg_safety_gain_pct": -1.1,
+      "avg_pareto_size": 1.15
+    },
+    "car": {
+      "n": 150,
+      "avg_safety_gain_pct": -1.79,
+      "avg_pareto_size": 1.13
+    }
+  },
+  "tod_breakdown": {
+    "day": {
+      "n": 200,
+      "avg_safety_gain_pct": 0.21,
+      "avg_pareto_size": 1.25
+    },
+    "twilight": {
+      "n": 200,
+      "avg_safety_gain_pct": -3.87,
+      "avg_pareto_size": 1.08
+    },
+    "night": {
+      "n": 200,
+      "avg_safety_gain_pct": 0.6,
+      "avg_pareto_size": 1.14
+    }
+  },
   "zone_pairs_covered": 28,
-  "evaluation_time_s": 1276.1
+  "evaluation_time_s": 1301.6
 }
