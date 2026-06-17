@@ -220,7 +220,7 @@ if __name__ == "__main__":
         print("  Run the live pipeline first: python src/live_pipeline.py")
         sys.exit(1)
 
-    with open(args.input) as f:
+    with open(args.input, encoding="utf-8", errors="replace") as f:
         events = json.load(f)
 
     print(f"\nLoaded {len(events)} crime events from {args.input}")
