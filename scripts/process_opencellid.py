@@ -28,9 +28,11 @@ BLR_BBOX = {
     "lon_min": 77.45, "lon_max": 77.75,
 }
 
-# Split bbox into tiles (each tile max 1000 towers)
-TILE_ROWS = 5   # 5 rows x 5 cols = 25 tiles
-TILE_COLS = 5
+# Split bbox into tiles — OpenCelliD limit: 4,000,000 m² per tile
+# Bengaluru bbox: 0.25° lat x 0.30° lon → each tile must be < 0.017° lat x 0.020° lon
+# 16x16 grid gives ~1734m x 2027m ≈ 3.5 km² per tile (safely under limit)
+TILE_ROWS = 16   # 16 rows x 16 cols = 256 tiles (~2 min at 0.5s/tile)
+TILE_COLS = 16
 
 # API endpoint
 OCID_API = "https://opencellid.org/cell/getInArea"
