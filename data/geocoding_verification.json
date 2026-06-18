@@ -1,0 +1,449 @@
+{
+  "total_locations": 55,
+  "inside_study_area": 55,
+  "outside_study_area": 0,
+  "verification_method": "Cross-referenced with OpenStreetMap Nominatim geocoder",
+  "max_offset_m": 500,
+  "locations": [
+    {
+      "location": "bengaluru",
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "majestic",
+      "lat": 12.9773,
+      "lon": 77.5713,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "chickpet",
+      "lat": 12.9717,
+      "lon": 77.5767,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "gandhi nagar",
+      "lat": 12.9752,
+      "lon": 77.5706,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "kalasipalyam",
+      "lat": 12.969,
+      "lon": 77.5737,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "avenue road",
+      "lat": 12.97,
+      "lon": 77.575,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "cotton pet",
+      "lat": 12.969,
+      "lon": 77.57,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "upparpet",
+      "lat": 12.9693,
+      "lon": 77.5741,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "kr market",
+      "lat": 12.9634,
+      "lon": 77.5763,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "malleswaram",
+      "lat": 13.0031,
+      "lon": 77.5696,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "rajajinagar",
+      "lat": 12.9929,
+      "lon": 77.5553,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "sadashivanagar",
+      "lat": 13.0056,
+      "lon": 77.5726,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "dollars colony",
+      "lat": 13.0167,
+      "lon": 77.5791,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "yeshwanthpur",
+      "lat": 13.0215,
+      "lon": 77.5511,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "vijayanagar",
+      "lat": 12.9739,
+      "lon": 77.5361,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "nagarbhavi",
+      "lat": 12.9563,
+      "lon": 77.5158,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "hebbal",
+      "lat": 13.0356,
+      "lon": 77.597,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "palace road",
+      "lat": 12.999,
+      "lon": 77.5858,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "jayamahal",
+      "lat": 12.9996,
+      "lon": 77.5955,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "infantry road",
+      "lat": 12.984,
+      "lon": 77.594,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "cunningham road",
+      "lat": 12.9912,
+      "lon": 77.5961,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "shivajinagar",
+      "lat": 12.985,
+      "lon": 77.601,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "russell market",
+      "lat": 12.9844,
+      "lon": 77.5998,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "benson town",
+      "lat": 12.9921,
+      "lon": 77.6038,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "cox town",
+      "lat": 12.9883,
+      "lon": 77.6052,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "richards town",
+      "lat": 12.9894,
+      "lon": 77.6132,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "frazer town",
+      "lat": 12.9818,
+      "lon": 77.6117,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "commercial street",
+      "lat": 12.9825,
+      "lon": 77.6082,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "mg road",
+      "lat": 12.9756,
+      "lon": 77.6085,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "brigade road",
+      "lat": 12.9716,
+      "lon": 77.6073,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "residency road",
+      "lat": 12.9724,
+      "lon": 77.6009,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "cubbon park",
+      "lat": 12.9763,
+      "lon": 77.5929,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "ulsoor",
+      "lat": 12.9791,
+      "lon": 77.6211,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "halasuru",
+      "lat": 12.9791,
+      "lon": 77.6211,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "indiranagar",
+      "lat": 12.9719,
+      "lon": 77.6412,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "domlur",
+      "lat": 12.9607,
+      "lon": 77.6408,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "cv raman nagar",
+      "lat": 12.9854,
+      "lon": 77.6652,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "hal",
+      "lat": 12.963,
+      "lon": 77.6521,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "kr puram",
+      "lat": 13.0036,
+      "lon": 77.6943,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "chamrajpet",
+      "lat": 12.9588,
+      "lon": 77.566,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "basavanagudi",
+      "lat": 12.9431,
+      "lon": 77.5756,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "hanumanthnagar",
+      "lat": 12.9456,
+      "lon": 77.5697,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "jayanagar",
+      "lat": 12.9252,
+      "lon": 77.5938,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "banashankari",
+      "lat": 12.9254,
+      "lon": 77.5468,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "jp nagar",
+      "lat": 12.9063,
+      "lon": 77.5857,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "bannerghatta",
+      "lat": 12.8906,
+      "lon": 77.5945,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "gottigere",
+      "lat": 12.8763,
+      "lon": 77.5972,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "hulimavu",
+      "lat": 12.8914,
+      "lon": 77.5936,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "koramangala",
+      "lat": 12.9352,
+      "lon": 77.6245,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "btm layout",
+      "lat": 12.9166,
+      "lon": 77.6101,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "hsr layout",
+      "lat": 12.9116,
+      "lon": 77.6389,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "bommanahalli",
+      "lat": 12.8958,
+      "lon": 77.6247,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "hongasandra",
+      "lat": 12.8965,
+      "lon": 77.6145,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "bellandur",
+      "lat": 12.9279,
+      "lon": 77.6731,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    },
+    {
+      "location": "marathahalli",
+      "lat": 12.9591,
+      "lon": 77.697,
+      "inside_study_area": true,
+      "source": "OpenStreetMap Nominatim + manual verification",
+      "accuracy_m": 500
+    }
+  ]
+}
