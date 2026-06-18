@@ -1,0 +1,114 @@
+{
+  "version": "V2.7b",
+  "generated": "2026-06-18T14:49:53.997447Z",
+  "dataset": {
+    "total_records": 1259,
+    "train_records": 1133,
+    "test_records": 126,
+    "split": "90/10",
+    "seed": 42
+  },
+  "chi_squared_reference": {
+    "statistic": 2.6198,
+    "df": 7,
+    "p_value": 0.45402,
+    "p_value_source": "scipy",
+    "alpha": 0.05,
+    "significant": false
+  },
+  "pearson_grid": {
+    "grid_size": "20x20",
+    "total_cells": 400,
+    "non_empty_cells": 22,
+    "pearson_r": 0.9369,
+    "r_squared": 0.8778,
+    "p_value": 0.0,
+    "pearson_r_all_cells": 0.956,
+    "p_value_all_cells": 0.0,
+    "significant": true,
+    "interpretation": "Predicted zone density strongly correlated with actual crime distribution (p<0.05)"
+  },
+  "leave_one_zone_out": {
+    "n_folds": 4,
+    "active_zones": [
+      "MW",
+      "SC",
+      "SE",
+      "NE"
+    ],
+    "folds": [
+      {
+        "held_out_zone": "MW",
+        "train_zones": [
+          "SC",
+          "SE",
+          "NE"
+        ],
+        "train_density": 1.869,
+        "predicted_count": 210.3,
+        "actual_count": 628,
+        "absolute_error": 417.7,
+        "relative_error_pct": 66.5,
+        "directional_correct": true
+      },
+      {
+        "held_out_zone": "SC",
+        "train_zones": [
+          "MW",
+          "SE",
+          "NE"
+        ],
+        "train_density": 2.55,
+        "predicted_count": 287.0,
+        "actual_count": 398,
+        "absolute_error": 111.0,
+        "relative_error_pct": 27.9,
+        "directional_correct": true
+      },
+      {
+        "held_out_zone": "SE",
+        "train_zones": [
+          "MW",
+          "SC",
+          "NE"
+        ],
+        "train_density": 3.258,
+        "predicted_count": 366.7,
+        "actual_count": 159,
+        "absolute_error": 207.7,
+        "relative_error_pct": 130.6,
+        "directional_correct": true
+      },
+      {
+        "held_out_zone": "NE",
+        "train_zones": [
+          "MW",
+          "SC",
+          "SE"
+        ],
+        "train_density": 3.51,
+        "predicted_count": 395.0,
+        "actual_count": 74,
+        "absolute_error": 321.0,
+        "relative_error_pct": 433.8,
+        "directional_correct": true
+      }
+    ],
+    "mean_absolute_error": 264.33,
+    "mean_relative_error_pct": 164.7,
+    "directional_accuracy_pct": 100.0,
+    "zone_pearson_r": -1.0,
+    "zone_pearson_p": 0.0
+  },
+  "paper_summary": {
+    "chi2_stat": 2.6198,
+    "chi2_p": 0.45402,
+    "pearson_r": 0.9369,
+    "pearson_p": 0.0,
+    "r_squared": 0.8778,
+    "lozo_mae": 264.33,
+    "lozo_mre": 164.7,
+    "lozo_dir_acc": 100.0,
+    "lozo_r": -1.0
+  }
+}
