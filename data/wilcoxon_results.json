@@ -1,0 +1,113 @@
+{
+  "test": "Wilcoxon signed-rank + paired t-test",
+  "hypothesis": "H1: median(Dijkstra_norm_cost - NAMOA*_norm_cost) > 0",
+  "metric": "namoa_safest_cost_norm vs b1_safety_cost_norm",
+  "results": [
+    {
+      "label": "Overall (n=600)",
+      "n": 600,
+      "n_namoa_safer": 249,
+      "n_dijkstra_safer": 177,
+      "n_tied": 174,
+      "mean_norm_gain": 2.5496,
+      "median_norm_gain": 0.0,
+      "wilcoxon_stat": 40951.0,
+      "p_two_sided": 0.075168,
+      "p_one_sided": 0.037584,
+      "significance": "*",
+      "t_stat": 1.9165,
+      "t_p": 0.055783,
+      "conclusion": "SIGNIFICANT"
+    },
+    {
+      "label": "Mode: Pedestrian (n=150)",
+      "n": 150,
+      "n_namoa_safer": 65,
+      "n_dijkstra_safer": 40,
+      "n_tied": 45,
+      "mean_norm_gain": 2.3376,
+      "median_norm_gain": 0.0,
+      "wilcoxon_stat": 1184.0,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0,
+      "significance": "***",
+      "t_stat": 5.0865,
+      "t_p": 1e-06,
+      "conclusion": "SIGNIFICANT"
+    },
+    {
+      "label": "Mode: Two Wheeler (n=0)",
+      "n": 0,
+      "note": "insufficient non-zero differences"
+    },
+    {
+      "label": "Mode: Auto Rickshaw (n=0)",
+      "n": 0,
+      "note": "insufficient non-zero differences"
+    },
+    {
+      "label": "Mode: Car (n=150)",
+      "n": 150,
+      "n_namoa_safer": 61,
+      "n_dijkstra_safer": 47,
+      "n_tied": 42,
+      "mean_norm_gain": -0.7253,
+      "median_norm_gain": 0.0,
+      "wilcoxon_stat": 2667.0,
+      "p_two_sided": 0.397564,
+      "p_one_sided": 0.801218,
+      "significance": "ns",
+      "t_stat": -0.1911,
+      "t_p": 0.848711,
+      "conclusion": "NOT significant"
+    },
+    {
+      "label": "TOD: Day (n=200)",
+      "n": 200,
+      "n_namoa_safer": 78,
+      "n_dijkstra_safer": 0,
+      "n_tied": 122,
+      "mean_norm_gain": 14.6371,
+      "median_norm_gain": 0.0,
+      "wilcoxon_stat": 0.0,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0,
+      "significance": "***",
+      "t_stat": 6.2205,
+      "t_p": 0.0,
+      "conclusion": "SIGNIFICANT"
+    },
+    {
+      "label": "TOD: Twilight (n=200)",
+      "n": 200,
+      "n_namoa_safer": 23,
+      "n_dijkstra_safer": 177,
+      "n_tied": 0,
+      "mean_norm_gain": -22.946,
+      "median_norm_gain": -23.2761,
+      "wilcoxon_stat": 1482.0,
+      "p_two_sided": 0.0,
+      "p_one_sided": 1.0,
+      "significance": "ns",
+      "t_stat": -14.0547,
+      "t_p": 0.0,
+      "conclusion": "NOT significant"
+    },
+    {
+      "label": "TOD: Night (n=200)",
+      "n": 200,
+      "n_namoa_safer": 148,
+      "n_dijkstra_safer": 0,
+      "n_tied": 52,
+      "mean_norm_gain": 15.9577,
+      "median_norm_gain": 5.5138,
+      "wilcoxon_stat": 0.0,
+      "p_two_sided": 0.0,
+      "p_one_sided": 0.0,
+      "significance": "***",
+      "t_stat": 9.4093,
+      "t_p": 0.0,
+      "conclusion": "SIGNIFICANT"
+    }
+  ]
+}
