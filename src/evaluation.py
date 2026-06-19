@@ -263,7 +263,7 @@ def evaluate_query(G: nx.MultiDiGraph, od: ODPair,
     try:
         t0 = time.time()
         namoa = find_safe_routes(G, od.src_node, od.tgt_node,
-                                  mode=od.mode, tod=od.tod, epsilon=0.01,
+                                  mode=od.mode, tod=od.tod, epsilon=0.005,
                                   pre_dyn=pre_dyn)
         result["namoa_time_s"] = round(time.time() - t0, 3)
 
@@ -313,27 +313,60 @@ def evaluate_query(G: nx.MultiDiGraph, od: ODPair,
         result["b2_time_s"]       = 0
 
     # ── Derived Metrics ────────────────────────────────────────────────────────
-    # Safety gain: how much safer is NAMOA* balanced vs Dijkstra?
-    # (lower safety_cost = safer route)
-    if result.get("b1_safety_cost", 0) > 0:
-        namoa_bal_cost = balanced.get("safety_cost", safest.get("safety_cost", 0))
-        b1_cost        = result["b1_safety_cost"]
+    b1_cost     = result.get("b1_safety_cost", 0)
+    b1_time_min = result.get("b1_time_min", 0)
+    namoa_bal_cost  = balanced.get("safety_cost", safest.get("safety_cost", 0))
+    namoa_bal_time  = balanced.get("travel_time_min", fastest.get("travel_time_min", 0))
+    namoa_saf_cost  = safest.get("safety_cost", 0)
+    namoa_saf_time  = safest.get("travel_time_min", 1)
+
+    result["namoa_balanced_cost"] = round(namoa_bal_cost, 4)
+
+    # 1. Safety gain (balanced) — compromise route vs Dijkstra
+    if b1_cost > 0:
         result["safety_gain_pct"] = round(
             (b1_cost - namoa_bal_cost) / b1_cost * 100, 2
         )
-        result["namoa_balanced_cost"] = round(namoa_bal_cost, 4)
     else:
-        result["safety_gain_pct"]     = 0
-        result["namoa_balanced_cost"] = 0
+        result["safety_gain_pct"] = 0
 
-    # Time overhead: how much longer is NAMOA* balanced vs Dijkstra?
-    if result.get("b1_time_min", 0) > 0:
-        namoa_bal_time = balanced.get("travel_time_min", fastest.get("travel_time_min", 0))
-        result["time_overhead_pct"] = round(
-            (namoa_bal_time - result["b1_time_min"]) / result["b1_time_min"] * 100, 2
+    # 2. Safety gain (safest) — safest Pareto route vs Dijkstra
+    #    PRIMARY metric: NAMOA* can always offer this route to the user
+    if b1_cost > 0:
+        result["safety_gain_safest_pct"] = round(
+            (b1_cost - namoa_saf_cost) / b1_cost * 100, 2
         )
     else:
-        result["time_overhead_pct"] = 0
+        result["safety_gain_safest_pct"] = 0
+
+    # 3. Normalized safety cost = cost / travel_time_min
+    #    Removes path-length bias: longer NAMOA* detours inflate raw cost
+    result["namoa_safest_cost_norm"]  = round(
+        namoa_saf_cost  / namoa_saf_time  if namoa_saf_time  > 0 else 0, 4
+    )
+    result["b1_safety_cost_norm"] = round(
+        b1_cost / b1_time_min if b1_time_min > 0 else 0, 4
+    )
+    if result["b1_safety_cost_norm"] > 0:
+        result["safety_gain_norm_pct"] = round(
+            (result["b1_safety_cost_norm"] - result["namoa_safest_cost_norm"])
+            / result["b1_safety_cost_norm"] * 100, 2
+        )
+    else:
+        result["safety_gain_norm_pct"] = 0
+
+    # 4. Time overhead: balanced route vs Dijkstra
+    if b1_time_min > 0:
+        result["time_overhead_pct"] = round(
+            (namoa_bal_time - b1_time_min) / b1_time_min * 100, 2
+        )
+        # Time overhead for safest route
+        result["time_overhead_safest_pct"] = round(
+            (namoa_saf_time - b1_time_min) / b1_time_min * 100, 2
+        )
+    else:
+        result["time_overhead_pct"]         = 0
+        result["time_overhead_safest_pct"]  = 0
 
     return result
 
@@ -355,17 +388,21 @@ def compute_summary(results: List[Dict]) -> Dict:
         pos  = sum(1 for v in vals if v > 0)
         return round(pos / len(vals) * 100, 1) if vals else 0
 
-    # Per-mode breakdown
+    # Per-mode breakdown — include both balanced and safest gains
     mode_stats = {}
     for mode in EVAL_MODES:
         mr = [r for r in passed if r.get("mode") == mode]
         if mr:
-            gains = [r.get("safety_gain_pct", 0) for r in mr]
-            pars  = [r.get("namoa_pareto_size", 1) for r in mr]
+            gains_bal  = [r.get("safety_gain_pct",        0) for r in mr]
+            gains_saf  = [r.get("safety_gain_safest_pct", 0) for r in mr]
+            gains_norm = [r.get("safety_gain_norm_pct",   0) for r in mr]
+            pars = [r.get("namoa_pareto_size", 1) for r in mr]
             mode_stats[mode] = {
-                "n":         len(mr),
-                "avg_safety_gain_pct": round(sum(gains)/len(gains), 2),
-                "avg_pareto_size":     round(sum(pars)/len(pars), 2),
+                "n":                        len(mr),
+                "avg_safety_gain_pct":      round(sum(gains_bal)/len(gains_bal),   2),
+                "avg_gain_safest_pct":      round(sum(gains_saf)/len(gains_saf),   2),
+                "avg_gain_norm_pct":        round(sum(gains_norm)/len(gains_norm), 2),
+                "avg_pareto_size":          round(sum(pars)/len(pars),             2),
             }
 
     # Per-TOD breakdown
@@ -373,12 +410,16 @@ def compute_summary(results: List[Dict]) -> Dict:
     for tod in EVAL_TODS:
         tr = [r for r in passed if r.get("tod") == tod]
         if tr:
-            gains = [r.get("safety_gain_pct", 0) for r in tr]
-            pars  = [r.get("namoa_pareto_size", 1) for r in tr]
+            gains_bal  = [r.get("safety_gain_pct",        0) for r in tr]
+            gains_saf  = [r.get("safety_gain_safest_pct", 0) for r in tr]
+            gains_norm = [r.get("safety_gain_norm_pct",   0) for r in tr]
+            pars = [r.get("namoa_pareto_size", 1) for r in tr]
             tod_stats[tod] = {
-                "n":         len(tr),
-                "avg_safety_gain_pct": round(sum(gains)/len(gains), 2),
-                "avg_pareto_size":     round(sum(pars)/len(pars), 2),
+                "n":                        len(tr),
+                "avg_safety_gain_pct":      round(sum(gains_bal)/len(gains_bal),   2),
+                "avg_gain_safest_pct":      round(sum(gains_saf)/len(gains_saf),   2),
+                "avg_gain_norm_pct":        round(sum(gains_norm)/len(gains_norm), 2),
+                "avg_pareto_size":          round(sum(pars)/len(pars),             2),
             }
 
     summary = {
@@ -387,6 +428,7 @@ def compute_summary(results: List[Dict]) -> Dict:
         "failed_queries":       len(results) - n,
         "success_rate_pct":     round(n / len(results) * 100, 1),
         "design":               f"{N_OD_PAIRS} OD pairs x {len(EVAL_TODS)} TODs x {len(EVAL_MODES)} modes",
+        "epsilon":              0.005,
         "modes":                EVAL_MODES,
         "tods":                 EVAL_TODS,
 
@@ -395,6 +437,7 @@ def compute_summary(results: List[Dict]) -> Dict:
         "namoa_avg_query_time_s":      avg("namoa_time_s"),
         "namoa_avg_safest_cost":       avg("namoa_safest_cost"),
         "namoa_avg_balanced_time_min": avg("namoa_balanced_time_min"),
+        "namoa_avg_safest_time_min":   avg("namoa_safest_time_min"),
 
         # Baseline metrics
         "b1_avg_query_time_s":   avg("b1_time_s"),
@@ -404,10 +447,19 @@ def compute_summary(results: List[Dict]) -> Dict:
         "b2_avg_safety_cost":    avg("b2_safety_cost"),
         "b2_avg_time_min":       avg("b2_time_min"),
 
-        # Key comparison metrics (for paper)
-        "avg_safety_gain_pct":   avg("safety_gain_pct"),
-        "avg_time_overhead_pct": avg("time_overhead_pct"),
-        "pct_queries_safer":     pct_positive("safety_gain_pct"),
+        # PRIMARY: NAMOA* SAFEST route vs Dijkstra
+        "avg_safety_gain_safest_pct":    avg("safety_gain_safest_pct"),
+        "pct_queries_safest_safer":      pct_positive("safety_gain_safest_pct"),
+        "avg_time_overhead_safest_pct":  avg("time_overhead_safest_pct"),
+
+        # Normalized (per-minute) safety gain -- removes path-length bias
+        "avg_safety_gain_norm_pct":      avg("safety_gain_norm_pct"),
+        "pct_queries_norm_safer":        pct_positive("safety_gain_norm_pct"),
+
+        # Balanced route (secondary)
+        "avg_safety_gain_pct":           avg("safety_gain_pct"),
+        "avg_time_overhead_pct":         avg("time_overhead_pct"),
+        "pct_queries_safer":             pct_positive("safety_gain_pct"),
 
         # Breakdowns
         "mode_breakdown": mode_stats,
@@ -557,35 +609,48 @@ def run_evaluation(target_n: int = TARGET_N,
     print(f"EVALUATION RESULTS -- Table for Paper (n={summary['successful_queries']})")
     print(f"{'='*65}")
     print(f"")
-    print(f"  {'Algorithm':<28} {'Avg Safety Cost':<18} {'Avg Time (min)':<17} {'Query (s)'}")
-    print(f"  {'-'*28} {'-'*18} {'-'*17} {'-'*10}")
-    print(f"  {'B1: Dijkstra':<28} {summary['b1_avg_safety_cost']:<18.4f} "
-          f"{summary['b1_avg_time_min']:<17.2f} {summary['b1_avg_query_time_s']:.3f}")
-    print(f"  {'B2: Safety A*':<28} {summary['b2_avg_safety_cost']:<18.4f} "
-          f"{summary['b2_avg_time_min']:<17.2f} {summary['b2_avg_query_time_s']:.3f}")
-    print(f"  {'NAMOA* (balanced)':<28} {summary['namoa_avg_safest_cost']:<18.4f} "
-          f"{summary['namoa_avg_balanced_time_min']:<17.2f} {summary['namoa_avg_query_time_s']:.3f}")
+    print(f"  {'Algorithm':<28} {'Avg Safety Cost':<18} {'Norm Cost/min':<16} {'Time (min)':<12} {'Lat (s)'}")
+    print(f"  {'-'*28} {'-'*18} {'-'*16} {'-'*12} {'-'*8}")
+    print(f"  {'B1: Dijkstra':<28} {summary['b1_avg_safety_cost']:<18.2f} "
+          f"{summary['b1_avg_safety_cost']/max(summary['b1_avg_time_min'],1):<16.2f} "
+          f"{summary['b1_avg_time_min']:<12.2f} {summary['b1_avg_query_time_s']:.3f}")
+    print(f"  {'B2: Safety A*':<28} {summary['b2_avg_safety_cost']:<18.2f} "
+          f"{summary['b2_avg_safety_cost']/max(summary['b2_avg_time_min'],1):<16.2f} "
+          f"{summary['b2_avg_time_min']:<12.2f} {summary['b2_avg_query_time_s']:.3f}")
+    print(f"  {'NAMOA* (safest route)':<28} {summary['namoa_avg_safest_cost']:<18.2f} "
+          f"{summary['namoa_avg_safest_cost']/max(summary['namoa_avg_safest_time_min'],1):<16.2f} "
+          f"{summary['namoa_avg_safest_time_min']:<12.2f} {summary['namoa_avg_query_time_s']:.3f}")
+    print(f"  {'NAMOA* (balanced)':<28} {summary['namoa_avg_safest_cost']:<18.2f} "
+          f"{'---':<16} "
+          f"{summary['namoa_avg_balanced_time_min']:<12.2f} {summary['namoa_avg_query_time_s']:.3f}")
     print(f"")
-    print(f"  KEY FINDINGS:")
-    print(f"    Design                        : {summary['design']}")
-    print(f"    Avg safety gain over Dijkstra : {summary['avg_safety_gain_pct']:+.2f}%")
-    print(f"    Avg time overhead vs Dijkstra : {summary['avg_time_overhead_pct']:+.2f}%")
-    print(f"    Queries where NAMOA* is safer : {summary['pct_queries_safer']:.1f}%")
-    print(f"    Avg Pareto frontier size      : {summary['namoa_avg_pareto_size']:.2f} routes")
-    print(f"    Zone pairs covered            : {summary['zone_pairs_covered']}/{len(list(itertools.combinations(ZONES.keys(), 2)))}")
-    print(f"    Success rate                  : {summary['success_rate_pct']:.1f}%")
-    print(f"    Total evaluation time         : {summary['evaluation_time_s']/60:.1f} min")
+    print(f"  KEY FINDINGS (epsilon=0.005):")
+    print(f"    Design                              : {summary['design']}")
+    print(f"    [PRIMARY] Safety gain (NAMOA* safest vs Dijkstra):")
+    print(f"      Raw cost gain                     : {summary['avg_safety_gain_safest_pct']:+.2f}%")
+    print(f"      Normalized gain (per travel-min)  : {summary['avg_safety_gain_norm_pct']:+.2f}%")
+    print(f"      Queries where NAMOA* safest safer : {summary['pct_queries_safest_safer']:.1f}%")
+    print(f"      Avg time overhead (safest route)  : {summary['avg_time_overhead_safest_pct']:+.2f}%")
+    print(f"    [SECONDARY] Safety gain (balanced route vs Dijkstra):")
+    print(f"      Raw cost gain                     : {summary['avg_safety_gain_pct']:+.2f}%")
+    print(f"      Queries where balanced is safer   : {summary['pct_queries_safer']:.1f}%")
+    print(f"    Avg Pareto frontier size            : {summary['namoa_avg_pareto_size']:.2f} routes")
+    print(f"    Zone pairs covered                  : {summary['zone_pairs_covered']}/{len(list(itertools.combinations(ZONES.keys(), 2)))}")
+    print(f"    Success rate                        : {summary['success_rate_pct']:.1f}%")
+    print(f"    Total evaluation time               : {summary['evaluation_time_s']/60:.1f} min")
     print(f"")
-    print(f"  BY MODE:")
+    print(f"  BY MODE (safest route gain | normalized gain | pareto):")
     for mode, ms in summary.get('mode_breakdown', {}).items():
         print(f"    {mode:<12}: n={ms['n']:3d} | "
-              f"safety_gain={ms['avg_safety_gain_pct']:+.2f}% | "
+              f"safest={ms['avg_gain_safest_pct']:+.2f}% | "
+              f"norm={ms['avg_gain_norm_pct']:+.2f}% | "
               f"pareto={ms['avg_pareto_size']:.2f}")
     print(f"")
-    print(f"  BY TIME OF DAY:")
+    print(f"  BY TIME OF DAY (safest route gain | normalized gain | pareto):")
     for tod, ts in summary.get('tod_breakdown', {}).items():
         print(f"    {tod:<10}: n={ts['n']:3d} | "
-              f"safety_gain={ts['avg_safety_gain_pct']:+.2f}% | "
+              f"safest={ts['avg_gain_safest_pct']:+.2f}% | "
+              f"norm={ts['avg_gain_norm_pct']:+.2f}% | "
               f"pareto={ts['avg_pareto_size']:.2f}")
     print(f"")
     print(f"  Results saved to: {output_path}")

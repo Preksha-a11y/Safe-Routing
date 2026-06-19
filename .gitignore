@@ -62,3 +62,7 @@ logs/
 # --- Database ---
 *.db
 *.sqlite
+
+# API Keys
+.env
+*.env
