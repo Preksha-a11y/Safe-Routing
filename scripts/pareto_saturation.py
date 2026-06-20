@@ -219,8 +219,8 @@ def inject_safety_fallback(
     except ImportError:
         return pareto_front, False
 
-    print(f"  [TSA-NAMOA*] Saturation detected σ={sigma:.3f} > {SATURATION_THRESH}"
-          f" — injecting safety-priority fallback route")
+    print(f"  [TSA-NAMOA*] Saturation detected sigma={sigma:.3f} > {SATURATION_THRESH}"
+          f" -- injecting safety-priority fallback route")
 
     # Run NAMOA* with traffic_mult forced to 1.0 (ignore congestion)
     # This gives crime/lighting/coverage a chance to differentiate routes

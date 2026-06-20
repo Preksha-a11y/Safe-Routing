@@ -95,6 +95,7 @@ if args.dry_run:
     queries = queries[:10]
     print(f"DRY RUN: {len(queries)} queries only")
 
+out_path = os.path.join(_ROOT, args.output)
 print(f"\nRunning B1 + NAMOA* + TSA-NAMOA* on {len(queries)} queries...\n")
 
 # ── Main loop ────────────────────────────────────────────────────────────

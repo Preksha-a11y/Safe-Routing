@@ -1,0 +1,126 @@
+{
+  "main_correlations": [
+    {
+      "label": "1. sigma vs tsa_gain_pct",
+      "n": 599,
+      "r": -0.718404,
+      "r2": 0.516104,
+      "t": -25.2336,
+      "df": 597,
+      "p_value": 0.0,
+      "significance": "***"
+    },
+    {
+      "label": "2. dist_m vs tsa_gain_pct",
+      "n": 599,
+      "r": -0.032183,
+      "r2": 0.001036,
+      "t": -0.7868,
+      "df": 597,
+      "p_value": 0.431516,
+      "significance": "ns"
+    },
+    {
+      "label": "3. dist_m vs tsa_vs_namoa_pct",
+      "n": 599,
+      "r": 0.039915,
+      "r2": 0.001593,
+      "t": 0.976,
+      "df": 597,
+      "p_value": 0.329141,
+      "significance": "ns"
+    },
+    {
+      "label": "4. sigma vs tsa_vs_namoa_pct",
+      "n": 599,
+      "r": 0.229385,
+      "r2": 0.052617,
+      "t": 5.7582,
+      "df": 597,
+      "p_value": 0.0,
+      "significance": "***"
+    },
+    {
+      "label": "5. namoa_gain_pct vs tsa_gain_pct",
+      "n": 599,
+      "r": 0.807102,
+      "r2": 0.651413,
+      "t": 33.401,
+      "df": 597,
+      "p_value": 0.0,
+      "significance": "***"
+    },
+    {
+      "label": "6. tsa_latency_s vs dist_m",
+      "n": 599,
+      "r": 0.545186,
+      "r2": 0.297228,
+      "t": 15.89,
+      "df": 597,
+      "p_value": 0.0,
+      "significance": "***"
+    }
+  ],
+  "tod_breakdown": {
+    "1. sigma vs tsa_gain_pct [day]": {
+      "label": "1. sigma vs tsa_gain_pct [day]",
+      "n": 199,
+      "r": -0.79231,
+      "r2": 0.627756,
+      "t": -18.227,
+      "df": 197,
+      "p_value": 0.0,
+      "significance": "***"
+    },
+    "1. sigma vs tsa_gain_pct [twilight]": {
+      "label": "1. sigma vs tsa_gain_pct [twilight]",
+      "n": 200,
+      "r": -0.720448,
+      "r2": 0.519045,
+      "t": -14.6178,
+      "df": 198,
+      "p_value": 0.0,
+      "significance": "***"
+    },
+    "1. sigma vs tsa_gain_pct [night]": {
+      "label": "1. sigma vs tsa_gain_pct [night]",
+      "n": 200,
+      "r": -0.729397,
+      "r2": 0.53202,
+      "t": -15.0032,
+      "df": 198,
+      "p_value": 0.0,
+      "significance": "***"
+    },
+    "4. sigma vs tsa_vs_namoa_pct [day]": {
+      "label": "4. sigma vs tsa_vs_namoa_pct [day]",
+      "n": 199,
+      "r": 0.263307,
+      "r2": 0.069331,
+      "t": 3.8309,
+      "df": 197,
+      "p_value": 0.000129,
+      "significance": "***"
+    },
+    "4. sigma vs tsa_vs_namoa_pct [twilight]": {
+      "label": "4. sigma vs tsa_vs_namoa_pct [twilight]",
+      "n": 200,
+      "r": 0.439601,
+      "r2": 0.193249,
+      "t": 6.8869,
+      "df": 198,
+      "p_value": 0.0,
+      "significance": "***"
+    },
+    "4. sigma vs tsa_vs_namoa_pct [night]": {
+      "label": "4. sigma vs tsa_vs_namoa_pct [night]",
+      "n": 200,
+      "r": 0.087647,
+      "r2": 0.007682,
+      "t": 1.2381,
+      "df": 198,
+      "p_value": 0.215982,
+      "significance": "ns"
+    }
+  }
+}

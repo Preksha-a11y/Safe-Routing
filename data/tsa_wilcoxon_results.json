@@ -1,0 +1,74 @@
+{
+  "TSA vs Dijkstra (all)": {
+    "W": 19993.0,
+    "p_value": 0.0,
+    "n": 599,
+    "significant_05": true,
+    "effect_size_r": 0.6736,
+    "mean_gain_pct": 2.8319,
+    "tod_filter": null
+  },
+  "NAMOA* vs Dijkstra (all)": {
+    "W": 93186.0,
+    "p_value": 0.431114,
+    "n": 599,
+    "significant_05": false,
+    "effect_size_r": 0.0322,
+    "mean_gain_pct": 0.464,
+    "tod_filter": null
+  },
+  "TSA vs Dijkstra (twilight)": {
+    "W": 3903.0,
+    "p_value": 0.0,
+    "n": 200,
+    "significant_05": true,
+    "effect_size_r": 0.5304,
+    "mean_gain_pct": 1.2688,
+    "tod_filter": "twilight"
+  },
+  "NAMOA* vs Dijkstra (twilight)": {
+    "W": 18450.0,
+    "p_value": 0.0,
+    "n": 200,
+    "significant_05": true,
+    "effect_size_r": 0.7247,
+    "mean_gain_pct": -4.4202,
+    "tod_filter": "twilight"
+  },
+  "TSA vs NAMOA* (all)": {
+    "W": 71969.0,
+    "p_value": 0.0,
+    "n": 379,
+    "significant_05": true,
+    "effect_size_r": 0.8656,
+    "mean_gain_pct": -2.3256,
+    "tod_filter": null
+  },
+  "TSA vs NAMOA* (twilight)": {
+    "W": 16471.0,
+    "p_value": 0.0,
+    "n": 181,
+    "significant_05": true,
+    "effect_size_r": 0.8672,
+    "mean_gain_pct": -5.637,
+    "tod_filter": "twilight"
+  },
+  "TSA vs Dijkstra (day)": {
+    "W": 2338.0,
+    "p_value": 0.0,
+    "n": 199,
+    "significant_05": true,
+    "effect_size_r": 0.6634,
+    "mean_gain_pct": 4.3003,
+    "tod_filter": "day"
+  },
+  "TSA vs Dijkstra (night)": {
+    "W": 806.0,
+    "p_value": 0.0,
+    "n": 200,
+    "significant_05": true,
+    "effect_size_r": 0.7976,
+    "mean_gain_pct": 2.9338,
+    "tod_filter": "night"
+  }
+}

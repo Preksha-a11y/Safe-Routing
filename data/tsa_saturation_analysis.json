@@ -1,0 +1,5393 @@
+[
+  {
+    "query_id": 0,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 1,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 2,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 3,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 4,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 5,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 6,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 7,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 8,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 9,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 10,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 11,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 12,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 13,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 14,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.8173,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 15,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 16,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 17,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.8236,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 18,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 19,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 20,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.8236,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 21,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 22,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 23,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.8237,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 24,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 25,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 26,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 27,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 28,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 29,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 30,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 31,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 32,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 33,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 34,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 35,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 36,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 37,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 38,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 39,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 40,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 41,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 42,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 43,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 44,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 45,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 46,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 47,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 48,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.8093,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 49,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.7731,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 50,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.7168,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 51,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.8263,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 52,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.8144,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 53,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.7261,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 54,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.8259,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 55,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.8115,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 56,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.726,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 57,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.8281,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 58,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 0.8281,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 59,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.7262,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 60,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.5813,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 61,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.7784,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 62,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 63,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.6399,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 64,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.737,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 65,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 66,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.6405,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 67,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.7447,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 68,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 69,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.6365,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 70,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 0.6973,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 71,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 72,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.5882,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 73,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.9095,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 74,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.8673,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 75,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.9327,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 76,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.9528,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 77,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.8702,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 78,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.9338,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 79,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.9509,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 80,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.8702,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 81,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.9561,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 82,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 83,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.8703,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 84,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 85,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 86,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 87,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 88,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 89,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 90,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 91,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 92,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 93,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 94,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 95,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 96,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 97,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 98,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 99,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 100,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 101,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 102,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 103,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 104,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 105,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 106,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 107,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 108,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.8978,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 109,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 110,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 112,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.9489,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 113,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 114,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.932,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 115,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.9579,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 116,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 117,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.9302,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 118,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 0.9258,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 119,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 120,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 121,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 122,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 123,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 124,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 125,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 126,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 127,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 128,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 129,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 130,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 131,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 132,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 133,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 134,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 135,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.9609,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 136,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 137,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 138,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.959,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 139,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 140,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 141,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.9599,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 142,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 143,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 144,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 145,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 146,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 147,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 148,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 149,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 150,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 151,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 152,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 153,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 154,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 155,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 156,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 157,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.9317,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 158,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.7272,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 159,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 160,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 161,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.7282,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 162,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 163,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 164,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.7282,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 165,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 166,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 167,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.7282,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 168,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.515,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 169,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.9393,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 170,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.9696,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 171,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.8671,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 172,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.9207,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 173,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9807,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 174,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.8693,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 175,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.9237,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 176,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.9805,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 177,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.8782,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 178,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 0.9788,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 179,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9808,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 180,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 181,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 182,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 183,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 184,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 185,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 186,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 187,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 188,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 189,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 190,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 191,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 192,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 193,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 194,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.9616,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 195,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 196,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 197,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9629,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 198,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 199,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 200,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.9629,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 201,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 202,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 203,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9629,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 204,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 205,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 206,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.9824,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 207,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 208,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 209,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9888,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 210,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 211,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 212,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.9887,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 213,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 214,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 215,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9889,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 216,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 217,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 218,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 219,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 220,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 221,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 222,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 223,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 224,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 225,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 226,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 227,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 228,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 229,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 230,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 231,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 232,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 233,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 234,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 235,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 236,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 237,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 238,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 239,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 240,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 241,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 242,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 243,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 244,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 245,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 246,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 247,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 248,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 249,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 250,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 251,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 252,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 253,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 254,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 255,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 256,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 257,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 258,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 259,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 260,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 261,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 262,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 263,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 264,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 265,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 266,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.9272,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 267,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 268,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 269,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9795,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 270,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 271,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 272,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.978,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 273,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 274,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 275,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.981,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 276,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 277,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.7381,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 278,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 279,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 280,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 281,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 282,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 283,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 284,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 285,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 286,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 287,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 288,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 289,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 290,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 291,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 292,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 293,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 294,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 295,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 296,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 297,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 298,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 299,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 300,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 301,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 302,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 303,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 304,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 305,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 306,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 307,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 308,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 309,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 310,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 311,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 312,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.8664,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 313,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 314,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 315,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.9006,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 316,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 317,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 318,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.9009,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 319,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 320,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 321,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.9366,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 322,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 323,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 324,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.8819,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 325,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.9518,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 326,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 327,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.8832,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 328,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.9299,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 329,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 330,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.8836,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 331,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.9325,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 332,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 333,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.8807,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 334,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 0.8908,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 335,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 336,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 337,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 338,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.9382,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 339,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 340,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 341,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9398,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 342,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 343,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 344,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.9398,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 345,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 346,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 347,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9398,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 348,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 349,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 350,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.943,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 351,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.9744,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 352,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 353,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9445,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 354,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.9742,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 355,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 356,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.9445,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 357,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.974,
+    "fallback": true,
+    "pareto_before": 5,
+    "pareto_after": 6
+  },
+  {
+    "query_id": 358,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 359,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9446,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 360,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.7544,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 361,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 362,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.984,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 363,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.9597,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 364,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 365,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9856,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 366,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.961,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 367,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 368,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.9856,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 369,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.9727,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 370,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 371,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9856,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 372,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 373,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 374,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 375,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 376,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 377,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 378,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 379,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 380,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 381,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 382,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 383,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 384,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 385,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 386,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 387,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 388,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 389,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 390,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 391,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 392,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 393,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 394,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 395,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 396,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 397,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 398,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.9018,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 399,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 400,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 401,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9033,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 402,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 403,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 404,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.9033,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 405,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 406,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 407,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9034,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 408,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.6039,
+    "fallback": false,
+    "pareto_before": 5,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 409,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 410,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 411,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.7265,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 412,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 413,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 414,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.7272,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 415,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 416,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 417,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.7294,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 418,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 419,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 420,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.6373,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 421,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.5152,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 422,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.2713,
+    "fallback": false,
+    "pareto_before": 5,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 423,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.6787,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 424,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.6539,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 425,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.289,
+    "fallback": false,
+    "pareto_before": 5,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 426,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.6771,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 427,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.643,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 428,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.2888,
+    "fallback": false,
+    "pareto_before": 5,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 429,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.6851,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 430,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 0.7294,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 431,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.2892,
+    "fallback": false,
+    "pareto_before": 5,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 432,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 433,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 434,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 435,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 436,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 437,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 438,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 439,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 440,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 441,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 442,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 443,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 444,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 445,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 446,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.824,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 447,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 448,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 449,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.8241,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 450,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 451,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 452,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.8241,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 453,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 454,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 455,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.8241,
+    "fallback": false,
+    "pareto_before": 4,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 456,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.8175,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 457,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.8849,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 458,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 459,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.9049,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 460,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 461,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 462,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.9055,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 463,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 464,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 465,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.9061,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 466,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 467,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 468,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 469,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 470,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.9709,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 471,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 472,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 473,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9726,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 474,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 475,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 476,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.9726,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 477,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 478,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 479,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9727,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 480,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.1741,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 481,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.1516,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 482,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.0621,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 483,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.197,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 484,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.2357,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 485,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.0622,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 486,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.1961,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 487,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.2282,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 488,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.0622,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 489,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.2015,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 490,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 0.2733,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 491,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.0622,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 492,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 493,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 494,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 495,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 496,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 497,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 498,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 499,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 500,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 501,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 502,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 503,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 504,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 505,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 506,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 507,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 508,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 509,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 510,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 511,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 512,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 513,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 514,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 515,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 516,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.9386,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 517,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 518,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.9507,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 519,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.9417,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 520,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 521,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9662,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 522,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.9421,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 523,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 524,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.966,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 525,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.9397,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 526,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 527,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9665,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 528,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 529,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 530,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 531,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 532,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 533,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 534,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 535,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 536,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 537,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 538,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 539,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 540,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.7987,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 541,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.8344,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 542,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.8306,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 543,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.8281,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 544,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.8658,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 545,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.8856,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 546,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.8279,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 547,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.8662,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 548,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.8847,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 549,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.8277,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 550,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 0.8562,
+    "fallback": true,
+    "pareto_before": 2,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 551,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.8864,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 552,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.6099,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 553,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 554,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 555,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.6436,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 556,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 557,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 558,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.6447,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 559,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 560,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 561,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.6398,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 562,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 563,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 564,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 565,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 566,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 0.9757,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 567,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 568,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 569,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 0.9835,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 570,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 571,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 572,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 0.9834,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 573,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 574,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 575,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 0.9836,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 576,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 577,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 578,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 579,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 580,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 581,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 582,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 583,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 584,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 585,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 586,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 1.0,
+    "fallback": true,
+    "pareto_before": 1,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 587,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 1,
+    "pareto_after": 1
+  },
+  {
+    "query_id": 588,
+    "mode": "pedestrian",
+    "tod": "day",
+    "sigma": 0.5797,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 589,
+    "mode": "pedestrian",
+    "tod": "twilight",
+    "sigma": 0.8683,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 590,
+    "mode": "pedestrian",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 591,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.8727,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 592,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "sigma": 0.8119,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 593,
+    "mode": "twowheeler",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 594,
+    "mode": "auto",
+    "tod": "day",
+    "sigma": 0.8747,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 595,
+    "mode": "auto",
+    "tod": "twilight",
+    "sigma": 0.8167,
+    "fallback": false,
+    "pareto_before": 3,
+    "pareto_after": 3
+  },
+  {
+    "query_id": 596,
+    "mode": "auto",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  },
+  {
+    "query_id": 597,
+    "mode": "car",
+    "tod": "day",
+    "sigma": 0.8805,
+    "fallback": true,
+    "pareto_before": 4,
+    "pareto_after": 5
+  },
+  {
+    "query_id": 598,
+    "mode": "car",
+    "tod": "twilight",
+    "sigma": 0.9456,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
+    "query_id": 599,
+    "mode": "car",
+    "tod": "night",
+    "sigma": 1.0,
+    "fallback": false,
+    "pareto_before": 2,
+    "pareto_after": 2
+  }
+]
