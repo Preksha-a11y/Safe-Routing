@@ -1,229 +1,249 @@
 """
-evaluate_tsa.py  -  TSA-NAMOA* Re-Evaluation (Option 1+2)
+evaluate_tsa.py  -  TSA-NAMOA* Self-Contained Evaluation
 =========================================================
-Vigilant Minds V2.7b
+Vigilant Minds V2.7b  |  Option 1+2 — Proper Head-to-Head
 
-Loads the same 50 OD pairs used in the original 600-query evaluation
-and re-runs them with TSA-NAMOA* (saturation detection + fallback).
+Runs ALL THREE algorithms on IDENTICAL OD pairs in ONE script:
+  B1  = Dijkstra (time-only, no safety) -- baseline
+  NAMOA* = original bi-objective router
+  TSA-NAMOA* = NAMOA* + Pareto saturation detection
 
-Compares results against data/evaluation_results.json (original NAMOA*).
+All comparisons are on identical (source, target, mode, tod) tuples.
+No external JSON matching needed -- no baseline mismatch possible.
 
 OUTPUT
 ------
-  data/tsa_evaluation_results.json   - full 600-query TSA results
-  data/tsa_saturation_analysis.json  - per-query sigma scores
+  data/tsa_evaluation_results.json   - full results
+  data/tsa_saturation_analysis.json  - sigma per query
 
 USAGE
 -----
   python scripts/evaluate_tsa.py
-  python scripts/evaluate_tsa.py --tod twilight   (200 queries only)
-  python scripts/evaluate_tsa.py --dry-run        (first 10 queries)
+  python scripts/evaluate_tsa.py --tod twilight
+  python scripts/evaluate_tsa.py --dry-run
 """
 
 import os, sys, json, time, argparse
+sys.stdout.reconfigure(encoding='utf-8')
 from datetime import datetime
 
-_ROOT      = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_SCRIPT    = os.path.join(_ROOT, "scripts")
-_SRC       = os.path.join(_ROOT, "src")
+_ROOT   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_SCRIPT = os.path.join(_ROOT, "scripts")
+_SRC    = os.path.join(_ROOT, "src")
 sys.path.insert(0, _SRC)
 sys.path.insert(0, _SCRIPT)
 
-import networkx as nx
-from router import load_routing_graph, find_knee_point, format_route_result, namoa_star, make_heuristic
+from router import (
+    load_routing_graph, namoa_star, make_heuristic,
+    find_knee_point, format_route_result
+)
 from evaluation import (
     auto_detect_zones, build_zone_node_cache,
-    sample_od_pairs, expand_to_factorial, sample_base_od_pairs
+    sample_od_pairs, baseline_dijkstra
 )
 from pareto_saturation import (
     compute_saturation, adaptive_epsilon,
-    inject_safety_fallback, tsa_saturation_pipeline,
+    tsa_saturation_pipeline,
     SATURATION_THRESH, _TOD_EPSILON_BASE
 )
 
-# ── CLI ────────────────────────────────────────────────────────────────────
+# ── CLI ─────────────────────────────────────────────────────────────────
 parser = argparse.ArgumentParser()
-parser.add_argument("--tod",      default=None)
-parser.add_argument("--dry-run",  action="store_true")
-parser.add_argument("--output",   default="data/tsa_evaluation_results.json")
+parser.add_argument("--tod",     default=None, help="day|twilight|night|all")
+parser.add_argument("--dry-run", action="store_true", help="First 10 queries only")
+parser.add_argument("--output",  default="data/tsa_evaluation_results.json")
 args = parser.parse_args()
 
-# ── Constants (must match evaluation.py) ──────────────────────────────────
-EVAL_MODES  = ["pedestrian", "twowheeler", "auto", "car"]
-EVAL_TODS   = ["day", "twilight", "night"]
-N_OD_PAIRS  = 50
-SEED        = 42
+# ── Constants ────────────────────────────────────────────────────────────
+EVAL_MODES = ["pedestrian", "twowheeler", "auto", "car"]
+EVAL_TODS  = ["day", "twilight", "night"]
+N_OD_PAIRS = 50
 
-DYN_FACTORS = {
+DYN = {
     "day":      {"r_weather": 0.0, "traffic_mult": 1.05,
-                 "weather_desc": "Clear",  "traffic_label": "Normal"},
+                 "weather_desc": "Clear", "traffic_label": "Normal"},
     "twilight": {"r_weather": 0.0, "traffic_mult": 1.44,
-                 "weather_desc": "Clear",  "traffic_label": "Peak Rush"},
+                 "weather_desc": "Clear", "traffic_label": "Peak Rush"},
     "night":    {"r_weather": 0.0, "traffic_mult": 0.90,
-                 "weather_desc": "Clear",  "traffic_label": "Light"},
+                 "weather_desc": "Clear", "traffic_label": "Light"},
 }
 
 def mean(xs): return sum(xs)/len(xs) if xs else 0.0
 
-# ── Load graph ─────────────────────────────────────────────────────────────
+# ── Load graph ───────────────────────────────────────────────────────────
 print("=" * 65)
-print("TSA-NAMOA* Evaluation Runner")
+print("TSA-NAMOA* Evaluation (Self-Contained Head-to-Head)")
 print(f"Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 print("=" * 65)
 
 G = load_routing_graph(os.path.join(_ROOT, "data/bengaluru_routing_graph.graphml"))
 
-# ── Re-generate same OD pairs (seed=42 ensures reproducibility) ───────────
-print("\nGenerating OD pairs (seed=42 fixed via sample_base_od_pairs, same as original)...")
+# ── Generate OD pairs ────────────────────────────────────────────────────
+print("\nGenerating OD pairs...")
 zones      = auto_detect_zones(G, n_zones=8)
 zone_nodes = build_zone_node_cache(G, zones)
-od_pairs   = sample_od_pairs(G, zone_nodes, zones, n=N_OD_PAIRS * len(EVAL_MODES) * len(EVAL_TODS))
+od_pairs   = sample_od_pairs(G, zone_nodes, zones,
+                              n=N_OD_PAIRS * len(EVAL_MODES) * len(EVAL_TODS))
 print(f"Generated {len(od_pairs)} OD pairs across {len(zones)} zones")
 
-# ── Load baseline results for comparison ─────────────────────────────────
-baseline_path = os.path.join(_ROOT, "data/evaluation_results.json")
-with open(baseline_path) as f:
-    baseline = json.load(f)
-print(f"Loaded {len(baseline)} baseline queries from evaluation_results.json")
-
-# ── Build query list ───────────────────────────────────────────────────────
-# od_pairs from sample_od_pairs already has mode + tod from expand_to_factorial
-# Each ODPair has: src_node, tgt_node, src_zone, tgt_zone, dist_m, mode, tod
-queries = od_pairs   # already fully factorial: 50 OD x 4 modes x 3 TODs = 600
-
+# ── Filter ───────────────────────────────────────────────────────────────
+queries = od_pairs
 if args.tod and args.tod != "all":
     queries = [q for q in queries if q.tod == args.tod]
     print(f"Filtered to TOD='{args.tod}': {len(queries)} queries")
-
 if args.dry_run:
     queries = queries[:10]
-    print(f"DRY RUN: {len(queries)} queries")
+    print(f"DRY RUN: {len(queries)} queries only")
 
-print(f"\nRunning TSA-NAMOA* on {len(queries)} queries...\n")
+print(f"\nRunning B1 + NAMOA* + TSA-NAMOA* on {len(queries)} queries...\n")
 
-# ── Main evaluation loop ──────────────────────────────────────────────────
-tsa_results     = []
-saturation_log  = []
-fallback_count  = 0
-errors          = 0
+# ── Main loop ────────────────────────────────────────────────────────────
+results        = []
+saturation_log = []
+fallback_count = 0
+errors         = 0
 
 for i, q in enumerate(queries):
-    src, tgt  = q.src_node, q.tgt_node
-    src_z, tgt_z = q.src_zone, q.tgt_zone
-    dist_m, mode, tod = q.dist_m, q.mode, q.tod
-    pre_dyn = DYN_FACTORS[tod]
+    src, tgt = q.src_node, q.tgt_node
+    mode, tod = q.mode, q.tod
+    pre_dyn = DYN[tod]
 
     try:
-        t0     = time.perf_counter()
-        h_fn   = make_heuristic(G, tgt, mode)
+        t_total = time.perf_counter()
 
-        # Compute initial sigma estimate from traffic multiplier
-        traffic_mult = pre_dyn["traffic_mult"]
-        pre_sigma    = min(1.0, max(0.0, (traffic_mult - 1.0) / 0.6))
-        eps          = adaptive_epsilon(tod, pre_sigma)
+        # ── B1: Dijkstra (time-only, no safety) ──────────────────────────
+        b1 = baseline_dijkstra(G, src, tgt, mode, tod)
+        b1_safe   = b1.get("safety_cost", 0)
+        b1_tmin   = b1.get("travel_time_min", 1)
+        # normalise by travel_time_min -- matches paper's safety_gain_norm_pct
+        b1_norm   = b1_safe / max(b1_tmin, 1.0)
 
-        # Run NAMOA* with adaptive epsilon
+        # ── NAMOA* (base algorithm) ───────────────────────────────────────
+        t_namoa = time.perf_counter()
+        h_fn    = make_heuristic(G, tgt, mode)
+        eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
+
         pareto = namoa_star(
             G, src, tgt,
             mode=mode, tod=tod,
-            epsilon=eps,
+            epsilon=eps_base,
             heuristic_fn=h_fn,
             dyn=pre_dyn,
         )
+        namoa_latency = time.perf_counter() - t_namoa
 
         if not pareto:
             errors += 1
             continue
 
-        # Compute TRUE sigma on actual Pareto front
-        sigma_actual = compute_saturation(pareto)
+        namoa_safest   = min(pareto, key=lambda L: L.g_safe)
+        namoa_safe  = namoa_safest.g_safe
+        namoa_tmin  = namoa_safest.g_time / 60.0
+        # paper formula: safety_gain_norm_pct = (b1_norm - namoa_norm) / b1_norm * 100
+        namoa_norm  = namoa_safe / max(namoa_tmin, 1.0)
+        namoa_gain  = (b1_norm - namoa_norm) / max(b1_norm, 1e-6) * 100
 
-        # Saturation detection + fallback injection
+        # ── TSA-NAMOA* (NAMOA* + saturation detection) ────────────────────
+        t_tsa    = time.perf_counter()
+        sigma    = compute_saturation(pareto)
+        eps_adap = adaptive_epsilon(tod, sigma)
+
+        # Re-run NAMOA* with adaptive (tighter) epsilon if saturated
+        if eps_adap < eps_base:
+            pareto_tsa = namoa_star(
+                G, src, tgt,
+                mode=mode, tod=tod,
+                epsilon=eps_adap,
+                heuristic_fn=h_fn,
+                dyn=pre_dyn,
+            ) or pareto
+        else:
+            pareto_tsa = pareto
+
+        # Apply saturation pipeline (fallback injection if sigma > 0.85)
         augmented, report = tsa_saturation_pipeline(
             G=G, source=src, target=tgt,
             mode=mode, tod=tod,
-            pareto_front=pareto, dyn=pre_dyn,
+            pareto_front=pareto_tsa, dyn=pre_dyn,
         )
-
-        latency = time.perf_counter() - t0
+        tsa_latency = time.perf_counter() - t_tsa
 
         if report.fallback_triggered:
             fallback_count += 1
 
-        # Extract main (non-fallback) front
+        # Extract main (non-fallback) Pareto front (for Pareto size metric)
         main_pareto = [L for L in augmented
                        if not getattr(L, "_is_saturation_fallback", False)]
         if not main_pareto:
-            main_pareto = augmented
+            main_pareto = pareto_tsa
 
-        safest  = min(main_pareto, key=lambda L: L.g_safe)
-        fastest = min(main_pareto, key=lambda L: L.g_time)
-        balanced = find_knee_point(main_pareto, alpha=0.4)
+        # TSA-NAMOA* safest: pick from ALL available routes (including fallback)
+        # This is the core benefit: when traffic saturates NAMOA*, the fallback
+        # finds a crime/lighting-optimal route that may be globally safer.
+        tsa_safest = min(augmented, key=lambda L: L.g_safe)
+        tsa_safe   = tsa_safest.g_safe
+        tsa_tmin   = tsa_safest.g_time / 60.0
+        # same normalisation as NAMOA* -- direct comparison is valid
+        tsa_norm   = tsa_safe / max(tsa_tmin, 1.0)
+        tsa_gain   = (b1_norm - tsa_norm)    / max(b1_norm,    1e-6) * 100
+        # TSA improvement over NAMOA*: positive = TSA found safer (less cost) route
+        tsa_vs_namoa = (namoa_norm - tsa_norm) / max(namoa_norm, 1e-6) * 100
 
-        # Normalized cost (per metre for fair comparison)
-        tsa_cost_norm = safest.g_safe / max(dist_m, 1.0)
-
-        # Find matching baseline
-        bl = next((b for b in baseline
-                   if b["src_zone"]==src_z and b["tgt_zone"]==tgt_z
-                   and b["mode"]==mode and b["tod"]==tod), None)
-
-        b1_norm   = bl["b1_safety_cost_norm"]   if bl else None
-        orig_norm = bl["namoa_safest_cost_norm"] if bl else None
-
-        gain_vs_b1    = ((b1_norm - tsa_cost_norm) / max(b1_norm, 1e-6) * 100
-                         if b1_norm else None)
-        gain_vs_namoa = ((orig_norm - tsa_cost_norm) / max(orig_norm, 1e-6) * 100
-                         if orig_norm else None)
-
+        # ── Build result row ──────────────────────────────────────────────
         row = {
-            "query_id":       i,
-            "src_zone":       src_z,
-            "tgt_zone":       tgt_z,
-            "dist_m":         dist_m,
-            "mode":           mode,
-            "tod":            tod,
-            "algorithm":      "TSA-NAMOA*",
-            "status":         "PASS",
+            "query_id": i,
+            "src_zone": q.src_zone, "tgt_zone": q.tgt_zone,
+            "dist_m": q.dist_m, "mode": mode, "tod": tod,
 
-            # Core results
-            "tsa_safest_cost":      round(safest.g_safe, 2),
-            "tsa_safest_cost_norm": round(tsa_cost_norm, 6),
-            "tsa_safest_time_min":  round(safest.g_time / 60, 2),
-            "tsa_pareto_size":      len(main_pareto),
-            "tsa_latency_s":        round(latency, 3),
+            # B1 baseline
+            "b1_safety_cost": round(b1_safe, 4),
+            "b1_time_min":    round(b1_tmin, 3),
+            "b1_cost_norm":   round(b1_norm, 6),
 
-            # Saturation metrics
-            "sigma":              round(sigma_actual, 4),
-            "eps_base":           _TOD_EPSILON_BASE.get(tod, 0.005),
-            "eps_adaptive":       round(report.eps_adaptive, 6),
+            # NAMOA* results
+            "namoa_safety_cost": round(namoa_safe, 4),
+            "namoa_time_min":    round(namoa_tmin, 3),
+            "namoa_cost_norm":   round(namoa_norm, 6),
+            "namoa_pareto_size": len(pareto),
+            "namoa_latency_s":   round(namoa_latency, 3),
+            "namoa_gain_pct":    round(namoa_gain, 4),
+
+            # TSA-NAMOA* results
+            "tsa_safety_cost": round(tsa_safe, 4),
+            "tsa_time_min":    round(tsa_tmin, 3),
+            "tsa_cost_norm":   round(tsa_norm, 6),
+            "tsa_pareto_size": len(main_pareto),
+            "tsa_latency_s":   round(tsa_latency, 3),
+            "tsa_gain_pct":    round(tsa_gain, 4),
+            "tsa_vs_namoa_pct": round(tsa_vs_namoa, 4),
+
+            # Saturation
+            "sigma":              round(sigma, 4),
+            "eps_base":           eps_base,
+            "eps_adaptive":       round(eps_adap, 6),
             "fallback_triggered": report.fallback_triggered,
-            "saturation_label":   ("SATURATED" if sigma_actual > SATURATION_THRESH
-                                   else "MODERATE" if sigma_actual > 0.5 else "SPREAD"),
-
-            # Gains
-            "safety_gain_vs_dijkstra_pct": round(gain_vs_b1, 4)    if gain_vs_b1    is not None else None,
-            "safety_gain_vs_namoa_pct":    round(gain_vs_namoa, 4) if gain_vs_namoa is not None else None,
-
-            # Baseline reference
-            "baseline_b1_norm":    b1_norm,
-            "baseline_namoa_norm": orig_norm,
+            "saturation_label":   ("SATURATED" if sigma > SATURATION_THRESH
+                                   else "MODERATE" if sigma > 0.5 else "SPREAD"),
+            "pareto_before_fallback": report.pareto_size,
+            "pareto_after_fallback":  report.final_pareto_size,
         }
 
-        tsa_results.append(row)
+        results.append(row)
         saturation_log.append({
             "query_id": i, "mode": mode, "tod": tod,
-            "sigma": round(sigma_actual, 4),
+            "sigma": round(sigma, 4),
             "fallback": report.fallback_triggered,
             "pareto_before": report.pareto_size,
-            "pareto_after":  report.final_pareto_size,
-            "eps_adaptive":  round(report.eps_adaptive, 6),
+            "pareto_after": report.final_pareto_size,
         })
 
         if (i + 1) % 50 == 0 or args.dry_run:
             fb_rate = fallback_count / (i + 1) * 100
             print(f"  [{i+1}/{len(queries)}] Fallbacks: {fallback_count} "
                   f"({fb_rate:.1f}%) | Errors: {errors}")
+            # Checkpoint save every 50 queries
+            with open(out_path, "w") as f:
+                json.dump(results, f, indent=2)
 
     except Exception as e:
         errors += 1
@@ -231,11 +251,11 @@ for i, q in enumerate(queries):
             import traceback; traceback.print_exc()
         continue
 
-# ── Save ──────────────────────────────────────────────────────────────────
+# ── Save ─────────────────────────────────────────────────────────────────
 out_path = os.path.join(_ROOT, args.output)
 with open(out_path, "w") as f:
-    json.dump(tsa_results, f, indent=2)
-print(f"\nTSA results saved: {out_path} ({len(tsa_results)} queries)")
+    json.dump(results, f, indent=2)
+print(f"\nTSA results saved: {out_path} ({len(results)} queries)")
 
 sat_path = os.path.join(_ROOT, "data/tsa_saturation_analysis.json")
 with open(sat_path, "w") as f:
@@ -244,42 +264,50 @@ print(f"Saturation log saved: {sat_path}")
 
 # ── Summary ───────────────────────────────────────────────────────────────
 print("\n" + "=" * 65)
-print("TSA-NAMOA* SUMMARY")
+print("TSA-NAMOA* HEAD-TO-HEAD SUMMARY")
+print("(All algorithms on IDENTICAL OD pairs -- no matching error)")
 print("=" * 65)
 
+print(f"\n{'TOD':<10} {'n':>4}  {'NAMOA* gain':>12}  {'TSA gain':>10}  {'TSA-NAMOA* delta':>16}  {'Fallbacks':>10}  {'Avg sigma':>10}")
+print("-" * 75)
+
 for tod_name in ["day", "twilight", "night"]:
-    rows  = [r for r in tsa_results if r["tod"] == tod_name]
+    rows = [r for r in results if r["tod"] == tod_name]
     if not rows: continue
-    gains = [r["safety_gain_vs_dijkstra_pct"] for r in rows if r["safety_gain_vs_dijkstra_pct"] is not None]
-    fbs   = sum(1 for r in rows if r["fallback_triggered"])
-    sigs  = [r["sigma"] for r in rows]
-    ps    = [r["tsa_pareto_size"] for r in rows]
-    print(f"\n  {tod_name.upper()} (n={len(rows)}):")
-    print(f"    Safety gain vs Dijkstra : {mean(gains):+.2f}%")
-    print(f"    Avg sigma               : {mean(sigs):.3f}")
-    print(f"    Fallbacks triggered     : {fbs} ({fbs/len(rows)*100:.1f}%)")
-    print(f"    Avg Pareto size         : {mean(ps):.2f}")
+    ng  = [r["namoa_gain_pct"]    for r in rows]
+    tg  = [r["tsa_gain_pct"]      for r in rows]
+    vn  = [r["tsa_vs_namoa_pct"]  for r in rows]
+    sig = [r["sigma"]             for r in rows]
+    fbs = sum(1 for r in rows if r["fallback_triggered"])
+    print(f"{tod_name.upper():<10} {len(rows):>4}  "
+          f"{mean(ng):>+11.2f}%  {mean(tg):>+9.2f}%  "
+          f"{mean(vn):>+15.2f}%  {fbs:>7}/{len(rows)}  "
+          f"{mean(sig):>10.3f}")
+
+print("-" * 75)
+all_ng = [r["namoa_gain_pct"]   for r in results]
+all_tg = [r["tsa_gain_pct"]     for r in results]
+all_vn = [r["tsa_vs_namoa_pct"] for r in results]
+all_fb = sum(1 for r in results if r["fallback_triggered"])
+all_sg = [r["sigma"] for r in results]
+print(f"{'OVERALL':<10} {len(results):>4}  "
+      f"{mean(all_ng):>+11.2f}%  {mean(all_tg):>+9.2f}%  "
+      f"{mean(all_vn):>+15.2f}%  {all_fb:>7}/{len(results)}  "
+      f"{mean(all_sg):>10.3f}")
 
 print()
+print("By mode:")
 for m in EVAL_MODES:
-    rows  = [r for r in tsa_results if r["mode"] == m]
-    gains = [r["safety_gain_vs_dijkstra_pct"] for r in rows if r["safety_gain_vs_dijkstra_pct"] is not None]
-    if gains: print(f"  {m.upper():15s}: avg gain = {mean(gains):+.2f}%")
+    rows = [r for r in results if r["mode"] == m]
+    ng   = [r["namoa_gain_pct"] for r in rows]
+    tg   = [r["tsa_gain_pct"]   for r in rows]
+    if rows:
+        print(f"  {m:<14}: NAMOA* {mean(ng):+.2f}% | TSA {mean(tg):+.2f}%")
 
-all_gains = [r["safety_gain_vs_dijkstra_pct"] for r in tsa_results if r["safety_gain_vs_dijkstra_pct"] is not None]
-namoa_deltas = [r["safety_gain_vs_namoa_pct"] for r in tsa_results if r["safety_gain_vs_namoa_pct"] is not None]
-twilight_delta = [r["safety_gain_vs_namoa_pct"] for r in tsa_results
-                  if r["tod"]=="twilight" and r["safety_gain_vs_namoa_pct"] is not None]
-
-print(f"\n  OVERALL (n={len(tsa_results)}):")
-print(f"    Avg safety gain vs Dijkstra  : {mean(all_gains):+.2f}%")
-print(f"    TSA vs NAMOA* overall delta  : {mean(namoa_deltas):+.2f}%")
-if twilight_delta:
-    print(f"    TSA vs NAMOA* twilight delta : {mean(twilight_delta):+.2f}%  (was -2.13%)")
-print(f"    Total fallbacks              : {fallback_count} ({fallback_count/max(len(tsa_results),1)*100:.1f}%)")
-print(f"    Errors                       : {errors}")
-avg_lat = mean([r["tsa_latency_s"] for r in tsa_results])
-print(f"    Avg latency                  : {avg_lat:.3f}s")
+namoa_lat = mean([r["namoa_latency_s"] for r in results])
+tsa_lat   = mean([r["tsa_latency_s"]   for r in results])
+print(f"\nAvg latency: NAMOA* = {namoa_lat:.3f}s | TSA = {tsa_lat:.3f}s (+{tsa_lat-namoa_lat:.3f}s overhead)")
+print(f"Errors: {errors} | Total fallbacks: {all_fb} ({all_fb/max(len(results),1)*100:.1f}%)")
 
 print("\n" + "=" * 65)
 print("NEXT: python scripts/tsa_wilcoxon.py")
