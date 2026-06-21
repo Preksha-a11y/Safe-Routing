@@ -1,0 +1,157 @@
+﻿import sys, os, json, hashlib, urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+RSS_FEEDS = [
+    ("Google_BLR_Crime",  "https://news.google.com/rss/search?q=bangalore+crime&hl=en-IN&gl=IN&ceid=IN:en"),
+    ("Google_BLR_Police", "https://news.google.com/rss/search?q=bengaluru+police+arrested&hl=en-IN&gl=IN&ceid=IN:en"),
+    ("Google_Robbery",    "https://news.google.com/rss/search?q=bengaluru+robbery+theft+assault&hl=en-IN&gl=IN&ceid=IN:en"),
+    ("IndianExpress_BLR", "https://indianexpress.com/section/cities/bangalore/feed/"),
+    ("NDTV_India",        "https://feeds.feedburner.com/ndtvnews-india-news"),
+]
+
+BENGALURU_KEYWORDS = ["bengaluru","bangalore","blr","karnataka","majestic","koramangala",
+    "indiranagar","shivajinagar","malleshwaram","jayanagar","mg road","brigade road",
+    "cubbon park","frazer town","cox town","ulsoor","btm","hsr","hebbal","whitefield",
+    "marathahalli","kr market","commercial street","rajajinagar","yeshwanthpur"]
+CRIME_KEYWORDS = ["murder","killed","robbery","robbed","theft","stolen","assault","attack",
+    "rape","molestation","harassment","burglary","cheating","fraud","drugs","narcotics",
+    "arrested","held","nabbed","fir","crime","criminal","gang","stabbed","kidnap",
+    "chain snatching","hit and run","eve-teasing"]
+LOCATION_MAP = {
+    "majestic":(12.9773,77.5713),"chickpet":(12.9717,77.5767),"kr market":(12.9634,77.5763),
+    "malleswaram":(13.0031,77.5696),"malleshwaram":(13.0031,77.5696),"rajajinagar":(12.9929,77.5553),
+    "yeshwanthpur":(13.0215,77.5511),"hebbal":(13.0356,77.5970),"shivajinagar":(12.9850,77.6010),
+    "commercial street":(12.9825,77.6082),"mg road":(12.9756,77.6085),"brigade road":(12.9716,77.6073),
+    "cubbon park":(12.9763,77.5929),"ulsoor":(12.9791,77.6211),"frazer town":(12.9818,77.6117),
+    "cox town":(12.9883,77.6052),"indiranagar":(12.9719,77.6412),"koramangala":(12.9352,77.6245),
+    "btm layout":(12.9166,77.6101),"btm":(12.9166,77.6101),"hsr layout":(12.9116,77.6389),
+    "jayanagar":(12.9252,77.5938),"jp nagar":(12.9063,77.5857),"basavanagudi":(12.9431,77.5756),
+    "chamrajpet":(12.9588,77.5660),"marathahalli":(12.9591,77.6970),"whitefield":(12.9698,77.7500),
+    "bengaluru":(12.9716,77.5946),"bangalore":(12.9716,77.5946),
+}
+CRIME_TYPE_MAP = {
+    "murder":"murder","killed":"murder","stabbed":"murder","robbery":"robbery","robbed":"robbery",
+    "chain snatching":"robbery","theft":"theft","stolen":"theft","burglary":"burglary",
+    "assault":"assault","attack":"assault","eve-teasing":"harassment","harassment":"harassment",
+    "molestation":"harassment","rape":"assault","fraud":"fraud","cheating":"fraud",
+    "drugs":"drugs","narcotics":"drugs","kidnap":"assault","hit and run":"accident",
+}
+SEVERITY_MAP = {"murder":3,"assault":2,"robbery":2,"burglary":2,"drugs":2,
+                "harassment":1,"fraud":1,"theft":1,"accident":1,"other":1}
+
+def fetch_rss(name, url):
+    items=[]
+    try:
+        req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+        with urllib.request.urlopen(req,timeout=12) as r:
+            raw=r.read()
+        root=ET.fromstring(raw)
+        for item in root.findall(".//item"):
+            title=(item.findtext("title") or "").strip()
+            desc=(item.findtext("description") or "").strip()
+            link=(item.findtext("link") or "").strip()
+            items.append({"source":name,"title":title,"description":desc,"url":link})
+        print(f"  [{name}] {len(items)} items")
+    except Exception as e:
+        print(f"  [{name}] FAILED: {e}")
+    return items
+
+def is_crime_bengaluru(title,desc):
+    text=(title+" "+desc).lower()
+    return any(k in text for k in BENGALURU_KEYWORDS) and any(k in text for k in CRIME_KEYWORDS)
+
+def extract_crime_type(text):
+    text=text.lower()
+    for kw,ct in CRIME_TYPE_MAP.items():
+        if kw in text: return ct
+    return "other"
+
+def extract_location(text):
+    text_l=text.lower()
+    matches=[(a,c) for a,c in LOCATION_MAP.items() if a in text_l and a not in ("bengaluru","bangalore")]
+    if matches: return max(matches,key=lambda x:len(x[0]))
+    if "bengaluru" in text_l or "bangalore" in text_l: return "bengaluru",LOCATION_MAP["bengaluru"]
+    return None,None
+
+def dedup_key(url,title): return hashlib.sha256((url+title).encode()).hexdigest()[:16]
+
+now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+print("="*60)
+print("  LIVE RSS CRIME FETCH -- Vigilant Minds V2.7b")
+print("  " + now_str + " IST")
+print("="*60)
+
+print("\n[1] Fetching RSS feeds...")
+all_items=[]
+for name,url in RSS_FEEDS:
+    all_items.extend(fetch_rss(name,url))
+print(f"\n  Total raw items: {len(all_items)}")
+
+print("\n[2] Filtering Bengaluru crime articles...")
+seen=set(); crime_articles=[]
+for item in all_items:
+    key=dedup_key(item["url"],item["title"])
+    if key in seen: continue
+    seen.add(key)
+    if is_crime_bengaluru(item["title"],item["description"]):
+        crime_articles.append(item)
+print(f"  Crime articles found: {len(crime_articles)}")
+
+print("\n[3] Geocoding + extracting crime types...")
+new_events=[]; geocoded=city_fallback=failed=0
+for art in crime_articles:
+    text=art["title"]+" "+art["description"]
+    crime_type=extract_crime_type(text)
+    loc_name,coords=extract_location(text)
+    if coords is None: failed+=1; continue
+    lat,lon=coords
+    if loc_name in ("bengaluru","bangalore"): city_fallback+=1
+    else: geocoded+=1
+    new_events.append({"lat":lat,"lon":lon,"crime_type":crime_type,
+        "severity_score":SEVERITY_MAP.get(crime_type,1),
+        "source":"rss_live_"+art["source"].lower(),"location":loc_name,
+        "geocode_method":"regex_location_map",
+        "date":datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "title":art["title"][:120],"url":art["url"][:200]})
+print(f"  Specific location geocoded: {geocoded}")
+print(f"  City-level fallback:        {city_fallback}")
+print(f"  Failed (no location):       {failed}")
+print(f"  Total new events ready:     {len(new_events)}")
+
+print("\n[4] Merging into crime_events_stream.json...")
+stream_path="data/crime_events_stream.json"
+existing=[]
+if os.path.exists(stream_path):
+    with open(stream_path,encoding="utf-8") as f: existing=json.load(f)
+    print(f"  Existing stream: {len(existing)} events")
+existing_titles={e.get("title","")[:60] for e in existing}
+truly_new=[e for e in new_events if e.get("title","")[:60] not in existing_titles]
+print(f"  Truly new (after dedup): {len(truly_new)}")
+for ev in truly_new:
+    existing.append({"event_id":dedup_key(ev["url"],ev["title"]),
+        "source":ev["source"],"title":ev["title"],"description":"","url":ev["url"],
+        "published_at":ev["date"]+"T00:00:00Z",
+        "fetched_at":datetime.now(timezone.utc).isoformat(),
+        "keywords_hit":[ev["crime_type"]],"raw_text":ev["title"],
+        "location":ev["location"],"crime_type":ev["crime_type"],
+        "severity":str(ev["severity_score"]),"lat":ev["lat"],"lon":ev["lon"],"processed":True})
+with open(stream_path,"w",encoding="utf-8") as f:
+    json.dump(existing,f,indent=2,ensure_ascii=False)
+print(f"  Saved -> {stream_path}  ({len(existing)} total events)")
+
+print("\n[5] Running merge_rss_crimes.py to update crime signals...")
+os.system("python -X utf8 scripts/merge_rss_crimes.py")
+
+print("\n" + "="*60)
+print("  TOP NEW CRIMES FETCHED TODAY:")
+for ev in truly_new[:15]:
+    loc = ev["location"][:18]
+    ct  = ev["crime_type"].upper()[:10]
+    ttl = ev["title"][:48]
+    print(f"  [{ct:10}] {loc:18} | {ttl}")
+if not truly_new:
+    print("  (No new events -- all articles already in dataset)")
+print("="*60)
