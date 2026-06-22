@@ -270,7 +270,7 @@ def precompute_all_landmarks(G: nx.MultiDiGraph,
     os.makedirs(output_dir, exist_ok=True)
     results = {}
 
-    modes = ["pedestrian", "cyclist", "auto", "car"]
+    modes = ["pedestrian", "twowheeler", "auto", "car"]
     tods  = ["day", "night"]
 
     for mode in modes:

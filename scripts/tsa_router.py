@@ -83,6 +83,7 @@ from pareto_saturation import (
     SATURATION_THRESH,
     _TOD_EPSILON_BASE,
 )
+from alt_heuristic_helper import build_combined_heuristic
 
 # ── TSA-NAMOA* Algorithm Identity ─────────────────────────────────────────
 
@@ -170,7 +171,7 @@ def tsa_find_safe_routes(
               f"Pre-σ={pre_sigma_estimate:.3f} | ε={eps:.5f}")
 
     # ── Step 5: Run base NAMOA* with adaptive epsilon ─────────────────────
-    h_fn   = make_heuristic(G, target, mode)
+    h_fn   = build_combined_heuristic(G, target, mode, tod)
     pareto = namoa_star(
         G, source, target,
         mode      = mode,
@@ -245,6 +246,8 @@ def tsa_find_safe_routes(
         "fastest":           format_route_result(fastest, "Fastest", mode),
         "balanced":          format_route_result(balanced,"Balanced",mode),
         "pareto_front_size": len(main_pareto),
+        "all_pareto_routes": [format_route_result(L, f"Pareto-{i+1}", mode)
+                              for i, L in enumerate(main_pareto)],
         "pareto_front":      [(round(L.g_time,1), round(L.g_safe,2))
                               for L in main_pareto],
         "time_period":       tod,

@@ -44,6 +44,7 @@ from pareto_saturation import (
     tsa_saturation_pipeline,
     SATURATION_THRESH, _TOD_EPSILON_BASE
 )
+from alt_heuristic_helper import build_combined_heuristic
 
 # Global variables for workers
 G_global = None
@@ -80,7 +81,7 @@ def evaluate_single_query(q_tuple):
 
         # ── NAMOA* (base algorithm) ───────────────────────────────────────
         t_namoa = time.perf_counter()
-        h_fn    = make_heuristic(G_global, tgt, mode)
+        h_fn    = build_combined_heuristic(G_global, tgt, mode, tod)
         eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
 
         pareto = namoa_star(

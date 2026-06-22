@@ -256,7 +256,7 @@ def namoa_star(G: nx.MultiDiGraph,
         G:            NetworkX MultiDiGraph with pre-computed safety attributes
         source:       Source node ID (string)
         target:       Target node ID (string)
-        mode:         Transport mode: 'pedestrian' | 'cyclist' | 'auto' | 'car'
+        mode:         Transport mode: 'pedestrian' | 'twowheeler' | 'auto' | 'car'
         tod:          Time period: 'day' | 'twilight' | 'night'
         epsilon:      Dominance relaxation (0.0 = exact, 0.01 = 1% tolerance)
         max_labels:   Safety limit to prevent runaway computation
@@ -466,7 +466,7 @@ def find_safe_routes(G: nx.MultiDiGraph,
         G:           Fully-weighted routing graph
         source:      Source node ID
         target:      Target node ID
-        mode:        'pedestrian' | 'cyclist' | 'auto' | 'car'
+        mode:        'pedestrian' | 'twowheeler' | 'auto' | 'car'
         tod:         'day' | 'twilight' | 'night' or None (auto-detect from clock)
         epsilon:     Epsilon-dominance tolerance (0.01 = 1%)
         owm_api_key: OpenWeatherMap API key for live weather (optional)

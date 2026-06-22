@@ -216,6 +216,7 @@ def inject_safety_fallback(
         import sys, os
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
         from router import namoa_star, make_heuristic, Label
+        from alt_heuristic_helper import build_combined_heuristic
     except ImportError:
         return pareto_front, False
 
@@ -227,7 +228,7 @@ def inject_safety_fallback(
     dyn_safety_only = dict(dyn)
     dyn_safety_only["traffic_mult"] = 1.0   # neutralise traffic saturation
 
-    h_fn = make_heuristic(G, target, mode)
+    h_fn = build_combined_heuristic(G, target, mode, tod)
 
     fallback_front = namoa_star(
         G, source, target,

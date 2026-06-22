@@ -46,6 +46,7 @@ from pareto_saturation import (
     tsa_saturation_pipeline,
     SATURATION_THRESH, _TOD_EPSILON_BASE
 )
+from alt_heuristic_helper import build_combined_heuristic
 
 # ── CLI ─────────────────────────────────────────────────────────────────
 parser = argparse.ArgumentParser()
@@ -121,7 +122,7 @@ for i, q in enumerate(queries):
 
         # ── NAMOA* (base algorithm) ───────────────────────────────────────
         t_namoa = time.perf_counter()
-        h_fn    = make_heuristic(G, tgt, mode)
+        h_fn    = build_combined_heuristic(G, tgt, mode, tod)
         eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
 
         pareto = namoa_star(

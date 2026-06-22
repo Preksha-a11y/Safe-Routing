@@ -122,6 +122,51 @@ fb_path = fb_sub.get("path_nodes", []) if isinstance(fb_sub, dict) else []
 fb_lons, fb_lats = path_coords(G, fb_path) if fb_path else (np.array([]), np.array([]))
 print(f"  {len(t_path)} nodes | safety={t_cost:.0f} | {t_time:.1f}min | sigma={t_sigma:.3f} | fallback={t_fallback}")
 
+# ── Extract ALL Pareto frontier routes for full-frontier plotting ──
+# NAMOA* Pareto routes (from find_safe_routes, which includes safest/fastest/balanced)
+namoa_pareto_routes = []
+for rkey in ["safest", "balanced", "fastest"]:
+    rsub = nr.get(rkey, {})
+    rpath = rsub.get("path_nodes", [])
+    if rpath:
+        rl, ra = path_coords(G, rpath)
+        namoa_pareto_routes.append({
+            "lons": rl, "lats": ra,
+            "cost": rsub.get("safety_cost", 0),
+            "time": rsub.get("travel_time_min", 0),
+            "type": rkey.capitalize(),
+        })
+print(f"  NAMOA* Pareto routes extracted: {len(namoa_pareto_routes)}")
+
+# TSA-NAMOA* Pareto routes (full frontier from all_pareto_routes key)
+tsa_pareto_routes = []
+tsa_all = tr.get("all_pareto_routes", [])
+if tsa_all:
+    for r in tsa_all:
+        rpath = r.get("path_nodes", [])
+        if rpath:
+            rl, ra = path_coords(G, rpath)
+            tsa_pareto_routes.append({
+                "lons": rl, "lats": ra,
+                "cost": r.get("safety_cost", 0),
+                "time": r.get("travel_time_min", 0),
+                "type": r.get("route_type", "Pareto"),
+            })
+else:
+    # Fallback: use safest/balanced/fastest if all_pareto_routes not available
+    for rkey in ["safest", "balanced", "fastest"]:
+        rsub = tr.get(rkey, {})
+        rpath = rsub.get("path_nodes", [])
+        if rpath:
+            rl, ra = path_coords(G, rpath)
+            tsa_pareto_routes.append({
+                "lons": rl, "lats": ra,
+                "cost": rsub.get("safety_cost", 0),
+                "time": rsub.get("travel_time_min", 0),
+                "type": rkey.capitalize(),
+            })
+print(f"  TSA-NAMOA* Pareto routes extracted: {len(tsa_pareto_routes)}")
+
 # Safety gains
 namoa_gain = (d_cost - n_cost) / d_cost * 100 if d_cost > 0 else 0.0
 tsa_gain   = (d_cost - t_cost) / d_cost * 100 if d_cost > 0 else 0.0
@@ -237,7 +282,31 @@ for ax_idx, (ax, (title, rlons, rlats, rcost, rtime, colour, ls, rlabel, gain_tx
         ax.plot(d_lons, d_lats, color="#d62728", linewidth=1.5,
                 linestyle="--", alpha=0.35, zorder=4, label="Dijkstra (ref)")
 
-    # ── MAIN ROUTE ──
+    # ── ALL PARETO FRONTIER ROUTES (panels b and c) ──
+    _pareto_palette = ["#7fb3d8", "#a8d8ea", "#c5e1a5", "#fff59d",
+                       "#f8bbd0", "#b39ddb", "#80cbc4", "#ffcc80"]
+    if ax_idx == 1:
+        # NAMOA* Pareto frontier — plot all routes with varying transparency
+        for pi, pr in enumerate(namoa_pareto_routes):
+            if len(pr["lons"]) > 1:
+                pcol = _pareto_palette[pi % len(_pareto_palette)]
+                plabel = f"Pareto {pr['type']} (s={pr['cost']:.0f})" if pi < 4 else None
+                ax.plot(pr["lons"], pr["lats"], color=pcol, linewidth=1.8,
+                        linestyle="-", alpha=0.55, zorder=4.5,
+                        label=plabel, solid_capstyle="round",
+                        path_effects=[pe.withStroke(linewidth=3, foreground="black", alpha=0.3)])
+    elif ax_idx == 2:
+        # TSA-NAMOA* Pareto frontier — plot all routes
+        for pi, pr in enumerate(tsa_pareto_routes):
+            if len(pr["lons"]) > 1:
+                pcol = _pareto_palette[pi % len(_pareto_palette)]
+                plabel = f"Pareto {pr['type']} (s={pr['cost']:.0f})" if pi < 4 else None
+                ax.plot(pr["lons"], pr["lats"], color=pcol, linewidth=1.8,
+                        linestyle="-", alpha=0.55, zorder=4.5,
+                        label=plabel, solid_capstyle="round",
+                        path_effects=[pe.withStroke(linewidth=3, foreground="black", alpha=0.3)])
+
+    # ── MAIN ROUTE (highlighted — balanced/knee-point) ──
     if len(rlons) > 1:
         # Shadow
         ax.plot(rlons, rlats, color="white", linewidth=6,
@@ -245,7 +314,7 @@ for ax_idx, (ax, (title, rlons, rlats, rcost, rtime, colour, ls, rlabel, gain_tx
                 solid_capstyle="round", solid_joinstyle="round")
         # Route
         ax.plot(rlons, rlats, color=colour, linewidth=3.5,
-                linestyle=ls, zorder=6, label=rlabel,
+                linestyle=ls, zorder=6, label=rlabel + " (balanced)",
                 solid_capstyle="round", solid_joinstyle="round",
                 path_effects=[pe.withStroke(linewidth=5, foreground="black")])
 
