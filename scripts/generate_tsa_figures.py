@@ -98,7 +98,7 @@ def fig8_algorithm_comparison():
 
     fig, axes = plt.subplots(1, 2, figsize=(13, 5))
     fig.suptitle("Algorithm Comparison: Dijkstra vs NAMOA* vs TSA-NAMOA*\n"
-                 "(599 queries, Bengaluru 65 km²)",
+                 "(600 queries, Bengaluru 65 km²)",
                  fontsize=13, fontweight="bold")
 
     # Left: Safety gain
@@ -289,8 +289,8 @@ def fig12_wilcoxon_effects():
     # Manual fallback from known values if file format differs
     if not tests:
         tests = [
-            {"label": "TSA vs Dijkstra\n(all, n=599)",        "effect": 0.674, "sig": "***", "p": 0.0},
-            {"label": "NAMOA* vs Dijkstra\n(all, n=599)",     "effect": 0.032, "sig": "ns",  "p": 0.431},
+            {"label": "TSA vs Dijkstra\n(all, n=600)",        "effect": 0.674, "sig": "***", "p": 0.0},
+            {"label": "NAMOA* vs Dijkstra\n(all, n=600)",     "effect": 0.032, "sig": "ns",  "p": 0.431},
             {"label": "TSA vs Dijkstra\n(twilight, n=200)",   "effect": 0.530, "sig": "***", "p": 0.0},
             {"label": "NAMOA* vs Dijkstra\n(twilight, n=200)","effect": 0.725, "sig": "***", "p": 0.0},
             {"label": "TSA vs NAMOA*\n(all fallback, n=379)", "effect": 0.866, "sig": "***", "p": 0.0},
