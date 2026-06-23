@@ -999,6 +999,15 @@
     "pareto_after": 1
   },
   {
+    "query_id": 111,
+    "mode": "twowheeler",
+    "tod": "day",
+    "sigma": 0.9316,
+    "fallback": true,
+    "pareto_before": 3,
+    "pareto_after": 4
+  },
+  {
     "query_id": 112,
     "mode": "twowheeler",
     "tod": "twilight",
@@ -1029,7 +1038,7 @@
     "query_id": 115,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.9579,
+    "sigma": 0.9535,
     "fallback": true,
     "pareto_before": 2,
     "pareto_after": 3
@@ -2074,9 +2083,9 @@
     "mode": "twowheeler",
     "tod": "day",
     "sigma": 1.0,
-    "fallback": false,
+    "fallback": true,
     "pareto_before": 1,
-    "pareto_after": 1
+    "pareto_after": 2
   },
   {
     "query_id": 232,
@@ -3774,7 +3783,7 @@
     "query_id": 420,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.6373,
+    "sigma": 0.6348,
     "fallback": false,
     "pareto_before": 3,
     "pareto_after": 3
@@ -4289,8 +4298,8 @@
     "tod": "day",
     "sigma": 1.0,
     "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "pareto_before": 2,
+    "pareto_after": 3
   },
   {
     "query_id": 478,
