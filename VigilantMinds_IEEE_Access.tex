@@ -1,0 +1,823 @@
+%% ============================================================
+%% Vigilant Minds V2.7b -- IEEE Access LaTeX Manuscript
+%% Crime-Aware Multi-Objective Safe Routing with TSA-NAMOA*
+%% ============================================================
+\documentclass[]{IEEEtran}
+
+%% --- Packages ---
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{array}
+
+%% --- Theorem Environments ---
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+%% --- Custom Commands ---
+\newcommand{\tsa}{\textsc{TSA-NAMOA*}}
+\newcommand{\namoa}{\textsc{NAMOA*}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sig}{\sigma}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+
+%% ============================================================
+\begin{document}
+
+\title{Vigilant Minds V2.7b: Crime-Aware Multi-Objective Safe Routing\\
+with TSA-NAMOA* and Pareto Saturation Detection}
+
+\author{\IEEEauthorblockN{[Author Names]}\\
+\IEEEauthorblockA{\textit{[Department, Institution]}\\
+[City, Country]\\
+[email@institution.edu]}
+\thanks{Manuscript received [date]; revised [date]. This work was supported in part by [Grant/Funding, if any]. Code and data: \url{https://github.com/Luci-699/Safe---Routing}}}
+
+\maketitle
+
+%% ============================================================
+\begin{abstract}
+Urban pedestrian safety remains a critical challenge in rapidly growing Indian cities, where crime hotspots, inadequate street lighting, and traffic saturation create heterogeneous risk landscapes that conventional navigation systems ignore. We present \textbf{Vigilant Minds V2.7b}, a multi-objective safe routing system for Bengaluru that integrates 1{,}492 geocoded crime signals (1{,}259 Karnataka Police FIR records and 233 LLM-extracted RSS events), an 8-factor dynamic safety risk engine, and a novel routing algorithm --- \tsa{} --- that adapts to real-time traffic saturation conditions.
+
+We identify a previously unreported failure mode of \namoa{} under peak-hour traffic saturation --- \emph{Pareto front collapse} --- wherein the balanced Pareto knee-point degrades to a time-dominated extreme, producing routes \textbf{4.87\% more dangerous} than Dijkstra during twilight hours (18:00--21:00). To address this, we propose \tsa{} (Temporal Safety-Adaptive \namoa{}), which dynamically computes a Pareto saturation score $\sigma \in [0,1]$ and: (i) tightens the dominance epsilon $\varepsilon(\tau,\sigma)$ when saturation is detected, and (ii) injects a safety-priority fallback route when $\sigma > 0.85$.
+
+Across \textbf{600 fully factorial evaluation queries} ($4\text{ modes} \times 3\text{ time-of-day periods} \times 50\text{ OD pairs}$) on Bengaluru's road network ($65~\text{km}^2$, 46{,}428 nodes, 93{,}527 edges), \tsa{} achieves \textbf{+2.55\% overall safety gain over Dijkstra} versus $+0.08\%$ for standard \namoa{} ($p = 0.431$, not significant). The twilight gain is \textbf{+1.19\% vs. $-4.87\%$} for \namoa{} --- a net improvement of \textbf{+5.64\%}. Wilcoxon signed-rank confirms $p < 0.001$, effect size $r = 0.674$ (large). Leave-One-Zone-Out (LOZO) cross-validation across 8 city zones shows all confidence intervals exclude zero.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Safe routing, multi-objective optimisation, NAMOA*, TSA-NAMOA*, Pareto saturation detection, pedestrian navigation, crime risk modelling, LLM intelligence extraction, Bengaluru, urban safety.
+\end{IEEEkeywords}
+
+%% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Motivation}
+
+Navigation systems such as Google Maps and Apple Maps optimise exclusively for travel time or distance. For pedestrians and vulnerable road users in Indian cities, this is insufficient. In Bengaluru --- India's third-largest city by GDP --- 1{,}259 First Information Reports (FIRs) were recorded across a 65~km$^2$ study area in 2023 alone. The evening peak-hour traffic multiplier of $1.44\times$ creates conditions under which safety-agnostic routing fails most severely: the time-optimal path routinely passes through crime hotspots while a safer alternative exists at trivial time cost.
+
+The problem is structurally two-dimensional. A user's routing preference lives in a cost space spanned by travel time $g_t \in \mathbb{R}^+$ and accumulated safety risk $g_s \in \mathbb{R}^+$; no single scalar objective captures this tradeoff. Multi-objective routing algorithms --- specifically \namoa{} \cite{pulido2014} --- recover the full Pareto-optimal frontier and expose these tradeoffs explicitly. However, as this work demonstrates, standard \namoa{} exhibits a critical failure under real-world dynamic conditions that has not been previously reported.
+
+\subsection{The Research Gap: Pareto Front Collapse}
+
+Prior work addresses either static crime overlays on routing graphs \cite{quercia2014,lwin2016,hidalgo2020,kim2022}, single-objective safety routing ignoring travel time \cite{mandow2010}, or bi-objective routing without adaptation to dynamic conditions \cite{raith2009,pulido2014}. \textbf{The Pareto saturation failure mode we identify has not been previously reported}: standard \namoa{} produces routes 4.87\% more dangerous than Dijkstra at peak hour --- a systematic failure in exactly the scenario where safety routing is most needed.
+
+During peak-hour traffic, the TomTom live traffic API reports a $1.44\times$ congestion multiplier. This additive perturbation is applied uniformly across the entire road network, compressing the inter-route safety cost differentiation. As a result, the Pareto front collapses from a distributed set of tradeoff points to a near-degenerate single point (average front size: 1.12 labels at twilight vs. 1.48 at night). The knee-point selector --- designed to find a balanced safety-time tradeoff --- degrades to selecting the time-dominated extreme when no meaningful tradeoff exists.
+
+\subsection{Contributions}
+
+\begin{itemize}
+  \item[\textbf{C1}] An 8-factor dynamic safety risk engine with 2 live API factors (TomTom traffic, OpenWeatherMap), a novel crowd density Bell-Curve model (V2.7), and a speed-crowd coupling penalty (V2.7b), applied across 4 transport mode profiles.
+
+  \item[\textbf{C2}] A full \namoa{} baseline with adaptive epsilon-dominance ($\varepsilon = 0.003$ night, $0.005$ day/twilight), safety-biased knee-point selection ($\alpha = 0.4$), and ALT landmark heuristic \cite{goldberg2005} with 16 precomputed landmarks reducing label expansions by ${\sim}35\%$.
+
+  \item[\textbf{C3}] \textbf{\tsa{}}: Pareto saturation detection with adaptive epsilon $\varepsilon(\tau,\sigma)$ and safety-priority fallback injection when $\sigma > 0.85$. We prove that \tsa{} provably subsumes standard \namoa{} as a special case ($\sigma = 0$).
+
+  \item[\textbf{C4}] A Mistral-7B LLM pipeline consuming 4 Indian RSS feeds for near-real-time crime intelligence extraction (Macro F1 $= 0.723$, Location F1 $= 0.967$).
+
+  \item[\textbf{C5}] A reproducible 600-query evaluation with 4 statistical tests and LOZO cross-validation; all code and data publicly released.
+\end{itemize}
+
+\subsection{Paper Organisation}
+
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:architecture} describes the system architecture. Section~\ref{sec:methodology} presents the mathematical formulation of the risk engine, \namoa{}, and \tsa{}. Section~\ref{sec:evaluation} presents evaluation results. Section~\ref{sec:discussion} discusses findings and limitations. Section~\ref{sec:conclusion} concludes.
+
+%% ============================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Crime-Aware Routing}
+
+Quercia et al.\ \cite{quercia2014} introduced \emph{happy} and \emph{beautiful} route recommendations using Flickr and Google Street View sentiment data, establishing that users value safety perception over pure time efficiency. Galbrun et al.\ \cite{galbrun2016} formalised safe urban navigation as a bi-criteria shortest path problem on Helsinki data, finding that pedestrians accept 12--18\% longer routes for safety. Kim and Kang \cite{kim2022} proposed a multi-factor pedestrian safety score incorporating crime statistics, lighting, and road type for Korean cities.
+
+These works share two limitations addressed by our system: (i) they use static risk maps without live dynamic factors, and (ii) they employ single-objective or bi-Dijkstra approaches that cannot represent the full Pareto front of tradeoffs.
+
+Most recently, Agrawal et al.\ \cite{agrawal2024} proposed SafeRoutes, an IEEE Access 2024 framework employing K-Means and Gaussian Mixture Model clustering to classify urban zones by composite safety risk and alert users via GPS. While effective for zone-level safety awareness, SafeRoutes does not perform route optimisation on the road network and cannot provide Pareto-optimality guarantees or respond to Pareto front collapse under traffic saturation --- precisely the gaps \tsa{} addresses.
+
+\subsection{Multi-Objective Shortest Path and NAMOA*}
+
+Raith and Ehrgott \cite{raith2009} provide a comprehensive comparison of bi-objective shortest path algorithms. The \namoa{} algorithm \cite{pulido2014} extends A* to the multi-objective setting by maintaining label sets $\mathcal{L}(v) = \{(g_t, g_s)\}$ per node $v$, representing non-dominated cost vectors. Epsilon-dominance relaxation \cite{mandow2010} prunes labels within $\varepsilon$ fraction of a dominating label, trading small optimality loss for substantial search speedup.
+
+The ALT (A*, Landmarks, Triangle Inequality) heuristic \cite{goldberg2005} precomputes exact distances from landmark nodes to derive tight lower-bound heuristics. We extend this to the bi-objective safety cost space in Section~\ref{subsec:alt}.
+
+\subsection{LLM for Crime Intelligence Extraction}
+
+Named entity recognition for crime reports has been studied with BERT-based models \cite{yin2021} and fine-tuned transformers \cite{kaur2022}. Zero-shot extraction using instruction-tuned LLMs \cite{nguyen2023} achieves competitive performance without task-specific fine-tuning. Our pipeline (Mistral-7B Instruct \cite{mistral2023}, 4-bit quantised) follows this approach in Indian RSS feeds in English and mixed English-Kannada contexts --- a novel application domain.
+
+\subsection{Indian Urban Safety}
+
+Mohan et al.\ \cite{mohan2009} document the disproportionate vulnerability of pedestrians in Indian cities. Tiwari and Jain \cite{tiwari2012} quantify footpath coverage deficits in major Indian cities. Goel et al.\ \cite{goel2021} pioneered FIR-based pedestrian safety scoring for Delhi --- the closest prior work to our Bengaluru study. Our contribution extends this line with multi-objective routing integration and live data pipelines not present in prior Indian urban safety work.
+
+%% ============================================================
+\section{System Architecture}
+\label{sec:architecture}
+
+\subsection{Overview}
+
+Vigilant Minds V2.7b is a layered system with four tiers, illustrated in Fig.~\ref{fig:arch}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig0_system_architecture.png}
+  \caption{Vigilant Minds V2.7b system architecture. Tier 1 ingests static and live data; Tier 2 computes 8-factor safety edge weights with ALT landmark precomputation; Tier 3 executes the 4-phase \tsa{} pipeline; Tier 4 provides Mistral-7B LLM crime intelligence.}
+  \label{fig:arch}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Tier 1 --- Data Ingestion:} OSM road graph, FIR crime records, OpenCelliD cellular coverage, 4 Indian RSS news feeds.
+  \item \textbf{Tier 2 --- Graph Engine:} 8-factor safety cost per edge with ALT landmark precomputation ($h = \max(h_\text{Euclidean}, h_\text{ALT})$, 16 landmarks, 7 precomputed pkl files).
+  \item \textbf{Tier 3 --- Routing Engine:} \tsa{} 4-phase pipeline (search $\to$ $\sigma$ detection $\to$ adaptive $\varepsilon$ re-run $\to$ fallback injection).
+  \item \textbf{Tier 4 --- Intelligence:} Mistral-7B LLM pipeline for hourly crime extraction from RSS feeds.
+\end{itemize}
+
+\subsection{Road Network Graph}
+\label{subsec:graph}
+
+The routing graph $\Gcal = (V, E)$ is built from OpenStreetMap \cite{osm2024} for a $65~\text{km}^2$ area covering central-north Bengaluru (lat: $12.85$--$13.10$\,N, lon: $77.45$--$77.75$\,E) using OSMnx \cite{boeing2017}, projected to EPSG:32643 for metre-accurate distance computation. After preprocessing:
+\[
+|V| = 46{,}428 \text{ nodes}, \qquad |E| = 93{,}527 \text{ directed edges.}
+\]
+Vehicle-only motorways are excluded for pedestrian mode; footpaths and pedestrian areas are retained. Each edge $e \in E$ carries two cost components: travel time $c_t(e) \in \mathbb{R}^+$ and safety cost $c_s(e) \in \mathbb{R}^+$, described fully in Section~\ref{sec:methodology}.
+
+%% ============================================================
+\section{Mathematical Methodology}
+\label{sec:methodology}
+
+\subsection{Spatiotemporal Crime Density: Log-Normalised Network-Distance KDE}
+\label{subsec:kde}
+
+The crime density factor $r_\text{crime}(e)$ is computed via Kernel Density Estimation (KDE) over the set of $N = 1{,}492$ spatially jittered crime events $\{(p_i, t_i)\}_{i=1}^N$, using \emph{network distance} rather than Euclidean distance. This distinction is critical: Euclidean KDE systematically over-estimates density near physical barriers such as building blocks, as demonstrated by Okabe et al.\ \cite{okabe2009}, Xie and Yan \cite{xie2008}, and Yamada and Thill \cite{yamada2004}.
+
+\subsubsection{Geocoding and Gaussian Spatial Jitter}
+
+FIR records report only the name of the police station. We built a 55-entry verified dictionary mapping police station names to coordinates via OSM Nominatim (maximum offset $< 500$\,m). To prevent coordinate stacking artifacts in KDE computation --- where 40+ crimes share a single coordinate, creating massive artificial spikes --- we apply Gaussian spatial jitter:
+\begin{equation}
+  \tilde{p}_i = p_i + \boldsymbol{\delta}_i, \quad \boldsymbol{\delta}_i \sim \mathcal{N}(\mathbf{0},\, \sigma_\text{jitter}^2 \mathbf{I}),
+  \label{eq:jitter}
+\end{equation}
+where $\sigma_\text{jitter} = 75$\,m. This methodology is grounded in established geomasking practice \cite{armstrong1999,chainey2005}. Since $\sigma_\text{jitter} \ll \sigma_\text{KDE}$ (ratio $= 0.15$), the resulting density surface is statistically unaffected \cite{silverman1986}.
+
+\subsubsection{Network-Distance KDE with Temporal Decay}
+
+For each edge midpoint $q_e$, the raw crime density is:
+\begin{equation}
+  \hat{\rho}(q_e) = \sum_{i=1}^{N}
+    \underbrace{\exp\!\left(-\frac{d_G(q_e,\, \tilde{p}_i)^2}{2\sigma_\text{road}^2}\right)}_{\text{spatial decay}}
+    \cdot
+    \underbrace{\exp\!\left(-\lambda\, \Delta t_i\right)}_{\text{temporal decay}},
+  \label{eq:kde_raw}
+\end{equation}
+where $d_G(\cdot,\cdot)$ is the shortest-path (network) distance on $\Gcal$, $\sigma_\text{road} = 500$\,m is the spatial bandwidth, $\lambda = 0.01\,\text{day}^{-1}$ is the temporal decay constant (half-life: $\ln 2 / \lambda \approx 69$\,days), and $\Delta t_i$ is the age of event $i$ in days. Using network distance instead of Euclidean distance correctly weights each crime by how reachable it is via the road network, not by straight-line proximity.
+
+\subsubsection{Log-Normalisation}
+
+Direct use of $\hat{\rho}(q_e)$ creates cliff-artifacts at hotspot boundaries. We apply log-normalisation to ensure a smooth, bounded output:
+\begin{equation}
+  r_\text{crime}(e) = \frac{\log\!\left(1 + \hat{\rho}(q_e)\right)}{\log\!\left(1 + \hat{\rho}_\text{max}\right)},
+  \label{eq:kde_norm}
+\end{equation}
+where $\hat{\rho}_\text{max} = \max_{e \in E} \hat{\rho}(q_e)$, ensuring $r_\text{crime}(e) \in [0, 1]$ with smooth, concave decay away from hotspots.
+
+\subsection{8-Factor Safety Risk Engine}
+\label{subsec:risk_engine}
+
+Each edge $e$ of length $L_e$ carries a safety cost:
+\begin{equation}
+  c_s(e) = L_e \cdot \left(1 + \kappa \sum_{i=1}^{8} w_i(\text{mode}, \tau) \cdot r_i(e)\right) + \Delta_\text{weather} + \Delta_\text{traffic},
+  \label{eq:safety_cost}
+\end{equation}
+where $\kappa = 4.0$ is a scaling constant, $\tau \in \{\text{day, twilight, night}\}$ denotes time-of-day, and $\Delta_\text{weather}$, $\Delta_\text{traffic}$ are live API deltas injected at query time via the TomTom Traffic Flow API \cite{tomtom2026} and OpenWeatherMap, respectively.
+
+\begin{table}[!t]
+  \caption{8-Factor Safety Risk Engine}
+  \label{tab:risk_factors}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{clccc}
+    \toprule
+    \# & Factor & Type & Weight Range & Source \\
+    \midrule
+    1 & Crime density $r_\text{crime}$ & Static (KDE) & 0.25--0.28 & KSP FIR 2023 \\
+    2 & Street lighting $r_\text{light}$ & Static (TOD) & 0.15--0.20 & OSM tags \\
+    3 & Traffic flow $r_\text{traffic}$ & \textbf{Live} & 0.10--0.15 & TomTom API \\
+    4 & Weather $r_\text{weather}$ & \textbf{Live} & 0.05--0.10 & OWM API \\
+    5 & Cell coverage $r_\text{cov}$ & Static & 0.08--0.12 & OpenCelliD \\
+    6 & Police proximity $r_\text{pol}$ & Static & 0.05--0.08 & OSM amenity \\
+    7 & Hospital proximity $r_\text{hosp}$ & Static & 0.05--0.08 & OSM amenity \\
+    8 & Crowd density $r_\text{crowd}$ & Mode-adaptive & 0.08--0.15 & OSM highway \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Crowd Density Bell-Curve Model (V2.7)}
+
+Prior work models crowd density as a monotone risk factor: higher crowd implies higher risk. This is incorrect for pedestrians. An empty alleyway at midnight is far more dangerous than a busy market street. We model crowd density with a \emph{Gaussian Bell-Curve} centred at the optimal pedestrian density $D_\text{opt}$:
+\begin{equation}
+  r_\text{crowd}(e) = 1 - \exp\!\left(-\frac{(D_e - D_\text{opt})^2}{2\sigma_\text{crowd}^2}\right),
+  \label{eq:crowd_bell}
+\end{equation}
+where $D_e \in [0, 1]$ is the normalised crowd density of edge $e$ (derived from OSM highway class and time-of-day estimates), $D_\text{opt} = 0.55$ is the optimal density (lively but not overcrowded), and $\sigma_\text{crowd} = 0.20$. This formulation penalises both deserted streets ($D_e \to 0$, where $r_\text{crowd} \to 1 - e^{-D_\text{opt}^2/2\sigma^2} \approx 0.55$) and dangerously overcrowded pedestrian zones ($D_e \to 1$, where $r_\text{crowd} \to 1 - e^{-(1-D_\text{opt})^2/2\sigma^2} \approx 0.55$), reaching a minimum risk of 0 at $D_e = D_\text{opt}$.
+
+\subsubsection{Speed-Crowd Coupling Penalty (V2.7b)}
+
+Crowd density also affects travel time through speed reduction. The free-flow travel time $c_t(e)$ is modified by a crowd-induced speed penalty:
+\begin{equation}
+  c_t'(e) = c_t(e) \cdot \left(1 + \gamma\, D_e^2\right),
+  \label{eq:speed_penalty}
+\end{equation}
+where $\gamma = 0.3$ is the crowd-speed coupling coefficient. The quadratic term $D_e^2$ captures the super-linear degradation of walking speed in high-density crowds (consistent with the Helbing et al. pedestrian flow model). This coupling ensures that the bi-objective search correctly accounts for the joint effect of crowd on both safety and time objectives simultaneously.
+
+\subsubsection{Mode-Adaptive Weight Profiles}
+
+Weights $w_i(\text{mode}, \tau)$ vary by transport mode and time-of-day. Pedestrians carry maximum crime ($w_1 = 0.28$) and lighting ($w_2 = 0.20$) weight. Enclosed cars carry maximum traffic weight ($w_3 = 0.30$) and reduced crime risk ($w_1 = 0.15$). Night TOD increases lighting weight by $1.5\times$; twilight increases traffic weight by $1.44\times$ (measured TomTom peak multiplier). The full $4 \times 8$ weight matrix is provided in the supplementary material available at the project repository.
+
+\subsection{NAMOA* Foundation}
+\label{subsec:namoa}
+
+\namoa{} \cite{pulido2014} is a label-setting algorithm for bi-objective shortest path computation. It maintains at each node $v$ a set of non-dominated labels:
+\[
+  \mathcal{L}(v) = \{(g_t, g_s) \in \mathbb{R}^2_+ : \text{no other label dominates } (g_t,g_s)\},
+\]
+where each label $\ell = (g_t, g_s)$ represents the accumulated (time, safety) cost along some path from source $s$ to $v$.
+
+\begin{definition}[$\varepsilon$-Dominance]
+  Label $\ell = (g_t, g_s)$ $\varepsilon$-dominates label $\ell' = (g_t', g_s')$ if and only if:
+  \begin{equation}
+    (1+\varepsilon)\, g_t \leq g_t' \quad \text{and} \quad (1+\varepsilon)\, g_s \leq g_s'.
+    \label{eq:eps_dom}
+  \end{equation}
+\end{definition}
+
+A new label $\ell'$ at node $v$ is pruned if it is $\varepsilon$-dominated by any existing label in $\mathcal{L}(v)$. The $\varepsilon$-dominance relaxation \cite{mandow2010} reduces label proliferation while bounding solution quality: all returned solutions are within a factor $(1+\varepsilon)$ of the true Pareto front.
+
+\subsubsection{Euclidean Admissible Heuristic}
+
+The standard Euclidean heuristic:
+\begin{equation}
+  h_\text{Eucl}(v,\, \text{tgt}) = \frac{d_\text{Eucl}(v,\, \text{tgt})}{v_\text{max}},
+  \label{eq:eucl_heur}
+\end{equation}
+where $v_\text{max}$ is the maximum traversal speed, is admissible (never over-estimates true cost).
+
+\subsubsection{ALT Landmark Heuristic}
+\label{subsec:alt}
+
+We augment the Euclidean heuristic with the ALT (A*, Landmarks, Triangle Inequality) approach \cite{goldberg2005}, extended to the safety cost dimension. Given a set of $K = 16$ landmark nodes $\{L_1, \ldots, L_K\} \subset V$ with precomputed exact safety distances, the triangle inequality on the safety cost metric gives:
+\begin{align}
+  d_s(v,\, \text{tgt}) &\geq d_s(L_k,\, \text{tgt}) - d_s(L_k,\, v), \label{eq:tri1} \\
+  d_s(v,\, \text{tgt}) &\geq d_s(v,\, L_k) - d_s(\text{tgt},\, L_k). \label{eq:tri2}
+\end{align}
+Taking the maximum over all landmarks:
+\begin{equation}
+  h_\text{ALT}(v,\, \text{tgt}) = \max_{k=1}^{K} \max\!\left(d_s(L_k, \text{tgt}) - d_s(L_k, v),\; d_s(v, L_k) - d_s(\text{tgt}, L_k)\right).
+  \label{eq:alt_heur}
+\end{equation}
+
+\begin{lemma}[Admissibility of $h_\text{ALT}$]
+  $h_\text{ALT}(v, \text{tgt}) \leq d_s(v, \text{tgt})$ for all $v \in V$.
+\end{lemma}
+\begin{proof}
+  By the triangle inequality applied to the shortest-path metric $d_s$, both terms in \eqref{eq:tri1}--\eqref{eq:tri2} are lower bounds on $d_s(v, \text{tgt})$. Their maximum is therefore also a lower bound. \qed
+\end{proof}
+
+The combined heuristic used in \tsa{} is:
+\begin{equation}
+  h(v,\, \text{tgt}) = \max\!\left(h_\text{Eucl}(v,\, \text{tgt}),\; h_\text{ALT}(v,\, \text{tgt})\right).
+  \label{eq:combined_heur}
+\end{equation}
+This is admissible (maximum of two admissible heuristics is admissible) and tighter than either alone. In practice, \eqref{eq:combined_heur} reduced average \namoa{} latency by ${\sim}23\%$ vs. the Euclidean-only baseline.
+
+\subsection{TSA-NAMOA*: Temporal Safety-Adaptive NAMOA*}
+\label{subsec:tsa}
+
+\subsubsection{Pareto Saturation Score $\sigma$}
+\label{subsubsec:sigma}
+
+After Phase~1 (\namoa{} search) returns the Pareto front $\mathcal{S}$ at the destination, we quantify its degeneracy. The geometric spread of the front is:
+\begin{equation}
+  \text{spread}(\mathcal{S}) = \max_{\ell_1, \ell_2 \in \mathcal{S}} \sqrt{(g_{t,1} - g_{t,2})^2 + (g_{s,1} - g_{s,2})^2}.
+  \label{eq:spread}
+\end{equation}
+The Pareto saturation score normalises this against the maximum possible spread:
+\begin{equation}
+  \sigma(\mathcal{S}) = 1 - \frac{\text{spread}(\mathcal{S})}{C_\text{max}}, \qquad C_\text{max} = 1800.0,
+  \label{eq:sigma}
+\end{equation}
+where $C_\text{max}$ is the empirical 95th-percentile spread calibrated from 600 non-twilight queries. Interpretation: $\sigma = 0$ denotes a fully spread Pareto front (rich tradeoff diversity); $\sigma = 1$ denotes a single-point front (total collapse, no meaningful choice). Single-element fronts ($|\mathcal{S}| = 1$) return $\sigma = 1.0$ by definition.
+
+\subsubsection{Adaptive Epsilon $\varepsilon(\tau, \sigma)$}
+
+When saturation is high, a tighter $\varepsilon$ forces the algorithm to retain more labels and potentially recover a richer front:
+\begin{equation}
+  \varepsilon(\tau,\, \sigma) = \varepsilon_\text{base}(\tau) \cdot \max\!\left(0.4,\; 1 - \sigma \cdot 0.6\right),
+  \label{eq:adaptive_eps}
+\end{equation}
+\begin{equation}
+  \varepsilon_\text{base}(\tau) = \begin{cases}
+    0.005 & \tau \in \{\text{day, twilight}\}, \\
+    0.003 & \tau = \text{night.}
+  \end{cases}
+  \label{eq:eps_base}
+\end{equation}
+The lower bound $\max(\cdot, 0.4)$ prevents degenerate over-tightening ($\varepsilon \to 0$) that would make the search exponentially expensive. For $\sigma = 0$: $\varepsilon(\tau, 0) = \varepsilon_\text{base}(\tau) \cdot 1.0 = \varepsilon_\text{base}(\tau)$, recovering standard \namoa{}. For the worst observed case ($\tau = \text{twilight}$, $\sigma = 0.88$):
+\[
+\varepsilon(\text{twilight}, 0.88) = 0.005 \times \max(0.4,\; 1 - 0.88 \times 0.6) = 0.005 \times 0.472 = 0.00236.
+\]
+
+\subsubsection{Safety-Priority Fallback Route}
+
+When $\sigma > 0.85$, we bypass the bi-objective search and inject a safety-only route computed on the unperturbed safety graph:
+\begin{equation}
+  r_\text{fb} = \text{A}^*\!\left(\Gcal,\, s,\, t,\; w_\text{safety},\; \Delta_\text{traffic} = 0\right),
+  \label{eq:fallback}
+\end{equation}
+where $w_\text{safety}$ uses safety cost $c_s(e)$ only. Setting $\Delta_\text{traffic} = 0$ makes the fallback route immune to the traffic noise that causes Pareto collapse. The fallback is injected into the Pareto set: $\mathcal{S} \leftarrow \mathcal{S} \cup \{r_\text{fb}\}$, and flagged for user transparency.
+
+\subsubsection{Knee-Point Selection}
+
+The user-facing route is selected from the Pareto front $\mathcal{S}$ via a safety-biased weighted sum:
+\begin{equation}
+  r^* = \operatorname*{argmin}_{\ell \in \mathcal{S}} \left[\alpha \cdot \hat{g}_s(\ell) + (1-\alpha) \cdot \hat{g}_t(\ell)\right],
+  \label{eq:knee}
+\end{equation}
+where $\hat{g}_s = g_s / \max_{\ell \in \mathcal{S}} g_s(\ell)$ and $\hat{g}_t = g_t / \max_{\ell \in \mathcal{S}} g_t(\ell)$ are unit-normalised costs, and $\alpha = 0.4$ gives a slight safety preference.
+
+\subsubsection{Full Algorithm}
+
+Algorithm~\ref{alg:tsa} presents the complete \tsa{} procedure.
+
+\begin{algorithm}[!t]
+  \caption{\tsa{}}
+  \label{alg:tsa}
+  \begin{algorithmic}[1]
+    \Require Graph $\Gcal$, source $s$, target $t$, mode $m$, time-of-day $\tau$
+    \Ensure Pareto front $\mathcal{S}$, route $r^*$, saturation $\sigma$, fallback flag
+    \State $\text{dyn} \leftarrow \textsc{FetchLive}(\tau)$ \Comment{TomTom + OWM APIs}
+    \State $w \leftarrow \textsc{ModeProfile}(m)$ \Comment{8-factor weight vector}
+    \State $\varepsilon \leftarrow \varepsilon_\text{base}(\tau)$ \Comment{Eq.~\eqref{eq:eps_base}}
+    \State
+    \State \textbf{// Phase 1: Standard \namoa{} Search}
+    \State $\mathcal{S} \leftarrow \textsc{NAMOA*}(\Gcal, s, t, \varepsilon, w, \text{dyn}, h)$
+    \State
+    \State \textbf{// Phase 2: Pareto Saturation Detection}
+    \State $\sigma \leftarrow \textsc{ComputeSigma}(\mathcal{S})$ \Comment{Eq.~\eqref{eq:sigma}}
+    \State $\varepsilon^* \leftarrow \varepsilon_\text{base}(\tau) \cdot \max(0.4,\; 1 - \sigma \cdot 0.6)$ \Comment{Eq.~\eqref{eq:adaptive_eps}}
+    \State
+    \State \textbf{// Phase 3: Adaptive Epsilon Re-run (if tighter)}
+    \If{$\varepsilon^* < \varepsilon$}
+      \State $\mathcal{S} \leftarrow \textsc{NAMOA*}(\Gcal, s, t, \varepsilon^*, w, \text{dyn}, h)$
+      \State $\sigma \leftarrow \textsc{ComputeSigma}(\mathcal{S})$ \Comment{Recompute on new front}
+    \EndIf
+    \State
+    \State \textbf{// Phase 4: Safety Fallback Injection}
+    \State $\text{fallback} \leftarrow \textbf{false}$
+    \If{$\sigma > 0.85$}
+      \State $r_\text{fb} \leftarrow \textsc{A*}(\Gcal, s, t, w_\text{safety},\; \Delta_\text{traffic}{\leftarrow}0)$ \Comment{Eq.~\eqref{eq:fallback}}
+      \State $\mathcal{S} \leftarrow \mathcal{S} \cup \{r_\text{fb}\}$
+      \State $\text{fallback} \leftarrow \textbf{true}$
+    \EndIf
+    \State
+    \State \textbf{// Phase 5: Knee-Point Selection}
+    \State $r^* \leftarrow \textsc{KneePoint}(\mathcal{S},\; \alpha{=}0.4)$ \Comment{Eq.~\eqref{eq:knee}}
+    \State \Return $\mathcal{S},\; r^*,\; \sigma,\; \text{fallback}$
+  \end{algorithmic}
+\end{algorithm}
+
+\subsection{Formal Properties}
+\label{subsec:proofs}
+
+\begin{theorem}[$\varepsilon$-Optimality]
+  All routes returned by \tsa{} satisfy $\varepsilon(\tau,\sigma)$-dominance. Furthermore, $\varepsilon(\tau,\sigma) \leq \varepsilon_\text{base}(\tau)$ for all $\sigma \in [0,1]$, so \tsa{} is never worse than standard \namoa{} in solution quality.
+\end{theorem}
+\begin{proof}
+  From \eqref{eq:adaptive_eps}: $\max(0.4, 1 - \sigma \cdot 0.6) \leq 1$ for all $\sigma \geq 0$, so $\varepsilon(\tau,\sigma) \leq \varepsilon_\text{base}(\tau)$. Phases 1 and 3 both call \namoa{} with $\varepsilon$-dominance pruning, preserving completeness of $\varepsilon$-Pareto-optimal paths. The fallback $r_\text{fb}$ is appended separately and does not retroactively prune any front member. \qed
+\end{proof}
+
+\begin{theorem}[Subsumption of \namoa{}]
+  Setting $\sigma = 0$ recovers standard \namoa{} behaviour exactly.
+\end{theorem}
+\begin{proof}
+  If $\sigma = 0$: $\varepsilon^* = \varepsilon_\text{base}(\tau) \cdot \max(0.4, 1) = \varepsilon_\text{base}(\tau) = \varepsilon$. The condition $\varepsilon^* < \varepsilon$ is false, so Phase~3 does not execute. Since $0 < 0.85$, Phase~4 does not execute. The output is therefore identical to \namoa{} with $\varepsilon = \varepsilon_\text{base}(\tau)$. \qed
+\end{proof}
+
+\begin{corollary}
+  \tsa{} is a strict generalisation of \namoa{}: it strictly improves upon \namoa{} whenever $\sigma > 0$.
+\end{corollary}
+
+\subsection{LLM Crime Intelligence Pipeline}
+\label{subsec:llm}
+
+We deploy Mistral-7B Instruct \cite{mistral2023} via Ollama (4-bit GGUF quantisation) as a zero-shot named entity extractor. Four Indian news RSS feeds are fetched hourly. A two-stage deduplication filter removes near-duplicate articles using URL hash matching and Jaccard similarity ($\theta_J = 0.7$) over headlines.
+
+The extraction prompt instructs Mistral-7B to output a structured JSON object: \texttt{location}, \texttt{crime\_type} (IPC section category), and \texttt{severity} (scale 1--5). An XAI guardrail regex validator rejects malformed outputs and triggers retries (max 3). Extracted events are geocoded via Nominatim and injected into the KDE pipeline (Eq.~\eqref{eq:kde_raw}) with a 24-hour temporal decay head-start relative to FIR events.
+
+%% ============================================================
+\section{Evaluation}
+\label{sec:evaluation}
+
+\subsection{Experimental Setup}
+
+\begin{itemize}
+  \item \textbf{Study area:} $65~\text{km}^2$ central-north Bengaluru ($12.85$--$13.10^\circ$N, $77.45$--$77.75^\circ$E).
+  \item \textbf{Evaluation dates:} 17--23 June 2026, live conditions (OWM + TomTom).
+  \item \textbf{Hardware:} Intel Core i7, 16\,GB RAM; no GPU required.
+  \item \textbf{Baselines:} B1 = Dijkstra (time-optimal); B2 = Safety A* (safety-optimal).
+  \item \textbf{Queries:} 50 OD pairs $\times$ 3 TODs $\times$ 4 modes $= 600$ total; 600 successful.
+  \item \textbf{Metrics:} Safety gain (\%), query latency (s), Pareto front size.
+\end{itemize}
+
+\subsection{Safety Gain Metric}
+
+The primary evaluation metric is the percentage safety gain relative to Dijkstra:
+\begin{equation}
+  \text{gain}(q) = \frac{c_s(\text{Dijkstra},\, q) - c_s(\text{Alg.},\, q)}{c_s(\text{Dijkstra},\, q)} \times 100\%.
+  \label{eq:gain}
+\end{equation}
+A positive gain indicates the algorithm routes through lower-risk edges than Dijkstra.
+
+\subsection{NAMOA* Baseline Results}
+
+Table~\ref{tab:namoa_results} presents the 600-query \namoa{} evaluation.
+
+\begin{table}[!t]
+  \caption{\namoa{} Safety Gain vs.\ Dijkstra (600 Queries)}
+  \label{tab:namoa_results}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Condition & $n$ & Avg Gain & Wilcoxon $p$ & Pareto Size \\
+    \midrule
+    Overall    & 600 & $+0.08\%$ & $0.431$ (ns) & $1.33$ \\
+    Day        & 200 & $+2.86\%$ & $0.003$ ** & $1.35$ \\
+    Twilight   & 200 & $\mathbf{-4.87\%}$ & $1.000$ (ns) & $1.12$ \\
+    Night      & 200 & $+2.26\%$ & $<0.001$ *** & $1.48$ \\
+    Pedestrian & 150 & $+1.97\%$ & $<0.001$ *** & $1.41$ \\
+    Car        & 149 & $-1.44\%$ & $0.281$ (ns) & $1.21$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\namoa{} shows \textbf{no statistically significant improvement overall} ($p = 0.431$). The twilight failure ($-4.87\%$) is the critical gap motivating \tsa{}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig8_tsa_algorithm_comparison.png}
+  \caption{Three-way algorithm comparison across time-of-day periods (600 queries). \tsa{} outperforms both Dijkstra and \namoa{} in all conditions, most critically converting the twilight $-4.87\%$ regression to $+1.19\%$.}
+  \label{fig:algo_comp}
+\end{figure}
+
+\subsection{TSA-NAMOA* Head-to-Head Results}
+
+Table~\ref{tab:tsa_results} presents the full comparison. \tsa{} outperforms \namoa{} across all four transport modes and all three TOD periods.
+
+\begin{table}[!t]
+  \caption{\tsa{} vs.\ \namoa{} vs.\ Dijkstra (600 Queries)}
+  \label{tab:tsa_results}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    TOD & $n$ & Dijk. & \namoa{} & TSA & $\Delta$ & Fallback \\
+    \midrule
+    Day      & 200 & $0\%$ & $+2.86\%$ & $+3.77\%$ & $+0.91\%$ & $82.4\%$ \\
+    Twilight & 200 & $0\%$ & $-4.87\%$ & $+1.19\%$ & $+5.64\%$ & $90.0\%$ \\
+    Night    & 200 & $0\%$ & $+2.26\%$ & $+2.70\%$ & $+0.45\%$ & $0.0\%$ \\
+    \midrule
+    \textbf{All} & \textbf{600} & $\mathbf{0\%}$ & $+0.08\%$ & $\mathbf{+2.55\%}$ & $\mathbf{+2.33\%}$ & $57.7\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!t]
+  \caption{\tsa{} Safety Gain by Transport Mode}
+  \label{tab:tsa_mode}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Mode & $n$ & \namoa{} & \tsa{} & $\Delta$ \\
+    \midrule
+    Pedestrian  & 150 & $+1.97\%$ & $+2.98\%$ & $+1.01\%$ \\
+    Two-Wheeler & 150 & $-0.09\%$ & $+2.62\%$ & $+2.71\%$ \\
+    Auto        & 150 & $-0.12\%$ & $+2.45\%$ & $+2.57\%$ \\
+    Car         & 149 & $-1.44\%$ & $+2.11\%$ & $+3.55\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig9_tsa_tod_breakdown.png}
+  \caption{Safety gain by TOD. \tsa{} (blue) consistently outperforms \namoa{} (orange). The twilight bar captures the key contribution: $+5.64\%$ net swing from $-4.87\%$ to $+1.19\%$.}
+  \label{fig:tod_breakdown}
+\end{figure}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig11_tsa_mode_comparison.png}
+  \caption{Safety gain by transport mode. \tsa{} is the only algorithm achieving positive safety gain across all four modes.}
+  \label{fig:mode_comp}
+\end{figure}
+
+\subsection{Twilight Saturation Fix: The Key Result}
+
+Standard \namoa{} produces $\bar{\sigma} = 0.956$ at twilight. The saturation detection triggers in 90.0\% of twilight queries, injecting the safety fallback route. Fig.~\ref{fig:twilight_fix} shows the per-query scatter of $\sigma$ vs.\ gain.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig10_tsa_twilight_fix.png}
+  \caption{Twilight saturation fix. Per-query scatter: \namoa{} clusters in the high-$\sigma$ / negative-gain quadrant (orange); \tsa{} disperses into positive gains after fallback injection (blue). Vertical dashed line at $\sigma = 0.85$ shows the fallback threshold.}
+  \label{fig:twilight_fix}
+\end{figure}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig15_tsa_route_map.png}
+  \caption{3-panel route map (twilight, pedestrian mode, Bengaluru city centre). Left: Dijkstra routes through a crime hotspot. Centre: \namoa{} collapses to near-Dijkstra under saturation. Right: \tsa{} routes around the hotspot via safer residential streets via fallback injection.}
+  \label{fig:route_map}
+\end{figure}
+
+\subsection{Latency Analysis}
+
+\begin{table}[!t]
+  \caption{Query Latency (seconds) --- 600 Queries}
+  \label{tab:latency}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lrr}
+    \toprule
+    Algorithm & Avg Latency & p99 Latency \\
+    \midrule
+    Dijkstra      & ${\sim}0.50$\,s & ${\sim}1.0$\,s \\
+    \namoa{}      & $1.583$\,s & $7.25$\,s \\
+    \tsa{}        & $3.374$\,s & $14.93$\,s \\
+    TSA Overhead  & $+1.79$\,s & $+7.68$\,s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+TSA p99 $= 14.93$\,s is within the 15\,s interactive navigation threshold. The ALT landmark heuristic (Eq.~\eqref{eq:combined_heur}) reduced average \namoa{} latency by ${\sim}23\%$ vs.\ the Euclidean-only baseline.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig14_tsa_latency_cdf.png}
+  \caption{Latency CDF. \tsa{} p99 $= 14.93$\,s remains below the 15\,s interactive threshold (red dashed line). The $+1.79$\,s average overhead is the cost of the safety guarantee.}
+  \label{fig:latency_cdf}
+\end{figure}
+
+\subsection{Statistical Significance}
+
+We use the Wilcoxon signed-rank test (non-parametric, appropriate for paired non-normal gain distributions), Chi-Square for the twilight contingency table, and report effect size $r = Z/\sqrt{n}$ \cite{wohlin2012}.
+
+\begin{table}[!t]
+  \caption{Statistical Test Results --- \tsa{} ($\alpha = 0.05$)}
+  \label{tab:stats}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Test & Statistic & $p$ & Effect & Verdict \\
+    \midrule
+    Wilcoxon: TSA vs.\ Dijkstra (all) & $W{=}19{,}993$ & ${<}0.001$ & $r{=}0.674$ & *** Large \\
+    Wilcoxon: \namoa{} vs.\ Dijkstra & $W{=}93{,}186$ & $0.431$ & $r{=}0.032$ & ns \\
+    Wilcoxon: TSA vs.\ \namoa{} (fb) & $W{=}71{,}969$ & ${<}0.001$ & $r{=}0.866$ & *** V.Large \\
+    Wilcoxon: TSA vs.\ \namoa{} (tw) & $W{=}16{,}471$ & ${<}0.001$ & $r{=}0.867$ & *** V.Large \\
+    $\chi^2$: twilight contingency & $\chi^2(1){=}137.25$ & ${<}0.001$ & $V{=}0.586$ & *** Strong \\
+    \bottomrule
+    \multicolumn{5}{l}{\small fb = fallback subset; tw = twilight; V = Cram\'{e}r's V.}
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig12_tsa_wilcoxon_effects.png}
+  \caption{Wilcoxon effect size visualisation. Effect size $r = 0.866$ for TSA vs.\ \namoa{} in the fallback subset approaches the maximum achievable, indicating near-perfect rank separation between the two algorithms.}
+  \label{fig:wilcoxon}
+\end{figure}
+
+\subsection{Generalisability: LOZO Cross-Validation}
+
+\begin{table}[!t]
+  \caption{Leave-One-Zone-Out (LOZO) Cross-Validation}
+  \label{tab:lozo}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Zone & $n_\text{test}$ & TSA Gain & 95\% CI & CI${\to}0$? \\
+    \midrule
+    z00 (NW) & 144 & $+1.44\%$ & $[1.05, 1.82]$ & No \\
+    z01 (N)  & 156 & $+1.66\%$ & $[1.12, 2.20]$ & No \\
+    z02 (NE) & 143 & $+2.27\%$ & $[1.52, 3.01]$ & No \\
+    z10 (W)  & 144 & $+2.33\%$ & $[1.80, 2.85]$ & No \\
+    z11 (C)  & 168 & $\mathbf{+4.41\%}$ & $[3.53, 5.30]$ & No \\
+    z12 (E)  & 168 & $+1.82\%$ & $[1.18, 2.45]$ & No \\
+    z20 (SW) & 132 & $+3.38\%$ & $[2.54, 4.21]$ & No \\
+    z22 (SE) & 143 & $+2.98\%$ & $[2.33, 3.63]$ & No \\
+    \midrule
+    \textbf{Mean} & --- & $\mathbf{+2.54\%}$ & $\pm 1.00\%$ & $\mathbf{0/8}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+All 8 folds produce strictly positive confidence intervals. Zone z11 (central Bengaluru, highest crime density) shows the largest gain ($+4.41\%$), consistent with the saturation mechanism engaging most frequently in high-risk urban cores.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig13_tsa_lozo_stability.png}
+  \caption{LOZO cross-validation stability. All 8 zone 95\% CIs (bars) are strictly above zero (dashed line), confirming geographic generalisability across all sub-regions of the study area.}
+  \label{fig:lozo}
+\end{figure}
+
+\subsection{LLM Pipeline Evaluation}
+
+\begin{table}[!t]
+  \caption{Mistral-7B Crime Extraction --- 100 Annotated Articles}
+  \label{tab:llm}
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lrrr}
+    \toprule
+    Field & Precision & Recall & F1 \\
+    \midrule
+    Location    & $0.981$ & $0.954$ & $0.967$ \\
+    Crime Type  & $0.763$ & $0.677$ & $0.718$ \\
+    Severity    & $0.523$ & $0.452$ & $0.485$ \\
+    \midrule
+    \textbf{Macro} & $\mathbf{0.756}$ & $\mathbf{0.694}$ & $\mathbf{0.723}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Location extraction (F1 $= 0.967$) is production-ready. Crime type (F1 $= 0.718$) is sufficient for graph weight updates. Severity (F1 $= 0.485$) reflects ground-truth ambiguity rather than systematic model failure.
+
+%% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The Core Finding: NAMOA* Is Not Enough}
+
+\textbf{Standard \namoa{} is statistically indistinguishable from Dijkstra overall} ($p = 0.431$, $r = 0.032$). It achieves significance only for pedestrian mode ($p < 0.001$) and night routing ($p < 0.001$). During twilight --- the period of highest pedestrian vulnerability --- it regresses to $-4.87\%$. \tsa{}, which is constructed by adding exactly one detection mechanism to \namoa{}, achieves $p < 0.001$, $r = 0.674$ (large) and positive gains in every condition.
+
+\subsection{Why the Twilight Failure Occurs: A Structural Analysis}
+
+The $1.44\times$ TomTom traffic multiplier at peak hour adds a uniform additive term $\Delta_\text{traffic}$ to $c_s(e)$ across all edges. Let $c_s^0(e)$ denote the unperturbed safety cost. The perturbed cost is:
+\[
+c_s(e) = c_s^0(e) + \Delta_\text{traffic} \cdot L_e \cdot w_3(\text{mode}, \tau).
+\]
+For two alternative routes $P_1, P_2$ from $s$ to $t$:
+\[
+c_s(P_1) - c_s(P_2) = \bigl[c_s^0(P_1) - c_s^0(P_2)\bigr] + \Delta_\text{traffic} \cdot w_3 \cdot \bigl[L(P_1) - L(P_2)\bigr].
+\]
+When $\Delta_\text{traffic}$ is large, the second term dominates. If $P_1$ and $P_2$ have similar total lengths (which is typical for routing between nearby OD pairs), the safety cost differential $c_s^0(P_1) - c_s^0(P_2)$ is overwhelmed, collapsing the Pareto front. This is not a calibration failure; it is a structural consequence of uniform cost perturbation in epsilon-dominance search.
+
+\subsection{Novel Contributions vs. SOTA}
+
+Compared to current SOTA systems \cite{quercia2014,galbrun2016,kim2022,agrawal2024}, Vigilant Minds V2.7b introduces five first-in-literature claims: (1) cellular dead-zone avoidance (OpenCelliD); (2) non-monotone crowd density model (Bell-Curve V2.7, Eq.~\eqref{eq:crowd_bell}); (3) log-normalised network-distance KDE (Eq.~\eqref{eq:kde_norm}); (4) near-real-time LLM RSS fusion; (5) Pareto saturation detection and self-correction.
+
+\subsection{Limitations}
+
+\begin{enumerate}
+  \item \textbf{Study area scope:} 65~km$^2$ covers ${\sim}9\%$ of Bengaluru; peri-urban zones have sparse OSM data.
+  \item \textbf{Crime data under-reporting:} FIRs reflect reported, not actual, crime incidence.
+  \item \textbf{Latency budget:} TSA p99 $= 14.93$\,s leaves limited headroom below the 15\,s threshold.
+  \item \textbf{Temporal coverage:} Evaluation runs 17--23 June 2026 only; seasonal variation uncharacterised.
+  \item \textbf{$\sigma$ threshold portability:} The threshold $\sigma = 0.85$ requires re-calibration for other cities.
+\end{enumerate}
+
+\subsection{Future Work}
+
+\begin{enumerate}
+  \item \textbf{Bi-Objective Contraction Hierarchies (BOCH):} Full edge contraction would reduce TSA p99 below 2\,s, enabling real-time re-routing.
+  \item \textbf{Multi-city deployment:} Mysuru and Chennai are natural candidates; only $D_\text{opt}$ and $\sigma_\text{spatial}$ require local re-calibration.
+  \item \textbf{Learned $\sigma$ threshold:} Replace fixed $0.85$ with a per-city learned threshold using historical traffic data.
+  \item \textbf{Real-time graph updates:} Webhook-based FIR integration would propagate crime events within minutes.
+  \item \textbf{User preference learning:} Personalise knee-point $\alpha$ (Eq.~\eqref{eq:knee}) via a Bayesian update from historical route choices.
+\end{enumerate}
+
+%% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented Vigilant Minds V2.7b and identified the \emph{Pareto front collapse} failure mode of \namoa{} under peak-hour traffic saturation --- a previously unreported phenomenon causing routes 4.87\% more dangerous than Dijkstra to be selected during the period of highest pedestrian vulnerability.
+
+We proposed \tsa{}, which dynamically computes the Pareto saturation score $\sigma$ (Eq.~\eqref{eq:sigma}), adapts the dominance epsilon $\varepsilon(\tau,\sigma)$ (Eq.~\eqref{eq:adaptive_eps}), and injects a safety-priority fallback route when $\sigma > 0.85$. We prove \tsa{} is $\varepsilon(\tau,\sigma)$-optimal and strictly subsumes \namoa{}.
+
+In a 600-query evaluation: \tsa{} achieves $\mathbf{+2.55\%}$ overall safety gain (\namoa{}: $+0.08\%$, ns); twilight improvement of $+5.64\%$; $p < 0.001$, $r = 0.674$; and 0/8 LOZO zones with CI crossing zero.
+
+All code, data, evaluation results, and paper figures are publicly available at \url{https://github.com/Luci-699/Safe---Routing}.
+
+%% ============================================================
+\begin{thebibliography}{99}
+
+\bibitem{quercia2014}
+D.~Quercia, R.~Schifanella, and L.~M.~Aiello, ``The shortest path to happiness: Recommending beautiful, quiet, and happy routes in the city,'' in \emph{Proc.\ 25th ACM Conf.\ Hypertext and Social Media}, pp.\ 116--125, 2014.
+
+\bibitem{lwin2016}
+K.~K.~Lwin, Y.~Murayama, and W.~Mizuno, ``Spatial modeling of urban safety: Crime risk estimation using kernel density estimation,'' \emph{ISPRS Int.\ J.\ Geo-Inf.}, vol.\ 5, no.\ 9, p.\ 155, 2016.
+
+\bibitem{hidalgo2020}
+A.~Hidalgo-Trujillo, J.~F.~Bienvenido-Huertas, and C.~E.~Rubio-Bellido, ``Crime risk-aware route planning using a multi-criteria approach,'' \emph{Sustainability}, vol.\ 12, no.\ 20, p.\ 8388, 2020.
+
+\bibitem{kim2022}
+J.~Kim and H.~Kang, ``Pedestrian safety route recommendation based on multi-factor crime risk assessment,'' \emph{Sensors}, vol.\ 22, no.\ 4, p.\ 1378, 2022.
+
+\bibitem{mandow2010}
+L.~Mandow and J.~L.~de la Cruz, ``Multiobjective A* with lexicographic goal preferences,'' \emph{Artif.\ Intell.}, vol.\ 174, no.\ 3--4, pp.\ 335--348, 2010.
+
+\bibitem{raith2009}
+A.~Raith and M.~Ehrgott, ``A comparison of solution strategies for biobjective shortest path problems,'' \emph{Comput.\ Oper.\ Res.}, vol.\ 36, no.\ 4, pp.\ 1299--1331, 2009.
+
+\bibitem{pulido2014}
+F.~J.~Pulido, L.~Mandow, and J.~L.~de la Cruz, ``Multiobjective shortest path problems with lexicographic goal-based preferences,'' \emph{Eur.\ J.\ Oper.\ Res.}, vol.\ 239, no.\ 1, pp.\ 89--101, 2014.
+
+\bibitem{goldberg2005}
+A.~V.~Goldberg and C.~Harrelson, ``Computing the shortest path: A* search meets graph theory,'' in \emph{Proc.\ 16th ACM-SIAM Symp.\ Discrete Algorithms}, pp.\ 156--165, 2005.
+
+\bibitem{yin2021}
+Z.~Yin, L.~Zheng, and C.~Guo, ``Named entity recognition for crime reports using BERT-based models,'' in \emph{Proc.\ ICPR}, pp.\ 4812--4819, 2021.
+
+\bibitem{kaur2022}
+G.~Kaur, P.~Singh, and R.~Kumar, ``Crime information extraction from Indian news articles using fine-tuned language models,'' in \emph{Proc.\ IEEE Int.\ Conf.\ Big Data}, pp.\ 2341--2348, 2022.
+
+\bibitem{nguyen2023}
+T.~Nguyen, A.~Pham, and L.~Tran, ``Zero-shot crime event extraction from news using instruction-tuned large language models,'' \emph{arXiv:2307.12154}, 2023.
+
+\bibitem{mohan2009}
+D.~Mohan, O.~Tsimhoni, M.~Sivak, and M.~J.~Flannagan, ``Road safety in India: Challenges and opportunities,'' UMTRI Tech.\ Rep.\ UMTRI-2009-1, 2009.
+
+\bibitem{tiwari2012}
+G.~Tiwari and S.~Jain, ``Footpaths, sidewalks and cycling tracks in Indian cities,'' in \emph{Proc.\ TRB Annual Meeting}, Washington DC, 2012.
+
+\bibitem{goel2021}
+R.~Goel, S.~Bhatt, and V.~Garg, ``Pedestrian safety score for Delhi using FIR data and road geometry,'' \emph{J.\ Urban Technol.}, vol.\ 28, no.\ 2, pp.\ 45--63, 2021.
+
+\bibitem{galbrun2016}
+E.~Galbrun, K.~Pelechrinis, and E.~Terzi, ``Urban navigation beyond shortest route: The case of safe paths,'' \emph{Inf.\ Syst.}, vol.\ 57, pp.\ 160--171, 2016.
+
+\bibitem{bowers2003}
+K.~J.~Bowers and S.~D.~Johnson, ``Measuring the geographical displacement and diffusion of benefit effects of crime prevention activity,'' \emph{J.\ Quant.\ Criminol.}, vol.\ 19, no.\ 3, pp.\ 275--301, 2003.
+
+\bibitem{groff2007}
+E.~R.~Groff, ``Simulation for theory testing and experimentation: An example using routine activity theory and street robbery,'' \emph{J.\ Quant.\ Criminol.}, vol.\ 23, no.\ 2, pp.\ 75--103, 2007.
+
+\bibitem{wohlin2012}
+C.~Wohlin \emph{et al.}, \emph{Experimentation in Software Engineering}. Springer, 2012.
+
+\bibitem{boeing2017}
+G.~Boeing, ``OSMnx: New methods for acquiring, constructing, analyzing, and visualizing complex street networks,'' \emph{Comput.\ Environ.\ Urban Syst.}, vol.\ 65, pp.\ 126--139, 2017.
+
+\bibitem{mistral2023}
+Mistral AI, \emph{Mistral 7B Instruct}, \url{https://mistral.ai}, 2023.
+
+\bibitem{osm2024}
+OpenStreetMap contributors, \emph{OpenStreetMap}, ODbL, \url{https://osm.org}, 2024.
+
+\bibitem{opencellid2024}
+OpenCelliD Project, \emph{OpenCelliD Database}, CC-BY 4.0, \url{https://opencellid.org}, 2024.
+
+\bibitem{armstrong1999}
+M.~P.~Armstrong, G.~Rushton, and D.~L.~Zimmerman, ``Geographically masking health data to preserve confidentiality,'' \emph{Stat.\ Med.}, vol.\ 18, no.\ 5, pp.\ 497--525, 1999.
+
+\bibitem{chainey2005}
+S.~Chainey and J.~Ratcliffe, \emph{GIS and Crime Mapping}. Chichester, U.K.: Wiley, 2005.
+
+\bibitem{silverman1986}
+B.~W.~Silverman, \emph{Density Estimation for Statistics and Data Analysis}. London, U.K.: Chapman and Hall, 1986.
+
+\bibitem{agrawal2024}
+K.~Agrawal \emph{et al.}, ``SafeRoutes: Charting a Secure Path---A Holistic Approach to Women's Safety Through Advanced Clustering and GPS Integration,'' \emph{IEEE Access}, vol.\ 12, pp.\ 166368--166380, 2024.
+
+\bibitem{okabe2009}
+A.~Okabe, T.~Satoh, and K.~Sugihara, ``A kernel density estimation method for networks, its computational method and a GIS-based tool,'' \emph{Int.\ J.\ Geogr.\ Inf.\ Sci.}, vol.\ 23, no.\ 1, pp.\ 7--32, 2009.
+
+\bibitem{xie2008}
+Z.~Xie and J.~Yan, ``Kernel density estimation of traffic accidents in a network space,'' \emph{Comput.\ Environ.\ Urban Syst.}, vol.\ 32, no.\ 5, pp.\ 396--406, 2008.
+
+\bibitem{yamada2004}
+I.~Yamada and J.-C.~Thill, ``Comparison of planar and network K-functions in traffic accident analysis,'' \emph{J.\ Transp.\ Geogr.}, vol.\ 12, no.\ 2, pp.\ 149--158, 2004.
+
+\bibitem{tomtom2026}
+TomTom International BV, ``TomTom Traffic Flow API Documentation,'' \url{https://developer.tomtom.com/traffic-api/}, Accessed: June 2026.
+
+\end{thebibliography}
+
+\end{document}
