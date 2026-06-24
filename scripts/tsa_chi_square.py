@@ -1,9 +1,8 @@
 """
 tsa_chi_square.py  --  Vigilant Minds V2.7b
-Chi-square goodness-of-fit test on crime prediction vs TSA routing performance.
+Chi-square goodness-of-fit test on TSA routing performance.
 
 Tests:
-  1. Zone-pair query frequency vs expected from crime density
   2. TSA safety-gain distribution vs uniform (5 bins)
   3. NAMOA* vs TSA improvement contingency on twilight queries (Cramer's V)
 
@@ -21,7 +20,6 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DATA_DIR = os.path.join(_ROOT, "data")
 EVAL_FILE = os.path.join(DATA_DIR, "tsa_evaluation_results.json")
-BACKTEST_FILE = os.path.join(DATA_DIR, "backtest_results.json")
 OUT_FILE = os.path.join(DATA_DIR, "tsa_chi_square_results.json")
 
 
@@ -84,110 +82,7 @@ def load_eval():
     return queries
 
 
-def load_backtest():
-    if not os.path.exists(BACKTEST_FILE):
-        print(f"[WARNING] {BACKTEST_FILE} not found -- skipping zone-pair chi-square section.")
-        return None
-    return load_json(BACKTEST_FILE)
 
-
-# ---------------------------------------------------------------------------
-# Test 1: Zone-pair query frequency vs crime-density expected
-# ---------------------------------------------------------------------------
-
-def run_zone_pair_test(queries, backtest):
-    print("\n=== TEST 1: Zone-pair query frequency vs crime density ===")
-
-    if backtest is None:
-        print("  [SKIPPED] backtest_results.json unavailable.")
-        return None
-
-    # Extract crime density per zone from backtest
-    crime_density = {}
-    if isinstance(backtest, dict):
-        # Try common keys
-        for key in ("zone_crime_density", "crime_density", "zones"):
-            if key in backtest:
-                raw = backtest[key]
-                if isinstance(raw, dict):
-                    crime_density = {str(k): float(v) for k, v in raw.items()}
-                break
-        if not crime_density:
-            # Fallback: look for list of zone objects
-            for key in ("zone_results", "results"):
-                if key in backtest and isinstance(backtest[key], list):
-                    for item in backtest[key]:
-                        zid = str(item.get("zone_id", item.get("zone", "")))
-                        dens = item.get("crime_density", item.get("density", 0.0))
-                        if zid:
-                            crime_density[zid] = float(dens)
-                    break
-
-    if not crime_density:
-        print("  [WARNING] Could not extract crime_density from backtest_results.json. Skipping.")
-        return None
-
-    # Count observed zone-pair frequencies from evaluation results
-    pair_counts = {}
-    for q in queries:
-        src = str(q.get("src_zone", q.get("zone_src", "")))
-        tgt = str(q.get("tgt_zone", q.get("zone_tgt", "")))
-        if src and tgt:
-            pair = f"{src}->{tgt}"
-            pair_counts[pair] = pair_counts.get(pair, 0) + 1
-
-    if not pair_counts:
-        print("  [WARNING] No src_zone/tgt_zone fields found in evaluation results. Skipping.")
-        return None
-
-    # Build expected distribution: expected[pair] proportional to
-    # crime_density[src] * crime_density[tgt]
-    zones = sorted(crime_density.keys())
-    pair_expected_raw = {}
-    for s in zones:
-        for t in zones:
-            if s != t:
-                pair_expected_raw[f"{s}->{t}"] = crime_density[s] * crime_density[t]
-
-    total_raw = sum(pair_expected_raw.values())
-    if total_raw == 0:
-        print("  [WARNING] Total expected density is 0. Skipping.")
-        return None
-
-    n_obs = sum(pair_counts.values())
-    expected = {p: (v / total_raw) * n_obs for p, v in pair_expected_raw.items()}
-
-    # Restrict to pairs that appear in either observed or expected (with non-zero expected)
-    all_pairs = sorted(set(list(pair_counts.keys()) + list(expected.keys())))
-    O = []
-    E = []
-    for p in all_pairs:
-        e = expected.get(p, 0.0)
-        o = pair_counts.get(p, 0)
-        if e > 0:
-            O.append(o)
-            E.append(e)
-
-    # Chi-square statistic
-    chi2 = sum((o - e) ** 2 / e for o, e in zip(O, E))
-    df = len(O) - 1
-    p_val = chi2_p_value(chi2, df)
-
-    print(f"  Observed pairs : {len(pair_counts)}")
-    print(f"  Expected pairs : {len([e for e in E if e > 0])}")
-    print(f"  Chi2 statistic : {chi2:.4f}")
-    print(f"  Degrees of freedom: {df}")
-    print(f"  p-value        : {p_val:.6f}")
-    print(f"  Significant    : {'YES (p<0.05)' if p_val < 0.05 else 'NO'}")
-
-    return {
-        "chi2": chi2,
-        "df": df,
-        "p_value": p_val,
-        "n_pairs_observed": len(pair_counts),
-        "n_total_queries": n_obs,
-        "significant_at_0.05": p_val < 0.05,
-    }
 
 
 # ---------------------------------------------------------------------------
@@ -336,19 +231,12 @@ def run_twilight_contingency(queries):
 # Paper-ready summary table
 # ---------------------------------------------------------------------------
 
-def print_paper_table(r1, r2, r3):
+def print_paper_table(r2, r3):
     print("\n" + "=" * 70)
     print("  PAPER-READY SUMMARY TABLE -- Vigilant Minds V2.7b Chi-Square Tests")
     print("=" * 70)
     print(f"  {'Test':<40} {'Chi2':>8} {'df':>4} {'p-value':>10} {'Sig':>5}")
     print(f"  {'-'*70}")
-
-    if r1:
-        sig = "*" if r1["significant_at_0.05"] else ""
-        print(f"  {'Zone-pair freq vs crime density':<40} "
-              f"{r1['chi2']:>8.3f} {r1['df']:>4} {r1['p_value']:>10.4f} {sig:>5}")
-    else:
-        print(f"  {'Zone-pair freq vs crime density':<40} {'SKIPPED':>24}")
 
     if r2:
         sig = "*" if r2["non_uniform_at_0.05"] else ""
@@ -376,22 +264,17 @@ def print_paper_table(r1, r2, r3):
 
 def main():
     print("Vigilant Minds V2.7b -- tsa_chi_square.py")
-    print(f"  Eval file    : {EVAL_FILE}")
-    print(f"  Backtest file: {BACKTEST_FILE}")
+    print(f"  Eval file : {EVAL_FILE}")
 
     queries = load_eval()
     print(f"  Loaded {len(queries)} queries from tsa_evaluation_results.json")
 
-    backtest = load_backtest()
-
-    r1 = run_zone_pair_test(queries, backtest)
     r2 = run_safety_gain_uniformity(queries)
     r3 = run_twilight_contingency(queries)
 
-    print_paper_table(r1, r2, r3)
+    print_paper_table(r2, r3)
 
     results = {
-        "test1_zone_pair_vs_crime_density": r1,
         "test2_safety_gain_uniformity": r2,
         "test3_twilight_contingency": r3,
     }
