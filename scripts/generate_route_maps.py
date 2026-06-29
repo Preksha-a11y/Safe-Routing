@@ -244,7 +244,7 @@ ax8.set_xlabel("Longitude", color="white"); ax8.set_ylabel("Latitude", color="wh
 ax8.tick_params(colors="white")
 for sp in ax8.spines.values(): sp.set_edgecolor("#404040")
 
-ax8.set_title("Vigilant Minds V2.7b — Crime Hotzone Map\n"
+ax8.set_title("CRISP v1.0 — Crime Hotzone Map\n"
               "Bengaluru Road Network | 8-Factor Risk Index + 1,259 FIR Incidents (2023)\n"
               "Colour: Red = High Risk | Green = Low Risk | Orange contours = Crime Clusters",
               color="white", fontsize=12, pad=10)
@@ -272,7 +272,7 @@ print("Generating Figure 9: Route Comparison...")
 
 fig9, axes = plt.subplots(1, 2, figsize=(22, 10), facecolor="#0d1117")
 fig9.suptitle(
-    f"Vigilant Minds V2.7b — Before vs After: Dijkstra vs Safety-Optimal Routing\n"
+    f"CRISP v1.0 — Before vs After: Dijkstra vs Safety-Optimal Routing\n"
     f"Mode: Car | Period: Daytime | Majestic (KSR) → MG Road | "
     f"Route overlap: {overlap:.0f}% | NAMOA* Pareto: {pareto_size} routes",
     color="white", fontsize=13, y=1.01)
@@ -443,7 +443,7 @@ try:
     <div style="position:fixed; bottom:30px; left:30px; z-index:9999;
                 background:#1a1a2e; border:2px solid #444; border-radius:8px;
                 padding:12px; font-family:Arial; color:white; font-size:12px;">
-        <b>Vigilant Minds V2.7b</b><br>
+        <b>CRISP v1.0</b><br>
         <span style="color:#ff4040">&#9135;&#9135; Dijkstra (fastest)</span><br>
         <span style="color:#00e676">&#9135;&#9135; Safety-Optimal route</span><br>
         <span style="color:#ff6600">&#9679; FIR Crime Incident</span><br>

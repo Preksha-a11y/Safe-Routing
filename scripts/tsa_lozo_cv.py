@@ -1,5 +1,5 @@
 """
-tsa_lozo_cv.py  --  Vigilant Minds V2.7b
+tsa_lozo_cv.py  --  CRISP v1.0
 Leave-One-Zone-Out (LOZO) cross-validation for TSA-NAMOA*.
 
 For each of 8 zones (z00, z01, z02, z10, z11, z12, z20, z22):
@@ -246,7 +246,7 @@ def overall_summary(fold_results):
 
 def print_paper_table(fold_results, summary):
     print("\n" + "=" * 100)
-    print("  PAPER-READY TABLE -- Vigilant Minds V2.7b LOZO Cross-Validation")
+    print("  PAPER-READY TABLE -- CRISP v1.0 LOZO Cross-Validation")
     print("=" * 100)
     hdr = (
         f"  {'Zone':<6} {'N_test':>7} {'TSA_gain%':>10} {'Std':>8} "
@@ -301,7 +301,7 @@ def print_paper_table(fold_results, summary):
 # ---------------------------------------------------------------------------
 
 def main():
-    print("Vigilant Minds V2.7b -- tsa_lozo_cv.py")
+    print("CRISP v1.0 -- tsa_lozo_cv.py")
     print(f"  Eval file: {EVAL_FILE}")
 
     queries = load_eval()

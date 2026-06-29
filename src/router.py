@@ -1,8 +1,8 @@
 """
-router.py -- NAMOA* Bi-Objective Safe Route Navigator (Vigilant Minds V2.7b)
+router.py -- NAMOA* Bi-Objective Safe Route Navigator (CRISP v1.0)
 
 Implements bi-objective shortest path:
-  Objective 1 (C_time): Travel time in seconds, with V2.7b crowd speed penalty
+  Objective 1 (C_time): Travel time in seconds, with v1.0 crowd speed penalty
   Objective 2 (C_safe): Safety risk accumulation (safe_weight per edge)
 
 Algorithm: NAMOA* (Network Algorithm for Multi-Objective A*)
@@ -39,7 +39,7 @@ except ImportError:
 
 # ── TRANSPORT MODE PROFILES ─────────────────────────────────────────────────
 # (base_speed_mps, gamma_crowd, mode_label)
-# V2.7b: speed_eff = base_speed / (1 + gamma * D^2)
+# v1.0: speed_eff = base_speed / (1 + gamma * D^2)
 MODE_PROFILES = {
     "pedestrian": {"speed": 1.389,  "gamma": 3.0, "label": "Walking"},       # 5 km/h
     "twowheeler": {"speed": 8.333,  "gamma": 2.5, "label": "Two-Wheeler"},    # 30 km/h
@@ -48,7 +48,7 @@ MODE_PROFILES = {
 }
 
 # ── WEIGHT PROFILES (8 factors x 4 modes) ──────────────────────────────────
-# V2.7b-fix: Rebalanced weights — crime is now the PRIMARY factor across all
+# v1.0-fix: Rebalanced weights — crime is now the PRIMARY factor across all
 # modes. Reducing traffic weight prevents traffic-multiplier from collapsing
 # the Pareto front at twilight (was the main cause of -1.02% safety gain).
 # All rows sum to 1.0.
@@ -120,9 +120,9 @@ def is_dominated(g_time: float, g_safe: float,
 
 # ── EDGE COST FUNCTIONS ──────────────────────────────────────────────────────
 def edge_time_cost(edge_data: dict, mode: str, tod: str) -> float:
-    """Compute travel time in seconds for an edge, with V2.7b speed penalty.
+    """Compute travel time in seconds for an edge, with v1.0 speed penalty.
 
-    V2.7b formula: speed_eff = base_speed / (1 + gamma * D^2)
+    v1.0 formula: speed_eff = base_speed / (1 + gamma * D^2)
     where D = normalized crowd density (poi_count / max_poi_count)
 
     Time periods:

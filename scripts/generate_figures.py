@@ -1,6 +1,6 @@
 """
 generate_figures.py -- Day 20: Visualization & Paper Figures
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Reads evaluation_results.json and generates all paper figures:
 

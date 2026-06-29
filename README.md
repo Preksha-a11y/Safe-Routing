@@ -5,7 +5,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-> **Vigilant Minds V2.7b** — Bi-objective pedestrian route planner that jointly minimises travel distance and crime risk for Indian urban environments, with near-real-time RSS intelligence via Mistral-7B LLM.
+> **CRISP v1.0** — Bi-objective pedestrian route planner that jointly minimises travel distance and crime risk for Indian urban environments, with near-real-time RSS intelligence via Mistral-7B LLM.
 
 ---
 
@@ -77,7 +77,7 @@ ollama pull mistral:7b-instruct-v0.3-q4_K_M
 ### PostGIS (crime edge influence)
 ```
 PostgreSQL 14+ with PostGIS 3.3 extension
-Database: vigilant_minds
+Database: crisp
 Tables: crime_events, edges, crime_edge_influence
 ```
 
@@ -113,7 +113,7 @@ python generate_fig_merged_crime_map.py   # Fig. 3 merged signal map
 ### 5. Build IEEE Access paper
 ```bash
 python build_ieee_clean.py
-# Output: VigilantMinds_IEEE_Access_Paper.docx
+# Output: CRISP_IEEE_Access_Paper.docx
 ```
 
 ---

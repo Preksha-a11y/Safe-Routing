@@ -1,6 +1,6 @@
 """
 improve_coverage.py -- Better r_coverage using urban signal decay model
-Vigilant Minds V2.7b
+CRISP v1.0
 
 The existing graph uses: r_coverage = dist_to_telecom / 1500  (naive linear)
 
@@ -86,7 +86,7 @@ def recompute_safe_weight(data: dict, tod: str) -> float:
 
 def main():
     print("=" * 60)
-    print("Coverage Model Upgrade -- Vigilant Minds V2.7b")
+    print("Coverage Model Upgrade -- CRISP v1.0")
     print("Linear decay -> 3-zone urban LTE signal decay")
     print("=" * 60)
 

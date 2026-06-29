@@ -555,7 +555,7 @@ def run_llm_consumer(input_path:  str = "data/crime_events_stream.json",
 
 if __name__ == "__main__":
     print("Day 14: Ollama LLM Crime Intelligence Extraction")
-    print("Vigilant Minds V2.7b")
+    print("CRISP v1.0")
     print(f"Model: {OLLAMA_MODEL} via Ollama")
 
     t0 = time.time()

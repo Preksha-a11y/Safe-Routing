@@ -1,6 +1,6 @@
 """
 generate_paper_figure.py — Publication-Quality Route Map
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Creates Figure 10 for the paper:
   - Real Bengaluru OpenStreetMap background (CartoDB tiles)
@@ -137,7 +137,7 @@ fig, axes = plt.subplots(1, 2, figsize=(20, 11),
                           gridspec_kw={"wspace": 0.04})
 
 fig.suptitle(
-    "Vigilant Minds V2.7b: Safe Route Recommendation System\n"
+    "CRISP v1.0: Safe Route Recommendation System\n"
     f"Origin: {SRC_NAME}  →  Destination: {TGT_NAME}  "
     f"|  Mode: Car  |  Time: Daytime  |  Study Area: Bengaluru, India",
     fontsize=13, fontweight="bold", y=1.01, color="#1a1a1a"

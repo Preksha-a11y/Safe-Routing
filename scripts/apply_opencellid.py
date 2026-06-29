@@ -1,6 +1,6 @@
 """
 apply_opencellid.py -- Update graph r_coverage using OpenCelliD towers
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Reads the existing routing graph, replaces OSM-mast-based r_coverage
 with OpenCelliD-based r_coverage (10,000+ real Bengaluru cell towers),
@@ -139,7 +139,7 @@ def recompute_safe_weight(data, tod):
 
 def main():
     print("=" * 60)
-    print("OpenCelliD Graph Updater -- Vigilant Minds V2.7b")
+    print("OpenCelliD Graph Updater -- CRISP v1.0")
     print("=" * 60)
 
     # Load towers

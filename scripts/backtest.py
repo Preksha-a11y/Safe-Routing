@@ -1,5 +1,5 @@
 """
-Vigilant Minds V2.7b - Day 18: Historical Backtesting
+CRISP v1.0 - Day 18: Historical Backtesting
 ======================================================
 Loads Bengaluru FIR crime records, splits 90/10 (seed=42),
 zones the city into 8 geographic zones, runs a chi-squared
@@ -465,7 +465,7 @@ def run_backtest():
     # 8. Save JSON
     # ------------------------------------------------------------------
     results = {
-        "version":   "V2.7b",
+        "version":   "v1.0",
         "day":       18,
         "task":      "Historical Backtesting",
         "dataset": {

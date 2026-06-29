@@ -80,7 +80,7 @@ def dedup_key(url,title): return hashlib.sha256((url+title).encode()).hexdigest(
 
 now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 print("="*60)
-print("  LIVE RSS CRIME FETCH -- Vigilant Minds V2.7b")
+print("  LIVE RSS CRIME FETCH -- CRISP v1.0")
 print("  " + now_str + " IST")
 print("="*60)
 

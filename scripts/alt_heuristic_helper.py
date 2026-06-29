@@ -1,7 +1,7 @@
 """
 alt_heuristic_helper.py — Combined ALT + Euclidean Heuristic Builder
 =====================================================================
-Vigilant Minds V2.7b  |  ALT Landmark Heuristic Integration
+CRISP v1.0  |  ALT Landmark Heuristic Integration
 
 Provides a shared helper function that builds a combined heuristic:
   h(n, t) = (max(h_euc_time, h_alt_time), max(h_euc_safe, h_alt_safe))

@@ -1,6 +1,6 @@
 """
 dynamic_factors.py -- Live & Time-Adaptive Safety Factors
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Handles the 4 factors that were incorrectly static:
   1. Weather         -- Live OpenWeatherMap API (r_weather: 0.0 clear -> 1.0 thunderstorm)
@@ -128,7 +128,7 @@ def fetch_traffic_tomtom(lat: float = BLR_LAT, lon: float = BLR_LON,
         url = f"{TOMTOM_BASE_URL}?{params}"
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "VigilantMinds/2.7b traffic-monitor"}
+            headers={"User-Agent": "CRISP/2.7b traffic-monitor"}
         )
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
@@ -216,7 +216,7 @@ def fetch_weather_risk(lat: float = BLR_LAT, lon: float = BLR_LON,
 
     try:
         req = urllib.request.Request(url, headers={
-            "User-Agent": "VigilantMinds/2.7b"
+            "User-Agent": "CRISP/2.7b"
         })
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
@@ -406,7 +406,7 @@ def get_dynamic_factors(lat: float = BLR_LAT, lon: float = BLR_LON,
 
 # ── TEST ──────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    print("Dynamic Safety Factors -- Vigilant Minds V2.7b")
+    print("Dynamic Safety Factors -- CRISP v1.0")
     print("=" * 55)
 
     # Test all 24 hours

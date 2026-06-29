@@ -1,6 +1,6 @@
 """
 merge_rss_crimes.py — Fix #8 + Fix #12
-Vigilant Minds V2.7b
+CRISP v1.0
 
 FIX #8: Merges LLM-extracted RSS crime events into the FIR crime model.
         Upgrades dataset from 1,259 FIR → 1,259 + N geocoded RSS events.
@@ -318,7 +318,7 @@ def load_fir_records():
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 def main():
     print("=" * 60)
-    print("Merge RSS + FIR Crime Signals -- Vigilant Minds V2.7b")
+    print("Merge RSS + FIR Crime Signals -- CRISP v1.0")
     print("=" * 60)
 
     # FIX #12: Geocoding verification
@@ -355,7 +355,7 @@ def main():
 
     # Output
     output = {
-        "version": "V2.7b",
+        "version": "v1.0",
         "generated": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
         "summary": {
             "fir_records": len(fir_records),

@@ -7,7 +7,7 @@ import os
 def get_coordinates(station_name):
     # Nominatim API
     url = f"https://nominatim.openstreetmap.org/search?q={station_name}&format=json&limit=1"
-    headers = {'User-Agent': 'VigilantMinds/1.0 (Research Project)'}
+    headers = {'User-Agent': 'CRISP/1.0 (Research Project)'}
     
     try:
         response = requests.get(url, headers=headers)

@@ -1,6 +1,6 @@
 """
 generate_tsa_figures.py -- TSA-NAMOA* Paper Figures
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Generates paper figures comparing:
   Dijkstra (B1) vs NAMOA* vs TSA-NAMOA* (Proposed)
@@ -328,7 +328,7 @@ def fig12_wilcoxon_effects():
     ax.set_yticks(y_pos)
     ax.set_yticklabels(labels, fontsize=9)
     ax.set_xlabel("Wilcoxon Effect Size (r)", fontsize=11)
-    ax.set_title("Wilcoxon Signed-Rank Effect Sizes\nVigilant Minds V2.7b — TSA-NAMOA*",
+    ax.set_title("Wilcoxon Signed-Rank Effect Sizes\nCRISP v1.0 — TSA-NAMOA*",
                  fontsize=12, fontweight="bold")
     ax.set_xlim(0, 1.1)
     ax.legend(fontsize=9, loc="lower right")

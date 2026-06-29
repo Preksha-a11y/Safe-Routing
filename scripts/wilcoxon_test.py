@@ -1,6 +1,6 @@
 """
 wilcoxon_test.py  -- Statistical significance of NAMOA* safety gain
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Tests whether the normalised safety gain of NAMOA* over Dijkstra is
 statistically significantly > 0 using the Wilcoxon signed-rank test.
@@ -74,7 +74,7 @@ def run_wilcoxon(records, label):
 
 def main():
     print("=" * 65)
-    print("Wilcoxon Signed-Rank Test -- Vigilant Minds V2.7b")
+    print("Wilcoxon Signed-Rank Test -- CRISP v1.0")
     print("H1: NAMOA* normalised safety cost < Dijkstra (one-tailed)")
     print("=" * 65)
 

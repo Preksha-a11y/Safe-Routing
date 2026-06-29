@@ -1,6 +1,6 @@
 """
 day21_llm_eval.py — Day 21: LLM Accuracy Evaluation
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Evaluates the Ollama LLM (mistral / tinyllama) on crime intelligence extraction:
   - Location extraction: Does the LLM correctly name the Bengaluru neighbourhood?
@@ -36,7 +36,7 @@ OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral")
 
 print("=" * 65)
-print("Day 21: LLM Accuracy Evaluation — Vigilant Minds V2.7b")
+print("Day 21: LLM Accuracy Evaluation — CRISP v1.0")
 print(f"  Model  : {OLLAMA_MODEL}")
 print(f"  Server : {OLLAMA_URL}")
 print("=" * 65)

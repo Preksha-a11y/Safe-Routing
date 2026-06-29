@@ -1,6 +1,6 @@
 """
 validation_extended.py -- Extended Spatial Validation
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Two additional validation tests beyond chi-squared:
 
@@ -335,7 +335,7 @@ def lozo_validation(all_records, zones):
 # -- MAIN ----------------------------------------------------------------------
 def main():
     print("=" * 60)
-    print("Extended Spatial Validation -- Vigilant Minds V2.7b")
+    print("Extended Spatial Validation -- CRISP v1.0")
     print("=" * 60)
 
     # Load data
@@ -367,7 +367,7 @@ def main():
 
     # Combined output
     output = {
-        "version": "V2.7b",
+        "version": "v1.0",
         "generated": datetime.utcnow().isoformat() + "Z",
         "dataset": {
             "total_records": len(all_records),

@@ -1,6 +1,6 @@
 """
 apply_temporal_decay.py -- Upgrade crime influence with temporal decay
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Previously: crime_influence was computed using raw severity only (no date weighting)
             => old FIRs had same weight as recent ones.
@@ -335,7 +335,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     print("=" * 65)
-    print("Temporal + Spatial Crime Decay -- Vigilant Minds V2.7b")
+    print("Temporal + Spatial Crime Decay -- CRISP v1.0")
     print(f"  lambda = {args.lambda_t}/day  "
           f"(half-life = {math.log(2)/args.lambda_t:.0f} days)")
     print(f"  sigma  = {args.sigma}m (road network Gaussian)")

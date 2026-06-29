@@ -1,6 +1,6 @@
 """
 build_ieee_paper_v2.py
-Full IEEE Access-format paper â€” Vigilant Minds V2.7b
+Full IEEE Access-format paper â€” CRISP v1.0
 Mirrors Agrawal et al. (2024) IEEE Access structure:
   Title / Authors / Abstract / Index Terms
   I  Introduction
@@ -188,7 +188,7 @@ r(p, 'ABSTRACT â€” ', bold=True, sz=Pt(9))
 r(p, ('Urban pedestrian safety remains a critical challenge in rapidly growing Indian cities, where crime '
       'hotspots, inadequate street lighting, and traffic saturation create heterogeneous risk landscapes '
       'that conventional navigation systems ignore. We present '), sz=Pt(9))
-r(p, 'Vigilant Minds V2.7b', bold=True, sz=Pt(9))
+r(p, 'CRISP v1.0', bold=True, sz=Pt(9))
 r(p, (', a multi-objective safe routing system for Bengaluru that integrates '
       '1,492 geocoded crime signals (1,259 Karnataka Police FIR records and 233 LLM-extracted RSS events), '
       'an 8-factor dynamic safety risk engine incorporating crime KDE, crowd density, cellular dead-zone '
@@ -276,7 +276,7 @@ sub_head('C. Contributions')
 contribs = [
     ('[C1]', 'An 8-factor dynamic safety risk engine with 2 live API factors (TomTom traffic, '
              'OpenWeatherMap), a novel non-monotone Crowd Density Bell-Curve model (V2.7), a '
-             'speed-crowd coupling penalty (V2.7b), and cellular dead-zone avoidance (OpenCelliD).'),
+             'speed-crowd coupling penalty (v1.0), and cellular dead-zone avoidance (OpenCelliD).'),
     ('[C2]', 'A full NAMOA* baseline with adaptive epsilon-dominance (Îµ = 0.003 night, 0.005 '
              'day/twilight), safety-biased knee-point selection (Î± = 0.4), and ALT landmark heuristic '
              '[9] with 16 precomputed landmarks reducing label expansions by ~35%.'),
@@ -349,7 +349,7 @@ add_table(
         ['Galbrun [10]',     'Bi-Dijk','No', 'No',  'No',  'No'],
         ['Kim [4]',          'No',    'No',  'No',  'No',  'No'],
         ['SafeRoutes [11]',  'No',    'GPS', 'No',  'No',  'No'],
-        ['Vigilant Minds',   'âœ“ NAMOA*','âœ“ API','âœ“ 7B','âœ“','âœ“'],
+        ['CRISP',   'âœ“ NAMOA*','âœ“ API','âœ“ 7B','âœ“','âœ“'],
     ]
 )
 
@@ -358,7 +358,7 @@ add_table(
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 sec_head('III', 'System Architecture')
 
-body('Vigilant Minds V2.7b is a layered system with four tiers. The routing graph G = (V, E) '
+body('CRISP v1.0 is a layered system with four tiers. The routing graph G = (V, E) '
      'is built from OpenStreetMap [19] for a 65 kmÂ² area covering central-north Bengaluru '
      '(lat: 12.85Â°â€“13.10Â°N, lon: 77.45Â°â€“77.75Â°E) using OSMnx [20], projected to EPSG:32643 for '
      'metre-accurate distance computation. After preprocessing: |V| = 46,428 nodes; '
@@ -380,7 +380,7 @@ for label, text in tiers:
     bullet(text, label)
 
 add_fig('figures/fig0_system_architecture.png',
-        'Vigilant Minds V2.7b four-tier system architecture. Tier 1 ingests static and live data; '
+        'CRISP v1.0 four-tier system architecture. Tier 1 ingests static and live data; '
         'Tier 2 computes 8-factor safety edge weights with ALT landmark precomputation; Tier 3 '
         'executes the 4-phase TSA-NAMOA* pipeline; Tier 4 provides Mistral-7B LLM crime intelligence.',
         num=1, width=Cm(8.5))
@@ -531,7 +531,7 @@ body('Prior work models crowd density monotonically: higher crowd = higher risk.
      'crowd density with a non-monotone Gaussian Bell-Curve centred at optimal density D_opt:')
 eq('r_crowd(e) = 1 âˆ’ exp(âˆ’(D_e âˆ’ D_opt)Â² / 2ÏƒÂ²_crowd),   D_opt = 0.55, Ïƒ_crowd = 0.20   [Eq. 5]')
 body('This penalises both deserted streets (D_e â†’ 0) and dangerously overcrowded zones (D_e â†’ 1). '
-     'The speed-crowd coupling penalty (V2.7b) modifies travel time:')
+     'The speed-crowd coupling penalty (v1.0) modifies travel time:')
 eq('c\'_t(e) = c_t(e) Â· (1 + Î³ Â· DÂ²_e),   Î³ = 0.3   [Eq. 6]')
 body('The quadratic term captures super-linear walking speed degradation in high-density crowds '
      '(Helbing et al. pedestrian flow model). This coupling ensures the bi-objective search '
@@ -929,7 +929,7 @@ body('The evaluation dataset (500 query results), merged crime signals (1,492 re
 sec_head('IX', 'Conclusion')
 
 p = p_new(WD_ALIGN_PARAGRAPH.JUSTIFY)
-r(p, 'We presented Vigilant Minds V2.7b and identified the ')
+r(p, 'We presented CRISP v1.0 and identified the ')
 r(p, 'Pareto front collapse', bold=True, italic=True)
 r(p, (' failure mode of NAMOA* under peak-hour traffic saturation â€” a previously unreported '
       'phenomenon causing routes 4.87% more dangerous than Dijkstra during the period of '
@@ -989,7 +989,7 @@ for ref in refs:
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 # SAVE
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-out = 'VigilantMinds_IEEE_Access_Paper.docx'
+out = 'CRISP_IEEE_Access_Paper.docx'
 doc.save(out)
 print(f'Saved: {out}  ({os.path.getsize(out)//1024} KB)')
 

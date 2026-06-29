@@ -1,7 +1,7 @@
 """
 integration_test.py -- Full End-to-End Pipeline Test (Day 12)
 
-Simulates the complete Vigilant Minds V2.7b user flow:
+Simulates the complete CRISP v1.0 user flow:
   Input:  (lat, lon) source + target + mode + time-of-day
   Output: 3 Pareto-optimal routes + baseline comparison + route report
 
@@ -236,7 +236,7 @@ def build_test_suite() -> List[RouteQuery]:
 def print_results_table(reports: List[RouteReport]):
     """Print a formatted summary table of all test results."""
     print(f"\n{'='*90}")
-    print(f"INTEGRATION TEST RESULTS -- Vigilant Minds V2.7b")
+    print(f"INTEGRATION TEST RESULTS -- CRISP v1.0")
     print(f"{'='*90}")
     print(f"{'#':<3} {'Query':<38} {'Pareto':<7} {'Safe Gain':<11} "
           f"{'Time OH':<9} {'NAMOA*':<8} {'Status'}")
@@ -335,7 +335,7 @@ def save_results_json(reports: List[RouteReport],
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     print("Day 12: End-to-End Integration Test")
-    print("Vigilant Minds V2.7b")
+    print("CRISP v1.0")
 
     # Load graph
     graph_path = "data/bengaluru_routing_graph.graphml"

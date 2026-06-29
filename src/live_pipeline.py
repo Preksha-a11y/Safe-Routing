@@ -1,6 +1,6 @@
 """
 live_pipeline.py -- Crime News Streaming Pipeline
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Architecture:
   RSS Feeds  --[Producer]--> [Kafka Topic: crime_news_raw]  --[Consumer]--> LLM
@@ -192,7 +192,7 @@ def fetch_rss(source_id: str, url: str,
     """Fetch one RSS feed and return crime-relevant events."""
     try:
         req = urllib.request.Request(url, headers={
-            "User-Agent": "VigilantMinds/2.7b Research (+github.com)"
+            "User-Agent": "CRISP/2.7b Research (+github.com)"
         })
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             content = resp.read().decode("utf-8", errors="replace")
@@ -269,7 +269,7 @@ def fetch_gdelt(timeout: int = 15) -> List[CrimeNewsEvent]:
         for attempt in range(2):  # 1 retry with backoff
             try:
                 req = urllib.request.Request(api_url, headers={
-                    "User-Agent": "Mozilla/5.0 (compatible; VigilantMinds/2.7b Research)"
+                    "User-Agent": "Mozilla/5.0 (compatible; CRISP/2.7b Research)"
                 })
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
                     data = json.loads(resp.read().decode("utf-8", errors="replace"))
@@ -744,7 +744,7 @@ def print_pipeline_stats(events: List[CrimeNewsEvent], queue_stats: dict):
 # ── MAIN: Run Day 13 pipeline ─────────────────────────────────────────────────
 if __name__ == "__main__":
     print("Day 13: Live Crime News Pipeline")
-    print("Vigilant Minds V2.7b")
+    print("CRISP v1.0")
     print("Architecture: RSS + GDELT --> InMemoryQueue --> Consumer\n")
 
     # Try Kafka (graceful fallback)

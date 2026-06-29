@@ -1,6 +1,6 @@
 """
 sensitivity.py -- Day 19: Sensitivity Analysis
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Varies 4 key model parameters one-at-a-time (OAT) and measures
 the impact on the safety cost distribution across sampled graph edges.
@@ -308,7 +308,7 @@ def print_paper_table(results: Dict):
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("Day 19: Sensitivity Analysis — Vigilant Minds V2.7b")
+    print("Day 19: Sensitivity Analysis — CRISP v1.0")
     print("=" * 70)
 
     t0 = time.time()

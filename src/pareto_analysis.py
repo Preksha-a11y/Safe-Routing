@@ -229,7 +229,7 @@ def explain_route(label: Label, G,
 # ── MAIN: Run Day 9 analysis on real routes ───────────────────────────────────
 if __name__ == "__main__":
     print("Day 9: Pareto Front Analysis & Epsilon-Dominance Study")
-    print("Vigilant Minds V2.7b")
+    print("CRISP v1.0")
 
     graph_path = "data/bengaluru_routing_graph.graphml"
     if not os.path.exists(graph_path):

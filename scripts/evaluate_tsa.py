@@ -1,7 +1,7 @@
 """
 evaluate_tsa.py  -  TSA-NAMOA* Self-Contained Evaluation
 =========================================================
-Vigilant Minds V2.7b  |  Option 1+2 — Proper Head-to-Head
+CRISP v1.0  |  Option 1+2 — Proper Head-to-Head
 
 Runs ALL THREE algorithms on IDENTICAL OD pairs in ONE script:
   B1  = Dijkstra (time-only, no safety) -- baseline

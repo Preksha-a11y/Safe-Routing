@@ -1,7 +1,7 @@
 """
 pareto_saturation.py  —  TSA-NAMOA* Pareto Saturation Detection
 ================================================================
-Part of Vigilant Minds V2.7b  |  Option 1+2 Algorithm Upgrade
+Part of CRISP v1.0  |  Option 1+2 Algorithm Upgrade
 
 PURPOSE
 -------
@@ -31,7 +31,7 @@ SATURATION THRESHOLD
 
 AUTHOR
 ------
-  Vigilant Minds Research, June 2026
+  CRISP Research, June 2026
   DOI: pending (IEEE Access submission)
 """
 

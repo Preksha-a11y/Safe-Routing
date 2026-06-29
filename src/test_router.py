@@ -246,7 +246,7 @@ def test_performance(G=None):
 # ─────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     print("NAMOA* Router Test Suite - Day 8")
-    print("Vigilant Minds V2.7b")
+    print("CRISP v1.0")
 
     # Test 1: Always run
     try:

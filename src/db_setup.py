@@ -1,5 +1,5 @@
 """
-db_setup.py — Full PostGIS schema setup for Vigilant Minds V2.7b.
+db_setup.py — Full PostGIS schema setup for CRISP v1.0.
 
 Creates all required tables:
   - nodes         : OSM road network intersections
@@ -12,7 +12,7 @@ import pandas as pd
 from sqlalchemy import create_engine, text
 import os
 
-DB_URL = 'postgresql://postgres:postgres@localhost:5432/vigilant_minds'
+DB_URL = 'postgresql://postgres:postgres@localhost:5432/crisp'
 
 def main():
     print("Connecting to PostGIS database...")

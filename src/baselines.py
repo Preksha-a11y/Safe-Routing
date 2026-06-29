@@ -65,7 +65,7 @@ def baseline_dijkstra(G: nx.MultiDiGraph,
                        tod: str = "day") -> dict:
     """B1: Standard Dijkstra minimising travel time only.
 
-    Uses NetworkX's built-in single_source_dijkstra with the V2.7b
+    Uses NetworkX's built-in single_source_dijkstra with the v1.0
     time cost function. Completely ignores safety.
     """
     def time_weight(u, v, data):
@@ -304,7 +304,7 @@ def print_comparison(baseline_results: dict, namoa_result: dict,
 # ── MAIN: Run full comparison ─────────────────────────────────────────────────
 if __name__ == "__main__":
     print("Day 11: Baseline Algorithm Comparison")
-    print("Vigilant Minds V2.7b")
+    print("CRISP v1.0")
 
     graph_path = "data/bengaluru_routing_graph.graphml"
     if not os.path.exists(graph_path):

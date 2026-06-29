@@ -403,7 +403,7 @@ def benchmark_landmark_speedup(G: nx.MultiDiGraph,
 # ── MAIN ─────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     print("Day 10: Landmark Heuristic Precomputation & Benchmark")
-    print("Vigilant Minds V2.7b")
+    print("CRISP v1.0")
 
     graph_path = "data/bengaluru_routing_graph.graphml"
     if not os.path.exists(graph_path):

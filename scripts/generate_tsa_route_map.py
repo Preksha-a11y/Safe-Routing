@@ -1,6 +1,6 @@
 """
 generate_tsa_route_map.py -- TSA-NAMOA* Publication Route Map
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Creates Fig 15 for the paper — a 3-panel map:
   (a) Dijkstra — fastest route (red dashed)
@@ -211,7 +211,7 @@ fig, axes = plt.subplots(1, 3, figsize=(27, 11),
                           gridspec_kw={"wspace": 0.03})
 
 fig.suptitle(
-    "Vigilant Minds V2.7b: TSA-NAMOA* Safe Route Recommendation System\n"
+    "CRISP v1.0: TSA-NAMOA* Safe Route Recommendation System\n"
     f"Origin: {SRC_NAME}  ->  Destination: {TGT_NAME}  "
     f"|  Mode: Pedestrian  |  Time: Twilight (18:00-21:00)  |  Bengaluru, India\n"
     f"sigma = {t_sigma:.3f} (> 0.85)  ->  TSA Saturation Fallback TRIGGERED",

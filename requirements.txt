@@ -1,4 +1,4 @@
-# Vigilant Minds V2.7b — Python Dependencies
+# CRISP v1.0 — Python Dependencies
 # Python 3.13 compatible (no pinned old versions)
 #
 # For Day 21 LLM evaluation ONLY:

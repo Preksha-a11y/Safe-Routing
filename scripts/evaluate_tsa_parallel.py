@@ -1,7 +1,7 @@
 """
 evaluate_tsa_parallel.py  -  TSA-NAMOA* Parallel Evaluation
 ===========================================================
-Vigilant Minds V2.7b  |  Option 1+2 — Proper Head-to-Head
+CRISP v1.0  |  Option 1+2 — Proper Head-to-Head
 
 Runs ALL THREE algorithms on IDENTICAL OD pairs in parallel:
   B1  = Dijkstra (time-only, no safety) -- baseline

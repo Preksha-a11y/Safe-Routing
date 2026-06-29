@@ -1,7 +1,7 @@
 """
 tsa_router.py  —  TSA-NAMOA* Entry Point (Option 1+2)
 =====================================================
-Vigilant Minds V2.7b  |  Temporal Safety-Adaptive NAMOA*
+CRISP v1.0  |  Temporal Safety-Adaptive NAMOA*
 
 WHAT THIS FILE DOES
 -------------------
@@ -88,7 +88,7 @@ from alt_heuristic_helper import build_combined_heuristic
 # ── TSA-NAMOA* Algorithm Identity ─────────────────────────────────────────
 
 TSA_NAMOA_VERSION = "1.0.0"
-TSA_NAMOA_CITE    = "Vigilant Minds V2.7b (2026). TSA-NAMOA*: " \
+TSA_NAMOA_CITE    = "CRISP v1.0 (2026). TSA-NAMOA*: " \
                     "Temporal Safety-Adaptive Multi-Objective Routing. " \
                     "IEEE Access (submitted)."
 

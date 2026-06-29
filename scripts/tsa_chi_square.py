@@ -1,5 +1,5 @@
 """
-tsa_chi_square.py  --  Vigilant Minds V2.7b
+tsa_chi_square.py  --  CRISP v1.0
 Chi-square goodness-of-fit test on TSA routing performance.
 
 Tests:
@@ -233,7 +233,7 @@ def run_twilight_contingency(queries):
 
 def print_paper_table(r2, r3):
     print("\n" + "=" * 70)
-    print("  PAPER-READY SUMMARY TABLE -- Vigilant Minds V2.7b Chi-Square Tests")
+    print("  PAPER-READY SUMMARY TABLE -- CRISP v1.0 Chi-Square Tests")
     print("=" * 70)
     print(f"  {'Test':<40} {'Chi2':>8} {'df':>4} {'p-value':>10} {'Sig':>5}")
     print(f"  {'-'*70}")
@@ -263,7 +263,7 @@ def print_paper_table(r2, r3):
 # ---------------------------------------------------------------------------
 
 def main():
-    print("Vigilant Minds V2.7b -- tsa_chi_square.py")
+    print("CRISP v1.0 -- tsa_chi_square.py")
     print(f"  Eval file : {EVAL_FILE}")
 
     queries = load_eval()

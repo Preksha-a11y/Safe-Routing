@@ -1,7 +1,7 @@
 """
 tsa_wilcoxon.py  -  Wilcoxon Signed-Rank Test for TSA-NAMOA*
 =============================================================
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Runs Wilcoxon signed-rank test comparing:
   1. TSA-NAMOA* vs B1 (Dijkstra)       -- overall significance

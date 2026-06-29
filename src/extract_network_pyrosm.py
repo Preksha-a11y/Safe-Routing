@@ -7,7 +7,7 @@ import networkx as nx
 
 def download_pbf(url, dest_path):
     print(f"Downloading {url}...")
-    headers = {'User-Agent': 'VigilantMinds/1.0 (Research Project)'}
+    headers = {'User-Agent': 'CRISP/1.0 (Research Project)'}
     response = requests.get(url, stream=True, headers=headers)
     response.raise_for_status()
     total_size = int(response.headers.get('content-length', 0))

@@ -1,6 +1,6 @@
 """
 process_opencellid.py -- OpenCelliD Cell Tower Processor (Fixed)
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Uses OpenCelliD's getInArea API to fetch all cell towers in the
 Bengaluru study area. Splits the bbox into tiles of 1000 towers max.
@@ -52,7 +52,7 @@ def fetch_tile(token: str, lat_min: float, lon_min: float,
 
     try:
         req = urllib.request.Request(
-            url, headers={"User-Agent": "VigilantMinds/2.7b research"}
+            url, headers={"User-Agent": "CRISP/2.7b research"}
         )
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
@@ -94,7 +94,7 @@ def main():
     args = parser.parse_args()
 
     print("=" * 60)
-    print("OpenCelliD Cell Tower Fetch -- Vigilant Minds V2.7b")
+    print("OpenCelliD Cell Tower Fetch -- CRISP v1.0")
     print("=" * 60)
     print(f"Study area: Bengaluru ({BLR_BBOX})")
     print(f"Grid: {TILE_ROWS}x{TILE_COLS} = {TILE_ROWS*TILE_COLS} tiles")

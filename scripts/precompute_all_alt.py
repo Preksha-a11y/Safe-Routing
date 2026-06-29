@@ -1,7 +1,7 @@
 """
 precompute_all_alt.py — Generate ALL landmark .pkl files for ALT heuristic
 ==========================================================================
-Vigilant Minds V2.7b  |  ALT Landmark Heuristic Integration
+CRISP v1.0  |  ALT Landmark Heuristic Integration
 
 Generates landmark precomputation files for all mode × tod combinations:
   4 modes  (pedestrian, twowheeler, auto, car)

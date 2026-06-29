@@ -1,6 +1,6 @@
 """
 evaluation.py -- Day 15: 600-Query Evaluation Benchmark
-Vigilant Minds V2.7b
+CRISP v1.0
 
 Evaluates NAMOA* bi-objective routing against 3 baselines across
 600 stratified OD pairs in the Bengaluru study area.
@@ -479,7 +479,7 @@ def run_evaluation(target_n: int = TARGET_N,
 
     print("=" * 65)
     print("Day 16: 600-Query Evaluation Benchmark (Dynamic Factors)")
-    print("Vigilant Minds V2.7b")
+    print("CRISP v1.0")
     print("Dynamic: twilight period + time-of-day traffic + live weather")
     print("=" * 65)
 
