@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-06-29T13:39:43Z",
+  "total_lamps": 5094,
+  "search_radius_m": 50,
+  "strategy": "upgrade_only",
+  "total_edges": 93527,
+  "edges_no_coords": 0,
+  "edges_upgraded": 5652,
+  "edges_kept_existing": 87875,
+  "mean_r_light": 0.5386,
+  "pct_well_lit": 8.9,
+  "pct_partial": 91.0,
+  "pct_dark": 0.1,
+  "lamp_count_dist": {
+    "0": 87875,
+    "1": 1371,
+    "2": 722,
+    "3": 572,
+    "4": 615,
+    "5": 2372
+  },
+  "elapsed_s": 19.7,
+  "dry_run": false
+}
