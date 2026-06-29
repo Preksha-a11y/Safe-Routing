@@ -16,7 +16,7 @@ Urban navigation systems optimise for speed, not safety — creating a critical 
 - Ingests **1,259 Karnataka Police FIR records** (2023) and **live RSS crime feeds**
 - Extracts locations via **Mistral-7B Instruct** (4-bit GGUF, zero-shot)
 - Computes **8-factor spatiotemporal safety edge weights** using network-distance KDE
-- Routes via **TSA-NAMOA\*** — Traffic-Saturation-Adaptive Non-dominated Multi-Objective A\* with ALT landmarks
+- Routes via **TSA-NAMOA\*** — Temporal Safety-Adaptive Non-dominated Multi-Objective A\* with ALT landmarks
 - Detects **Pareto front collapse** under traffic saturation (1.44× multiplier) and injects safety-fallback paths
 
 **Key results:**
