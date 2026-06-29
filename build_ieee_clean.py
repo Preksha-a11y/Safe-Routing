@@ -514,7 +514,7 @@ add_table(
     headers=['#', 'Factor', 'Type', 'Walk', 'Bike', 'Auto', 'Car', 'Source'],
     rows=[
         ['1', 'Crime density r_crime',    'Static KDE',  '0.25', '0.20', '0.15', '0.15', 'KSP FIR'],
-        ['2', 'Street lighting r_light',  'Static TOD',  '0.20', '0.15', '0.10', '0.05', 'OSM tags'],
+        ['2', 'Street lighting r_light',  'Hybrid TOD',  '0.20', '0.15', '0.10', '0.05', 'Overpass+OSM'],
         ['3', 'Traffic flow r_traffic',   'Live API',    '0.05', '0.15', '0.25', '0.30', 'TomTom'],
         ['4', 'Weather r_weather',        'Live API',    '0.05', '0.10', '0.15', '0.05', 'OWM'],
         ['5', 'Cell coverage r_cov',      'Static',      '0.15', '0.10', '0.10', '0.15', 'OpenCelliD'],
@@ -524,6 +524,23 @@ add_table(
         ['', 'Total', '', '1.00', '1.00', '1.00', '1.00', ''],
     ]
 )
+
+
+body('Street lighting (r_light) uses a two-layer hybrid approach. The base per-edge score '
+     'is derived from a one-time Overpass API query that retrieves all highway=street_lamp '
+     'nodes within the study area (5,094 lamps across 601 sq km). For each road edge, lamps '
+     'within 50 m of the edge midpoint are counted and mapped to r_light_base via an '
+     'upgrade-only strategy: edges with 5+ nearby lamps receive r_light_base = 0.0 '
+     '(confirmed well-lit), while edges with 0 tagged lamps retain their existing OSM '
+     'highway-type heuristic score, since absence of tagged lamps does not imply absence of '
+     'physical lamps in Indian cities where OSM street-lamp coverage is typically 5-15%. '
+     'Of 93,527 edges, 5,652 (6.0%) were upgraded by confirmed lamp presence; the '
+     'remaining 87,875 retained OSM-derived scores. The base score is then modulated by a '
+     'real-time time-of-day multiplier: r_light_eff(e, t) = r_light_base(e) x '
+     'r_light_mult(tau), where r_light_mult = 0.0 (day, 08:00-17:00), '
+     '0.5 (twilight), or 1.0 (night, 20:00-05:00), auto-detected from the query '
+     'timestamp. This ensures the router penalises poorly-lit streets at night but '
+     'ignores lighting entirely during daylight hours.')
 
 sub_head('D. Crowd Density Bell-Curve Model V2.7 â€” Novel Contribution')
 body('Prior work models crowd density monotonically: higher crowd = higher risk. This is incorrect. '
