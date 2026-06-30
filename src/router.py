@@ -569,6 +569,10 @@ def load_routing_graph(path: str = "data/bengaluru_routing_graph.graphml") -> nx
         default=1.0
     )
     max_poi = max(max_poi, 1.0)
+    
+    for n, data in G.nodes(data=True):
+        if 'x' in data: data['x'] = float(data['x'])
+        if 'y' in data: data['y'] = float(data['y'])
 
     for u, v, k, data in G.edges(keys=True, data=True):
         data["length"]             = float(data.get("length", 1.0))
@@ -594,3 +598,91 @@ def load_routing_graph(path: str = "data/bengaluru_routing_graph.graphml") -> nx
           f"{G.number_of_edges():,} edges | "
           f"Periods: day / twilight / night [OK]")
     return G
+
+
+# ── LIVE CRIME UPDATES (IN-MEMORY KDE) ──────────────────────────────────────
+def update_live_crime(G: nx.MultiDiGraph, lat: float, lon: float, severity: float = 1.0):
+    """
+    Live in-memory graph update for new crime events (Streaming KDE).
+    
+    Finds nearest node, runs 2km bounded Dijkstra, applies Gaussian decay,
+    updates crime_influence and recalculates safe_weights instantly.
+    This avoids having to rebuild the entire graph from disk.
+    """
+    try:
+        import osmnx as ox
+    except ImportError:
+        print("[Live Crime] Error: osmnx is required for live crime updates.")
+        return
+
+    print(f"[Live] Injecting new crime event at ({lat}, {lon}) - Severity: {severity}")
+    start_time = time.time()
+    
+    # 1. Find max crime for normalization (to maintain relative risk)
+    max_crime = max(
+        (float(d.get("crime_influence", 0.0)) for u, v, k, d in G.edges(keys=True, data=True)),
+        default=1.0
+    )
+    max_crime = max(max_crime, 1.0)
+    
+    # 2. Find nearest node
+    nearest_node = ox.distance.nearest_nodes(G, X=lon, Y=lat)
+    nearest_node = str(nearest_node)
+    
+    if nearest_node not in G:
+        print("[Live] Error: Nearest node not found in graph.")
+        return
+        
+    # 3. Bounded Dijkstra (2000m)
+    subgraph = nx.ego_graph(G, nearest_node, radius=2000, distance='length')
+    lengths = nx.single_source_dijkstra_path_length(subgraph, nearest_node, weight='length')
+    
+    SIGMA = 500.0
+    W_CRIME = 0.25         # Matches risk_engine.py
+    PENALTY_MULTIPLIER = 4.0 # Matches risk_engine.py
+    
+    edges_updated = 0
+    max_delta = 0.0
+    
+    # 4. Apply Gaussian decay and update edge attributes
+    for node, dist in lengths.items():
+        influence = severity * math.exp(-(dist**2) / (2 * SIGMA**2))
+        
+        # Optimization: prune negligible influence
+        if influence < 0.01:
+            continue
+            
+        for u, v, k, data in G.out_edges(node, keys=True, data=True):
+            old_infl = float(data.get("crime_influence", 0.0))
+            new_infl = old_infl + influence
+            data["crime_influence"] = new_infl
+            
+            # If the new influence exceeds max_crime, it safely caps at 1.0 
+            r_crime = math.log1p(new_infl) / math.log1p(max_crime)
+            r_crime = min(1.0, max(0.0, r_crime))
+            
+            old_r_crime = float(data.get("r_crime_normalized", 0.0))
+            delta_r_crime = r_crime - old_r_crime
+            
+            if delta_r_crime > 0:
+                data["r_crime_normalized"] = r_crime
+                
+                # Update absolute safe weights linearly
+                length = float(data.get("length", 1.0))
+                delta_weight = length * W_CRIME * delta_r_crime * PENALTY_MULTIPLIER
+                
+                data["safe_weight_day"] = float(data.get("safe_weight_day", length)) + delta_weight
+                data["safe_weight_night"] = float(data.get("safe_weight_night", length)) + delta_weight
+                
+                # Re-interpolate twilight
+                w_day = data["safe_weight_day"]
+                w_night = data["safe_weight_night"]
+                data["safe_weight_twilight"] = w_day + 0.5 * (w_night - w_day)
+                
+                edges_updated += 1
+                max_delta = max(max_delta, delta_weight)
+                
+    elapsed = (time.time() - start_time) * 1000
+    print(f"[Live] Updated {edges_updated} edges in {elapsed:.1f}ms. "
+          f"Max weight shift: +{max_delta:.2f}")
+
