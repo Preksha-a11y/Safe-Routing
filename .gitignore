@@ -1,5 +1,5 @@
 # =============================================
-# Vigilant Minds V2.7b — .gitignore
+# CRISP v1.0 — .gitignore
 # =============================================
 
 # --- Large data files (too big for GitHub, regenerate via pipeline) ---
@@ -66,3 +66,9 @@ logs/
 # API Keys
 .env
 *.env
+
+# --- Word temp/lock files ---
+~$*.docx
+
+# --- Pipeline runtime data ---
+data/seen_events.json
