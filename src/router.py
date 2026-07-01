@@ -399,16 +399,20 @@ def namoa_star(G: nx.MultiDiGraph,
                time_limit_s: float = 30.0,
                heuristic_fn     = None,
                dyn: dict        = None,
-               bidirectional: bool = True) -> List[Label]:
+               bidirectional: bool = False) -> List[Label]:
     """
-    Public NAMOA* entry point — tries Bidirectional first, falls back safely.
+    Public NAMOA* entry point.
 
-    bidirectional=True  (default): uses bidir_namoa.namoa_star_bidir
-                                   ~40-60% fewer labels expanded
-    bidirectional=False           : uses original unidirectional NAMOA*
+    bidirectional=False (default): original unidirectional NAMOA* — FASTER.
+                                   Bidirectional NAMOA* is slower for Pareto
+                                   search: both directions must run to completion
+                                   to find all non-dominated paths (unlike
+                                   single-objective where you stop at meeting node).
+                                   Kept as experimental / future-work only.
 
-    ALL existing callers (evaluate_tsa, pareto_saturation, etc.) work
-    unchanged — they get bidirectional automatically at no code change.
+    bidirectional=True : uses bidir_namoa.namoa_star_bidir (experimental)
+
+    ALL existing callers work unchanged.
     """
     if bidirectional:
         try:
