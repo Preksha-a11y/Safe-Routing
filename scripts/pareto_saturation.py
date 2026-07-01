@@ -44,8 +44,36 @@ from typing import List, Tuple, Optional
 # ── Constants ──────────────────────────────────────────────────────────────
 
 SATURATION_SCALE   = 0.6    # How aggressively to tighten ε under saturation
-SATURATION_THRESH  = 0.85   # σ above this → fallback triggered
+SATURATION_THRESH  = 0.85   # σ above this → fallback triggered (default)
 MIN_EPSILON_RATIO  = 0.4    # Minimum ε = 40% of ε_base (prevents ε→0)
+
+# ── Adaptive Saturation Thresholds ─────────────────────────────────────────
+# Twilight (rush hour) → trigger fallback earlier (more aggressive)
+# Night (deserted streets) → trigger later (NAMOA* handles well alone)
+_TOD_SATURATION_THRESH = {
+    "day":      0.85,   # baseline
+    "twilight": 0.80,   # rush hour: more aggressive → triggers earlier
+    "night":    0.90,   # low crowd: conservative → trust NAMOA* more
+}
+
+# Per-mode offset: safety-critical modes trigger fallback sooner
+_MODE_SATURATION_OFFSET = {
+    "pedestrian":  -0.03,  # most vulnerable → earliest fallback
+    "twowheeler":  -0.01,  # second most vulnerable
+    "auto":         0.00,  # baseline
+    "car":         +0.02,  # enclosed, least vulnerable
+}
+
+def adaptive_saturation_thresh(tod: str, mode: str) -> float:
+    """Returns context-aware saturation threshold σ_thresh(tod, mode).
+    
+    Lower threshold = more sensitive = fallback triggered earlier.
+    Pedestrian at twilight: 0.80 - 0.03 = 0.77 (very aggressive)
+    Car at night:           0.90 + 0.02 = 0.92 (very conservative)
+    """
+    base   = _TOD_SATURATION_THRESH.get(tod, 0.85)
+    offset = _MODE_SATURATION_OFFSET.get(mode, 0.00)
+    return round(max(0.65, min(0.95, base + offset)), 3)
 
 # Base epsilon by time-of-day (matching existing router)
 _TOD_EPSILON_BASE = {
@@ -208,7 +236,10 @@ def inject_safety_fallback(
     """
     sigma = compute_saturation(pareto_front)
 
-    if sigma <= SATURATION_THRESH:
+    # ── Adaptive threshold per TOD + mode ──────────────────────────────────
+    thresh = adaptive_saturation_thresh(tod, mode)
+
+    if sigma <= thresh:
         return pareto_front, False
 
     # Import here to avoid circular imports
@@ -220,8 +251,8 @@ def inject_safety_fallback(
     except ImportError:
         return pareto_front, False
 
-    print(f"  [TSA-NAMOA*] Saturation detected sigma={sigma:.3f} > {SATURATION_THRESH}"
-          f" -- injecting safety-priority fallback route")
+    print(f"  [TSA-NAMOA*] Saturation detected sigma={sigma:.3f} > {thresh:.3f}"
+          f" [{tod}/{mode}] -- injecting safety-priority fallback route")
 
     # Run NAMOA* with traffic_mult forced to 1.0 (ignore congestion)
     # This gives crime/lighting/coverage a chance to differentiate routes
