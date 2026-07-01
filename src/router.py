@@ -127,7 +127,7 @@ def edge_time_cost(edge_data: dict, mode: str, tod: str) -> float:
 
     Time periods:
       day:      D unchanged  (shops open, normal activity)
-      twilight: D * 0.5      (shops closing, half crowd)
+      twilight: D * 1.2      (evening rush-hour spike, capped at 1.0)
       night:    D * 0.05     (mostly deserted)
     """
     profile = MODE_PROFILES[mode]
@@ -139,7 +139,7 @@ def edge_time_cost(edge_data: dict, mode: str, tod: str) -> float:
     if tod == "night":
         D = D * 0.05
     elif tod == "twilight":
-        D = D * 0.5   # shops closing, intermediate crowd density
+        D = min(1.0, D * 1.2)   # evening rush-hour spike
 
     speed_eff = base_speed / (1.0 + gamma * D * D)
     return length / max(speed_eff, 0.1)
@@ -587,12 +587,15 @@ def load_routing_graph(path: str = "data/bengaluru_routing_graph.graphml") -> nx
         data["safe_weight_day_norm"]   = data["safe_weight_day"]   / length
         data["safe_weight_night_norm"] = data["safe_weight_night"] / length
 
-        # ── Twilight: interpolate between day and night (50% lighting penalty)
-        # safe_weight_twilight = day_weight + 0.5*(night_weight - day_weight)
-        # This gives half the lighting risk of full night, matching LIGHT_PERIOD_MULT=0.5
-        w_day   = data["safe_weight_day"]
-        w_night = data["safe_weight_night"]
-        data["safe_weight_twilight"] = w_day + 0.5 * (w_night - w_day)
+        # ── Twilight: load pre-computed safe_weight_twilight directly, or fallback to interpolation
+        if "safe_weight_twilight" in data:
+            data["safe_weight_twilight"] = float(data["safe_weight_twilight"])
+        else:
+            w_day   = data["safe_weight_day"]
+            w_night = data["safe_weight_night"]
+            data["safe_weight_twilight"] = w_day + 0.5 * (w_night - w_day)
+
+        data["safe_weight_twilight_norm"] = data["safe_weight_twilight"] / length
 
     print(f"Graph loaded: {G.number_of_nodes():,} nodes, "
           f"{G.number_of_edges():,} edges | "

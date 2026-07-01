@@ -7,8 +7,12 @@ def main():
     out_path = "data/bengaluru_routing_graph.graphml"
 
     if not os.path.exists(graph_path):
-        print("Weighted graph not found. Run static_layers.py first.")
-        return
+        if os.path.exists(out_path):
+            print(f"Base graph not found. Reading from existing compiled graph: {out_path}")
+            graph_path = out_path
+        else:
+            print("Weighted graph not found. Run static_layers.py first.")
+            return
 
     print("Loading fully weighted graph...")
     G = nx.read_graphml(graph_path, node_type=str)
@@ -42,7 +46,7 @@ def main():
     W_CROWD = 0.15
 
     # 3. Calculate all 8 normalized risk layers and combined safe_weights
-    print("Calculating final 8-factor risk metrics for Day (2PM) and Night (2AM)...")
+    print("Calculating final 8-factor risk metrics for Day (2PM), Twilight (6PM), and Night (2AM)...")
 
     for u, v, k, data in G.edges(keys=True, data=True):
         # Factor 1: Crime Risk (Logarithmic Transformation)
@@ -55,6 +59,7 @@ def main():
         # Factor 2: Lighting Risk (OSM lit tag, 0 during daytime)
         r_light_raw = float(data.get('r_light', 0.5))
         r_light_day = 0.0
+        r_light_twilight = 0.5 * r_light_raw
         r_light_night = r_light_raw
         
         # Factor 3: Traffic Risk (highway type mapping, stored in graph)
@@ -79,6 +84,8 @@ def main():
         
         # Day: high crowd (shops open, active streets) -> D_day = D
         D_day = D
+        # Twilight: rush hour spike -> D_twilight = min(1.0, 1.2 * D)
+        D_twilight = min(1.0, 1.2 * D)
         # Night: low crowd (deserted streets) -> D_night = 0.05 * D
         D_night = 0.05 * D
         
@@ -87,6 +94,7 @@ def main():
         sigma_sq = 2.0 * (0.25 ** 2)  # 0.125
         
         r_crowd_day = 1.0 - np.exp(-((D_day - D_opt) ** 2) / sigma_sq)
+        r_crowd_twilight = 1.0 - np.exp(-((D_twilight - D_opt) ** 2) / sigma_sq)
         r_crowd_night = 1.0 - np.exp(-((D_night - D_opt) ** 2) / sigma_sq)
         
         # Combine all 8 factors into composite risk
@@ -99,6 +107,15 @@ def main():
                          (W_HOSPITAL * r_medical) + \
                          (W_CROWD * r_crowd_day)
                          
+        total_risk_twilight = (W_CRIME * r_crime) + \
+                              (W_LIGHT * r_light_twilight) + \
+                              (W_TRAFFIC * r_traffic) + \
+                              (W_WEATHER * r_weather) + \
+                              (W_COVER * r_coverage) + \
+                              (W_POLICE * r_police) + \
+                              (W_HOSPITAL * r_medical) + \
+                              (W_CROWD * r_crowd_twilight)
+
         total_risk_night = (W_CRIME * r_crime) + \
                            (W_LIGHT * r_light_night) + \
                            (W_TRAFFIC * r_traffic) + \
@@ -110,6 +127,7 @@ def main():
 
         # Clamping to ensure risk remains in [0.0, 1.0]
         total_risk_day = max(0.0, min(1.0, total_risk_day))
+        total_risk_twilight = max(0.0, min(1.0, total_risk_twilight))
         total_risk_night = max(0.0, min(1.0, total_risk_night))
         
         length = float(data.get('length', 1.0))
@@ -118,6 +136,7 @@ def main():
         # Store all normalized safety layers for the dynamic router & UI
         data['r_crime_normalized'] = float(r_crime)
         data['r_light_day'] = float(r_light_day)
+        data['r_light_twilight'] = float(r_light_twilight)
         data['r_light_night'] = float(r_light_night)
         data['r_traffic'] = float(r_traffic)
         data['r_weather'] = float(r_weather)
@@ -125,13 +144,16 @@ def main():
         data['r_police'] = float(r_police)
         data['r_medical'] = float(r_medical)
         data['r_crowd_day'] = float(r_crowd_day)
+        data['r_crowd_twilight'] = float(r_crowd_twilight)
         data['r_crowd_night'] = float(r_crowd_night)
         
         data['risk_index_day'] = float(total_risk_day)
+        data['risk_index_twilight'] = float(total_risk_twilight)
         data['risk_index_night'] = float(total_risk_night)
         
         # Calculate routing weights
         data['safe_weight_day'] = length * (1.0 + (total_risk_day * PENALTY_MULTIPLIER))
+        data['safe_weight_twilight'] = length * (1.0 + (total_risk_twilight * PENALTY_MULTIPLIER))
         data['safe_weight_night'] = length * (1.0 + (total_risk_night * PENALTY_MULTIPLIER))
 
     print("Writing final routing graphml...")
