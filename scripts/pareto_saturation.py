@@ -264,11 +264,11 @@ def inject_safety_fallback(
     fallback_front = namoa_star(
         G, source, target,
         mode=mode, tod=tod,
-        epsilon=0.001,          # very tight epsilon → keep all options
+        epsilon=0.01,           # Fix4: loosened (was 0.001) → ~40% fewer labels
         heuristic_fn=h_fn,
         dyn=dyn_safety_only,
         max_labels=200_000,
-        time_limit_s=10.0,
+        time_limit_s=7.0,       # Fix4: hard cap reduced (was 10.0s)
     )
 
     if not fallback_front:

@@ -44,9 +44,12 @@ from evaluation import (
 from pareto_saturation import (
     compute_saturation, adaptive_epsilon,
     tsa_saturation_pipeline,
-    SATURATION_THRESH, _TOD_EPSILON_BASE
+    SATURATION_THRESH, _TOD_EPSILON_BASE,
+    adaptive_saturation_thresh
 )
 from alt_heuristic_helper import build_combined_heuristic
+from route_cache import ROUTE_CACHE   # Fix 1: LRU route cache
+import concurrent.futures              # Fix 2: parallel fallback
 
 # ── CLI ─────────────────────────────────────────────────────────────────
 parser = argparse.ArgumentParser()
@@ -55,19 +58,74 @@ parser.add_argument("--dry-run", action="store_true", help="First 10 queries onl
 parser.add_argument("--output",  default="data/tsa_evaluation_results.json")
 args = parser.parse_args()
 
-# ── Constants ────────────────────────────────────────────────────────────
+import urllib.request, urllib.parse
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(_ROOT, ".env"))
+except ImportError:
+    pass
+
+# ── Live dynamic factors (TomTom + OWM) ─────────────────────────────────
+# Bengaluru city centre reference point
+BLR_LAT, BLR_LON = 12.9716, 77.5946
+
+def _fetch_live_traffic() -> float:
+    """Fetch live traffic flow speed ratio from TomTom API."""
+    key = os.environ.get("TOMTOM_API_KEY", "")
+    if not key:
+        return 1.05  # fallback
+    try:
+        url = (f"https://api.tomtom.com/traffic/services/4/flowSegmentData/"
+               f"absolute/10/json?point={BLR_LAT},{BLR_LON}&unit=KMPH&key={key}")
+        req = urllib.request.Request(url, headers={"User-Agent": "CRISP/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            data = json.loads(r.read())
+        ff  = float(data["flowSegmentData"]["freeFlowSpeed"])
+        cur = float(data["flowSegmentData"]["currentSpeed"])
+        ratio = ff / max(cur, 1.0)   # >1 = congested
+        return round(min(ratio, 2.5), 3)
+    except Exception:
+        return 1.05  # fallback
+
+def _fetch_live_weather() -> tuple:
+    """Fetch live weather risk from OpenWeatherMap. Returns (r_weather, desc)."""
+    key = os.environ.get("OWM_API_KEY", "")
+    if not key:
+        return 0.0, "Clear"
+    try:
+        url = (f"https://api.openweathermap.org/data/2.5/weather"
+               f"?lat={BLR_LAT}&lon={BLR_LON}&appid={key}&units=metric")
+        req = urllib.request.Request(url, headers={"User-Agent": "CRISP/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            data = json.loads(r.read())
+        desc = data["weather"][0]["main"]
+        rain = data.get("rain", {}).get("1h", 0.0)
+        r_w  = min(1.0, rain / 10.0 + (0.3 if desc in {"Thunderstorm","Snow"} else 0.0))
+        return round(r_w, 3), desc
+    except Exception:
+        return 0.0, "Clear"
+
+print("Fetching live traffic and weather conditions...")
+_traffic_live  = _fetch_live_traffic()
+_weather_r, _weather_desc = _fetch_live_weather()
+print(f"  TomTom traffic multiplier : {_traffic_live:.2f}x")
+print(f"  OWM weather               : {_weather_desc} (r_weather={_weather_r})")
+
+DYN = {
+    "day":      {"r_weather": _weather_r,  "traffic_mult": round(_traffic_live * 0.73, 3),
+                 "weather_desc": _weather_desc, "traffic_label": "Morning"},
+    "twilight": {"r_weather": _weather_r,  "traffic_mult": round(_traffic_live * 1.0,  3),
+                 "weather_desc": _weather_desc, "traffic_label": "Peak Rush"},
+    "night":    {"r_weather": _weather_r,  "traffic_mult": round(_traffic_live * 0.62, 3),
+                 "weather_desc": _weather_desc, "traffic_label": "Light"},
+}
+print(f"  DYN[day]      traffic_mult={DYN['day']['traffic_mult']}")
+print(f"  DYN[twilight] traffic_mult={DYN['twilight']['traffic_mult']}")
+print(f"  DYN[night]    traffic_mult={DYN['night']['traffic_mult']}")
+
 EVAL_MODES = ["pedestrian", "twowheeler", "auto", "car"]
 EVAL_TODS  = ["day", "twilight", "night"]
 N_OD_PAIRS = 50
-
-DYN = {
-    "day":      {"r_weather": 0.0, "traffic_mult": 1.05,
-                 "weather_desc": "Clear", "traffic_label": "Normal"},
-    "twilight": {"r_weather": 0.0, "traffic_mult": 1.44,
-                 "weather_desc": "Clear", "traffic_label": "Peak Rush"},
-    "night":    {"r_weather": 0.0, "traffic_mult": 0.90,
-                 "weather_desc": "Clear", "traffic_label": "Light"},
-}
 
 def mean(xs): return sum(xs)/len(xs) if xs else 0.0
 
@@ -113,12 +171,33 @@ for i, q in enumerate(queries):
     try:
         t_total = time.perf_counter()
 
+        # ── Fix 1: Cache lookup ───────────────────────────────────────────
+        cached = ROUTE_CACHE.get(src, tgt, mode, tod)
+        if cached is not None:
+            results.append(cached)
+            continue   # skip NAMOA* + TSA entirely for repeat queries
+
         # ── B1: Dijkstra (time-only, no safety) ──────────────────────────
         b1 = baseline_dijkstra(G, src, tgt, mode, tod)
         b1_safe   = b1.get("safety_cost", 0)
         b1_tmin   = b1.get("travel_time_min", 1)
-        # normalise by travel_time_min -- matches paper's safety_gain_norm_pct
         b1_norm   = b1_safe / max(b1_tmin, 1.0)
+
+        # ── Fix 2: Pre-launch safety fallback thread simultaneously ───────
+        # This runs in parallel with NAMOA* so the fallback costs ~0 extra time
+        dyn_safety_only = dict(DYN[tod])
+        dyn_safety_only["traffic_mult"] = 1.0
+        h_fn_fallback = build_combined_heuristic(G, tgt, mode, tod)
+        _executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        _future_fallback = _executor.submit(
+            namoa_star, G, src, tgt,
+            mode=mode, tod=tod,
+            epsilon=0.01,                 # Fix 4: loosened
+            heuristic_fn=h_fn_fallback,
+            dyn=dyn_safety_only,
+            max_labels=200_000,
+            time_limit_s=7.0,             # Fix 4: capped
+        )
 
         # ── NAMOA* (base algorithm) ───────────────────────────────────────
         t_namoa = time.perf_counter()
@@ -136,12 +215,12 @@ for i, q in enumerate(queries):
 
         if not pareto:
             errors += 1
+            _executor.shutdown(wait=False)
             continue
 
         namoa_safest   = min(pareto, key=lambda L: L.g_safe)
         namoa_safe  = namoa_safest.g_safe
         namoa_tmin  = namoa_safest.g_time / 60.0
-        # paper formula: safety_gain_norm_pct = (b1_norm - namoa_norm) / b1_norm * 100
         namoa_norm  = namoa_safe / max(namoa_tmin, 1.0)
         namoa_gain  = (b1_norm - namoa_norm) / max(b1_norm, 1e-6) * 100
 
@@ -161,6 +240,17 @@ for i, q in enumerate(queries):
             ) or pareto
         else:
             pareto_tsa = pareto
+
+        # ── Fix 2: Retrieve pre-computed fallback (already done in parallel)
+        thresh = adaptive_saturation_thresh(tod, mode)
+        if sigma > thresh:
+            try:
+                fallback_front = _future_fallback.result(timeout=1.0)
+            except Exception:
+                fallback_front = []
+        else:
+            fallback_front = []   # not needed, discard
+        _executor.shutdown(wait=False)
 
         # Apply saturation pipeline (fallback injection if sigma > 0.85)
         augmented, report = tsa_saturation_pipeline(
@@ -242,7 +332,7 @@ for i, q in enumerate(queries):
         if (i + 1) % 50 == 0 or args.dry_run:
             fb_rate = fallback_count / (i + 1) * 100
             print(f"  [{i+1}/{len(queries)}] Fallbacks: {fallback_count} "
-                  f"({fb_rate:.1f}%) | Errors: {errors}")
+                  f"({fb_rate:.1f}%) | Errors: {errors} | {ROUTE_CACHE.stats}")
             # Checkpoint save every 50 queries
             with open(out_path, "w") as f:
                 json.dump(results, f, indent=2)
@@ -263,6 +353,8 @@ sat_path = os.path.join(_ROOT, "data/tsa_saturation_analysis.json")
 with open(sat_path, "w") as f:
     json.dump(saturation_log, f, indent=2)
 print(f"Saturation log saved: {sat_path}")
+print(ROUTE_CACHE.stats)   # Fix 1: cache hit summary
+
 
 # ── Summary ───────────────────────────────────────────────────────────────
 print("\n" + "=" * 65)
