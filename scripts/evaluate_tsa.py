@@ -49,7 +49,6 @@ from pareto_saturation import (
 )
 from alt_heuristic_helper import build_combined_heuristic
 from route_cache import ROUTE_CACHE   # Fix 1: LRU route cache
-import concurrent.futures              # Fix 2: parallel fallback
 
 # ── CLI ─────────────────────────────────────────────────────────────────
 parser = argparse.ArgumentParser()
@@ -183,22 +182,6 @@ for i, q in enumerate(queries):
         b1_tmin   = b1.get("travel_time_min", 1)
         b1_norm   = b1_safe / max(b1_tmin, 1.0)
 
-        # ── Fix 2: Pre-launch safety fallback thread simultaneously ───────
-        # This runs in parallel with NAMOA* so the fallback costs ~0 extra time
-        dyn_safety_only = dict(DYN[tod])
-        dyn_safety_only["traffic_mult"] = 1.0
-        h_fn_fallback = build_combined_heuristic(G, tgt, mode, tod)
-        _executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
-        _future_fallback = _executor.submit(
-            namoa_star, G, src, tgt,
-            mode=mode, tod=tod,
-            epsilon=0.01,                 # Fix 4: loosened
-            heuristic_fn=h_fn_fallback,
-            dyn=dyn_safety_only,
-            max_labels=200_000,
-            time_limit_s=7.0,             # Fix 4: capped
-        )
-
         # ── NAMOA* (base algorithm) ───────────────────────────────────────
         t_namoa = time.perf_counter()
         h_fn    = build_combined_heuristic(G, tgt, mode, tod)
@@ -215,7 +198,6 @@ for i, q in enumerate(queries):
 
         if not pareto:
             errors += 1
-            _executor.shutdown(wait=False)
             continue
 
         namoa_safest   = min(pareto, key=lambda L: L.g_safe)
@@ -241,18 +223,7 @@ for i, q in enumerate(queries):
         else:
             pareto_tsa = pareto
 
-        # ── Fix 2: Retrieve pre-computed fallback (already done in parallel)
-        thresh = adaptive_saturation_thresh(tod, mode)
-        if sigma > thresh:
-            try:
-                fallback_front = _future_fallback.result(timeout=1.0)
-            except Exception:
-                fallback_front = []
-        else:
-            fallback_front = []   # not needed, discard
-        _executor.shutdown(wait=False)
-
-        # Apply saturation pipeline (fallback injection if sigma > 0.85)
+        # Apply saturation pipeline (fallback injection — Fix4: epsilon=0.01 now)
         augmented, report = tsa_saturation_pipeline(
             G=G, source=src, target=tgt,
             mode=mode, tod=tod,
