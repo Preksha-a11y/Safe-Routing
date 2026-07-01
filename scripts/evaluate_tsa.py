@@ -54,8 +54,17 @@ from route_cache import ROUTE_CACHE   # Fix 1: LRU route cache
 parser = argparse.ArgumentParser()
 parser.add_argument("--tod",     default=None, help="day|twilight|night|all")
 parser.add_argument("--dry-run", action="store_true", help="First 10 queries only")
-parser.add_argument("--output",  default="data/tsa_evaluation_results.json")
+parser.add_argument("--output",  default=None, help="Override output path")
 args = parser.parse_args()
+
+# Dry-run uses temp paths so it NEVER overwrites main evaluation data
+if args.dry_run:
+    out_path = os.path.join(_ROOT, args.output or "data/tsa_eval_dryrun.json")
+    sat_path = os.path.join(_ROOT, "data/tsa_saturation_dryrun.json")
+    print("[DRY-RUN] Outputs: tsa_eval_dryrun.json / tsa_saturation_dryrun.json")
+else:
+    out_path = os.path.join(_ROOT, args.output or "data/tsa_evaluation_results.json")
+    sat_path = os.path.join(_ROOT, "data/tsa_saturation_analysis.json")
 
 import urllib.request, urllib.parse
 try:
@@ -153,7 +162,6 @@ if args.dry_run:
     queries = queries[:10]
     print(f"DRY RUN: {len(queries)} queries only")
 
-out_path = os.path.join(_ROOT, args.output)
 print(f"\nRunning B1 + NAMOA* + TSA-NAMOA* on {len(queries)} queries...\n")
 
 # ── Main loop ────────────────────────────────────────────────────────────
@@ -315,15 +323,15 @@ for i, q in enumerate(queries):
         continue
 
 # ── Save ─────────────────────────────────────────────────────────────────
-out_path = os.path.join(_ROOT, args.output)
+# out_path and sat_path set at top (dry-run uses separate temp files)
 with open(out_path, "w") as f:
     json.dump(results, f, indent=2)
 print(f"\nTSA results saved: {out_path} ({len(results)} queries)")
 
-sat_path = os.path.join(_ROOT, "data/tsa_saturation_analysis.json")
 with open(sat_path, "w") as f:
     json.dump(saturation_log, f, indent=2)
 print(f"Saturation log saved: {sat_path}")
+
 print(ROUTE_CACHE.stats)   # Fix 1: cache hit summary
 
 
