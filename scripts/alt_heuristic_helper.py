@@ -37,6 +37,7 @@ def build_combined_heuristic(
     mode: str,
     tod: str,
     landmarks_dir: str = None,
+    G_full = None,
 ) -> Callable:
     """
     Build a combined heuristic: h = max(Euclidean, ALT landmark).
@@ -66,10 +67,17 @@ def build_combined_heuristic(
     """
     from router import make_heuristic
 
+    # Fix C: ALT landmarks were precomputed on the full graph.
+    # When NAMOA* runs on an ellipse subgraph, the landmark .pkl distances
+    # are still valid (they reference node IDs, not subgraph indices).
+    # We keep G_full for landmark lookups but use G (the subgraph) for
+    # Euclidean coordinate lookups so h_euc is bounded to the subgraph.
+    G_lm = G_full if G_full is not None else G
+
     if landmarks_dir is None:
         landmarks_dir = _DEFAULT_LANDMARKS_DIR
 
-    # Euclidean heuristic (always available)
+    # Euclidean heuristic built from the subgraph (or full graph if no subgraph)
     h_euc = make_heuristic(G, target, mode)
 
     # Resolve TOD for landmark lookup:
@@ -77,19 +85,19 @@ def build_combined_heuristic(
     # For 'twilight', fall back to 'day' landmarks.
     lm_tod = tod if tod in ("day", "night") else "day"
 
-    # Load landmark heuristic (cached)
+    # Load landmark heuristic (cached per mode+tod)
     key = (mode, lm_tod)
     if key not in _LH_CACHE:
         pkl_path = os.path.join(landmarks_dir, f"landmarks_{mode}_{lm_tod}.pkl")
         if os.path.exists(pkl_path):
             try:
                 from landmark_heuristic import LandmarkHeuristic
-                _LH_CACHE[key] = LandmarkHeuristic.load(pkl_path, G)
+                # Always load with G_lm (full graph) so landmark node IDs resolve
+                _LH_CACHE[key] = LandmarkHeuristic.load(pkl_path, G_lm)
             except Exception as e:
                 print(f"  [ALT] Warning: Failed to load {pkl_path}: {e}")
                 _LH_CACHE[key] = None
         else:
-            # Mark as unavailable so we don't re-check every query
             _LH_CACHE[key] = None
 
     lh = _LH_CACHE[key]

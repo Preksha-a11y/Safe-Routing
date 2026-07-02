@@ -740,6 +740,20 @@ def update_live_crime(G: nx.MultiDiGraph, lat: float, lon: float, severity: floa
                 max_delta = max(max_delta, delta_weight)
                 
     elapsed = (time.time() - start_time) * 1000
-    print(f"[Live] Updated {edges_updated} edges in {elapsed:.1f}ms. "
-          f"Max weight shift: +{max_delta:.2f}")
+    print("[Live] Updated {} edges in {:.1f}ms. Max weight shift: +{:.2f}".format(
+          edges_updated, elapsed, max_delta))
+
+    # Persist to event store so nightly rebuild includes this crime with
+    # correct 69-day temporal decay (never blocks routing on failure).
+    try:
+        import sys as _sys, os as _os
+        _scripts = _os.path.join(_os.path.dirname(__file__), '..', 'scripts')
+        if _scripts not in _sys.path:
+            _sys.path.insert(0, _scripts)
+        from crime_event_store import append_event
+        from datetime import datetime as _dt, timezone as _tz
+        append_event(lat=lat, lon=lon, severity=severity, source="live",
+                     date_str=_dt.now(_tz.utc).date().isoformat())
+    except Exception as _e:
+        print("[Live] Warning: could not persist to event store: {}".format(_e))
 

@@ -259,12 +259,20 @@ def inject_safety_fallback(
     dyn_safety_only = dict(dyn)
     dyn_safety_only["traffic_mult"] = 1.0   # neutralise traffic saturation
 
-    h_fn = build_combined_heuristic(G, target, mode, tod)
+    # Fix C: use ellipse subgraph for fallback search too.
+    # G_full is kept for ALT landmark lookups (precomputed on full graph).
+    try:
+        from bbox_filter import adaptive_ellipse_subgraph
+        G_sub = adaptive_ellipse_subgraph(G, source, target)
+    except ImportError:
+        G_sub = G
+
+    h_fn = build_combined_heuristic(G_sub, target, mode, tod, G_full=G)
 
     fallback_front = namoa_star(
-        G, source, target,
+        G_sub, source, target,
         mode=mode, tod=tod,
-        epsilon=0.01,           # Fix4: loosened (was 0.001) → ~40% fewer labels
+        epsilon=0.01,           # Fix4: loosened (was 0.001) -> ~40% fewer labels
         heuristic_fn=h_fn,
         dyn=dyn_safety_only,
         max_labels=200_000,
@@ -284,8 +292,8 @@ def inject_safety_fallback(
     existing_safe_costs = {round(L.g_safe, 1) for L in pareto_front}
     if round(safest_fallback.g_safe, 1) not in existing_safe_costs:
         augmented = list(pareto_front) + [safest_fallback]
-        print(f"  [TSA-NAMOA*] Fallback injected — Pareto size: "
-              f"{len(pareto_front)} → {len(augmented)}")
+        print("  [TSA-NAMOA*] Fallback injected -- Pareto size: {} -> {}".format(
+              len(pareto_front), len(augmented)))
         return augmented, True
 
     return pareto_front, False

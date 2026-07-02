@@ -10,35 +10,16 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from src.router import load_routing_graph, update_live_crime
 
-# ── Temporal Decay Config ──────────────────────────────────────────────────
-# Live crimes decay much faster than historical ones (6h half-life vs 69 days)
-# weight(t) = severity × exp(-λ × age_hours)
-# λ = ln(2) / T_half  where T_half = 6 hours
-LIVE_DECAY_HALF_LIFE_HOURS = 6.0
-LIVE_DECAY_LAMBDA = math.log(2) / LIVE_DECAY_HALF_LIFE_HOURS  # ≈ 0.1155
-LIVE_MAX_AGE_HOURS = 24.0   # events older than 24h are skipped
+# ── Unified Decay Model (v2.7c) ───────────────────────────────────────────────
+# Live crimes now use the SAME 69-day half-life as historical crimes.
+# The old 6-hour half-life was a workaround for missing daily rebuild.
+# Now:
+#   - Immediate effect:  update_live_crime() injects influence in-memory NOW
+#   - Long-term decay:   event written to crime_events.jsonl; nightly rebuild
+#                        applies exp(-0.01 * age_days) just like historical FIRs
+# Live crimes start at full severity (temporal_w = 1.0 at day 0).
+SKIP_DECAY_THRESHOLD = 0.06   # legacy: keep threshold for very old stored events
 
-def _temporal_decay_factor(event_time_iso: str) -> float:
-    """Compute exponential decay factor for a live crime event.
-    
-    Returns value in [0, 1]:
-      age=0h  → 1.00  (full severity, just happened)
-      age=6h  → 0.50  (half-life)
-      age=12h → 0.25
-      age=24h → 0.06  (nearly expired)
-    """
-    if not event_time_iso:
-        return 1.0   # no timestamp → assume fresh, full weight
-    try:
-        # Parse ISO 8601 timestamp
-        event_dt = datetime.fromisoformat(event_time_iso.replace("Z", "+00:00"))
-        now_dt   = datetime.now(timezone.utc)
-        age_hours = (now_dt - event_dt).total_seconds() / 3600.0
-        if age_hours < 0:
-            age_hours = 0.0
-        return round(math.exp(-LIVE_DECAY_LAMBDA * age_hours), 4)
-    except Exception:
-        return 1.0   # parse error → assume fresh
 
 def apply_live_crimes(overlay_path="data/risk_overlay.json", graph_path="data/bengaluru_routing_graph.graphml"):
     """
@@ -76,39 +57,58 @@ def apply_live_crimes(overlay_path="data/risk_overlay.json", graph_path="data/be
     G = load_routing_graph(graph_path)
     print(f"Graph loaded in {time.time()-t0:.1f}s.")
     
-    # 3. Apply KDE updates with temporal decay
-    print("\nApplying streaming KDE updates to graph memory...")
+    # 3. Apply KDE updates — dual-write: immediate in-memory + persistent store
+    print("\nApplying streaming KDE updates (dual-write: in-memory + event store)...")
     total_edges_updated = 0
     skipped = 0
     t1 = time.time()
-    
+
+    # Import event store for persistent registration
+    try:
+        from crime_event_store import append_event
+        _store_available = True
+    except ImportError:
+        _store_available = False
+        print("  [WARNING] crime_event_store not found; events will NOT persist to store.")
+
+    today_iso = datetime.now(timezone.utc).date().isoformat()
+
     for loc_name, data in overlay.items():
         lat = data.get("lat")
         lon = data.get("lon")
-        
-        # ── Temporal decay ────────────────────────────────────────────────
-        event_time = data.get("latest_time") or data.get("processed_at") or ""
-        decay      = _temporal_decay_factor(event_time)
-        
-        # Skip events that are too old (< 6% severity remaining)
-        if decay < 0.06:
-            print(f"  -> SKIPPED '{loc_name}' (event expired: decay={decay:.3f})")
+
+        if lat is None or lon is None:
             skipped += 1
             continue
-        
-        # Scale severity with temporal decay applied
-        raw_delta = data.get("risk_delta", 0.0)
+
+        # Severity: scale raw risk_delta to a 1-10 score
+        raw_delta     = data.get("risk_delta", 0.0)
         base_severity = min(50.0, max(5.0, raw_delta * 10))
-        severity = round(base_severity * decay, 2)
-        
-        print(f"  -> Injecting '{loc_name}' | Crime: {data.get('latest_crime')} "
-              f"| Base: {base_severity:.1f} | Decay: {decay:.3f} | Effective: {severity:.1f}")
+
+        print("  -> Injecting '{}' | Crime: {} | Severity: {:.1f}".format(
+              loc_name, data.get('latest_crime'), base_severity))
+
+        # Action 1: Immediate in-memory update (router avoids hotspot NOW)
         try:
-            update_live_crime(G, lat=lat, lon=lon, severity=severity)
+            update_live_crime(G, lat=lat, lon=lon, severity=base_severity)
         except Exception as e:
-            print(f"     [Error updating {loc_name}: {e}]")
-            
-    print(f"\nAll hotspots injected. Skipped (expired): {skipped}. Time elapsed: {time.time()-t1:.2f}s")
+            print("     [Error in-memory update {}: {}]".format(loc_name, e))
+
+        # Action 2: Persist to event store (nightly rebuild picks it up)
+        if _store_available:
+            try:
+                append_event(
+                    lat=lat, lon=lon,
+                    severity=base_severity,
+                    source="live",
+                    date_str=today_iso,
+                )
+            except Exception as e:
+                print("     [Error persisting {}: {}]".format(loc_name, e))
+
+    print("\nAll hotspots injected. Skipped: {}. Time elapsed: {:.2f}s".format(
+          skipped, time.time() - t1))
+
     
     # 4. Save the updated graph
     print(f"\nSaving updated graph back to disk...")

@@ -142,19 +142,37 @@ def tsa_find_safe_routes(
                "night")
 
     # ── Step 2: Resolve dynamic factors ──────────────────────────────────
+    # Fix B: try the pre-fetched cache first (0 ms).  Fall back to a direct
+    # API call only when the cache module is unavailable (e.g. evaluate scripts
+    # that set pre_dyn explicitly will bypass this block entirely).
     if pre_dyn is not None:
         dyn = pre_dyn
     else:
         try:
-            from dynamic_weights import get_dynamic_factors
-            dyn = get_dynamic_factors(
-                owm_api_key   = owm_api_key or os.environ.get("OWM_API_KEY", ""),
-                tomtom_api_key= os.environ.get("TOMTOM_API_KEY", ""),
-                verbose       = verbose,
-            )
-        except Exception:
-            dyn = {"r_weather": 0.0, "traffic_mult": 1.0,
-                   "weather_desc": "N/A", "traffic_label": "N/A"}
+            from live_factor_cache import get_cached_factors, start as _lfc_start
+            # Auto-start the cache if the caller forgot to call start() at startup.
+            # eager_fetch=False here so we don't block mid-query; the worker will
+            # fetch on the next 10-s poll cycle.
+            _lfc_start(eager_fetch=False)
+            dyn = get_cached_factors()
+            if verbose:
+                t_age = __import__("time").time() - dyn.get("traffic_fetched_at", 0)
+                w_age = __import__("time").time() - dyn.get("weather_fetched_at", 0)
+                print(f"  [Step2] Live cache hit — "
+                      f"traffic age {t_age:.0f}s | weather age {w_age:.0f}s")
+        except ImportError:
+            # Graceful fallback: direct API call (original behaviour)
+            try:
+                from dynamic_factors import get_dynamic_factors
+                dyn = get_dynamic_factors(
+                    owm_api_key    = owm_api_key or os.environ.get("OWM_API_KEY", ""),
+                    tomtom_api_key = os.environ.get("TOMTOM_API_KEY", ""),
+                    verbose        = verbose,
+                )
+            except Exception:
+                dyn = {"r_weather": 0.0, "traffic_mult": 1.0,
+                       "weather_desc": "N/A", "traffic_label": "N/A",
+                       "traffic_fetched_at": 0.0, "weather_fetched_at": 0.0}
 
     # ── Step 3: Compute initial sigma estimate (pre-run) ─────────────────
     # Use traffic_mult as a proxy for expected saturation
@@ -166,14 +184,26 @@ def tsa_find_safe_routes(
     eps = adaptive_epsilon(tod, pre_sigma_estimate, caller_epsilon=epsilon)
 
     if verbose:
-        print(f"\n[TSA-NAMOA*] {source} → {target} | Mode={mode} | TOD={tod.upper()}")
-        print(f"[TSA-NAMOA*] Traffic={traffic_mult:.2f}× | "
-              f"Pre-σ={pre_sigma_estimate:.3f} | ε={eps:.5f}")
+        print("\n[TSA-NAMOA*] {} -> {} | Mode={} | TOD={}".format(
+              source, target, mode, tod.upper()))
+        print("[TSA-NAMOA*] Traffic={:.2f}x | Pre-sigma={:.3f} | eps={:.5f}".format(
+              traffic_mult, pre_sigma_estimate, eps))
 
     # ── Step 5: Run base NAMOA* with adaptive epsilon ─────────────────────
-    h_fn   = build_combined_heuristic(G, target, mode, tod)
+    # Fix C: restrict search to elliptical subgraph around the OD pair.
+    # nx.subgraph() is a zero-copy view — no data duplication.
+    # The original G is passed to build_combined_heuristic so ALT landmark
+    # lookups use coordinates from the full graph (landmarks were precomputed
+    # on G, not on the subgraph).  NAMOA* itself runs on G_sub.
+    try:
+        from bbox_filter import adaptive_ellipse_subgraph
+        G_sub = adaptive_ellipse_subgraph(G, source, target)
+    except ImportError:
+        G_sub = G   # graceful fallback if module missing
+
+    h_fn   = build_combined_heuristic(G_sub, target, mode, tod, G_full=G)
     pareto = namoa_star(
-        G, source, target,
+        G_sub, source, target,
         mode      = mode,
         tod       = tod,
         epsilon   = eps,
@@ -194,8 +224,8 @@ def tsa_find_safe_routes(
     eps_final    = adaptive_epsilon(tod, sigma_actual, caller_epsilon=epsilon)
 
     if verbose:
-        print(f"[TSA-NAMOA*] NAMOA* done — Pareto size={len(pareto)} | "
-              f"True σ={sigma_actual:.3f}")
+        print("[TSA-NAMOA*] NAMOA* done -- Pareto size={} | True sigma={:.3f}".format(
+              len(pareto), sigma_actual))
 
     # ── Step 7: Saturation detection + fallback injection ─────────────────
     augmented_pareto, report = tsa_saturation_pipeline(
@@ -233,9 +263,21 @@ def tsa_find_safe_routes(
         main_pareto = augmented_pareto
 
     main_pareto.sort(key=lambda L: (L.g_time, -L.g_safe))
-    safest  = min(main_pareto, key=lambda L: L.g_safe)
-    fastest = min(main_pareto, key=lambda L: L.g_time)
+    fastest  = min(main_pareto, key=lambda L: L.g_time)
     balanced = find_knee_point(main_pareto, alpha=0.4)
+
+    # Fix A: Always-3 route guarantee.
+    # When the Pareto front collapsed to a single path (σ≈1.0) AND the
+    # safety fallback was already computed (free), promote the fallback as
+    # the "safest" option so the user always sees two distinct paths.
+    # If fallback was NOT triggered (σ < 0.85 but still 1 route), we use
+    # the single Pareto route honestly and add an explanatory note.
+    _safest_source = "pareto"   # tracks which pool safest came from
+    if len(main_pareto) == 1 and report.fallback_triggered and fallback_labels:
+        safest = fallback_labels[0]           # already computed — 0 extra cost
+        _safest_source = "fallback"
+    else:
+        safest = min(main_pareto, key=lambda L: L.g_safe)
 
     t_elapsed = time.perf_counter() - t_start
 
@@ -245,6 +287,7 @@ def tsa_find_safe_routes(
         "safest":            format_route_result(safest,  "Safest",  mode),
         "fastest":           format_route_result(fastest, "Fastest", mode),
         "balanced":          format_route_result(balanced,"Balanced",mode),
+        "safest_source":     _safest_source,   # Fix A: 'pareto' | 'fallback'
         "pareto_front_size": len(main_pareto),
         "all_pareto_routes": [format_route_result(L, f"Pareto-{i+1}", mode)
                               for i, L in enumerate(main_pareto)],
@@ -263,6 +306,7 @@ def tsa_find_safe_routes(
         "sigma":              sigma_actual,
         "eps_base":           _TOD_EPSILON_BASE.get(tod, 0.005),
         "eps_adaptive":       eps_final,
+        "bbox_nodes":         G_sub.number_of_nodes(),   # Fix C: subgraph size
         "fallback_triggered": report.fallback_triggered,
         "saturation_report": {
             "sigma":              report.sigma,
@@ -286,10 +330,9 @@ def tsa_find_safe_routes(
     if verbose:
         sat_label = result["saturation_report"]["saturation_label"]
         fb = "YES" if report.fallback_triggered else "NO"
-        print(f"[TSA-NAMOA*] Done in {t_elapsed:.2f}s | "
-              f"σ={sigma_actual:.3f} ({sat_label}) | "
-              f"Fallback={fb} | "
-              f"Final Pareto={len(augmented_pareto)}")
+        print("[TSA-NAMOA*] Done in {:.2f}s | sigma={:.3f} ({}) | Fallback={} | Final Pareto={}".format(
+              t_elapsed, sigma_actual, sat_label, fb, len(augmented_pareto)))
+
 
     return result
 
