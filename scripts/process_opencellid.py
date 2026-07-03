@@ -78,7 +78,19 @@ def download_full_and_filter(token: str) -> list:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "CRISP/2.7b research"})
         resp = urllib.request.urlopen(req, timeout=300)
-        raw_gz = resp.read()
+        # Stream download in chunks so progress is visible (not "stuck")
+        chunks = []
+        downloaded = 0
+        chunk_size = 1024 * 1024  # 1 MB per chunk
+        while True:
+            chunk = resp.read(chunk_size)
+            if not chunk:
+                break
+            chunks.append(chunk)
+            downloaded += len(chunk)
+            if downloaded % (10 * 1024 * 1024) < chunk_size:  # every 10 MB
+                print(f"  ... {downloaded/1024/1024:.0f} MB downloaded so far...")
+        raw_gz = b"".join(chunks)
         print(f"  Downloaded {len(raw_gz)/1024/1024:.1f} MB compressed.")
     except urllib.error.HTTPError as e:
         body = e.read(300)
@@ -105,6 +117,21 @@ def download_full_and_filter(token: str) -> list:
     count_total = 0
     count_india = 0
 
+    reader = csv.DictReader(StringIO(decompressed))
+
+    # ── Debug: sample first 5 rows to verify columns & MCC values ────────────
+    sample_rows = []
+    for i, row in enumerate(reader):
+        if i < 5:
+            sample_rows.append(dict(row))
+        else:
+            break
+    if sample_rows:
+        print(f"  CSV columns : {list(sample_rows[0].keys())}")
+        print(f"  Sample MCCs : {[r.get('mcc','?') for r in sample_rows]}")
+        print(f"  Row sample  : {sample_rows[0]}")
+
+    # Rebuild reader for full scan
     reader = csv.DictReader(StringIO(decompressed))
     for row in reader:
         count_total += 1

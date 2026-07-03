@@ -441,6 +441,71 @@ def namoa_star(G: nx.MultiDiGraph,
         dyn=dyn,
     )
 
+def a_star_safety_only(G: nx.MultiDiGraph,
+                       source: str,
+                       target: str,
+                       mode: str = "pedestrian",
+                       tod: str = "day",
+                       dyn: dict = None) -> Label:
+    """
+    Lightweight Single-Objective A* that optimizes heavily for safety,
+    with a tiny time penalty to break ties (cost = g_safe + 0.001 * g_time).
+    Used by the Pareto Saturation fallback to find the single safest route
+    without the massive overhead of computing the full Pareto front.
+    """
+    import heapq
+    import time
+    
+    start_time = time.time()
+    
+    # Priority Queue: (f_cost, node_id, current_Label)
+    open_set = []
+    heapq.heappush(open_set, (0.0, source, Label(node=source, g_time=0.0, g_safe=0.0, f_time=0.0, f_safe=0.0, parent=None, path_nodes=[source])))
+    
+    # Visited tracks best f_cost to reach a node
+    best_cost = {source: 0.0}
+    
+    labels_expanded = 0
+    
+    while open_set:
+        curr_f, curr_node, curr_label = heapq.heappop(open_set)
+        labels_expanded += 1
+        
+        if curr_node == target:
+            elapsed = time.time() - start_time
+            print(f"  [Safety A*] Done in {elapsed:.3f}s | Labels expanded: {labels_expanded:,}")
+            return curr_label
+            
+        if curr_f > best_cost.get(curr_node, float('inf')):
+            continue
+            
+        for neighbor, edges in G[curr_node].items():
+            for key, edge_data in edges.items():
+                e_time = edge_time_cost(edge_data, mode, tod)
+                e_safe = edge_safe_cost(edge_data, tod) + dynamic_safe_delta(edge_data, mode, dyn)
+                
+                new_g_time = curr_label.g_time + e_time
+                new_g_safe = curr_label.g_safe + e_safe
+                
+                # Scalarized cost: 100% safety + 0.1% time (as tiebreaker)
+                new_f_cost = new_g_safe + 0.001 * new_g_time
+                
+                if new_f_cost < best_cost.get(neighbor, float('inf')):
+                    best_cost[neighbor] = new_f_cost
+                    new_label = Label(
+                        node=neighbor,
+                        g_time=new_g_time,
+                        g_safe=new_g_safe,
+                        f_time=new_g_time, # Not strictly using A* heuristics here to avoid over-complicating
+                        f_safe=new_g_safe,
+                        parent=curr_label,
+                        path_nodes=curr_label.path_nodes + [neighbor]
+                    )
+                    heapq.heappush(open_set, (new_f_cost, neighbor, new_label))
+                    
+    print(f"  [Safety A*] Failed to find route to target.")
+    return None
+
 
 def is_dominated_eps(g_time: float, g_safe: float,
                      cost_set: List[Tuple[float, float]],

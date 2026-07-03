@@ -251,11 +251,11 @@ for i, q in enumerate(queries):
             namoa_gain  = (b1_norm - namoa_norm) / max(b1_norm, 1e-6) * 100
 
             # ── TSA-NAMOA* (NAMOA* + saturation detection) ────────────────────
-            t_tsa    = time.perf_counter()
             sigma    = compute_saturation(pareto)
             eps_adap = adaptive_epsilon(tod, sigma)
 
             # Re-run NAMOA* with adaptive (tighter) epsilon if saturated
+            t_tsa_start = time.perf_counter()
             if eps_adap < eps_base:
                 pareto_tsa = namoa_star(
                     G_sub, src, tgt,
@@ -265,20 +265,26 @@ for i, q in enumerate(queries):
                     dyn=pre_dyn,
                     time_limit_s=15.0,
                 )
+                tsa_search_time = time.perf_counter() - t_tsa_start
             else:
                 pareto_tsa = list(pareto)
+                tsa_search_time = namoa_latency
 
             # Apply saturation pipeline (fallback injection)
+            t_fallback = time.perf_counter()
             augmented, report = tsa_saturation_pipeline(
                 G=G_sub, source=src, target=tgt,
                 mode=mode, tod=tod,
                 pareto_front=pareto_tsa, dyn=pre_dyn,
             )
+            fallback_time = time.perf_counter() - t_fallback
+            true_tsa_latency = tsa_search_time + fallback_time
             
             return {
                 "augmented": augmented,
                 "report": report,
                 "namoa_latency": namoa_latency,
+                "tsa_latency_exact": true_tsa_latency,
                 "namoa_gain": namoa_gain,
                 "b1_safe": b1_safe,
                 "b1_tmin": b1_tmin,
@@ -324,7 +330,7 @@ for i, q in enumerate(queries):
         eps_adap = res["eps_adap"]
         pareto_tsa = res["pareto_tsa"]
         
-        tsa_latency = time.perf_counter() - t_total
+        tsa_latency = res["tsa_latency_exact"]
 
         if report.fallback_triggered:
             fallback_count += 1

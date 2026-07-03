@@ -1,4 +1,4 @@
-﻿"""
+"""
 train_saturation_predictor.py -- Fix 3: Predictive Saturation
 CRISP v1.0
 
@@ -64,7 +64,7 @@ for s in sat_log:
     tod   = s.get("tod",  "day")
     mode  = s.get("mode", "auto")
     sigma = s.get("sigma", 0.0)
-    fallback = int(s.get("fallback_triggered", False))
+    fallback = int(row.get("fallback_triggered", False))   # from eval results, not sat log
     
     dist_m = row.get("dist_m", 2000)
     

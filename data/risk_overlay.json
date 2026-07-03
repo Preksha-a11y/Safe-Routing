@@ -1,18 +1,26 @@
 {
+  "bangalore": {
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "risk_delta": 2.1,
+    "event_count": 5,
+    "latest_crime": "general_crime",
+    "risk_delta_norm": 0.089
+  },
   "bengaluru": {
     "lat": 12.9716,
     "lon": 77.5946,
-    "risk_delta": 15.0,
-    "event_count": 19,
+    "risk_delta": 23.6,
+    "event_count": 37,
     "latest_crime": "homicide",
     "risk_delta_norm": 1.0
   },
-  "bellandur": {
-    "lat": 12.9257,
-    "lon": 77.6791,
-    "risk_delta": 2.0,
-    "event_count": 2,
+  "kr puram": {
+    "lat": 13.0079,
+    "lon": 77.6917,
+    "risk_delta": 1.0,
+    "event_count": 1,
     "latest_crime": "homicide",
-    "risk_delta_norm": 0.1333
+    "risk_delta_norm": 0.0424
   }
 }

@@ -35,12 +35,19 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from live_pipeline import CrimeNewsEvent
 
+# Load .env so OLLAMA_URL / OLLAMA_MODEL / API keys are available
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
+except ImportError:
+    pass  # dotenv not installed — rely on system env vars
+
 
 # ── OLLAMA CONFIG ─────────────────────────────────────────────────────────────
 # Reads from env vars so docker-compose.yml just sets OLLAMA_URL / OLLAMA_MODEL
 # Local default: localhost:11434  |  Docker: http://ollama:11434
 OLLAMA_URL   = os.getenv("OLLAMA_URL", "http://localhost:11434") + "/api/generate"
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "tinyllama")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral:7b-instruct-q4_0")  # default to Mistral
 OLLAMA_TIMEOUT = 60   # seconds -- large models (8-9B) need 30-60s to load into VRAM
 OLLAMA_WARMUP_TIMEOUT = 120  # extra long for first load
 
@@ -206,8 +213,11 @@ def guardrail(extracted: Dict, raw_text: str = "") -> Dict:
                    "sexual_assault", "kidnapping", "fraud", "general_crime"}
     valid_sevs  = {"high", "medium", "low"}
 
-    # Normalise location
-    loc = (extracted.get("location") or "").lower().strip()
+    # Normalise location — Mistral sometimes returns a list, take first element
+    loc_raw = extracted.get("location") or ""
+    if isinstance(loc_raw, list):
+        loc_raw = loc_raw[0] if loc_raw else ""
+    loc = str(loc_raw).lower().strip()
     if loc not in LOCATION_MAP and loc:
         # Fuzzy match -- find closest
         for key in LOCATION_MAP:
@@ -271,7 +281,11 @@ def warmup_ollama() -> bool:
     try:
         req = urllib.request.Request(
             OLLAMA_URL, data=payload,
-            headers={"Content-Type": "application/json"}, method="POST"
+            headers={
+                "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "skip",
+                "User-Agent": "curl/7.0",
+            }, method="POST"
         )
         print(f"  Warming up {OLLAMA_MODEL} (may take up to 2 min for large models)...",
               flush=True)
@@ -303,7 +317,11 @@ def call_ollama(prompt: str) -> Optional[str]:
         req = urllib.request.Request(
             OLLAMA_URL,
             data=payload,
-            headers={"Content-Type": "application/json"},
+            headers={
+                "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "skip",
+                "User-Agent": "curl/7.0",
+            },
             method="POST"
         )
         with urllib.request.urlopen(req, timeout=OLLAMA_TIMEOUT) as resp:
