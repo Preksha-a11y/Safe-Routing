@@ -113,11 +113,25 @@ def _fetch_live_weather() -> tuple:
     except Exception:
         return 0.0, "Clear"
 
-print("Fetching live traffic and weather conditions...")
-_traffic_live  = _fetch_live_traffic()
-_weather_r, _weather_desc = _fetch_live_weather()
-print(f"  TomTom traffic multiplier : {_traffic_live:.2f}x")
-print(f"  OWM weather               : {_weather_desc} (r_weather={_weather_r})")
+
+# ── Start live factor cache (Fix B) so all queries use cached values ─────────
+try:
+    from live_factor_cache import start as _start_cache, get_cached_factors as _gcf
+    _start_cache(eager_fetch=True)   # blocks ~1s for first real fetch
+    _cached = _gcf()
+    _traffic_live    = _cached.get("traffic_mult", 1.05)
+    _weather_r       = _cached.get("r_weather",    0.0)
+    _weather_desc    = _cached.get("weather_desc", "Clear")
+    print(f"  [Cache] TomTom traffic multiplier : {_traffic_live:.2f}x")
+    print(f"  [Cache] OWM weather               : {_weather_desc} (r_weather={_weather_r})")
+except Exception as _e:
+    print(f"  [Cache] Unavailable ({_e}), falling back to direct fetch...")
+    print("Fetching live traffic and weather conditions...")
+    _traffic_live  = _fetch_live_traffic()
+    _weather_r, _weather_desc = _fetch_live_weather()
+    print(f"  TomTom traffic multiplier : {_traffic_live:.2f}x")
+    print(f"  OWM weather               : {_weather_desc} (r_weather={_weather_r})")
+
 
 DYN = {
     "day":      {"r_weather": _weather_r,  "traffic_mult": round(_traffic_live * 0.73, 3),
@@ -145,13 +159,26 @@ print("=" * 65)
 
 G = load_routing_graph(os.path.join(_ROOT, "data/bengaluru_routing_graph.graphml"))
 
-# ── Generate OD pairs ────────────────────────────────────────────────────
+# ── Generate or Load OD pairs ────────────────────────────────────────────
 print("\nGenerating OD pairs...")
-zones      = auto_detect_zones(G, n_zones=8)
-zone_nodes = build_zone_node_cache(G, zones)
-od_pairs   = sample_od_pairs(G, zone_nodes, zones,
-                              n=N_OD_PAIRS * len(EVAL_MODES) * len(EVAL_TODS))
-print(f"Generated {len(od_pairs)} OD pairs across {len(zones)} zones")
+od_pairs_path = os.path.join(_ROOT, "data/eval_od_pairs.json")
+
+if os.path.exists(od_pairs_path):
+    print(f"Loading fixed OD pairs from {od_pairs_path}")
+    with open(od_pairs_path, "r") as f:
+        raw_pairs = json.load(f)
+    from evaluation import ODPair
+    od_pairs = [ODPair(**r) for r in raw_pairs]
+else:
+    zones      = auto_detect_zones(G, n_zones=8)
+    zone_nodes = build_zone_node_cache(G, zones)
+    od_pairs   = sample_od_pairs(G, zone_nodes, zones,
+                                  n=N_OD_PAIRS * len(EVAL_MODES) * len(EVAL_TODS))
+    # Save for future reproducible runs
+    import dataclasses
+    with open(od_pairs_path, "w") as f:
+        json.dump([dataclasses.asdict(q) for q in od_pairs], f, indent=2)
+print(f"Loaded {len(od_pairs)} OD pairs")
 
 # ── Filter ───────────────────────────────────────────────────────────────
 queries = od_pairs
@@ -163,6 +190,10 @@ if args.dry_run:
     print(f"DRY RUN: {len(queries)} queries only")
 
 print(f"\nRunning B1 + NAMOA* + TSA-NAMOA* on {len(queries)} queries...\n")
+
+# TESTING OVERRIDE: Run only 40 queries for quick test
+# queries = queries[:40]
+print(f"*** TEST MODE: Running only {len(queries)} queries ***\n")
 
 # ── Main loop ────────────────────────────────────────────────────────────
 results        = []
@@ -184,60 +215,116 @@ for i, q in enumerate(queries):
             results.append(cached)
             continue   # skip NAMOA* + TSA entirely for repeat queries
 
-        # ── B1: Dijkstra (time-only, no safety) ──────────────────────────
-        b1 = baseline_dijkstra(G, src, tgt, mode, tod)
-        b1_safe   = b1.get("safety_cost", 0)
-        b1_tmin   = b1.get("travel_time_min", 1)
-        b1_norm   = b1_safe / max(b1_tmin, 1.0)
+        def _run_search():
+            # ── Subgraph Pruning ──────────────────────────────────────────────
+            from bbox_filter import adaptive_ellipse_subgraph
+            G_sub = adaptive_ellipse_subgraph(G, src, tgt)
 
-        # ── NAMOA* (base algorithm) ───────────────────────────────────────
-        t_namoa = time.perf_counter()
-        h_fn    = build_combined_heuristic(G, tgt, mode, tod)
-        eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
+            # ── B1 (Dijkstra baseline) ────────────────────────────────────────
+            b1 = baseline_dijkstra(G_sub, src, tgt, mode, tod)
+            b1_safe   = b1.get("safety_cost", 0)
+            b1_tmin   = b1.get("travel_time_min", 1)
+            b1_norm   = b1_safe / max(b1_tmin, 1.0)
 
-        pareto = namoa_star(
-            G, src, tgt,
-            mode=mode, tod=tod,
-            epsilon=eps_base,
-            heuristic_fn=h_fn,
-            dyn=pre_dyn,
-        )
-        namoa_latency = time.perf_counter() - t_namoa
+            # ── NAMOA* (base algorithm) ───────────────────────────────────────
+            t_namoa = time.perf_counter()
+            h_fn    = build_combined_heuristic(G_sub, tgt, mode, tod, G_full=G)
+            eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
 
-        if not pareto:
-            errors += 1
-            continue
-
-        namoa_safest   = min(pareto, key=lambda L: L.g_safe)
-        namoa_safe  = namoa_safest.g_safe
-        namoa_tmin  = namoa_safest.g_time / 60.0
-        namoa_norm  = namoa_safe / max(namoa_tmin, 1.0)
-        namoa_gain  = (b1_norm - namoa_norm) / max(b1_norm, 1e-6) * 100
-
-        # ── TSA-NAMOA* (NAMOA* + saturation detection) ────────────────────
-        t_tsa    = time.perf_counter()
-        sigma    = compute_saturation(pareto)
-        eps_adap = adaptive_epsilon(tod, sigma)
-
-        # Re-run NAMOA* with adaptive (tighter) epsilon if saturated
-        if eps_adap < eps_base:
-            pareto_tsa = namoa_star(
-                G, src, tgt,
+            pareto = namoa_star(
+                G_sub, src, tgt,
                 mode=mode, tod=tod,
-                epsilon=eps_adap,
+                epsilon=eps_base,
                 heuristic_fn=h_fn,
                 dyn=pre_dyn,
-            ) or pareto
-        else:
-            pareto_tsa = pareto
+                time_limit_s=15.0,
+            )
+            namoa_latency = time.perf_counter() - t_namoa
 
-        # Apply saturation pipeline (fallback injection — Fix4: epsilon=0.01 now)
-        augmented, report = tsa_saturation_pipeline(
-            G=G, source=src, target=tgt,
-            mode=mode, tod=tod,
-            pareto_front=pareto_tsa, dyn=pre_dyn,
-        )
-        tsa_latency = time.perf_counter() - t_tsa
+            if not pareto:
+                return None, "NAMOA* failed to find path"
+
+            namoa_safest   = min(pareto, key=lambda L: L.g_safe)
+            namoa_safe  = namoa_safest.g_safe
+            namoa_tmin  = namoa_safest.g_time / 60.0
+            namoa_norm  = namoa_safe / max(namoa_tmin, 1.0)
+            namoa_gain  = (b1_norm - namoa_norm) / max(b1_norm, 1e-6) * 100
+
+            # ── TSA-NAMOA* (NAMOA* + saturation detection) ────────────────────
+            t_tsa    = time.perf_counter()
+            sigma    = compute_saturation(pareto)
+            eps_adap = adaptive_epsilon(tod, sigma)
+
+            # Re-run NAMOA* with adaptive (tighter) epsilon if saturated
+            if eps_adap < eps_base:
+                pareto_tsa = namoa_star(
+                    G_sub, src, tgt,
+                    mode=mode, tod=tod,
+                    epsilon=eps_adap,
+                    heuristic_fn=h_fn,
+                    dyn=pre_dyn,
+                    time_limit_s=15.0,
+                )
+            else:
+                pareto_tsa = list(pareto)
+
+            # Apply saturation pipeline (fallback injection)
+            augmented, report = tsa_saturation_pipeline(
+                G=G_sub, source=src, target=tgt,
+                mode=mode, tod=tod,
+                pareto_front=pareto_tsa, dyn=pre_dyn,
+            )
+            
+            return {
+                "augmented": augmented,
+                "report": report,
+                "namoa_latency": namoa_latency,
+                "namoa_gain": namoa_gain,
+                "b1_safe": b1_safe,
+                "b1_tmin": b1_tmin,
+                "b1_norm": b1_norm,
+                "namoa_safe": namoa_safe,
+                "namoa_tmin": namoa_tmin,
+                "namoa_norm": namoa_norm,
+                "pareto_size": len(pareto),
+                "sigma": sigma,
+                "eps_base": eps_base,
+                "eps_adap": eps_adap,
+                "pareto_tsa": pareto_tsa
+            }
+            
+        import concurrent.futures
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+            future = executor.submit(_run_search)
+            try:
+                query_res = future.result(timeout=35.0)
+            except concurrent.futures.TimeoutError:
+                print(f"  [Timeout] Query {i+1} hung for >35s. Skipping.")
+                errors += 1
+                continue
+                
+        if query_res is None:
+            print(f"  [Error] Failed query")
+            errors += 1
+            continue
+            
+        res = query_res
+        augmented = res["augmented"]
+        report = res["report"]
+        namoa_latency = res["namoa_latency"]
+        namoa_gain = res["namoa_gain"]
+        b1_safe = res["b1_safe"]
+        b1_tmin = res["b1_tmin"]
+        b1_norm = res["b1_norm"]
+        namoa_safe = res["namoa_safe"]
+        namoa_tmin = res["namoa_tmin"]
+        namoa_norm = res["namoa_norm"]
+        sigma = res["sigma"]
+        eps_base = res["eps_base"]
+        eps_adap = res["eps_adap"]
+        pareto_tsa = res["pareto_tsa"]
+        
+        tsa_latency = time.perf_counter() - t_total
 
         if report.fallback_triggered:
             fallback_count += 1
@@ -275,7 +362,7 @@ for i, q in enumerate(queries):
             "namoa_safety_cost": round(namoa_safe, 4),
             "namoa_time_min":    round(namoa_tmin, 3),
             "namoa_cost_norm":   round(namoa_norm, 6),
-            "namoa_pareto_size": len(pareto),
+            "namoa_pareto_size": res["pareto_size"],
             "namoa_latency_s":   round(namoa_latency, 3),
             "namoa_gain_pct":    round(namoa_gain, 4),
 

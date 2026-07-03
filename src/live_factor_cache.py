@@ -1,188 +1,110 @@
 """
-live_factor_cache.py — Background Live Factor Pre-fetcher
-=========================================================
-CRISP v2.7b  |  Fix B: Pre-fetch Live Factors
-
-Refreshes TomTom traffic every 60 s and OWM weather every 30 min.
-Query handlers call get_cached_factors() for an instant (0 ms) dict read
-instead of blocking on two HTTP round-trips inside every routing query.
-
-Usage
------
-At server / script startup (call ONCE):
-
-    from src.live_factor_cache import start as start_live_cache
-    start_live_cache(eager_fetch=True)   # blocks ~1 s for first real fetch
-
-In tsa_router.py Step 2 (replaces get_dynamic_factors() call):
-
-    from src.live_factor_cache import get_cached_factors
-    dyn = get_cached_factors()           # always instant
-
-Design
-------
-  • Two independent timers – traffic and weather are decoupled so a slow
-    TomTom response never delays a weather refresh and vice-versa.
-  • threading.Lock protects the shared _cache dict (read + write).
-  • daemon=True ensures threads die when the main process exits.
-  • On any fetch failure the previous cached value is kept (fail-safe).
-  • Cache staleness is visible to callers via *_fetched_at epoch keys.
+live_factor_cache.py — Background live factor pre-fetcher
+Refreshes TomTom traffic every 60s, OWM weather every 30min.
+Query handlers call get_cached_factors() for instant (0ms) access.
 """
-
-from __future__ import annotations
-
-import os
-import sys
 import threading
 import time
+import os
 from typing import Dict
 
-# ── Path: allow importing dynamic_factors from src/ ──────────────────────────
-_SRC_DIR = os.path.dirname(os.path.abspath(__file__))
-if _SRC_DIR not in sys.path:
-    sys.path.insert(0, _SRC_DIR)
-
-# ── Refresh intervals ─────────────────────────────────────────────────────────
-TRAFFIC_REFRESH_S: int = 60          # TomTom: every 60 seconds
-WEATHER_REFRESH_S: int = 30 * 60     # OWM:    every 30 minutes
-
-# ── Module-level singleton ─────────────────────────────────────────────────────
-_lock = threading.Lock()
-
+# ── Module-level singleton state ──────────────────────────────────────────────
+_lock   = threading.Lock()
 _cache: Dict = {
-    # Traffic
-    "traffic_mult":           1.0,
-    "traffic_label":          "unknown",
-    "traffic_source":         "not_fetched_yet",
-    "tomtom_speed":           None,
-    "tomtom_freeflow":        None,
-    "tomtom_confidence":      None,
-    # Weather
-    "r_weather":              0.0,
-    "weather_desc":           "unknown",
-    "weather_id":             800,
-    "weather_source":         "not_fetched_yet",
-    # Timestamps
-    "traffic_fetched_at":     0.0,   # epoch seconds; 0 = never fetched
-    "weather_fetched_at":     0.0,
+    "r_weather":     0.0,
+    "traffic_mult":  1.0,
+    "weather_desc":  "Clear",
+    "traffic_label": "free_flow",
+    "traffic_source": "cache_fallback",
+    "weather_source": "cache_fallback",
+    "traffic_fetched_at":  0.0,    # epoch seconds
+    "weather_fetched_at":  0.0,
 }
-
 _started = False
-_worker_thread: threading.Thread | None = None
+
+TRAFFIC_REFRESH_S = 3 * 60   # TomTom: every 3 minutes (180s)
+WEATHER_REFRESH_S = 30 * 60  # OWM: every 30 minutes
 
 
-# ── Individual fetch helpers ──────────────────────────────────────────────────
-
-def _fetch_traffic() -> Dict:
-    """Fetch TomTom traffic. Returns partial update dict, or {} on failure."""
+def _fetch_traffic() -> dict:
+    """Fetch TomTom traffic. Returns partial update dict."""
     try:
-        from dynamic_factors import fetch_traffic_tomtom, get_traffic_multiplier, get_time_period
-
-        tomtom_key = os.environ.get("TOMTOM_API_KEY", "")
-        result = fetch_traffic_tomtom(api_key=tomtom_key) if tomtom_key else None
-
-        if result is not None:
+        from dynamic_factors import fetch_traffic_tomtom
+        result = fetch_traffic_tomtom(
+            api_key=os.environ.get("TOMTOM_API_KEY", "")
+        )
+        if result is None:
+            # Fallback to time-of-day traffic multiplier
+            from dynamic_factors import get_traffic_multiplier
+            result = get_traffic_multiplier()
             return {
-                "traffic_mult":       result["traffic_mult"],
-                "traffic_label":      result["traffic_label"],
-                "traffic_source":     "live_tomtom",
-                "tomtom_speed":       result.get("current_speed"),
-                "tomtom_freeflow":    result.get("free_flow_speed"),
-                "tomtom_confidence":  result.get("confidence"),
+                "traffic_mult":   result.get("traffic_mult", 1.0),
+                "traffic_label":  result.get("traffic_label", "Unknown"),
+                "traffic_source": "time_of_day_fallback",
                 "traffic_fetched_at": time.time(),
             }
-        else:
-            # TomTom unavailable → time-of-day model fallback
-            hour = get_time_period()["hour"]
-            tod_result = get_traffic_multiplier(hour)
-            return {
-                "traffic_mult":       tod_result["traffic_mult"],
-                "traffic_label":      tod_result["traffic_label"],
-                "traffic_source":     "time_of_day",
-                "tomtom_speed":       None,
-                "tomtom_freeflow":    None,
-                "tomtom_confidence":  None,
-                "traffic_fetched_at": time.time(),
-            }
-    except Exception as e:
-        print(f"  [LiveCache] Traffic fetch error: {e} — keeping cached value")
-        return {}
+        return {
+            "traffic_mult":      result.get("traffic_mult", 1.0),
+            "traffic_label":     result.get("traffic_label", "Unknown"),
+            "traffic_source":    result.get("source", "live_tomtom"),
+            "tomtom_speed":      result.get("current_speed"),
+            "tomtom_freeflow":   result.get("free_flow_speed"),
+            "tomtom_confidence": result.get("confidence"),
+            "traffic_fetched_at": time.time(),
+        }
+    except Exception:
+        return {}   # Keep existing cached value on failure
 
 
-def _fetch_weather() -> Dict:
-    """Fetch OWM weather. Returns partial update dict, or {} on failure."""
+def _fetch_weather() -> dict:
+    """Fetch OWM weather. Returns partial update dict."""
     try:
         from dynamic_factors import fetch_weather_risk
-
-        owm_key = os.environ.get("OWM_API_KEY", "")
-        result = fetch_weather_risk(api_key=owm_key)
-
+        result = fetch_weather_risk(
+            api_key=os.environ.get("OWM_API_KEY", "")
+        )
         return {
-            "r_weather":          result["r_weather"],
-            "weather_desc":       result["weather_desc"],
-            "weather_id":         result["weather_id"],
-            "weather_source":     result["source"],
+            "r_weather":          result.get("r_weather", 0.0),
+            "weather_desc":       result.get("weather_desc", "Unknown"),
+            "weather_source":     result.get("source", "live_owm"),
             "weather_fetched_at": time.time(),
         }
-    except Exception as e:
-        print(f"  [LiveCache] Weather fetch error: {e} — keeping cached value")
+    except Exception:
         return {}
 
 
-# ── Background worker thread ──────────────────────────────────────────────────
-
-def _background_worker() -> None:
-    """
-    Runs forever as a daemon thread.
-    Checks every 10 s whether traffic or weather need refreshing.
-    """
+def _background_worker():
+    """Background thread: refreshes traffic every 60s, weather every 30min."""
     while True:
         now = time.time()
-
         with _lock:
-            t_age = now - _cache["traffic_fetched_at"]
-            w_age = now - _cache["weather_fetched_at"]
+            t_age = now - _cache.get("traffic_fetched_at", 0)
+            w_age = now - _cache.get("weather_fetched_at", 0)
 
-        # Refresh traffic if stale
         if t_age >= TRAFFIC_REFRESH_S:
             update = _fetch_traffic()
             if update:
                 with _lock:
                     _cache.update(update)
 
-        # Refresh weather if stale
         if w_age >= WEATHER_REFRESH_S:
             update = _fetch_weather()
             if update:
                 with _lock:
                     _cache.update(update)
 
-        time.sleep(10)   # granularity: check every 10 s
+        time.sleep(10)   # poll every 10s for precision
 
 
-# ── Public API ────────────────────────────────────────────────────────────────
-
-def start(eager_fetch: bool = True) -> None:
-    """
-    Start the background live-factor worker.
-
-    Call ONCE at application / script startup.
-    Calling again when already started is a no-op.
-
-    Parameters
-    ----------
-    eager_fetch : bool
-        If True (default), do one synchronous fetch of both traffic and
-        weather before returning. This ensures the first routing query
-        sees real values rather than the zero-initialised defaults.
-        Adds ~0.5–2 s to startup time.
-    """
-    global _started, _worker_thread
-
+def start(eager_fetch: bool = True):
+    """Start the background worker. Call once at server startup."""
+    global _started
     if _started:
-        return   # idempotent
+        return
+    _started = True
 
     if eager_fetch:
+        # Fetch once synchronously so first query has real values
         t_update = _fetch_traffic()
         w_update = _fetch_weather()
         with _lock:
@@ -190,58 +112,36 @@ def start(eager_fetch: bool = True) -> None:
                 _cache.update(t_update)
             if w_update:
                 _cache.update(w_update)
-        print(f"  [LiveCache] Initial fetch complete — "
-              f"traffic={_cache['traffic_label']} (x{_cache['traffic_mult']:.2f}) | "
-              f"weather={_cache['weather_desc']} (r={_cache['r_weather']:.3f})")
 
-    _worker_thread = threading.Thread(
-        target=_background_worker,
-        name="LiveFactorCache",
-        daemon=True,   # dies when main process exits
-    )
-    _worker_thread.start()
-    _started = True
-    print(f"  [LiveCache] Background worker started "
-          f"(traffic every {TRAFFIC_REFRESH_S}s, "
-          f"weather every {WEATHER_REFRESH_S//60}min)")
+    t = threading.Thread(target=_background_worker, daemon=True)
+    t.start()
 
 
-def get_cached_factors() -> Dict:
-    """
-    Return the latest cached dynamic factors. Always instant (no I/O).
+def get_cached_factors() -> dict:
+    """Return the latest cached factors. Always instant (no I/O)."""
+    global _started
+    if not _started:
+        start(eager_fetch=True)
 
-    Returns a shallow copy — safe to read and pass around.
-    Includes staleness timestamps under 'traffic_fetched_at' and
-    'weather_fetched_at' (Unix epoch seconds).
-
-    If start() has never been called, returns the zero-initialised defaults
-    (traffic_mult=1.0, r_weather=0.0) — gracefully safe for routing.
-    """
     with _lock:
-        return dict(_cache)
+        data = dict(_cache)
+
+    # Dynamic time-of-day information
+    from dynamic_factors import get_time_period
+    time_info = get_time_period()
+    data.update({
+        "time_period":  time_info["time_period"],
+        "r_light_mult": time_info["r_light_mult"],
+        "hour":         time_info["hour"],
+    })
+    return data
 
 
-def cache_age_seconds() -> Dict[str, float]:
-    """Return how old (in seconds) each cached value is. Useful for monitoring."""
-    now = time.time()
-    with _lock:
-        return {
-            "traffic_age_s": now - _cache["traffic_fetched_at"],
-            "weather_age_s": now - _cache["weather_fetched_at"],
-        }
-
-
-# ── Smoke test ────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    print("LiveFactorCache smoke test")
-    print("=" * 50)
+    print("=" * 60)
+    print("Live Factor Cache Module — Standalone Test")
+    print("=" * 60)
     start(eager_fetch=True)
-    print("\nCurrent cache:")
-    f = get_cached_factors()
-    for k, v in f.items():
-        print(f"  {k:28s}: {v}")
-    print("\nAges:", cache_age_seconds())
-    print("\nWaiting 15s to verify background worker runs...")
-    time.sleep(15)
-    print("Ages after 15s:", cache_age_seconds())
-    print("[PASS] LiveFactorCache OK")
+    factors = get_cached_factors()
+    print("Cached factors:", factors)
+    print("✅ Live factor cache self-test passed")

@@ -246,7 +246,7 @@ def inject_safety_fallback(
     try:
         import sys, os
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-        from router import namoa_star, make_heuristic, Label
+        from router import a_star_safety_only, Label
         from alt_heuristic_helper import build_combined_heuristic
     except ImportError:
         return pareto_front, False
@@ -267,23 +267,13 @@ def inject_safety_fallback(
     except ImportError:
         G_sub = G
 
-    h_fn = build_combined_heuristic(G_sub, target, mode, tod, G_full=G)
-
-    fallback_front = namoa_star(
+    safest_fallback = a_star_safety_only(
         G_sub, source, target,
-        mode=mode, tod=tod,
-        epsilon=0.01,           # Fix4: loosened (was 0.001) -> ~40% fewer labels
-        heuristic_fn=h_fn,
-        dyn=dyn_safety_only,
-        max_labels=200_000,
-        time_limit_s=7.0,       # Fix4: hard cap reduced (was 10.0s)
+        mode=mode, tod=tod, dyn=dyn_safety_only
     )
 
-    if not fallback_front:
+    if not safest_fallback:
         return pareto_front, False
-
-    # Pick the safest from the fallback front
-    safest_fallback = min(fallback_front, key=lambda L: L.g_safe)
 
     # Mark it as fallback (add attribute so results log can flag it)
     safest_fallback._is_saturation_fallback = True
