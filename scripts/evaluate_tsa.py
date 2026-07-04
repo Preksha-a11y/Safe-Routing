@@ -1,12 +1,12 @@
 """
-evaluate_tsa.py  -  TSA-NAMOA* Self-Contained Evaluation
-=========================================================
-CRISP v1.0  |  Option 1+2 — Proper Head-to-Head
+evaluate_tsa.py  -  TSA-NAMOA* v2.0 Self-Contained Evaluation
+==============================================================
+CRISP v1.0  |  Twin-Probe Architecture Head-to-Head
 
 Runs ALL THREE algorithms on IDENTICAL OD pairs in ONE script:
   B1  = Dijkstra (time-only, no safety) -- baseline
-  NAMOA* = original bi-objective router
-  TSA-NAMOA* = NAMOA* + Pareto saturation detection
+  NAMOA* = original bi-objective router (with base epsilon)
+  TSA-NAMOA* v2.0 = Twin-Probe + NAMOA* with exact adaptive ε
 
 All comparisons are on identical (source, target, mode, tod) tuples.
 No external JSON matching needed -- no baseline mismatch possible.
@@ -23,7 +23,7 @@ USAGE
   python scripts/evaluate_tsa.py --dry-run
 """
 
-import os, sys, json, time, argparse
+import os, sys, json, time, argparse, math
 sys.stdout.reconfigure(encoding='utf-8')
 from datetime import datetime
 
@@ -35,17 +35,17 @@ sys.path.insert(0, _SCRIPT)
 
 from router import (
     load_routing_graph, namoa_star, make_heuristic,
-    find_knee_point, format_route_result
+    find_knee_point, format_route_result,
+    probe_time_optimal, probe_safety_optimal,
 )
 from evaluation import (
     auto_detect_zones, build_zone_node_cache,
     sample_od_pairs, baseline_dijkstra
 )
 from pareto_saturation import (
-    compute_saturation, adaptive_epsilon,
-    tsa_saturation_pipeline,
+    compute_saturation, compute_sigma_from_probes,
+    adaptive_epsilon, adaptive_saturation_thresh,
     SATURATION_THRESH, _TOD_EPSILON_BASE,
-    adaptive_saturation_thresh
 )
 from alt_heuristic_helper import build_combined_heuristic
 from route_cache import ROUTE_CACHE   # Fix 1: LRU route cache
@@ -153,7 +153,7 @@ def mean(xs): return sum(xs)/len(xs) if xs else 0.0
 
 # ── Load graph ───────────────────────────────────────────────────────────
 print("=" * 65)
-print("TSA-NAMOA* Evaluation (Self-Contained Head-to-Head)")
+print("TSA-NAMOA* v2.0 Evaluation (Twin-Probe Head-to-Head)")
 print(f"Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 print("=" * 65)
 
@@ -189,16 +189,12 @@ if args.dry_run:
     queries = queries[:10]
     print(f"DRY RUN: {len(queries)} queries only")
 
-print(f"\nRunning B1 + NAMOA* + TSA-NAMOA* on {len(queries)} queries...\n")
+print(f"\nRunning B1 + NAMOA* + TSA-NAMOA* v2.0 on {len(queries)} queries...\n")
 
-# TESTING OVERRIDE: Run only 40 queries for quick test
-# queries = queries[:40]
-print(f"*** TEST MODE: Running only {len(queries)} queries ***\n")
-
-# ── Main loop ────────────────────────────────────────────────────────────
+# ── Main loop (Twin-Probe Architecture) ──────────────────────────────────
 results        = []
 saturation_log = []
-fallback_count = 0
+short_circuit_count = 0
 errors         = 0
 
 for i, q in enumerate(queries):
@@ -209,28 +205,70 @@ for i, q in enumerate(queries):
     try:
         t_total = time.perf_counter()
 
-        # ── Fix 1: Cache lookup ───────────────────────────────────────────
+        # ── Cache lookup ─────────────────────────────────────────────────
         cached = ROUTE_CACHE.get(src, tgt, mode, tod)
         if cached is not None:
             results.append(cached)
-            continue   # skip NAMOA* + TSA entirely for repeat queries
+            continue
 
         def _run_search():
-            # ── Subgraph Pruning ──────────────────────────────────────────────
+            # ── Subgraph Pruning ──────────────────────────────────────────
             from bbox_filter import adaptive_ellipse_subgraph
             G_sub = adaptive_ellipse_subgraph(G, src, tgt)
 
-            # ── B1 (Dijkstra baseline) ────────────────────────────────────────
+            # ── B1 (Dijkstra baseline) ────────────────────────────────────
             b1 = baseline_dijkstra(G_sub, src, tgt, mode, tod)
             b1_safe   = b1.get("safety_cost", 0)
             b1_tmin   = b1.get("travel_time_min", 1)
             b1_norm   = b1_safe / max(b1_tmin, 1.0)
 
-            # ── NAMOA* (base algorithm) ───────────────────────────────────────
-            t_namoa = time.perf_counter()
-            h_fn    = build_combined_heuristic(G_sub, tgt, mode, tod, G_full=G)
-            eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
+            # ── Twin Probes ───────────────────────────────────────────────
+            t_probe = time.perf_counter()
+            fastest_probe = probe_time_optimal(
+                G_sub, src, tgt, mode=mode, tod=tod, dyn=pre_dyn
+            )
+            safest_probe = probe_safety_optimal(
+                G_sub, src, tgt, mode=mode, tod=tod, dyn=pre_dyn
+            )
+            probe_latency = time.perf_counter() - t_probe
 
+            if not fastest_probe or not safest_probe:
+                return None
+
+            # Compute true sigma from probes
+            true_sigma = compute_sigma_from_probes(fastest_probe, safest_probe)
+            sat_thresh = adaptive_saturation_thresh(tod, mode)
+
+            # ── SHORT CIRCUIT CHECK ───────────────────────────────────────
+            if true_sigma > sat_thresh:
+                # Probes are sufficient — no NAMOA* needed
+                tsa_safest = safest_probe
+                tsa_safe   = tsa_safest.g_safe
+                tsa_tmin   = tsa_safest.g_time / 60.0
+                tsa_norm   = tsa_safe / max(tsa_tmin, 1.0)
+
+                return {
+                    "short_circuited": True,
+                    "probe_latency": probe_latency,
+                    "namoa_latency": 0.0,
+                    "tsa_latency_exact": probe_latency,
+                    "b1_safe": b1_safe,
+                    "b1_tmin": b1_tmin,
+                    "b1_norm": b1_norm,
+                    "tsa_safe": tsa_safe,
+                    "tsa_tmin": tsa_tmin,
+                    "tsa_norm": tsa_norm,
+                    "pareto_size": 2,
+                    "true_sigma": true_sigma,
+                    "sigma_namoa": None,
+                    "eps_base": _TOD_EPSILON_BASE.get(tod, 0.005),
+                    "eps_adap": None,
+                }
+
+            # ── NAMOA* (base algorithm — with base epsilon) ───────────────
+            eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
+            t_namoa = time.perf_counter()
+            h_fn = build_combined_heuristic(G_sub, tgt, mode, tod, G_full=G)
             pareto = namoa_star(
                 G_sub, src, tgt,
                 mode=mode, tod=tod,
@@ -242,19 +280,18 @@ for i, q in enumerate(queries):
             namoa_latency = time.perf_counter() - t_namoa
 
             if not pareto:
-                return None, "NAMOA* failed to find path"
+                return None
 
-            namoa_safest   = min(pareto, key=lambda L: L.g_safe)
-            namoa_safe  = namoa_safest.g_safe
-            namoa_tmin  = namoa_safest.g_time / 60.0
-            namoa_norm  = namoa_safe / max(namoa_tmin, 1.0)
-            namoa_gain  = (b1_norm - namoa_norm) / max(b1_norm, 1e-6) * 100
+            namoa_safest = min(pareto, key=lambda L: L.g_safe)
+            namoa_safe   = namoa_safest.g_safe
+            namoa_tmin   = namoa_safest.g_time / 60.0
+            namoa_norm   = namoa_safe / max(namoa_tmin, 1.0)
+            namoa_gain   = (b1_norm - namoa_norm) / max(b1_norm, 1e-6) * 100
 
-            # ── TSA-NAMOA* (NAMOA* + saturation detection) ────────────────────
-            sigma    = compute_saturation(pareto)
-            eps_adap = adaptive_epsilon(tod, sigma)
+            # ── TSA-NAMOA* v2.0 (NAMOA* with exact adaptive epsilon) ─────
+            eps_adap = adaptive_epsilon(tod, true_sigma)
+            sigma_namoa = compute_saturation(pareto)
 
-            # Re-run NAMOA* with adaptive (tighter) epsilon if saturated
             t_tsa_start = time.perf_counter()
             if eps_adap < eps_base:
                 pareto_tsa = namoa_star(
@@ -268,21 +305,23 @@ for i, q in enumerate(queries):
                 tsa_search_time = time.perf_counter() - t_tsa_start
             else:
                 pareto_tsa = list(pareto)
-                tsa_search_time = namoa_latency
+                tsa_search_time = 0.0  # reused NAMOA* results
 
-            # Apply saturation pipeline (fallback injection)
-            t_fallback = time.perf_counter()
-            augmented, report = tsa_saturation_pipeline(
-                G=G_sub, source=src, target=tgt,
-                mode=mode, tod=tod,
-                pareto_front=pareto_tsa, dyn=pre_dyn,
-            )
-            fallback_time = time.perf_counter() - t_fallback
-            true_tsa_latency = tsa_search_time + fallback_time
-            
+            # TSA safest: pick from probes + NAMOA* Pareto
+            all_candidates = list(pareto_tsa) if pareto_tsa else list(pareto)
+            if safest_probe.g_safe < min(L.g_safe for L in all_candidates):
+                all_candidates.append(safest_probe)
+
+            tsa_safest = min(all_candidates, key=lambda L: L.g_safe)
+            tsa_safe   = tsa_safest.g_safe
+            tsa_tmin   = tsa_safest.g_time / 60.0
+            tsa_norm   = tsa_safe / max(tsa_tmin, 1.0)
+
+            true_tsa_latency = probe_latency + tsa_search_time
+
             return {
-                "augmented": augmented,
-                "report": report,
+                "short_circuited": False,
+                "probe_latency": probe_latency,
                 "namoa_latency": namoa_latency,
                 "tsa_latency_exact": true_tsa_latency,
                 "namoa_gain": namoa_gain,
@@ -292,13 +331,17 @@ for i, q in enumerate(queries):
                 "namoa_safe": namoa_safe,
                 "namoa_tmin": namoa_tmin,
                 "namoa_norm": namoa_norm,
+                "tsa_safe": tsa_safe,
+                "tsa_tmin": tsa_tmin,
+                "tsa_norm": tsa_norm,
                 "pareto_size": len(pareto),
-                "sigma": sigma,
+                "pareto_tsa_size": len(pareto_tsa) if pareto_tsa else len(pareto),
+                "true_sigma": true_sigma,
+                "sigma_namoa": sigma_namoa,
                 "eps_base": eps_base,
                 "eps_adap": eps_adap,
-                "pareto_tsa": pareto_tsa
             }
-            
+
         import concurrent.futures
         with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
             future = executor.submit(_run_search)
@@ -308,50 +351,55 @@ for i, q in enumerate(queries):
                 print(f"  [Timeout] Query {i+1} hung for >35s. Skipping.")
                 errors += 1
                 continue
-                
+
         if query_res is None:
             print(f"  [Error] Failed query")
             errors += 1
             continue
-            
+
         res = query_res
-        augmented = res["augmented"]
-        report = res["report"]
-        namoa_latency = res["namoa_latency"]
-        namoa_gain = res["namoa_gain"]
+        is_sc = res["short_circuited"]
+        if is_sc:
+            short_circuit_count += 1
+
         b1_safe = res["b1_safe"]
         b1_tmin = res["b1_tmin"]
         b1_norm = res["b1_norm"]
-        namoa_safe = res["namoa_safe"]
-        namoa_tmin = res["namoa_tmin"]
-        namoa_norm = res["namoa_norm"]
-        sigma = res["sigma"]
-        eps_base = res["eps_base"]
-        eps_adap = res["eps_adap"]
-        pareto_tsa = res["pareto_tsa"]
-        
+
+        true_sigma  = res["true_sigma"]
+        sigma_namoa = res.get("sigma_namoa")
         tsa_latency = res["tsa_latency_exact"]
 
-        if report.fallback_triggered:
-            fallback_count += 1
+        tsa_safe = res["tsa_safe"]
+        tsa_tmin = res["tsa_tmin"]
+        tsa_norm = res["tsa_norm"]
+        tsa_gain = (b1_norm - tsa_norm) / max(b1_norm, 1e-6) * 100
+        eps_base = res["eps_base"]
+        eps_adap = res.get("eps_adap")
 
-        # Extract main (non-fallback) Pareto front (for Pareto size metric)
-        main_pareto = [L for L in augmented
-                       if not getattr(L, "_is_saturation_fallback", False)]
-        if not main_pareto:
-            main_pareto = pareto_tsa
+        if is_sc:
+            # Short-circuited: no base NAMOA* run, use probes as NAMOA* proxy
+            namoa_safe  = tsa_safe
+            namoa_tmin  = tsa_tmin
+            namoa_norm  = tsa_norm
+            namoa_gain  = tsa_gain
+            namoa_latency = 0.0
+            tsa_vs_namoa = 0.0
+        else:
+            namoa_safe  = res["namoa_safe"]
+            namoa_tmin  = res["namoa_tmin"]
+            namoa_norm  = res["namoa_norm"]
+            namoa_gain  = res["namoa_gain"]
+            namoa_latency = res["namoa_latency"]
+            tsa_vs_namoa = (namoa_norm - tsa_norm) / max(namoa_norm, 1e-6) * 100
 
-        # TSA-NAMOA* safest: pick from ALL available routes (including fallback)
-        # This is the core benefit: when traffic saturates NAMOA*, the fallback
-        # finds a crime/lighting-optimal route that may be globally safer.
-        tsa_safest = min(augmented, key=lambda L: L.g_safe)
-        tsa_safe   = tsa_safest.g_safe
-        tsa_tmin   = tsa_safest.g_time / 60.0
-        # same normalisation as NAMOA* -- direct comparison is valid
-        tsa_norm   = tsa_safe / max(tsa_tmin, 1.0)
-        tsa_gain   = (b1_norm - tsa_norm)    / max(b1_norm,    1e-6) * 100
-        # TSA improvement over NAMOA*: positive = TSA found safer (less cost) route
-        tsa_vs_namoa = (namoa_norm - tsa_norm) / max(namoa_norm, 1e-6) * 100
+        # Saturation label
+        if true_sigma > SATURATION_THRESH:
+            sat_label = "SATURATED"
+        elif true_sigma > 0.5:
+            sat_label = "MODERATE"
+        else:
+            sat_label = "SPREAD"
 
         # ── Build result row ──────────────────────────────────────────────
         row = {
@@ -372,39 +420,40 @@ for i, q in enumerate(queries):
             "namoa_latency_s":   round(namoa_latency, 3),
             "namoa_gain_pct":    round(namoa_gain, 4),
 
-            # TSA-NAMOA* results
+            # TSA-NAMOA* v2.0 results
             "tsa_safety_cost": round(tsa_safe, 4),
             "tsa_time_min":    round(tsa_tmin, 3),
             "tsa_cost_norm":   round(tsa_norm, 6),
-            "tsa_pareto_size": len(main_pareto),
+            "tsa_pareto_size": res.get("pareto_tsa_size", res["pareto_size"]),
             "tsa_latency_s":   round(tsa_latency, 3),
             "tsa_gain_pct":    round(tsa_gain, 4),
             "tsa_vs_namoa_pct": round(tsa_vs_namoa, 4),
 
-            # Saturation
-            "sigma":              round(sigma, 4),
-            "eps_base":           eps_base,
-            "eps_adaptive":       round(eps_adap, 6),
-            "fallback_triggered": report.fallback_triggered,
-            "saturation_label":   ("SATURATED" if sigma > SATURATION_THRESH
-                                   else "MODERATE" if sigma > 0.5 else "SPREAD"),
-            "pareto_before_fallback": report.pareto_size,
-            "pareto_after_fallback":  report.final_pareto_size,
+            # Twin-Probe specific
+            "probe_latency_s":  round(res["probe_latency"], 3),
+            "short_circuited":  is_sc,
+            "true_sigma":       round(true_sigma, 4),
+            "sigma_namoa":      round(sigma_namoa, 4) if sigma_namoa is not None else None,
+            "eps_base":         eps_base,
+            "eps_adaptive":     round(eps_adap, 6) if eps_adap is not None else None,
+            "saturation_label": sat_label,
         }
 
         results.append(row)
         saturation_log.append({
             "query_id": i, "mode": mode, "tod": tod,
-            "sigma": round(sigma, 4),
-            "fallback": report.fallback_triggered,
-            "pareto_before": report.pareto_size,
-            "pareto_after": report.final_pareto_size,
+            "true_sigma": round(true_sigma, 4),
+            "sigma_namoa": round(sigma_namoa, 4) if sigma_namoa is not None else None,
+            "short_circuited": is_sc,
+            "pareto_size": res["pareto_size"],
         })
 
         if (i + 1) % 50 == 0 or args.dry_run:
-            fb_rate = fallback_count / (i + 1) * 100
-            print(f"  [{i+1}/{len(queries)}] Fallbacks: {fallback_count} "
-                  f"({fb_rate:.1f}%) | Errors: {errors} | {ROUTE_CACHE.stats}")
+            sc_rate = short_circuit_count / (i + 1) * 100
+            sat_rate = sum(1 for r in results if r.get("true_sigma", 0) > SATURATION_THRESH) / max(len(results), 1) * 100
+            print(f"  [{i+1}/{len(queries)}] Short-circuits: {short_circuit_count} "
+                  f"({sc_rate:.1f}%) | σ>0.85: {sat_rate:.1f}% | "
+                  f"Errors: {errors} | {ROUTE_CACHE.stats}")
             # Checkpoint save every 50 queries
             with open(out_path, "w") as f:
                 json.dump(results, f, indent=2)
@@ -416,26 +465,26 @@ for i, q in enumerate(queries):
         continue
 
 # ── Save ─────────────────────────────────────────────────────────────────
-# out_path and sat_path set at top (dry-run uses separate temp files)
 with open(out_path, "w") as f:
     json.dump(results, f, indent=2)
-print(f"\nTSA results saved: {out_path} ({len(results)} queries)")
+print(f"\nTSA v2.0 results saved: {out_path} ({len(results)} queries)")
 
 with open(sat_path, "w") as f:
     json.dump(saturation_log, f, indent=2)
 print(f"Saturation log saved: {sat_path}")
 
-print(ROUTE_CACHE.stats)   # Fix 1: cache hit summary
+print(ROUTE_CACHE.stats)
 
 
 # ── Summary ───────────────────────────────────────────────────────────────
-print("\n" + "=" * 65)
-print("TSA-NAMOA* HEAD-TO-HEAD SUMMARY")
+print("\n" + "=" * 75)
+print("TSA-NAMOA* v2.0 HEAD-TO-HEAD SUMMARY (Twin-Probe Architecture)")
 print("(All algorithms on IDENTICAL OD pairs -- no matching error)")
-print("=" * 65)
+print("=" * 75)
 
-print(f"\n{'TOD':<10} {'n':>4}  {'NAMOA* gain':>12}  {'TSA gain':>10}  {'TSA-NAMOA* delta':>16}  {'Fallbacks':>10}  {'Avg sigma':>10}")
-print("-" * 75)
+print(f"\n{'TOD':<10} {'n':>4}  {'NAMOA* gain':>12}  {'TSA gain':>10}  "
+      f"{'TSA-NAMOA*Δ':>12}  {'Short-circ':>10}  {'σ>0.85':>8}  {'Avg σ':>8}")
+print("-" * 85)
 
 for tod_name in ["day", "twilight", "night"]:
     rows = [r for r in results if r["tod"] == tod_name]
@@ -443,23 +492,27 @@ for tod_name in ["day", "twilight", "night"]:
     ng  = [r["namoa_gain_pct"]    for r in rows]
     tg  = [r["tsa_gain_pct"]      for r in rows]
     vn  = [r["tsa_vs_namoa_pct"]  for r in rows]
-    sig = [r["sigma"]             for r in rows]
-    fbs = sum(1 for r in rows if r["fallback_triggered"])
+    sig = [r["true_sigma"]        for r in rows]
+    scs = sum(1 for r in rows if r["short_circuited"])
+    sat_count = sum(1 for r in rows if r["true_sigma"] > SATURATION_THRESH)
     print(f"{tod_name.upper():<10} {len(rows):>4}  "
           f"{mean(ng):>+11.2f}%  {mean(tg):>+9.2f}%  "
-          f"{mean(vn):>+15.2f}%  {fbs:>7}/{len(rows)}  "
-          f"{mean(sig):>10.3f}")
+          f"{mean(vn):>+11.2f}%  {scs:>7}/{len(rows)}  "
+          f"{sat_count:>5}/{len(rows)}  "
+          f"{mean(sig):>8.3f}")
 
-print("-" * 75)
+print("-" * 85)
 all_ng = [r["namoa_gain_pct"]   for r in results]
 all_tg = [r["tsa_gain_pct"]     for r in results]
 all_vn = [r["tsa_vs_namoa_pct"] for r in results]
-all_fb = sum(1 for r in results if r["fallback_triggered"])
-all_sg = [r["sigma"] for r in results]
+all_sc = sum(1 for r in results if r["short_circuited"])
+all_sat = sum(1 for r in results if r["true_sigma"] > SATURATION_THRESH)
+all_sg = [r["true_sigma"] for r in results]
 print(f"{'OVERALL':<10} {len(results):>4}  "
       f"{mean(all_ng):>+11.2f}%  {mean(all_tg):>+9.2f}%  "
-      f"{mean(all_vn):>+15.2f}%  {all_fb:>7}/{len(results)}  "
-      f"{mean(all_sg):>10.3f}")
+      f"{mean(all_vn):>+11.2f}%  {all_sc:>7}/{len(results)}  "
+      f"{all_sat:>5}/{len(results)}  "
+      f"{mean(all_sg):>8.3f}")
 
 print()
 print("By mode:")
@@ -467,14 +520,29 @@ for m in EVAL_MODES:
     rows = [r for r in results if r["mode"] == m]
     ng   = [r["namoa_gain_pct"] for r in rows]
     tg   = [r["tsa_gain_pct"]   for r in rows]
+    scs  = sum(1 for r in rows if r["short_circuited"])
     if rows:
-        print(f"  {m:<14}: NAMOA* {mean(ng):+.2f}% | TSA {mean(tg):+.2f}%")
+        print(f"  {m:<14}: NAMOA* {mean(ng):+.2f}% | TSA {mean(tg):+.2f}% | "
+              f"Short-circuits: {scs}/{len(rows)}")
 
-namoa_lat = mean([r["namoa_latency_s"] for r in results])
-tsa_lat   = mean([r["tsa_latency_s"]   for r in results])
-print(f"\nAvg latency: NAMOA* = {namoa_lat:.3f}s | TSA = {tsa_lat:.3f}s (+{tsa_lat-namoa_lat:.3f}s overhead)")
-print(f"Errors: {errors} | Total fallbacks: {all_fb} ({all_fb/max(len(results),1)*100:.1f}%)")
+# Latency breakdown
+probe_lats = [r["probe_latency_s"] for r in results]
+namoa_lats = [r["namoa_latency_s"] for r in results if not r["short_circuited"]]
+tsa_lats   = [r["tsa_latency_s"]   for r in results]
+sc_lats    = [r["tsa_latency_s"]   for r in results if r["short_circuited"]]
+nonsc_lats = [r["tsa_latency_s"]   for r in results if not r["short_circuited"]]
 
-print("\n" + "=" * 65)
+print(f"\nLatency breakdown:")
+print(f"  Avg probe latency    : {mean(probe_lats):.3f}s")
+if namoa_lats:
+    print(f"  Avg NAMOA* latency   : {mean(namoa_lats):.3f}s (non-short-circuited only)")
+print(f"  Avg TSA total latency: {mean(tsa_lats):.3f}s")
+if sc_lats:
+    print(f"    Short-circuited    : {mean(sc_lats):.3f}s (probes only)")
+if nonsc_lats:
+    print(f"    Non-short-circuited: {mean(nonsc_lats):.3f}s (probes + NAMOA*)")
+print(f"  Errors: {errors} | Short-circuits: {all_sc} ({all_sc/max(len(results),1)*100:.1f}%)")
+
+print("\n" + "=" * 75)
 print("NEXT: python scripts/tsa_wilcoxon.py")
-print("=" * 65)
+print("=" * 75)

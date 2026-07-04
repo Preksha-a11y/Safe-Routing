@@ -507,6 +507,131 @@ def a_star_safety_only(G: nx.MultiDiGraph,
     return None
 
 
+# ── TWIN-PROBE FUNCTIONS (TSA-NAMOA* v2.0) ───────────────────────────────────
+
+def probe_time_optimal(G: nx.MultiDiGraph,
+                       source: str,
+                       target: str,
+                       mode: str = "pedestrian",
+                       tod: str = "day",
+                       dyn: dict = None) -> Optional[Label]:
+    """Probe 1: Bidirectional Dijkstra optimized purely for travel time.
+
+    Part of the Twin-Probe architecture (TSA-NAMOA* v2.0).
+    Finds the single fastest route in < 0.1s using NetworkX's
+    bidirectional Dijkstra with edge_time_cost as weight.
+
+    Returns a full Label with (g_time, g_safe, path_nodes) so it
+    can be used directly as a final route result.
+    """
+    import time as _time
+    t0 = _time.time()
+
+    def time_weight(u, v, edge_data):
+        # MultiDiGraph: edge_data is {key: attr_dict} for parallel edges
+        if isinstance(edge_data, dict) and any(isinstance(k, int) for k in edge_data):
+            return min(edge_time_cost(ed, mode, tod) for ed in edge_data.values())
+        return edge_time_cost(edge_data, mode, tod)
+
+    try:
+        length, path = nx.bidirectional_dijkstra(G, source, target, weight=time_weight)
+    except (nx.NetworkXNoPath, nx.NodeNotFound):
+        print(f"  [Probe-Time] No path found {source} -> {target}")
+        return None
+
+    # Walk the path to compute both g_time and g_safe
+    path_str = [str(n) for n in path]
+    total_time = 0.0
+    total_safe = 0.0
+    for i in range(len(path_str) - 1):
+        u, v = path_str[i], path_str[i + 1]
+        # Pick the minimum-time parallel edge (same as Dijkstra chose)
+        best_ed = min(G[u][v].values(), key=lambda ed: edge_time_cost(ed, mode, tod))
+        total_time += edge_time_cost(best_ed, mode, tod)
+        total_safe += edge_safe_cost(best_ed, tod) + dynamic_safe_delta(best_ed, mode, dyn or {})
+
+    elapsed = _time.time() - t0
+    print(f"  [Probe-Time] Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "
+          f"Time={total_time:.1f}s Safety={total_safe:.2f}")
+
+    return Label(
+        node=target,
+        g_time=total_time,
+        g_safe=total_safe,
+        f_time=total_time,
+        f_safe=total_safe,
+        parent=None,
+        path_nodes=path_str,
+    )
+
+
+def probe_safety_optimal(G: nx.MultiDiGraph,
+                         source: str,
+                         target: str,
+                         mode: str = "pedestrian",
+                         tod: str = "day",
+                         dyn: dict = None) -> Optional[Label]:
+    """Probe 2: Bidirectional Dijkstra optimized purely for safety cost.
+
+    Part of the Twin-Probe architecture (TSA-NAMOA* v2.0).
+    Finds the single safest route in ~0.3-0.5s using bidirectional
+    Dijkstra with (edge_safe_cost + dynamic_safe_delta) as weight.
+
+    No admissible safety heuristic exists (Euclidean distance doesn't
+    bound safety cost), so Dijkstra is the correct algorithm here.
+    Bidirectional halves the search space for an extra ~2x speedup.
+
+    Returns a full Label with (g_time, g_safe, path_nodes).
+    """
+    import time as _time
+    t0 = _time.time()
+
+    _dyn = dyn or {}
+
+    def safe_weight(u, v, edge_data):
+        # MultiDiGraph: edge_data is {key: attr_dict} for parallel edges
+        if isinstance(edge_data, dict) and any(isinstance(k, int) for k in edge_data):
+            return min(
+                edge_safe_cost(ed, tod) + dynamic_safe_delta(ed, mode, _dyn)
+                for ed in edge_data.values()
+            )
+        return edge_safe_cost(edge_data, tod) + dynamic_safe_delta(edge_data, mode, _dyn)
+
+    try:
+        length, path = nx.bidirectional_dijkstra(G, source, target, weight=safe_weight)
+    except (nx.NetworkXNoPath, nx.NodeNotFound):
+        print(f"  [Probe-Safety] No path found {source} -> {target}")
+        return None
+
+    # Walk the path to compute both g_time and g_safe
+    path_str = [str(n) for n in path]
+    total_time = 0.0
+    total_safe = 0.0
+    for i in range(len(path_str) - 1):
+        u, v = path_str[i], path_str[i + 1]
+        # Pick the minimum-safety parallel edge (same as Dijkstra chose)
+        best_ed = min(
+            G[u][v].values(),
+            key=lambda ed: edge_safe_cost(ed, tod) + dynamic_safe_delta(ed, mode, _dyn)
+        )
+        total_time += edge_time_cost(best_ed, mode, tod)
+        total_safe += edge_safe_cost(best_ed, tod) + dynamic_safe_delta(best_ed, mode, _dyn)
+
+    elapsed = _time.time() - t0
+    print(f"  [Probe-Safety] Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "
+          f"Time={total_time:.1f}s Safety={total_safe:.2f}")
+
+    return Label(
+        node=target,
+        g_time=total_time,
+        g_safe=total_safe,
+        f_time=total_time,
+        f_safe=total_safe,
+        parent=None,
+        path_nodes=path_str,
+    )
+
+
 def is_dominated_eps(g_time: float, g_safe: float,
                      cost_set: List[Tuple[float, float]],
                      epsilon: float = 0.0) -> bool:
@@ -604,7 +729,7 @@ def find_safe_routes(G: nx.MultiDiGraph,
     elif tod is None:
         from datetime import datetime
         h = datetime.now().hour
-        tod = "day" if 8 <= h < 17 else ("twilight" if (5 <= h < 8 or 17 <= h < 20) else "night")
+        tod = "day" if 5 <= h < 17 else ("twilight" if 17 <= h < 20 else "night")
 
     # ── Dynamic factors: use pre-fetched if provided, else fetch live ────────
     if pre_dyn is not None:

@@ -62,7 +62,7 @@ LIGHT_PERIOD_HOURS = {
     "twilight": None,       # everything between day and night (see get_time_period)
     "night":    (20, 6),    # 8:00pm - 6:00am: full night
 }
-# Twilight = 5:30am-8:00am and 5:30pm-8:00pm (morning + evening)
+# Twilight = 5:00pm-8:00pm ONLY (evening rush hour in Bengaluru)
 
 # r_light multipliers per period
 LIGHT_PERIOD_MULT = {
@@ -284,9 +284,9 @@ def get_time_period(hour: int = None) -> Dict:
     Classify current time as day / twilight / night.
 
     3 periods for Bengaluru (12.97°N):
-      Day:      8:00am - 5:30pm  (full sunlight)
-      Twilight: 5:30am - 8:00am  AND  5:30pm - 8:00pm  (CRITICAL safety gap)
-      Night:    8:00pm - 5:30am  (darkness, streetlights)
+      Day:      5:00am - 5:00pm  (full sunlight + early morning)
+      Twilight: 5:00pm - 8:00pm  (evening rush hour — CRITICAL safety gap)
+      Night:    8:00pm - 5:00am  (darkness, streetlights)
 
     The twilight period (r_light_mult=0.5) reflects the dangerous transition:
     - Visibility dropping but eyes not yet night-adapted
@@ -304,11 +304,11 @@ def get_time_period(hour: int = None) -> Dict:
     if hour is None:
         hour = datetime.now().hour
 
-    # Day: 8am to 5:30pm (use 8-17 for integer hours)
-    if 8 <= hour < 17:
+    # Day: 5am to 5pm (expanded to include early morning — not rush hour)
+    if 5 <= hour < 17:
         period = "day"
-    # Twilight: 5:30am-8am and 5:30pm-8pm (5-8 and 17-20 for integer hours)
-    elif (5 <= hour < 8) or (17 <= hour < 20):
+    # Twilight: 5pm-8pm ONLY (evening rush hour in Bengaluru)
+    elif 17 <= hour < 20:
         period = "twilight"
     # Night: 8pm to 5am
     else:

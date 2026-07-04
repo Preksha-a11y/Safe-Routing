@@ -126,6 +126,35 @@ def compute_saturation(pareto_front: List) -> float:
     return round(sigma, 4)
 
 
+# ── Twin-Probe Sigma (TSA-NAMOA* v2.0) ────────────────────────────────────
+
+def compute_sigma_from_probes(fastest_label, safest_label) -> float:
+    """Compute true σ from two extreme probe routes (Twin-Probe v2.0).
+
+    This is mathematically equivalent to compute_saturation() but works
+    with exactly two Labels instead of a full Pareto front.  The two
+    probes are the extreme corners of the Pareto front, so their spread
+    equals the maximum possible spread — making this exact, not estimated.
+
+    Parameters
+    ----------
+    fastest_label : Label with (g_time, g_safe) from Probe-1 (time-optimal)
+    safest_label  : Label with (g_time, g_safe) from Probe-2 (safety-optimal)
+
+    Returns
+    -------
+    float : σ ∈ [0.0, 1.0]
+        0.0 = large spread between probes (rich Pareto front expected)
+        1.0 = probes converged to same point (fully saturated)
+    """
+    spread = math.sqrt(
+        (fastest_label.g_time - safest_label.g_time) ** 2 +
+        (fastest_label.g_safe - safest_label.g_safe) ** 2
+    )
+    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_MAX_SPREAD)
+    return round(sigma, 4)
+
+
 # ── Adaptive Epsilon ───────────────────────────────────────────────────────
 
 def adaptive_epsilon(tod: str, sigma: float, caller_epsilon: Optional[float] = None) -> float:
