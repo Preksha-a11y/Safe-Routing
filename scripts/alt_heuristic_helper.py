@@ -20,9 +20,10 @@ from typing import Callable, Tuple
 
 # ── Path setup ────────────────────────────────────────────────────────────
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-_SRC_DIR    = os.path.join(_SCRIPT_DIR, '..', 'src')
-_ROOT_DIR   = os.path.join(_SCRIPT_DIR, '..')
-sys.path.insert(0, _SRC_DIR)
+_SRC_DIR    = os.path.abspath(os.path.join(_SCRIPT_DIR, '..', 'src'))
+_ROOT_DIR   = os.path.abspath(os.path.join(_SCRIPT_DIR, '..'))
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
 
 # ── Module-level cache: avoids reloading .pkl files per query ─────────────
 _LH_CACHE: dict = {}   # key: (mode, tod) → LandmarkHeuristic | None

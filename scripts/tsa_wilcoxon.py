@@ -159,7 +159,7 @@ print()
 print("=" * 65)
 print("PAPER TABLE: TSA-NAMOA* vs NAMOA* vs Dijkstra")
 print("=" * 65)
-print(f"{'TOD':<10} {'n':>4}  {'NAMOA*(gain)':>13} {'TSA(gain)':>11} {'TSA delta':>11} {'Fallback%':>11}")
+print(f"{'TOD':<10} {'n':>4}  {'NAMOA*(gain)':>13} {'TSA(gain)':>11} {'TSA delta':>11} {'ShortCirc%':>11}")
 print("-" * 55)
 
 for tod_name in ["day", "twilight", "night"]:
@@ -168,13 +168,13 @@ for tod_name in ["day", "twilight", "night"]:
     ng = mean([r['namoa_gain_pct'] for r in rows])
     tg = mean([r['tsa_gain_pct']   for r in rows])
     vn = mean([r['tsa_vs_namoa_pct'] for r in rows])
-    fb = sum(1 for r in rows if r['fallback_triggered']) / len(rows) * 100
+    fb = sum(1 for r in rows if r['short_circuited']) / len(rows) * 100
     print(f"{tod_name.upper():<10} {len(rows):>4}  {ng:>+12.2f}%  {tg:>+10.2f}%  {vn:>+10.2f}%  {fb:>10.1f}%")
 
 all_ng = mean([r['namoa_gain_pct']   for r in results])
 all_tg = mean([r['tsa_gain_pct']     for r in results])
 all_vn = mean([r['tsa_vs_namoa_pct'] for r in results])
-all_fb = sum(1 for r in results if r['fallback_triggered']) / len(results) * 100
+all_fb = sum(1 for r in results if r['short_circuited']) / len(results) * 100
 print("-" * 55)
 print(f"{'OVERALL':<10} {len(results):>4}  {all_ng:>+12.2f}%  {all_tg:>+12.2f}%  {all_vn:>+10.2f}%  {all_fb:>10.1f}%")
 
@@ -185,8 +185,8 @@ print("KEY RESULT -- Twilight Saturation Fix:")
 print(f"  NAMOA* twilight gain : {mean([r['namoa_gain_pct'] for r in twi]):+.2f}%")
 print(f"  TSA    twilight gain : {mean([r['tsa_gain_pct']   for r in twi]):+.2f}%")
 print(f"  Improvement         : {mean([r['tsa_vs_namoa_pct'] for r in twi]):+.2f}%")
-print(f"  Fallback rate       : {sum(1 for r in twi if r['fallback_triggered'])/len(twi)*100:.1f}%")
-print(f"  Avg sigma           : {mean([r['sigma'] for r in twi]):.3f}")
+print(f"  Fallback rate       : {sum(1 for r in twi if r['short_circuited'])/len(twi)*100:.1f}%")
+print(f"  Avg sigma           : {mean([r['true_sigma'] for r in twi]):.3f}")
 
 # ── Save ──────────────────────────────────────────────────────────────────
 out_path = os.path.join(_ROOT, 'data', 'tsa_wilcoxon_results.json')

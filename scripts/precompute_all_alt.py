@@ -95,7 +95,7 @@ def main():
     for f in sorted(os.listdir(LANDMARKS_DIR)):
         if f.endswith(".pkl"):
             size_mb = os.path.getsize(os.path.join(LANDMARKS_DIR, f)) / (1024*1024)
-            print(f"  ✓ {f} ({size_mb:.1f} MB)")
+            print(f"  [OK] {f} ({size_mb:.1f} MB)")
 
 
 if __name__ == "__main__":

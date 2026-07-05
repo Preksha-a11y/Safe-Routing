@@ -93,10 +93,10 @@ def ellipse_subgraph(
 
 
 _FACTOR_TABLE = [
-    (0,      2_000,  2.5),   # < 2 km: very short, allow wide search
-    (2_000,  5_000,  2.0),   # 2–5 km: medium short
-    (5_000,  15_000, 1.5),   # 5–15 km: standard
-    (15_000, 999999, 1.3),   # > 15 km: long, tight ellipse
+    (0,      2_000,  3.0),   # < 2 km: very short, allow wide search
+    (2_000,  5_000,  2.5),   # 2–5 km: medium short
+    (5_000,  15_000, 2.0),   # 5–15 km: standard (was 1.5)
+    (15_000, 999999, 1.6),   # > 15 km: long, tight ellipse (was 1.3)
 ]
 
 def adaptive_ellipse_subgraph(G: nx.MultiDiGraph, source: str, target: str) -> nx.MultiDiGraph:

@@ -208,14 +208,25 @@ class LandmarkHeuristic:
             for i in range(k):
                 d_n = dft_list[i].get(node)
                 if d_n is not None:
+                    # Bound 1: d(L, t) - d(L, n)
                     v = t_time[i] - d_n
                     if v > h_time:
                         h_time = v
+                    # Bound 2: d(n, L) - d(t, L) ≈ d(L, n) - d(L, t)  (for symmetric edge costs)
+                    v2 = d_n - t_time[i]
+                    if v2 > h_time:
+                        h_time = v2
+                
                 d_n = dfs_list[i].get(node)
                 if d_n is not None:
+                    # Bound 1: d(L, t) - d(L, n)
                     v = t_safe[i] - d_n
                     if v > h_safe:
                         h_safe = v
+                    # Bound 2: d(n, L) - d(t, L) ≈ d(L, n) - d(L, t)
+                    v2 = d_n - t_safe[i]
+                    if v2 > h_safe:
+                        h_safe = v2
             return (h_time, h_safe)
 
         return _h

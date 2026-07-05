@@ -192,5 +192,21 @@ def main():
     nx.write_graphml(G, out_path)
     print(f"Graph with all 8-factor static layers saved to {out_path}")
 
+    # ── STEP 5: Lighting Enrichment ──────────────────────────────────────────
+    # Load cached street lamp JSON and update r_light edge values automatically.
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
+    try:
+        from enrich_lighting_overpass import load_or_fetch_lamps, enrich_graph, SEARCH_RADIUS
+        print("\nRunning street lamp lighting enrichment...")
+        lamps = load_or_fetch_lamps(force_fetch=False)
+        if lamps:
+            enrich_graph(out_path, lamps, SEARCH_RADIUS, dry_run=False)
+        else:
+            print("  [WARN] No lamp cache found — skipping lighting enrichment.")
+            print("         Run scripts/enrich_lighting_overpass.py once to populate cache.")
+    except ImportError as e:
+        print(f"  [WARN] Could not import lighting enrichment module: {e}")
+
 if __name__ == '__main__':
     main()

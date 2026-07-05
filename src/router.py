@@ -54,8 +54,8 @@ MODE_PROFILES = {
 # All rows sum to 1.0.
 WEIGHT_PROFILES = {
     # Pedestrian: most vulnerable — crime + lighting critical
-    "pedestrian": dict(crime=0.28, light=0.22, traffic=0.04, weather=0.04,
-                       coverage=0.14, police=0.10, hospital=0.04, crowd=0.14),
+    "pedestrian": dict(crime=0.28, light=0.22, traffic=0.12, weather=0.04,
+                       coverage=0.12, police=0.10, hospital=0.04, crowd=0.08),
     # Two-wheeler: exposed rider — crime + weather + lighting matter more than traffic
     "twowheeler": dict(crime=0.25, light=0.18, traffic=0.15, weather=0.10,
                        coverage=0.10, police=0.08, hospital=0.05, crowd=0.09),
@@ -227,7 +227,7 @@ def make_heuristic(G: nx.MultiDiGraph, target: str, mode: str):
         dlon = (t_lon - n_lon) * 111_000.0 * math.cos(math.radians((t_lat + n_lat) / 2))
         dist = math.sqrt(dlat * dlat + dlon * dlon)
         h_time = dist / max(max_speed, 0.1)   # seconds (admissible lower bound)
-        h_safe = 0.0                           # always admissible
+        h_safe = dist                          # Euclidean dist is an admissible lower bound for safe_weight
         return (h_time, h_safe)
 
     return _h
@@ -248,6 +248,7 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
                epsilon: float = 0.0,
                max_labels: int = 500000,
                time_limit_s: float = 30.0,
+               log_prefix: str = "[NAMOA*]",
                heuristic_fn=None,
                dyn: dict = None) -> List[Label]:
     """Run NAMOA* bi-objective shortest path from source to target.
@@ -302,11 +303,10 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
     while open_set:
         # Time and label budget checks
         if time.time() - start_time > time_limit_s:
-            print(f"  [NAMOA*] Time limit {time_limit_s}s reached. "
-                  f"Partial front: {len(pareto_front)} solutions.")
+            print(f"  {log_prefix} TIMEOUT ({time_limit_s}s)! Reached {len(pareto_front)} pareto solutions.")
             break
         if labels_expanded >= max_labels:
-            print(f"  [NAMOA*] Label budget {max_labels} reached. "
+            print(f"  {log_prefix} Label budget {max_labels} reached. "
                   f"Partial front: {len(pareto_front)} solutions.")
             break
 
@@ -351,15 +351,15 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
             if is_dominated_eps(new_g_time, new_g_safe, neighbor_costs, epsilon):
                 continue
 
-            # Prune against Pareto front at target
-            front_costs = [(l.g_time, l.g_safe) for l in pareto_front]
-            if is_dominated_eps(new_g_time, new_g_safe, front_costs, epsilon):
-                continue
-
             # Compute heuristic
             h_n = _h(neighbor, target)
             new_f_time = new_g_time + h_n[0]
             new_f_safe = new_g_safe + h_n[1]
+
+            # Prune against Pareto front at target using admissible f-values
+            front_costs = [(l.g_time, l.g_safe) for l in pareto_front]
+            if is_dominated_eps(new_f_time, new_f_safe, front_costs, epsilon):
+                continue
 
             new_label = Label(
                 node=neighbor,
@@ -383,7 +383,7 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
             heapq.heappush(open_set, new_label)
 
     elapsed = time.time() - start_time
-    print(f"  [NAMOA*] Done in {elapsed:.2f}s | Labels expanded: {labels_expanded:,} "
+    print(f"  {log_prefix} Done in {elapsed:.2f}s | Labels expanded: {labels_expanded:,} "
           f"| Pareto solutions: {len(pareto_front)}  [unidir]")
     return pareto_front
 
@@ -394,11 +394,12 @@ def namoa_star(G: nx.MultiDiGraph,
                target: str,
                mode: str        = "pedestrian",
                tod: str         = "day",
-               epsilon: float   = 0.005,
+               epsilon: float   = 0.0,
                max_labels: int  = 500_000,
                time_limit_s: float = 30.0,
-               heuristic_fn     = None,
+               heuristic_fn: callable = None,
                dyn: dict        = None,
+               log_prefix: str  = "[NAMOA*]",
                bidirectional: bool = False) -> List[Label]:
     """
     Public NAMOA* entry point.
@@ -428,7 +429,7 @@ def namoa_star(G: nx.MultiDiGraph,
             )
         except Exception as _bidir_err:
             # Any error in bidir → fall back silently to unidirectional
-            print(f"  [NAMOA*] Bidir fallback to unidir: {_bidir_err}")
+            print(f"  {log_prefix} Bidir fallback to unidir: {_bidir_err}")
 
     # Unidirectional (original implementation)
     return _namoa_star_unidir(
@@ -438,6 +439,7 @@ def namoa_star(G: nx.MultiDiGraph,
         max_labels=max_labels,
         time_limit_s=time_limit_s,
         heuristic_fn=heuristic_fn,
+        log_prefix=log_prefix,
         dyn=dyn,
     )
 
@@ -514,7 +516,8 @@ def probe_time_optimal(G: nx.MultiDiGraph,
                        target: str,
                        mode: str = "pedestrian",
                        tod: str = "day",
-                       dyn: dict = None) -> Optional[Label]:
+                       dyn: dict = None,
+                       log_prefix: str = "[Probe-Time]") -> Optional[Label]:
     """Probe 1: Bidirectional Dijkstra optimized purely for travel time.
 
     Part of the Twin-Probe architecture (TSA-NAMOA* v2.0).
@@ -529,14 +532,14 @@ def probe_time_optimal(G: nx.MultiDiGraph,
 
     def time_weight(u, v, edge_data):
         # MultiDiGraph: edge_data is {key: attr_dict} for parallel edges
-        if isinstance(edge_data, dict) and any(isinstance(k, int) for k in edge_data):
+        if any(isinstance(k, int) for k in edge_data):
             return min(edge_time_cost(ed, mode, tod) for ed in edge_data.values())
         return edge_time_cost(edge_data, mode, tod)
 
     try:
         length, path = nx.bidirectional_dijkstra(G, source, target, weight=time_weight)
     except (nx.NetworkXNoPath, nx.NodeNotFound):
-        print(f"  [Probe-Time] No path found {source} -> {target}")
+        print(f"  {log_prefix} No path found {source} -> {target}")
         return None
 
     # Walk the path to compute both g_time and g_safe
@@ -551,7 +554,7 @@ def probe_time_optimal(G: nx.MultiDiGraph,
         total_safe += edge_safe_cost(best_ed, tod) + dynamic_safe_delta(best_ed, mode, dyn or {})
 
     elapsed = _time.time() - t0
-    print(f"  [Probe-Time] Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "
+    print(f"  {log_prefix} Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "
           f"Time={total_time:.1f}s Safety={total_safe:.2f}")
 
     return Label(
@@ -570,7 +573,8 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
                          target: str,
                          mode: str = "pedestrian",
                          tod: str = "day",
-                         dyn: dict = None) -> Optional[Label]:
+                         dyn: dict = None,
+                         log_prefix: str = "[Probe-Safety]") -> Optional[Label]:
     """Probe 2: Bidirectional Dijkstra optimized purely for safety cost.
 
     Part of the Twin-Probe architecture (TSA-NAMOA* v2.0).
@@ -590,7 +594,7 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
 
     def safe_weight(u, v, edge_data):
         # MultiDiGraph: edge_data is {key: attr_dict} for parallel edges
-        if isinstance(edge_data, dict) and any(isinstance(k, int) for k in edge_data):
+        if any(isinstance(k, int) for k in edge_data):
             return min(
                 edge_safe_cost(ed, tod) + dynamic_safe_delta(ed, mode, _dyn)
                 for ed in edge_data.values()
@@ -600,7 +604,7 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
     try:
         length, path = nx.bidirectional_dijkstra(G, source, target, weight=safe_weight)
     except (nx.NetworkXNoPath, nx.NodeNotFound):
-        print(f"  [Probe-Safety] No path found {source} -> {target}")
+        print(f"  {log_prefix} No path found {source} -> {target}")
         return None
 
     # Walk the path to compute both g_time and g_safe
@@ -618,7 +622,7 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
         total_safe += edge_safe_cost(best_ed, tod) + dynamic_safe_delta(best_ed, mode, _dyn)
 
     elapsed = _time.time() - t0
-    print(f"  [Probe-Safety] Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "
+    print(f"  {log_prefix} Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "
           f"Time={total_time:.1f}s Safety={total_safe:.2f}")
 
     return Label(

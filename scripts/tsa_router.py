@@ -13,7 +13,7 @@ tsa_router.py.  It replaces the "Predictive" sigma model with a
     1. Probe 1 — Bidirectional Dijkstra on time cost  (~0.05s)
     2. Probe 2 — Bidirectional Dijkstra on safety cost (~0.3s)
     3. Compute true_sigma from the two extreme routes  (exact)
-    4. Short-circuit if σ > threshold (return probes only)
+    4. Short-circuit if sigma > threshold (return probes only)
     5. Otherwise: run NAMOA* once with exact adaptive ε
 
   Benefits over v1.0:
@@ -32,14 +32,14 @@ FORMAL PROPERTIES
                   between them.
 
   ε-Optimality:   All returned routes satisfy the ε-dominance
-                  criterion with ε = ε(τ, σ_true) ≤ ε_base(τ).
+                  criterion with ε = ε(τ, sigma_true) ≤ ε_base(τ).
 
-  Short-Circuit:  When σ_true > threshold, the probes ARE the only
+  Short-Circuit:  When sigma_true > threshold, the probes ARE the only
                   two meaningful extremes. Returning them directly is
                   mathematically equivalent to running NAMOA* (which
                   would find the same two routes in the saturated case).
 
-  Subsumption:    Setting σ=0 recovers standard NAMOA* behaviour.
+  Subsumption:    Setting sigma=0 recovers standard NAMOA* behaviour.
 
 USAGE
 -----
@@ -116,15 +116,15 @@ def tsa_find_safe_routes(
     tod         : 'day' | 'twilight' | 'night' | None (auto-detect)
     owm_api_key : OpenWeatherMap key (for live weather)
     pre_dyn     : pre-fetched dynamic factors (batch mode)
-    epsilon     : override epsilon (default: adaptive ε(τ, σ))
+    epsilon     : override epsilon (default: adaptive ε(τ, sigma))
     verbose     : print progress
 
     Returns
     -------
     dict with keys:
       safest, fastest, balanced     — route result dicts
-      sigma                         — true σ from Twin Probes
-      sigma_namoa                   — σ from NAMOA* Pareto front (if run)
+      sigma                         — true sigma from Twin Probes
+      sigma_namoa                   — sigma from NAMOA* Pareto front (if run)
       eps_adaptive                  — ε used in NAMOA* (if run)
       short_circuited               — True if probes were sufficient
       probe_latency_s               — time for both probes
@@ -433,7 +433,7 @@ if __name__ == "__main__":
     if ret.returncode != 0:
         print("SELF-TEST FAILED:", ret.stderr)
     else:
-        print("✅ pareto_saturation self-test passed")
+        print("[OK] pareto_saturation self-test passed")
 
     # Load graph and run one query
     print("\nLoading routing graph for live route test...")
@@ -459,8 +459,8 @@ if __name__ == "__main__":
                 verbose = True,
             )
             print(f"\n--- TSA-NAMOA* v2.0 Twilight Result ---")
-            print(f"  σ_probe     = {result['sigma']:.4f}")
-            print(f"  σ_namoa     = {result.get('sigma_namoa', 'N/A')}")
+            print(f"  sigma_probe     = {result['sigma']:.4f}")
+            print(f"  sigma_namoa     = {result.get('sigma_namoa', 'N/A')}")
             print(f"  Short-circ  = {result['short_circuited']}")
             print(f"  ε_adaptive  = {result.get('eps_adaptive', 'N/A')}")
             print(f"  Pareto size = {result['pareto_front_size']}")
@@ -469,7 +469,7 @@ if __name__ == "__main__":
             print(f"  Total lat   = {result['query_latency_s']}s")
         else:
             print("No twilight queries in evaluation_results.json")
-            print("✅ Module loaded successfully — run evaluate_tsa.py for full test")
+            print("[OK] Module loaded successfully — run evaluate_tsa.py for full test")
     except FileNotFoundError as e:
         print(f"Graph/data not found ({e}) — run from project root.")
-        print("✅ Module structure OK — missing data files only.")
+        print("[OK] Module structure OK — missing data files only.")

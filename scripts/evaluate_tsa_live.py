@@ -256,6 +256,7 @@ for i, q in enumerate(queries):
         # Compute true sigma from probes
         true_sigma  = compute_sigma_from_probes(fastest_probe, safest_probe)
         sat_thresh  = adaptive_saturation_thresh(tod, mode)
+        # The standard NAMOA* pass above is baseline reporting only.
         is_sc       = true_sigma > sat_thresh
 
         # ── Route computation ─────────────────────────────────────────────
@@ -365,7 +366,7 @@ for i, q in enumerate(queries):
             sc_rate = short_circuit_count / (i + 1) * 100
             sat_count = sum(1 for r in results if r["true_sigma"] > SATURATION_THRESH)
             print(f"  [{i+1}/{len(queries)}] SC={short_circuit_count} ({sc_rate:.0f}%) | "
-                  f"σ>0.85: {sat_count}/{len(results)} | "
+                  f"sigma>0.85: {sat_count}/{len(results)} | "
                   f"Err={errors} | Lat={total_latency:.2f}s")
 
     except Exception as e:
@@ -410,8 +411,8 @@ if results:
     print(f"    TSA vs NAMOA*  : {mean(tsa_vs):+.2f}%")
 
     print(f"\n  Saturation:")
-    print(f"    Mean σ (probe) : {mean(sigmas):.3f}")
-    print(f"    σ > 0.85       : {sat_count}/{len(results)} "
+    print(f"    Mean sigma (probe) : {mean(sigmas):.3f}")
+    print(f"    sigma > 0.85       : {sat_count}/{len(results)} "
           f"({sat_count/len(results)*100:.1f}%)")
     print(f"    Short-circuits : {short_circuit_count}/{len(results)} "
           f"({short_circuit_count/len(results)*100:.1f}%)")
@@ -435,7 +436,7 @@ if results:
             mg = mean([r["tsa_gain_pct"] for r in rows])
             ms = mean([r["true_sigma"] for r in rows])
             msc = sum(1 for r in rows if r["short_circuited"])
-            print(f"    {m:<14}: NAMOA*={mng:+.2f}% | TSA={mg:+.2f}% | σ={ms:.3f} | SC={msc}/{len(rows)}")
+            print(f"    {m:<14}: NAMOA*={mng:+.2f}% | TSA={mg:+.2f}% | sigma={ms:.3f} | SC={msc}/{len(rows)}")
 
 print(f"\n  Errors: {errors}")
 print("=" * 70)

@@ -84,7 +84,13 @@ _TOD_EPSILON_BASE = {
 
 # Empirical max spread calibrated from 600-query evaluation
 # (95th-percentile spread across all non-twilight queries)
-_EMPIRICAL_MAX_SPREAD = 1800.0   # safety-cost units
+# Scaled up for new WEIGHT_PROFILES (crime=0.7) where raw costs are in the tens of thousands.
+_EMPIRICAL_MAX_SPREAD = 35000.0   # safety-cost units
+
+# Twin-probe sigma is intentionally stricter than the full-front score.
+# The probe pair only approximates the extreme corners, so we calibrate
+# it with a smaller spread budget to avoid over-calling saturation.
+_EMPIRICAL_PROBE_MAX_SPREAD = 25000.0
 
 
 # ── Saturation Score ───────────────────────────────────────────────────────
@@ -122,7 +128,7 @@ def compute_saturation(pareto_front: List) -> float:
         (max(f2_vals) - min(f2_vals)) ** 2
     )
 
-    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_MAX_SPREAD)
+    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_PROBE_MAX_SPREAD)
     return round(sigma, 4)
 
 

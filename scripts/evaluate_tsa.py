@@ -196,6 +196,7 @@ results        = []
 saturation_log = []
 short_circuit_count = 0
 errors         = 0
+probe_sc_multi_pareto = 0
 
 for i, q in enumerate(queries):
     src, tgt = q.src_node, q.tgt_node
@@ -222,50 +223,7 @@ for i, q in enumerate(queries):
             b1_tmin   = b1.get("travel_time_min", 1)
             b1_norm   = b1_safe / max(b1_tmin, 1.0)
 
-            # ── Twin Probes ───────────────────────────────────────────────
-            t_probe = time.perf_counter()
-            fastest_probe = probe_time_optimal(
-                G_sub, src, tgt, mode=mode, tod=tod, dyn=pre_dyn
-            )
-            safest_probe = probe_safety_optimal(
-                G_sub, src, tgt, mode=mode, tod=tod, dyn=pre_dyn
-            )
-            probe_latency = time.perf_counter() - t_probe
-
-            if not fastest_probe or not safest_probe:
-                return None
-
-            # Compute true sigma from probes
-            true_sigma = compute_sigma_from_probes(fastest_probe, safest_probe)
-            sat_thresh = adaptive_saturation_thresh(tod, mode)
-
-            # ── SHORT CIRCUIT CHECK ───────────────────────────────────────
-            if true_sigma > sat_thresh:
-                # Probes are sufficient — no NAMOA* needed
-                tsa_safest = safest_probe
-                tsa_safe   = tsa_safest.g_safe
-                tsa_tmin   = tsa_safest.g_time / 60.0
-                tsa_norm   = tsa_safe / max(tsa_tmin, 1.0)
-
-                return {
-                    "short_circuited": True,
-                    "probe_latency": probe_latency,
-                    "namoa_latency": 0.0,
-                    "tsa_latency_exact": probe_latency,
-                    "b1_safe": b1_safe,
-                    "b1_tmin": b1_tmin,
-                    "b1_norm": b1_norm,
-                    "tsa_safe": tsa_safe,
-                    "tsa_tmin": tsa_tmin,
-                    "tsa_norm": tsa_norm,
-                    "pareto_size": 2,
-                    "true_sigma": true_sigma,
-                    "sigma_namoa": None,
-                    "eps_base": _TOD_EPSILON_BASE.get(tod, 0.005),
-                    "eps_adap": None,
-                }
-
-            # ── NAMOA* (base algorithm — with base epsilon) ───────────────
+            # ── BASELINE 2: NAMOA* (always run for fair comparison) ───────
             eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
             t_namoa = time.perf_counter()
             h_fn = build_combined_heuristic(G_sub, tgt, mode, tod, G_full=G)
@@ -275,7 +233,8 @@ for i, q in enumerate(queries):
                 epsilon=eps_base,
                 heuristic_fn=h_fn,
                 dyn=pre_dyn,
-                time_limit_s=15.0,
+                time_limit_s=60.0,
+                log_prefix="[Baseline NAMOA*]"
             )
             namoa_latency = time.perf_counter() - t_namoa
 
@@ -287,40 +246,69 @@ for i, q in enumerate(queries):
             namoa_tmin   = namoa_safest.g_time / 60.0
             namoa_norm   = namoa_safe / max(namoa_tmin, 1.0)
             namoa_gain   = (b1_norm - namoa_norm) / max(b1_norm, 1e-6) * 100
+            sigma_namoa  = compute_saturation(pareto)
 
-            # ── TSA-NAMOA* v2.0 (NAMOA* with exact adaptive epsilon) ─────
-            eps_adap = adaptive_epsilon(tod, true_sigma)
-            sigma_namoa = compute_saturation(pareto)
+            # ── OUR ALGORITHM: TSA-NAMOA* v2.0 (Twin-Probe Architecture) ──
+            # Step A: Twin Probes compute sigma in ~0.1s
+            t_probe = time.perf_counter()
+            fastest_probe = probe_time_optimal(
+                G_sub, src, tgt, mode=mode, tod=tod, dyn=pre_dyn, log_prefix="[TSA Step 1: Probe-Time]"
+            )
+            safest_probe = probe_safety_optimal(
+                G_sub, src, tgt, mode=mode, tod=tod, dyn=pre_dyn, log_prefix="[TSA Step 1: Probe-Safety]"
+            )
+            probe_latency = time.perf_counter() - t_probe
 
-            t_tsa_start = time.perf_counter()
-            if eps_adap < eps_base:
+            if not fastest_probe or not safest_probe:
+                return None
+
+            true_sigma = compute_sigma_from_probes(fastest_probe, safest_probe)
+            sat_thresh = adaptive_saturation_thresh(tod, mode)
+
+            if i < 5:
+                print(
+                    f"  [dbg {i+1}] true_sigma={true_sigma:.4f} | "
+                    f"sigma_namoa={sigma_namoa:.4f} | "
+                    f"pareto_size={len(pareto)} | thresh={sat_thresh:.3f}"
+                )
+
+            # Step B: Short-circuit or adaptive NAMOA*
+            tsa_search_time = 0.0
+            is_short_circuited = true_sigma > sat_thresh
+            if is_short_circuited and len(pareto) > 2:
+                probe_sc_multi_pareto += 1
+
+            if is_short_circuited:
+                # Probes are sufficient — skip expensive NAMOA*
+                tsa_safest = safest_probe
+                print(f"  [TSA-NAMOA*] Short-circuited! Skipped Step 2.")
+            else:
+                # Need deeper search with adaptive epsilon
+                eps_adap = adaptive_epsilon(tod, true_sigma)
+                t_tsa_start = time.perf_counter()
                 pareto_tsa = namoa_star(
                     G_sub, src, tgt,
                     mode=mode, tod=tod,
                     epsilon=eps_adap,
                     heuristic_fn=h_fn,
                     dyn=pre_dyn,
-                    time_limit_s=15.0,
+                    time_limit_s=60.0,
+                    log_prefix="[TSA Step 2: Adaptive-NAMOA*]"
                 )
                 tsa_search_time = time.perf_counter() - t_tsa_start
-            else:
-                pareto_tsa = list(pareto)
-                tsa_search_time = 0.0  # reused NAMOA* results
 
-            # TSA safest: pick from probes + NAMOA* Pareto
-            all_candidates = list(pareto_tsa) if pareto_tsa else list(pareto)
-            if safest_probe.g_safe < min(L.g_safe for L in all_candidates):
-                all_candidates.append(safest_probe)
+                all_candidates = list(pareto_tsa) if pareto_tsa else list(pareto)
+                if safest_probe.g_safe < min(L.g_safe for L in all_candidates):
+                    all_candidates.append(safest_probe)
+                tsa_safest = min(all_candidates, key=lambda L: L.g_safe)
 
-            tsa_safest = min(all_candidates, key=lambda L: L.g_safe)
-            tsa_safe   = tsa_safest.g_safe
-            tsa_tmin   = tsa_safest.g_time / 60.0
-            tsa_norm   = tsa_safe / max(tsa_tmin, 1.0)
-
+            tsa_safe = tsa_safest.g_safe
+            tsa_tmin = tsa_safest.g_time / 60.0
+            tsa_norm = tsa_safe / max(tsa_tmin, 1.0)
             true_tsa_latency = probe_latency + tsa_search_time
 
             return {
-                "short_circuited": False,
+                "short_circuited": is_short_circuited,
                 "probe_latency": probe_latency,
                 "namoa_latency": namoa_latency,
                 "tsa_latency_exact": true_tsa_latency,
@@ -335,20 +323,20 @@ for i, q in enumerate(queries):
                 "tsa_tmin": tsa_tmin,
                 "tsa_norm": tsa_norm,
                 "pareto_size": len(pareto),
-                "pareto_tsa_size": len(pareto_tsa) if pareto_tsa else len(pareto),
+                "pareto_tsa_size": len(pareto_tsa) if not is_short_circuited and 'pareto_tsa' in dir() else 2,
                 "true_sigma": true_sigma,
                 "sigma_namoa": sigma_namoa,
                 "eps_base": eps_base,
-                "eps_adap": eps_adap,
+                "eps_adap": adaptive_epsilon(tod, true_sigma) if not is_short_circuited else None,
             }
 
         import concurrent.futures
         with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
             future = executor.submit(_run_search)
             try:
-                query_res = future.result(timeout=35.0)
+                query_res = future.result(timeout=120.0)
             except concurrent.futures.TimeoutError:
-                print(f"  [Timeout] Query {i+1} hung for >35s. Skipping.")
+                print(f"  [Timeout] Query {i+1} hung for >120s. Skipping.")
                 errors += 1
                 continue
 
@@ -377,21 +365,13 @@ for i, q in enumerate(queries):
         eps_base = res["eps_base"]
         eps_adap = res.get("eps_adap")
 
-        if is_sc:
-            # Short-circuited: no base NAMOA* run, use probes as NAMOA* proxy
-            namoa_safe  = tsa_safe
-            namoa_tmin  = tsa_tmin
-            namoa_norm  = tsa_norm
-            namoa_gain  = tsa_gain
-            namoa_latency = 0.0
-            tsa_vs_namoa = 0.0
-        else:
-            namoa_safe  = res["namoa_safe"]
-            namoa_tmin  = res["namoa_tmin"]
-            namoa_norm  = res["namoa_norm"]
-            namoa_gain  = res["namoa_gain"]
-            namoa_latency = res["namoa_latency"]
-            tsa_vs_namoa = (namoa_norm - tsa_norm) / max(namoa_norm, 1e-6) * 100
+        # NAMOA* always runs now, so we always have real values
+        namoa_safe    = res["namoa_safe"]
+        namoa_tmin    = res["namoa_tmin"]
+        namoa_norm    = res["namoa_norm"]
+        namoa_gain    = res["namoa_gain"]
+        namoa_latency = res["namoa_latency"]
+        tsa_vs_namoa  = (namoa_norm - tsa_norm) / max(namoa_norm, 1e-6) * 100
 
         # Saturation label
         if true_sigma > SATURATION_THRESH:
@@ -541,6 +521,7 @@ if sc_lats:
     print(f"    Short-circuited    : {mean(sc_lats):.3f}s (probes only)")
 if nonsc_lats:
     print(f"    Non-short-circuited: {mean(nonsc_lats):.3f}s (probes + NAMOA*)")
+print(f"  Probe SC on multi-solution fronts: {probe_sc_multi_pareto}/{len(results)}")
 print(f"  Errors: {errors} | Short-circuits: {all_sc} ({all_sc/max(len(results),1)*100:.1f}%)")
 
 print("\n" + "=" * 75)

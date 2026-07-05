@@ -156,7 +156,6 @@ def main():
         data['safe_weight_twilight'] = length * (1.0 + (total_risk_twilight * PENALTY_MULTIPLIER))
         data['safe_weight_night'] = length * (1.0 + (total_risk_night * PENALTY_MULTIPLIER))
 
-    print("Writing final routing graphml...")
     nx.write_graphml(G, out_path)
     print(f"Routing graph with 8-factor engine saved to {out_path}")
 

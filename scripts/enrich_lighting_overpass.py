@@ -51,16 +51,7 @@ OVERPASS_URL  = "https://overpass-api.de/api/interpreter"
 SEARCH_RADIUS = 50        # metres — lamps within this distance count
 MAX_LAMPS_SAT = 5         # ≥5 lamps within radius → fully lit (r_light_base = 0.0)
 
-# ── CLI ───────────────────────────────────────────────────────────────────────
-parser = argparse.ArgumentParser()
-parser.add_argument("--radius",  type=int, default=SEARCH_RADIUS,
-                    help="Search radius in metres (default: 50)")
-parser.add_argument("--dry-run", action="store_true",
-                    help="Process only first 500 edges (for testing)")
-parser.add_argument("--no-cache", action="store_true",
-                    help="Force re-fetch lamps from Overpass (ignore cache)")
-args = parser.parse_args()
-SEARCH_RADIUS = args.radius
+# ── CLI (parsed only when run directly, not on import) ───────────────────────
 
 
 # ── STEP 1: FETCH STREET LAMPS FROM OVERPASS ─────────────────────────────────
@@ -399,6 +390,15 @@ def enrich_graph(graph_path: str, lamps: list,
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--radius",  type=int, default=SEARCH_RADIUS,
+                        help="Search radius in metres (default: 50)")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Process only first 500 edges (for testing)")
+    parser.add_argument("--no-cache", action="store_true",
+                        help="Force re-fetch lamps from Overpass (ignore cache)")
+    args = parser.parse_args()
+    SEARCH_RADIUS = args.radius
     print("=" * 65)
     print("CRISP v1.0 — Street Lighting Enrichment (Overpass API)")
     print("=" * 65)
