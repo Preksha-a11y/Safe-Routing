@@ -128,7 +128,7 @@ def compute_saturation(pareto_front: List) -> float:
         (max(f2_vals) - min(f2_vals)) ** 2
     )
 
-    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_PROBE_MAX_SPREAD)
+    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_MAX_SPREAD)
     return round(sigma, 4)
 
 
@@ -157,7 +157,7 @@ def compute_sigma_from_probes(fastest_label, safest_label) -> float:
         (fastest_label.g_time - safest_label.g_time) ** 2 +
         (fastest_label.g_safe - safest_label.g_safe) ** 2
     )
-    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_MAX_SPREAD)
+    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_PROBE_MAX_SPREAD)
     return round(sigma, 4)
 
 

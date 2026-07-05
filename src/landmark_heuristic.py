@@ -59,6 +59,8 @@ class LandmarkHeuristic:
         self.dist_from_time: Dict[str, Dict[str, float]] = {}
         # dist_from_safe[L] = {node: safety_distance from L to node}
         self.dist_from_safe: Dict[str, Dict[str, float]] = {}
+        self.dist_to_time: Dict[str, Dict[str, float]] = {}
+        self.dist_to_safe: Dict[str, Dict[str, float]] = {}
 
     # ── Edge weight functions ──────────────────────────────────────────────
     def _time_w(self, u, v, data) -> float:
@@ -128,6 +130,7 @@ class LandmarkHeuristic:
               f"(mode={self.mode}, tod={self.tod})...")
 
         t_start = time.time()
+        G_rev = self.G.reverse(copy=False)
 
         for i, L in enumerate(self.landmarks):
             t0 = time.time()
@@ -142,6 +145,18 @@ class LandmarkHeuristic:
             self.dist_from_safe[L] = dict(
                 nx.single_source_dijkstra_path_length(
                     self.G, L, weight=self._safe_w
+                )
+            )
+            # Reverse Dijkstra: time objective
+            self.dist_to_time[L] = dict(
+                nx.single_source_dijkstra_path_length(
+                    G_rev, L, weight=self._time_w
+                )
+            )
+            # Reverse Dijkstra: safety objective
+            self.dist_to_safe[L] = dict(
+                nx.single_source_dijkstra_path_length(
+                    G_rev, L, weight=self._safe_w
                 )
             )
 
@@ -168,17 +183,28 @@ class LandmarkHeuristic:
         for L in self.landmarks:
             dft = self.dist_from_time.get(L, {})
             dfs = self.dist_from_safe.get(L, {})
+            dtt = self.dist_to_time.get(L, {})
+            dts = self.dist_to_safe.get(L, {})
 
             d_L_t_time = dft.get(target, None)
             d_L_n_time = dft.get(node, None)
-            d_L_t_safe = dfs.get(target, None)
-            d_L_n_safe = dfs.get(node, None)
-
             if d_L_t_time is not None and d_L_n_time is not None:
                 h_time = max(h_time, d_L_t_time - d_L_n_time)
+            
+            d_t_L_time = dtt.get(target, None)
+            d_n_L_time = dtt.get(node, None)
+            if d_t_L_time is not None and d_n_L_time is not None:
+                h_time = max(h_time, d_n_L_time - d_t_L_time)
 
+            d_L_t_safe = dfs.get(target, None)
+            d_L_n_safe = dfs.get(node, None)
             if d_L_t_safe is not None and d_L_n_safe is not None:
                 h_safe = max(h_safe, d_L_t_safe - d_L_n_safe)
+                
+            d_t_L_safe = dts.get(target, None)
+            d_n_L_safe = dts.get(node, None)
+            if d_t_L_safe is not None and d_n_L_safe is not None:
+                h_safe = max(h_safe, d_n_L_safe - d_t_L_safe)
 
         return (max(h_time, 0.0), max(h_safe, 0.0))
 
@@ -196,37 +222,39 @@ class LandmarkHeuristic:
         # Precompute target distances for all landmarks (one-time per query)
         t_time = [self.dist_from_time[L].get(target, 0.0) for L in self.landmarks]
         t_safe = [self.dist_from_safe[L].get(target, 0.0) for L in self.landmarks]
+        t_to_time = [self.dist_to_time[L].get(target, 0.0) for L in self.landmarks]
+        t_to_safe = [self.dist_to_safe[L].get(target, 0.0) for L in self.landmarks]
 
-        # Preload all dist_from dicts as local refs (avoids self. lookups)
+        # Preload all dicts as local refs (avoids self. lookups)
         dft_list = [self.dist_from_time[L] for L in self.landmarks]
         dfs_list = [self.dist_from_safe[L] for L in self.landmarks]
+        dtt_list = [self.dist_to_time[L] for L in self.landmarks]
+        dts_list = [self.dist_to_safe[L] for L in self.landmarks]
         k = len(self.landmarks)
 
         def _h(node: str, _target: str) -> Tuple[float, float]:
             h_time = 0.0
             h_safe = 0.0
             for i in range(k):
-                d_n = dft_list[i].get(node)
-                if d_n is not None:
-                    # Bound 1: d(L, t) - d(L, n)
-                    v = t_time[i] - d_n
-                    if v > h_time:
-                        h_time = v
-                    # Bound 2: d(n, L) - d(t, L) ≈ d(L, n) - d(L, t)  (for symmetric edge costs)
-                    v2 = d_n - t_time[i]
-                    if v2 > h_time:
-                        h_time = v2
+                d_L_n = dft_list[i].get(node)
+                if d_L_n is not None:
+                    v = t_time[i] - d_L_n
+                    if v > h_time: h_time = v
                 
-                d_n = dfs_list[i].get(node)
-                if d_n is not None:
-                    # Bound 1: d(L, t) - d(L, n)
-                    v = t_safe[i] - d_n
-                    if v > h_safe:
-                        h_safe = v
-                    # Bound 2: d(n, L) - d(t, L) ≈ d(L, n) - d(L, t)
-                    v2 = d_n - t_safe[i]
-                    if v2 > h_safe:
-                        h_safe = v2
+                d_n_L = dtt_list[i].get(node)
+                if d_n_L is not None:
+                    v = d_n_L - t_to_time[i]
+                    if v > h_time: h_time = v
+                
+                d_L_n_s = dfs_list[i].get(node)
+                if d_L_n_s is not None:
+                    v = t_safe[i] - d_L_n_s
+                    if v > h_safe: h_safe = v
+                    
+                d_n_L_s = dts_list[i].get(node)
+                if d_n_L_s is not None:
+                    v = d_n_L_s - t_to_safe[i]
+                    if v > h_safe: h_safe = v
             return (h_time, h_safe)
 
         return _h
@@ -241,6 +269,8 @@ class LandmarkHeuristic:
             "landmarks":      self.landmarks,
             "dist_from_time": self.dist_from_time,
             "dist_from_safe": self.dist_from_safe,
+            "dist_to_time":   getattr(self, "dist_to_time", {}),
+            "dist_to_safe":   getattr(self, "dist_to_safe", {}),
         }
         os.makedirs(os.path.dirname(path) if os.path.dirname(path) else ".", exist_ok=True)
         with open(path, "wb") as f:
@@ -257,6 +287,8 @@ class LandmarkHeuristic:
         obj.landmarks      = payload["landmarks"]
         obj.dist_from_time = payload["dist_from_time"]
         obj.dist_from_safe = payload["dist_from_safe"]
+        obj.dist_to_time   = payload.get("dist_to_time", {})
+        obj.dist_to_safe   = payload.get("dist_to_safe", {})
         print(f"  Loaded landmark heuristic: K={obj.k} | "
               f"mode={obj.mode} | tod={obj.tod}")
         return obj

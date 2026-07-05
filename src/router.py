@@ -227,7 +227,7 @@ def make_heuristic(G: nx.MultiDiGraph, target: str, mode: str):
         dlon = (t_lon - n_lon) * 111_000.0 * math.cos(math.radians((t_lat + n_lat) / 2))
         dist = math.sqrt(dlat * dlat + dlon * dlon)
         h_time = dist / max(max_speed, 0.1)   # seconds (admissible lower bound)
-        h_safe = dist                          # Euclidean dist is an admissible lower bound for safe_weight
+        h_safe = 0.0                           # always admissible
         return (h_time, h_safe)
 
     return _h

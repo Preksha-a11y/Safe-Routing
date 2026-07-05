@@ -3,5310 +3,5391 @@
     "query_id": 0,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7923,
+    "sigma_namoa": 0.8517,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 1,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7829,
+    "sigma_namoa": 0.8449,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 2,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7233,
+    "sigma_namoa": 0.8023,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 3,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7943,
+    "sigma_namoa": 0.853,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 4,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7872,
+    "sigma_namoa": 0.848,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 5,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7259,
+    "sigma_namoa": 0.8042,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 6,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7944,
+    "sigma_namoa": 0.8531,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 7,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7863,
+    "sigma_namoa": 0.8474,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 8,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7258,
+    "sigma_namoa": 0.8042,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 9,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7886,
+    "sigma_namoa": 0.8532,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 10,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7896,
+    "sigma_namoa": 0.852,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 11,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7259,
+    "sigma_namoa": 0.8042,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 12,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9949,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 13,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9982,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 14,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.8185,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9991,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 15,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9958,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 16,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9981,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 17,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.8139,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9993,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 18,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9957,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 19,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9982,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 20,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.8145,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9993,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 21,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9959,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 22,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.998,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 23,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.8083,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9993,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 24,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.9726,
-    "fallback": true,
-    "pareto_before": 4,
-    "pareto_after": 5
+    "true_sigma": 0.9966,
+    "sigma_namoa": 0.9985,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 25,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.9648,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9965,
+    "sigma_namoa": 0.9982,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 26,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9988,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 27,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.9789,
-    "fallback": true,
-    "pareto_before": 4,
-    "pareto_after": 5
+    "true_sigma": 0.9969,
+    "sigma_namoa": 0.9987,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 28,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.9737,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.997,
+    "sigma_namoa": 0.9985,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 29,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9991,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 30,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.9787,
-    "fallback": true,
-    "pareto_before": 4,
-    "pareto_after": 5
+    "true_sigma": 0.9969,
+    "sigma_namoa": 0.9987,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 31,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.9734,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.997,
+    "sigma_namoa": 0.9985,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 32,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9991,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 33,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.9792,
-    "fallback": true,
-    "pareto_before": 4,
-    "pareto_after": 5
+    "true_sigma": 0.9969,
+    "sigma_namoa": 0.9987,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 34,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.9747,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.997,
+    "sigma_namoa": 0.9985,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 35,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9991,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 36,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0574,
+    "sigma_namoa": 0.3314,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 37,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.0538,
+    "sigma_namoa": 0.3391,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 38,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0356,
+    "sigma_namoa": 0.3112,
+    "short_circuited": false,
+    "pareto_size": 13
   },
   {
     "query_id": 39,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0603,
+    "sigma_namoa": 0.3336,
+    "short_circuited": false,
+    "pareto_size": 11
   },
   {
     "query_id": 40,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0551,
+    "sigma_namoa": 0.34,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 41,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0381,
+    "sigma_namoa": 0.3129,
+    "short_circuited": false,
+    "pareto_size": 13
   },
   {
     "query_id": 42,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0595,
+    "sigma_namoa": 0.333,
+    "short_circuited": false,
+    "pareto_size": 11
   },
   {
     "query_id": 43,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0757,
+    "sigma_namoa": 0.3398,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 44,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0373,
+    "sigma_namoa": 0.3123,
+    "short_circuited": false,
+    "pareto_size": 13
   },
   {
     "query_id": 45,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.06,
+    "sigma_namoa": 0.3333,
+    "short_circuited": false,
+    "pareto_size": 11
   },
   {
     "query_id": 46,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.075,
+    "sigma_namoa": 0.3393,
+    "short_circuited": false,
+    "pareto_size": 11
   },
   {
     "query_id": 47,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0369,
+    "sigma_namoa": 0.3121,
+    "short_circuited": false,
+    "pareto_size": 13
   },
   {
     "query_id": 48,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.8311,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 49,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.8229,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9998,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 50,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.7821,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.9999,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 51,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.857,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 52,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.8756,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9998,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 53,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.7934,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 54,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.8553,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 55,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.8713,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 56,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.7928,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 57,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.8608,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 58,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.892,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 59,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.792,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 60,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9666,
+    "sigma_namoa": 0.9785,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 61,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9751,
+    "sigma_namoa": 0.9838,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 62,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9993,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 63,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9714,
+    "sigma_namoa": 0.9819,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 64,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9772,
+    "sigma_namoa": 0.9855,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 65,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9993,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 66,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9707,
+    "sigma_namoa": 0.9814,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 67,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9776,
+    "sigma_namoa": 0.9858,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 68,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9993,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 69,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.971,
+    "sigma_namoa": 0.9817,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 70,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9747,
+    "sigma_namoa": 0.9839,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 71,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9993,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 72,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.8244,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.3504,
+    "sigma_namoa": 0.9075,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 73,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.6147,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.8662,
+    "sigma_namoa": 0.9064,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 74,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.7027,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.2877,
+    "sigma_namoa": 0.4912,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 75,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.9098,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.3515,
+    "sigma_namoa": 0.5443,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 76,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.8094,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8662,
+    "sigma_namoa": 0.9066,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 77,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.7501,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.2886,
+    "sigma_namoa": 0.4919,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 78,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.9041,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.3511,
+    "sigma_namoa": 0.544,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 79,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.3563,
+    "sigma_namoa": 0.9065,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 80,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.7485,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.2882,
+    "sigma_namoa": 0.4916,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 81,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.9218,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.3513,
+    "sigma_namoa": 0.5442,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 82,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.3555,
+    "sigma_namoa": 0.5483,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 83,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.7459,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.288,
+    "sigma_namoa": 0.4915,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 84,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.7934,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5603,
+    "sigma_namoa": 0.6895,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 85,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5763,
+    "sigma_namoa": 0.698,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 86,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5793,
+    "sigma_namoa": 0.6995,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 87,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.8632,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5628,
+    "sigma_namoa": 0.6908,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 88,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.5767,
+    "sigma_namoa": 0.6982,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 89,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5798,
+    "sigma_namoa": 0.6999,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 90,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.8611,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5619,
+    "sigma_namoa": 0.6903,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 91,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.5767,
+    "sigma_namoa": 0.6982,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 92,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5797,
+    "sigma_namoa": 0.6998,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 93,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.8592,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.562,
+    "sigma_namoa": 0.6903,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 94,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.5752,
+    "sigma_namoa": 0.6975,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 95,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5797,
+    "sigma_namoa": 0.6998,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 96,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.9437,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9916,
+    "sigma_namoa": 0.9949,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 97,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.9074,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9921,
+    "sigma_namoa": 0.997,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 98,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9983,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 99,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.9501,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9928,
+    "sigma_namoa": 0.9957,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 100,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.9223,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.995,
+    "sigma_namoa": 0.9979,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 101,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9982,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 102,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.9502,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9926,
+    "sigma_namoa": 0.9956,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 103,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.922,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.995,
+    "sigma_namoa": 0.9979,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 104,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9983,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 105,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9928,
+    "sigma_namoa": 0.9957,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 106,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.9253,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9946,
+    "sigma_namoa": 0.998,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 107,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9983,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 108,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.5237,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.663,
+    "sigma_namoa": 0.7679,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 109,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.7551,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.677,
+    "sigma_namoa": 0.7779,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 110,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6641,
+    "sigma_namoa": 0.7605,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 111,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.6337,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.6702,
+    "sigma_namoa": 0.7728,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 112,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.668,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.6821,
+    "sigma_namoa": 0.7813,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 113,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6694,
+    "sigma_namoa": 0.7643,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 114,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.6353,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.6694,
+    "sigma_namoa": 0.7723,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 115,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.6748,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.6817,
+    "sigma_namoa": 0.781,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 116,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6687,
+    "sigma_namoa": 0.7638,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 117,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.6287,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.6699,
+    "sigma_namoa": 0.7727,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 118,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.64,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.6811,
+    "sigma_namoa": 0.7806,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 119,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6685,
+    "sigma_namoa": 0.7636,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 120,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.4677,
+    "sigma_namoa": 0.622,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 121,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.4529,
+    "sigma_namoa": 0.6107,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 122,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.7385,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.415,
+    "sigma_namoa": 0.5823,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 123,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.4678,
+    "sigma_namoa": 0.6215,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 124,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.455,
+    "sigma_namoa": 0.6122,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 125,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9026,
-    "fallback": true,
-    "pareto_before": 4,
-    "pareto_after": 5
+    "true_sigma": 0.4147,
+    "sigma_namoa": 0.5821,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 126,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.4678,
+    "sigma_namoa": 0.6216,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 127,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.4544,
+    "sigma_namoa": 0.6118,
+    "short_circuited": false,
+    "pareto_size": 5
+  },
+  {
+    "query_id": 128,
+    "mode": "auto",
+    "tod": "night",
+    "true_sigma": 0.415,
+    "sigma_namoa": 0.5823,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 129,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.4677,
+    "sigma_namoa": 0.6215,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 130,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.4567,
+    "sigma_namoa": 0.6137,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 131,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.8996,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.4151,
+    "sigma_namoa": 0.5824,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 132,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9518,
+    "sigma_namoa": 0.969,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 133,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9581,
+    "sigma_namoa": 0.9745,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 134,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9611,
+    "sigma_namoa": 0.9728,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 135,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9555,
+    "sigma_namoa": 0.9704,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 136,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9604,
+    "sigma_namoa": 0.9752,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 137,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9616,
+    "sigma_namoa": 0.9731,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 138,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.955,
+    "sigma_namoa": 0.9702,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 139,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9604,
+    "sigma_namoa": 0.9751,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 140,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9616,
+    "sigma_namoa": 0.9731,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 141,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9552,
+    "sigma_namoa": 0.9703,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 142,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9596,
+    "sigma_namoa": 0.9756,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 143,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9616,
+    "sigma_namoa": 0.9731,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 144,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9923,
+    "sigma_namoa": 0.9945,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 145,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.9345,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9908,
+    "sigma_namoa": 0.9935,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 146,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.995,
+    "sigma_namoa": 0.9965,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 147,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.9714,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9932,
+    "sigma_namoa": 0.9951,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 148,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.941,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9915,
+    "sigma_namoa": 0.9939,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 149,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9951,
+    "sigma_namoa": 0.9965,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 150,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.9715,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9931,
+    "sigma_namoa": 0.995,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 151,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.9423,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9915,
+    "sigma_namoa": 0.9939,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 152,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9951,
+    "sigma_namoa": 0.9965,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 153,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.9702,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.993,
+    "sigma_namoa": 0.995,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 154,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.9337,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9912,
+    "sigma_namoa": 0.9937,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 155,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9951,
+    "sigma_namoa": 0.9965,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 156,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7948,
+    "sigma_namoa": 0.8534,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 157,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7857,
+    "sigma_namoa": 0.8536,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 158,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.8303,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.7982,
+    "sigma_namoa": 0.8572,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 159,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.8104,
+    "sigma_namoa": 0.8645,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 160,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.8108,
+    "sigma_namoa": 0.8649,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 161,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.8272,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.8115,
+    "sigma_namoa": 0.8665,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 162,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.8094,
+    "sigma_namoa": 0.8638,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 163,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.8098,
+    "sigma_namoa": 0.8641,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 164,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.8274,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.8109,
+    "sigma_namoa": 0.8661,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 165,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.8099,
+    "sigma_namoa": 0.8642,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 166,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8113,
+    "sigma_namoa": 0.8652,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 167,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.8247,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.8111,
+    "sigma_namoa": 0.8662,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 168,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.5729,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.785,
+    "sigma_namoa": 0.8471,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 169,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.517,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.799,
+    "sigma_namoa": 0.8569,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 170,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9176,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.5252,
+    "sigma_namoa": 0.6637,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 171,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.6896,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.7874,
+    "sigma_namoa": 0.8488,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 172,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.686,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.8005,
+    "sigma_namoa": 0.858,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 173,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9181,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.5252,
+    "sigma_namoa": 0.6637,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 174,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.6914,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.7869,
+    "sigma_namoa": 0.8484,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 175,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.6942,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.8008,
+    "sigma_namoa": 0.8582,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 176,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9181,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.5252,
+    "sigma_namoa": 0.6637,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 177,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.6833,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.7869,
+    "sigma_namoa": 0.8484,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 178,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.6509,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.7992,
+    "sigma_namoa": 0.8571,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 179,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9164,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.5252,
+    "sigma_namoa": 0.6637,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 180,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6545,
+    "sigma_namoa": 0.7536,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 181,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6423,
+    "sigma_namoa": 0.7516,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 182,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9711,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6501,
+    "sigma_namoa": 0.7505,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 183,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6568,
+    "sigma_namoa": 0.7553,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 184,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6531,
+    "sigma_namoa": 0.7522,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 185,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9713,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6514,
+    "sigma_namoa": 0.7515,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 186,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6564,
+    "sigma_namoa": 0.755,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 187,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.653,
+    "sigma_namoa": 0.7522,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 188,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9714,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6511,
+    "sigma_namoa": 0.7512,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 189,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6565,
+    "sigma_namoa": 0.7551,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 190,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6523,
+    "sigma_namoa": 0.7516,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 191,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9704,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.651,
+    "sigma_namoa": 0.7511,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 192,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.8849,
-    "fallback": true,
-    "pareto_before": 4,
-    "pareto_after": 5
+    "true_sigma": 0.1223,
+    "sigma_namoa": 0.3863,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 193,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.62,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.1015,
+    "sigma_namoa": 0.3713,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 194,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9468,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.1498,
+    "sigma_namoa": 0.3934,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 195,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.9312,
-    "fallback": true,
-    "pareto_before": 4,
-    "pareto_after": 5
+    "true_sigma": 0.1225,
+    "sigma_namoa": 0.3862,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 196,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.8461,
-    "fallback": true,
-    "pareto_before": 5,
-    "pareto_after": 6
+    "true_sigma": 0.1028,
+    "sigma_namoa": 0.3723,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 197,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9459,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.1501,
+    "sigma_namoa": 0.3935,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 198,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.9308,
-    "fallback": true,
-    "pareto_before": 4,
-    "pareto_after": 5
+    "true_sigma": 0.1225,
+    "sigma_namoa": 0.3863,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 199,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.8401,
-    "fallback": true,
-    "pareto_before": 6,
-    "pareto_after": 7
+    "true_sigma": 0.1024,
+    "sigma_namoa": 0.372,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 200,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9459,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.1501,
+    "sigma_namoa": 0.3935,
+    "short_circuited": false,
+    "pareto_size": 12
+  },
+  {
+    "query_id": 201,
+    "mode": "car",
+    "tod": "day",
+    "true_sigma": 0.1224,
+    "sigma_namoa": 0.3861,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 202,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.9027,
-    "fallback": true,
-    "pareto_before": 4,
-    "pareto_after": 5
+    "true_sigma": 0.1037,
+    "sigma_namoa": 0.3731,
+    "short_circuited": false,
+    "pareto_size": 8
   },
   {
     "query_id": 203,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9449,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.1501,
+    "sigma_namoa": 0.3935,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 204,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 205,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 206,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9763,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 207,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 208,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 209,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9794,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 210,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 211,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 212,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9794,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 213,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 214,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 215,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9787,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 216,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9947,
+    "sigma_namoa": 0.9966,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 217,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9974,
+    "sigma_namoa": 0.9982,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 218,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 219,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9962,
+    "sigma_namoa": 0.9974,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 220,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9977,
+    "sigma_namoa": 0.9984,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 221,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 222,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.996,
+    "sigma_namoa": 0.9973,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 223,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9977,
+    "sigma_namoa": 0.9984,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 224,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 225,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9963,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 226,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9974,
+    "sigma_namoa": 0.9982,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 227,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 228,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.7446,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.2346,
+    "sigma_namoa": 0.9735,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 229,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.1269,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.2105,
+    "sigma_namoa": 0.4362,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 230,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.932,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.1927,
+    "sigma_namoa": 0.985,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 231,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.7483,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.2359,
+    "sigma_namoa": 0.9747,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 232,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.7563,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.2101,
+    "sigma_namoa": 0.9762,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 233,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9725,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.1932,
+    "sigma_namoa": 0.9857,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 234,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.7486,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.2357,
+    "sigma_namoa": 0.9746,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 235,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.7602,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.2103,
+    "sigma_namoa": 0.9763,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 236,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9708,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.193,
+    "sigma_namoa": 0.9855,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 237,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.7433,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.2359,
+    "sigma_namoa": 0.9748,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 238,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.7331,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.209,
+    "sigma_namoa": 0.9754,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 239,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.1929,
+    "sigma_namoa": 0.9854,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 240,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9787,
+    "sigma_namoa": 0.9957,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 241,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9866,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 242,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9963,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 243,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9806,
+    "sigma_namoa": 0.9963,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 244,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9863,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 245,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
-  },
-  {
-    "query_id": 246,
-    "mode": "auto",
-    "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9968,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 247,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9865,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 248,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9966,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 249,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9805,
+    "sigma_namoa": 0.9964,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 250,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9849,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 251,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9965,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 252,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7978,
+    "sigma_namoa": 0.8643,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 253,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.8249,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.7793,
+    "sigma_namoa": 0.8462,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 254,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7775,
+    "sigma_namoa": 0.8504,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 255,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7997,
+    "sigma_namoa": 0.8656,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 256,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7787,
+    "sigma_namoa": 0.8654,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 257,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.7783,
+    "sigma_namoa": 0.8509,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 258,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7991,
+    "sigma_namoa": 0.8652,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 259,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7998,
+    "sigma_namoa": 0.8655,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 260,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.778,
+    "sigma_namoa": 0.8507,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 261,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7993,
+    "sigma_namoa": 0.8653,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 262,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7979,
+    "sigma_namoa": 0.8644,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 263,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.7779,
+    "sigma_namoa": 0.8506,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 264,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 265,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 266,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9285,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 267,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 268,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 269,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9803,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 270,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 271,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 272,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9788,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 273,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 274,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 275,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9785,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 276,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9663,
+    "sigma_namoa": 0.9801,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 277,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9755,
+    "sigma_namoa": 0.9829,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 278,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.6655,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.0,
+    "sigma_namoa": 0.2262,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 279,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9132,
+    "sigma_namoa": 0.9844,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 280,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9835,
+    "sigma_namoa": 0.9884,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 281,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.6838,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.0,
+    "sigma_namoa": 0.2265,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 282,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9124,
+    "sigma_namoa": 0.984,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 283,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9833,
+    "sigma_namoa": 0.9883,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 284,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.682,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.0,
+    "sigma_namoa": 0.2264,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 285,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9128,
+    "sigma_namoa": 0.9842,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 286,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9322,
+    "sigma_namoa": 0.9883,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 287,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.6917,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.0,
+    "sigma_namoa": 0.2264,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 288,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9168,
+    "sigma_namoa": 0.9408,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 289,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9165,
+    "sigma_namoa": 0.9408,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 290,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9481,
+    "sigma_namoa": 0.9629,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 291,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9287,
+    "sigma_namoa": 0.9493,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 292,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9319,
+    "sigma_namoa": 0.9514,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 293,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9482,
+    "sigma_namoa": 0.963,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 294,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9283,
+    "sigma_namoa": 0.949,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 295,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9312,
+    "sigma_namoa": 0.9509,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 296,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9482,
+    "sigma_namoa": 0.963,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 297,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9286,
+    "sigma_namoa": 0.9493,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 298,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9333,
+    "sigma_namoa": 0.9523,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 299,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9481,
+    "sigma_namoa": 0.9629,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 300,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9862,
+    "sigma_namoa": 0.9921,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 301,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9909,
+    "sigma_namoa": 0.9946,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 302,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9971,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 303,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.9869,
+    "sigma_namoa": 0.9924,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 304,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9906,
+    "sigma_namoa": 0.9944,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 305,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9977,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 306,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.9867,
+    "sigma_namoa": 0.9923,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 307,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9907,
+    "sigma_namoa": 0.9945,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 308,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9976,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 309,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.9725,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.9868,
+    "sigma_namoa": 0.9924,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 310,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9897,
+    "sigma_namoa": 0.994,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 311,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9975,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 312,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.6853,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.5022,
+    "sigma_namoa": 0.652,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 313,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.6299,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.4841,
+    "sigma_namoa": 0.6347,
+    "short_circuited": false,
+    "pareto_size": 15
   },
   {
     "query_id": 314,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5426,
+    "sigma_namoa": 0.6764,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 315,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.7131,
-    "fallback": true,
-    "pareto_before": 0,
-    "pareto_after": 1
+    "true_sigma": 0.5072,
+    "sigma_namoa": 0.6546,
+    "short_circuited": false,
+    "pareto_size": 13
   },
   {
     "query_id": 316,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.6939,
-    "fallback": true,
-    "pareto_before": 0,
-    "pareto_after": 1
+    "true_sigma": 0.4899,
+    "sigma_namoa": 0.6387,
+    "short_circuited": false,
+    "pareto_size": 13
   },
   {
     "query_id": 317,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5457,
+    "sigma_namoa": 0.6786,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 318,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.7136,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.5068,
+    "sigma_namoa": 0.6545,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 319,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.6942,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.4891,
+    "sigma_namoa": 0.638,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 320,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5455,
+    "sigma_namoa": 0.6785,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 321,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.8697,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5069,
+    "sigma_namoa": 0.669,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 322,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.6968,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.4909,
+    "sigma_namoa": 0.6398,
+    "short_circuited": false,
+    "pareto_size": 16
   },
   {
     "query_id": 323,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5455,
+    "sigma_namoa": 0.6785,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 324,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.7912,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.9379,
+    "sigma_namoa": 0.9587,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 325,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.8504,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.9465,
+    "sigma_namoa": 0.9641,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 326,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9612,
+    "sigma_namoa": 0.9733,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 327,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.7918,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.9405,
+    "sigma_namoa": 0.9605,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 328,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.8033,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.9462,
+    "sigma_namoa": 0.964,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 329,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9617,
+    "sigma_namoa": 0.9736,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 330,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.7926,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.9397,
+    "sigma_namoa": 0.9599,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 331,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.8097,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.9464,
+    "sigma_namoa": 0.9642,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 332,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9616,
+    "sigma_namoa": 0.9735,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 333,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.784,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.9398,
+    "sigma_namoa": 0.96,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 334,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.7673,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.9448,
+    "sigma_namoa": 0.9632,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 335,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9615,
+    "sigma_namoa": 0.9735,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 336,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 337,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 338,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9331,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 339,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 340,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 341,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9317,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 342,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 343,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 344,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9319,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 345,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 346,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 347,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9302,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 348,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.4594,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.1592,
+    "sigma_namoa": 0.4031,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 349,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.4599,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.1411,
+    "sigma_namoa": 0.3868,
+    "short_circuited": false,
+    "pareto_size": 8
   },
   {
     "query_id": 350,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.5867,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.032,
+    "sigma_namoa": 0.3088,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 351,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.5157,
-    "fallback": false,
-    "pareto_before": 7,
-    "pareto_after": 7
+    "true_sigma": 0.1598,
+    "sigma_namoa": 0.4005,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 352,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.5396,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.142,
+    "sigma_namoa": 0.3875,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 353,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.6625,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.0324,
+    "sigma_namoa": 0.309,
+    "short_circuited": false,
+    "pareto_size": 15
   },
   {
     "query_id": 354,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.5123,
-    "fallback": false,
-    "pareto_before": 6,
-    "pareto_after": 6
+    "true_sigma": 0.1596,
+    "sigma_namoa": 0.4004,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 355,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.5342,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.1418,
+    "sigma_namoa": 0.3873,
+    "short_circuited": false,
+    "pareto_size": 8
   },
   {
     "query_id": 356,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.6592,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.0323,
+    "sigma_namoa": 0.309,
+    "short_circuited": false,
+    "pareto_size": 15
   },
   {
     "query_id": 357,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.6367,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.1596,
+    "sigma_namoa": 0.4004,
+    "short_circuited": false,
+    "pareto_size": 8
   },
   {
     "query_id": 358,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.5531,
-    "fallback": false,
-    "pareto_before": 6,
-    "pareto_after": 6
+    "true_sigma": 0.1424,
+    "sigma_namoa": 0.3878,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 359,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.662,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.0322,
+    "sigma_namoa": 0.3089,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 360,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.4774,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.8211,
+    "sigma_namoa": 0.8761,
+    "short_circuited": true,
+    "pareto_size": 7
   },
   {
     "query_id": 361,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.3996,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.8283,
+    "sigma_namoa": 0.8799,
+    "short_circuited": true,
+    "pareto_size": 7
   },
   {
     "query_id": 362,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9565,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8481,
+    "sigma_namoa": 0.8954,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 363,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.6685,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.826,
+    "sigma_namoa": 0.8784,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 364,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.7446,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.835,
+    "sigma_namoa": 0.8843,
+    "short_circuited": true,
+    "pareto_size": 7
   },
   {
     "query_id": 365,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9655,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8499,
+    "sigma_namoa": 0.8966,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 366,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.669,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.8256,
+    "sigma_namoa": 0.8792,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 367,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.7476,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.8346,
+    "sigma_namoa": 0.8841,
+    "short_circuited": true,
+    "pareto_size": 8
   },
   {
     "query_id": 368,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9651,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8498,
+    "sigma_namoa": 0.8966,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 369,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.6694,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.8259,
+    "sigma_namoa": 0.8793,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 370,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.7406,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.8354,
+    "sigma_namoa": 0.8848,
+    "short_circuited": true,
+    "pareto_size": 9
   },
   {
     "query_id": 371,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9659,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8498,
+    "sigma_namoa": 0.8966,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 372,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.727,
+    "sigma_namoa": 0.8086,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 373,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.715,
+    "sigma_namoa": 0.8002,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 374,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7048,
+    "sigma_namoa": 0.7896,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 375,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7341,
+    "sigma_namoa": 0.8132,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 376,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7227,
+    "sigma_namoa": 0.8055,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 377,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7093,
+    "sigma_namoa": 0.7928,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 378,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7336,
+    "sigma_namoa": 0.8129,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 379,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.722,
+    "sigma_namoa": 0.8049,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 380,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.709,
+    "sigma_namoa": 0.7925,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 381,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.734,
+    "sigma_namoa": 0.8132,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 382,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7235,
+    "sigma_namoa": 0.8062,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 383,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7089,
+    "sigma_namoa": 0.7926,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 384,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9811,
+    "sigma_namoa": 0.9957,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 385,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9894,
+    "sigma_namoa": 0.9974,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 386,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9979,
+    "sigma_namoa": 0.9985,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 387,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9828,
+    "sigma_namoa": 0.9963,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 388,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9891,
+    "sigma_namoa": 0.9977,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 389,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9982,
+    "sigma_namoa": 0.9987,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 390,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9826,
+    "sigma_namoa": 0.9963,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 391,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9893,
+    "sigma_namoa": 0.9977,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 392,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9981,
+    "sigma_namoa": 0.9986,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 393,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9829,
+    "sigma_namoa": 0.9964,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 394,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9879,
+    "sigma_namoa": 0.9973,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 395,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.998,
+    "sigma_namoa": 0.9986,
+    "short_circuited": true,
+    "pareto_size": 2
+  },
+  {
+    "query_id": 396,
+    "mode": "pedestrian",
+    "tod": "day",
+    "true_sigma": 0.7873,
+    "sigma_namoa": 0.8481,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 397,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7945,
+    "sigma_namoa": 0.8545,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 398,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.8667,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.798,
+    "sigma_namoa": 0.8567,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 399,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7884,
+    "sigma_namoa": 0.8489,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 400,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7956,
+    "sigma_namoa": 0.854,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 401,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.8624,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.7984,
+    "sigma_namoa": 0.8571,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 402,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7881,
+    "sigma_namoa": 0.8487,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 403,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7954,
+    "sigma_namoa": 0.8539,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 404,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.8627,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.7985,
+    "sigma_namoa": 0.8571,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 405,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7882,
+    "sigma_namoa": 0.8487,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 406,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.7957,
+    "sigma_namoa": 0.8541,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 407,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.8597,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.7985,
+    "sigma_namoa": 0.8571,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 408,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.2475,
-    "fallback": false,
-    "pareto_before": 6,
-    "pareto_after": 6
+    "true_sigma": 0.3628,
+    "sigma_namoa": 0.5946,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 409,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.0,
-    "fallback": false,
-    "pareto_before": 8,
-    "pareto_after": 8
+    "true_sigma": 0.3638,
+    "sigma_namoa": 0.549,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 410,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0948,
+    "sigma_namoa": 0.355,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 411,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.3023,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.3659,
+    "sigma_namoa": 0.5963,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 412,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.0,
-    "fallback": false,
-    "pareto_before": 6,
-    "pareto_after": 6
+    "true_sigma": 0.3662,
+    "sigma_namoa": 0.5507,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 413,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0957,
+    "sigma_namoa": 0.3556,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 414,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.3037,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.4286,
+    "sigma_namoa": 0.5957,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 415,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.199,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.3659,
+    "sigma_namoa": 0.5966,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 416,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0957,
+    "sigma_namoa": 0.3556,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 417,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.3044,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.4286,
+    "sigma_namoa": 0.5956,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 418,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.2085,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.431,
+    "sigma_namoa": 0.597,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 419,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.0957,
+    "sigma_namoa": 0.3556,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 420,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.786,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9753,
+    "sigma_namoa": 0.9858,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 421,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.7721,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9836,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 422,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.528,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.9912,
+    "sigma_namoa": 0.994,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 423,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.7936,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9763,
+    "sigma_namoa": 0.9863,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 424,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.8022,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.983,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 425,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.518,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.992,
+    "sigma_namoa": 0.9945,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 426,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.7929,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.976,
+    "sigma_namoa": 0.9861,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 427,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.7994,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9832,
+    "sigma_namoa": 0.9922,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 428,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.5188,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.9918,
+    "sigma_namoa": 0.9943,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 429,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.7965,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9762,
+    "sigma_namoa": 0.9863,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 430,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.8153,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9818,
+    "sigma_namoa": 0.9915,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 431,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.5108,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.9917,
+    "sigma_namoa": 0.9943,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 432,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.991,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 433,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9994,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 434,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.8667,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 435,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9963,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 436,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9994,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 437,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.8624,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 438,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9962,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 439,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9994,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 440,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.8627,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 441,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9966,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 442,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9993,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 443,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.8597,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 444,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 445,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.995,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 446,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.8221,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.9885,
+    "sigma_namoa": 0.9918,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 447,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 448,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.995,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 449,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.8221,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.9885,
+    "sigma_namoa": 0.9918,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 450,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 451,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.995,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 452,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.822,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.9885,
+    "sigma_namoa": 0.9918,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 453,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 454,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9951,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 455,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.822,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.9885,
+    "sigma_namoa": 0.9918,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 456,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.7699,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.8916,
+    "sigma_namoa": 0.9887,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 457,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.6992,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.893,
+    "sigma_namoa": 0.9847,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 458,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9067,
+    "sigma_namoa": 0.9962,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 459,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.8264,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.8935,
+    "sigma_namoa": 0.9921,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 460,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.8001,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.895,
+    "sigma_namoa": 0.9908,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 461,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9069,
+    "sigma_namoa": 0.9963,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 462,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.8274,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.8933,
+    "sigma_namoa": 0.9921,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 463,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.8025,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8951,
+    "sigma_namoa": 0.9909,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 464,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9068,
+    "sigma_namoa": 0.9963,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 465,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.8256,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.8935,
+    "sigma_namoa": 0.9922,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 466,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.794,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.8943,
+    "sigma_namoa": 0.9908,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 467,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9068,
+    "sigma_namoa": 0.9963,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 468,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.8146,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.7872,
+    "sigma_namoa": 0.8494,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 469,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.7998,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.7412,
+    "sigma_namoa": 0.8419,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 470,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9731,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8255,
+    "sigma_namoa": 0.8757,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 471,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.823,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.7894,
+    "sigma_namoa": 0.8509,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 472,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.8126,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7828,
+    "sigma_namoa": 0.8453,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 473,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9741,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8306,
+    "sigma_namoa": 0.8793,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 474,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.8227,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.7895,
+    "sigma_namoa": 0.851,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 475,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.8096,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7819,
+    "sigma_namoa": 0.8444,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 476,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9741,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8304,
+    "sigma_namoa": 0.8792,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 477,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.7839,
+    "sigma_namoa": 0.9075,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 478,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.8305,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7849,
+    "sigma_namoa": 0.8499,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 479,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9735,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8305,
+    "sigma_namoa": 0.8792,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 480,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.7864,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 481,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.7174,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.9997,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 482,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.7578,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9984,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 483,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.8685,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 484,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.9049,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.9997,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 485,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.7492,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9987,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 486,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.8664,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 487,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.8962,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.9997,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 488,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.7499,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9987,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 489,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.8798,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 1.0,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 490,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.9527,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9997,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 491,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.7449,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.9987,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 492,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6394,
+    "sigma_namoa": 0.7437,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 493,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6509,
+    "sigma_namoa": 0.7525,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 494,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6503,
+    "sigma_namoa": 0.7506,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 495,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6593,
+    "sigma_namoa": 0.7576,
+    "short_circuited": false,
+    "pareto_size": 11
   },
   {
     "query_id": 496,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6733,
+    "sigma_namoa": 0.7681,
+    "short_circuited": false,
+    "pareto_size": 11
   },
   {
     "query_id": 497,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6672,
+    "sigma_namoa": 0.7627,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 498,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.658,
+    "sigma_namoa": 0.7567,
+    "short_circuited": false,
+    "pareto_size": 11
   },
   {
     "query_id": 499,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6716,
+    "sigma_namoa": 0.7668,
+    "short_circuited": false,
+    "pareto_size": 11
   },
   {
     "query_id": 500,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6664,
+    "sigma_namoa": 0.7621,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 501,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6587,
+    "sigma_namoa": 0.7571,
+    "short_circuited": false,
+    "pareto_size": 11
   },
   {
     "query_id": 502,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6751,
+    "sigma_namoa": 0.7694,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 503,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6665,
+    "sigma_namoa": 0.7622,
+    "short_circuited": false,
+    "pareto_size": 10
   },
   {
     "query_id": 504,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.9359,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8503,
+    "sigma_namoa": 0.8941,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 505,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.8977,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.876,
+    "sigma_namoa": 0.9122,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 506,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.8206,
+    "sigma_namoa": 0.9032,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 507,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.9502,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8604,
+    "sigma_namoa": 0.9013,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 508,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.9275,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8848,
+    "sigma_namoa": 0.9186,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 509,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.8297,
+    "sigma_namoa": 0.9115,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 510,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.95,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8592,
+    "sigma_namoa": 0.9005,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 511,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.9263,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8843,
+    "sigma_namoa": 0.9182,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 512,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.8291,
+    "sigma_namoa": 0.9112,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 513,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.9518,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8597,
+    "sigma_namoa": 0.9008,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 514,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.9343,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.8841,
+    "sigma_namoa": 0.9181,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 515,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.8291,
+    "sigma_namoa": 0.9112,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 516,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.8792,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.652,
+    "sigma_namoa": 0.7531,
+    "short_circuited": false,
+    "pareto_size": 5
   },
   {
     "query_id": 517,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.9417,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6548,
+    "sigma_namoa": 0.7545,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 518,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9577,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.634,
+    "sigma_namoa": 0.7429,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 519,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.8725,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6554,
+    "sigma_namoa": 0.7567,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 520,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.9109,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6562,
+    "sigma_namoa": 0.7554,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 521,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9741,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6341,
+    "sigma_namoa": 0.743,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 522,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.8734,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6549,
+    "sigma_namoa": 0.7569,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 523,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.9152,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6558,
+    "sigma_namoa": 0.7551,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 524,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9738,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6342,
+    "sigma_namoa": 0.7431,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 525,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.8678,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.6549,
+    "sigma_namoa": 0.7569,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 526,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.8894,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6574,
+    "sigma_namoa": 0.7563,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 527,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9722,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.6342,
+    "sigma_namoa": 0.7431,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 528,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9906,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 529,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9934,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 530,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9979,
+    "sigma_namoa": 0.9985,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 531,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9912,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 532,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9931,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 533,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9982,
+    "sigma_namoa": 0.9987,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 534,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9911,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 535,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9932,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 536,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9981,
+    "sigma_namoa": 0.9986,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 537,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9912,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 538,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9926,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 539,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.998,
+    "sigma_namoa": 0.9986,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 540,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9869,
+    "sigma_namoa": 0.9906,
+    "short_circuited": true,
+    "pareto_size": 5
   },
   {
     "query_id": 541,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9914,
+    "sigma_namoa": 0.994,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 542,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9908,
+    "sigma_namoa": 0.9947,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 543,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.99,
+    "sigma_namoa": 0.9929,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 544,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9915,
+    "sigma_namoa": 0.994,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 545,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9916,
+    "sigma_namoa": 0.9952,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 546,
     "mode": "auto",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9894,
+    "sigma_namoa": 0.9924,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 547,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9916,
+    "sigma_namoa": 0.9941,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 548,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9915,
+    "sigma_namoa": 0.9951,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 549,
     "mode": "car",
     "tod": "day",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9896,
+    "sigma_namoa": 0.9926,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 550,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9909,
+    "sigma_namoa": 0.9936,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 551,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.9915,
+    "sigma_namoa": 0.9951,
+    "short_circuited": true,
+    "pareto_size": 3
   },
   {
     "query_id": 552,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.2269,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5875,
+    "sigma_namoa": 0.7054,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 553,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.2343,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5954,
+    "sigma_namoa": 0.711,
+    "short_circuited": false,
+    "pareto_size": 6
   },
   {
     "query_id": 554,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9991,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 555,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.2215,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5887,
+    "sigma_namoa": 0.7062,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 556,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.1839,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5947,
+    "sigma_namoa": 0.7105,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 557,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9991,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 558,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.2249,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5884,
+    "sigma_namoa": 0.706,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 559,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.1946,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.5951,
+    "sigma_namoa": 0.7108,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 560,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9991,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 561,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.2115,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.5886,
+    "sigma_namoa": 0.7061,
+    "short_circuited": false,
+    "pareto_size": 2
   },
   {
     "query_id": 562,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.1382,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.593,
+    "sigma_namoa": 0.7093,
+    "short_circuited": false,
+    "pareto_size": 3
   },
   {
     "query_id": 563,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.9991,
+    "sigma_namoa": 1.0,
+    "short_circuited": true,
+    "pareto_size": 1
   },
   {
     "query_id": 564,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.7912,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.6058,
+    "sigma_namoa": 0.8659,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 565,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.8504,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.7183,
+    "sigma_namoa": 0.8606,
+    "short_circuited": false,
+    "pareto_size": 8
   },
   {
     "query_id": 566,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6097,
+    "sigma_namoa": 0.7212,
+    "short_circuited": false,
+    "pareto_size": 13
   },
   {
     "query_id": 567,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.7918,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.6082,
+    "sigma_namoa": 0.8677,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 568,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.8033,
-    "fallback": true,
-    "pareto_before": 2,
-    "pareto_after": 3
+    "true_sigma": 0.719,
+    "sigma_namoa": 0.8614,
+    "short_circuited": false,
+    "pareto_size": 8
   },
   {
     "query_id": 569,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6105,
+    "sigma_namoa": 0.7218,
+    "short_circuited": false,
+    "pareto_size": 13
   },
   {
     "query_id": 570,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.7926,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.6073,
+    "sigma_namoa": 0.8671,
+    "short_circuited": false,
+    "pareto_size": 8
+  },
+  {
+    "query_id": 571,
+    "mode": "auto",
+    "tod": "twilight",
+    "true_sigma": 0.607,
+    "sigma_namoa": 0.8614,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 572,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6103,
+    "sigma_namoa": 0.7216,
+    "short_circuited": false,
+    "pareto_size": 13
+  },
+  {
+    "query_id": 573,
+    "mode": "car",
+    "tod": "day",
+    "true_sigma": 0.6075,
+    "sigma_namoa": 0.8672,
+    "short_circuited": false,
+    "pareto_size": 8
   },
   {
     "query_id": 574,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.7673,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.6053,
+    "sigma_namoa": 0.8607,
+    "short_circuited": false,
+    "pareto_size": 7
   },
   {
     "query_id": 575,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.6102,
+    "sigma_namoa": 0.7216,
+    "short_circuited": false,
+    "pareto_size": 13
+  },
+  {
+    "query_id": 576,
+    "mode": "pedestrian",
+    "tod": "day",
+    "true_sigma": 0.4303,
+    "sigma_namoa": 0.5935,
+    "short_circuited": false,
+    "pareto_size": 15
   },
   {
     "query_id": 577,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.4845,
-    "fallback": true,
-    "pareto_before": 0,
-    "pareto_after": 1
+    "true_sigma": 0.4614,
+    "sigma_namoa": 0.6187,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 578,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.499,
+    "sigma_namoa": 0.6422,
+    "short_circuited": false,
+    "pareto_size": 9
+  },
+  {
+    "query_id": 579,
+    "mode": "twowheeler",
+    "tod": "day",
+    "true_sigma": 0.4369,
+    "sigma_namoa": 0.5981,
+    "short_circuited": false,
+    "pareto_size": 16
+  },
+  {
+    "query_id": 580,
+    "mode": "twowheeler",
+    "tod": "twilight",
+    "true_sigma": 0.4651,
+    "sigma_namoa": 0.6211,
+    "short_circuited": false,
+    "pareto_size": 12
   },
   {
     "query_id": 581,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5019,
+    "sigma_namoa": 0.6442,
+    "short_circuited": false,
+    "pareto_size": 9
+  },
+  {
+    "query_id": 582,
+    "mode": "auto",
+    "tod": "day",
+    "true_sigma": 0.4355,
+    "sigma_namoa": 0.5972,
+    "short_circuited": false,
+    "pareto_size": 16
+  },
+  {
+    "query_id": 583,
+    "mode": "auto",
+    "tod": "twilight",
+    "true_sigma": 0.465,
+    "sigma_namoa": 0.6211,
+    "short_circuited": false,
+    "pareto_size": 13
   },
   {
     "query_id": 584,
     "mode": "auto",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5014,
+    "sigma_namoa": 0.6438,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 585,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.4809,
-    "fallback": false,
-    "pareto_before": 4,
-    "pareto_after": 4
+    "true_sigma": 0.4359,
+    "sigma_namoa": 0.5975,
+    "short_circuited": false,
+    "pareto_size": 15
   },
   {
     "query_id": 586,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.4856,
-    "fallback": false,
-    "pareto_before": 2,
-    "pareto_after": 2
+    "true_sigma": 0.4629,
+    "sigma_namoa": 0.6197,
+    "short_circuited": false,
+    "pareto_size": 14
   },
   {
     "query_id": 587,
     "mode": "car",
     "tod": "night",
-    "sigma": 1.0,
-    "fallback": true,
-    "pareto_before": 1,
-    "pareto_after": 2
+    "true_sigma": 0.5011,
+    "sigma_namoa": 0.6437,
+    "short_circuited": false,
+    "pareto_size": 9
   },
   {
     "query_id": 588,
     "mode": "pedestrian",
     "tod": "day",
-    "sigma": 0.3608,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.9216,
+    "sigma_namoa": 0.9446,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 589,
     "mode": "pedestrian",
     "tod": "twilight",
-    "sigma": 0.3066,
-    "fallback": false,
-    "pareto_before": 6,
-    "pareto_after": 6
+    "true_sigma": 0.9236,
+    "sigma_namoa": 0.9463,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 590,
     "mode": "pedestrian",
     "tod": "night",
-    "sigma": 0.9296,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.875,
+    "sigma_namoa": 0.9123,
+    "short_circuited": true,
+    "pareto_size": 4
   },
   {
     "query_id": 591,
     "mode": "twowheeler",
     "tod": "day",
-    "sigma": 0.4677,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.9218,
+    "sigma_namoa": 0.9448,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 592,
     "mode": "twowheeler",
     "tod": "twilight",
-    "sigma": 0.4504,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.9236,
+    "sigma_namoa": 0.9462,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 593,
     "mode": "twowheeler",
     "tod": "night",
-    "sigma": 0.9358,
-    "fallback": true,
-    "pareto_before": 3,
-    "pareto_after": 4
+    "true_sigma": 0.8748,
+    "sigma_namoa": 0.9123,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 594,
     "mode": "auto",
     "tod": "day",
-    "sigma": 0.4693,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.9217,
+    "sigma_namoa": 0.9446,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 595,
     "mode": "auto",
     "tod": "twilight",
-    "sigma": 0.457,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.9236,
+    "sigma_namoa": 0.9463,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 596,
     "mode": "auto",
     "tod": "night",
-    "sigma": 0.9355,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.8749,
+    "sigma_namoa": 0.9123,
+    "short_circuited": false,
+    "pareto_size": 4
   },
   {
     "query_id": 597,
     "mode": "car",
     "tod": "day",
-    "sigma": 0.4584,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.9216,
+    "sigma_namoa": 0.9444,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 598,
     "mode": "car",
     "tod": "twilight",
-    "sigma": 0.4217,
-    "fallback": false,
-    "pareto_before": 5,
-    "pareto_after": 5
+    "true_sigma": 0.9235,
+    "sigma_namoa": 0.9461,
+    "short_circuited": true,
+    "pareto_size": 2
   },
   {
     "query_id": 599,
     "mode": "car",
     "tod": "night",
-    "sigma": 0.9354,
-    "fallback": false,
-    "pareto_before": 3,
-    "pareto_after": 3
+    "true_sigma": 0.875,
+    "sigma_namoa": 0.9124,
+    "short_circuited": false,
+    "pareto_size": 4
   }
 ]

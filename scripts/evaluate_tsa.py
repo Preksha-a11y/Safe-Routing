@@ -213,9 +213,8 @@ for i, q in enumerate(queries):
             continue
 
         def _run_search():
-            # ── Subgraph Pruning ──────────────────────────────────────────
-            from bbox_filter import adaptive_ellipse_subgraph
-            G_sub = adaptive_ellipse_subgraph(G, src, tgt)
+            global probe_sc_multi_pareto
+            G_sub = G
 
             # ── B1 (Dijkstra baseline) ────────────────────────────────────
             b1 = baseline_dijkstra(G_sub, src, tgt, mode, tod)
