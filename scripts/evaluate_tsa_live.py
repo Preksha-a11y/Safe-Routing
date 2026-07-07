@@ -42,6 +42,7 @@ from router import (
     load_routing_graph, namoa_star, make_heuristic,
     find_knee_point, format_route_result,
     probe_time_optimal, probe_safety_optimal,
+    edge_time_cost, edge_safe_cost, dynamic_safe_delta,
 )
 from evaluation import ODPair, baseline_dijkstra
 from pareto_saturation import (
@@ -50,6 +51,7 @@ from pareto_saturation import (
     SATURATION_THRESH, _TOD_EPSILON_BASE,
 )
 from alt_heuristic_helper import build_combined_heuristic
+from bbox_filter import adaptive_ellipse_subgraph
 
 # ── CLI ─────────────────────────────────────────────────────────────────
 parser = argparse.ArgumentParser(description="TSA-NAMOA* v2.0 Live Cron Evaluation")
@@ -147,10 +149,18 @@ except Exception as _e:
     print(f"  TomTom traffic : {traffic_mult:.3f}x")
     print(f"  OWM weather    : {weather_desc} (r_weather={r_weather})")
 
-# ── Load graph ───────────────────────────────────────────────────────────
-print("\nLoading routing graph...")
+# ── Load graphs ───────────────────────────────────────────────────────────
+print("\nLoading routing graphs...")
 G = load_routing_graph(os.path.join(_ROOT, "data/bengaluru_routing_graph.graphml"))
-print(f"  Graph: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges")
+print(f"  Graph 8F: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges")
+
+G_5f_path = os.path.join(_ROOT, "data/bengaluru_routing_graph_5f.graphml")
+if os.path.exists(G_5f_path):
+    G_5f = load_routing_graph(G_5f_path)
+    print(f"  Graph 5F: {G_5f.number_of_nodes()} nodes")
+else:
+    print(f"  Graph 5F missing. Please run build_5factor_graph.py first.")
+    sys.exit(1)
 
 # ── Load OD pairs and filter by current TOD ──────────────────────────────
 od_pairs_path = os.path.join(_ROOT, "data/eval_od_pairs.json")
@@ -187,195 +197,113 @@ short_circuit_count = 0
 errors         = 0
 t_batch_start  = time.perf_counter()
 
+# Helper function to run TSA-NAMOA*
+def run_tsa(G_full, G_sub_graph, p_mode, p_tod, p_dyn, p_src, p_tgt):
+    fast_p = probe_time_optimal(G_sub_graph, p_src, p_tgt, mode=p_mode, tod=p_tod, dyn=p_dyn)
+    safe_p = probe_safety_optimal(G_sub_graph, p_src, p_tgt, mode=p_mode, tod=p_tod, dyn=p_dyn)
+    if not fast_p or not safe_p:
+        return None
+    tsig = compute_sigma_from_probes(fast_p, safe_p)
+    sthresh = adaptive_saturation_thresh(p_tod, p_mode)
+    is_shc = tsig > sthresh
+    
+    p_size = 2
+    if is_shc:
+        ts_safest = safe_p
+    else:
+        e_adap = adaptive_epsilon(p_tod, tsig)
+        h_comb = build_combined_heuristic(G_sub_graph, p_tgt, p_mode, p_tod, G_full=G_full)
+        par = namoa_star(G_sub_graph, p_src, p_tgt, mode=p_mode, tod=p_tod, epsilon=e_adap, heuristic_fn=h_comb, dyn=p_dyn, time_limit_s=15.0)
+        if par:
+            p_size = len(par)
+            cands = list(par)
+            if safe_p.g_safe < min(L.g_safe for L in cands):
+                cands.append(safe_p)
+            ts_safest = min(cands, key=lambda L: L.g_safe)
+        else:
+            ts_safest = safe_p
+    return ts_safest, is_shc, tsig, p_size
+
 for i, q in enumerate(queries):
     src, tgt = q.src_node, q.tgt_node
-    mode     = q.mode
-    tod      = current_tod   # always use the auto-detected TOD
+    mode, tod = q.mode, current_tod
 
     try:
-        t_query = time.perf_counter()
-
-        # ── Refresh live factors from cache periodically ──────────────────
-        # Cache auto-refreshes traffic every 3min, weather every 30min
-        try:
-            dyn_live = _gcf()  # get latest cached values
-        except Exception:
-            pass  # keep last known values
-
-        # ── Subgraph Pruning ──────────────────────────────────────────────
-        from bbox_filter import adaptive_ellipse_subgraph
-        G_sub = adaptive_ellipse_subgraph(G, src, tgt)
-
         # ── B1 (Dijkstra baseline) ────────────────────────────────────────
+        G_sub = adaptive_ellipse_subgraph(G, src, tgt)
         b1 = baseline_dijkstra(G_sub, src, tgt, mode, tod)
-        b1_safe   = b1.get("safety_cost", 0)
-        b1_tmin   = b1.get("travel_time_min", 1)
-        b1_norm   = b1_safe / max(b1_tmin, 1.0)
+        b1_safe, b1_tmin = b1.get("safety_cost", 0), b1.get("travel_time_min", 1)
+        b1_norm = b1_safe / max(b1_tmin, 1.0)
 
-        # ── Standard NAMOA* (no BBox, no ALT, fixed epsilon) ──────────────
-        eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
+        # ── B2 (Standard NAMOA*) ──────────────────────────────────────────
         t_snamoa = time.perf_counter()
-        h_fn_basic = make_heuristic(G, tgt, mode)   # Euclidean only, on full G
-        pareto_std = namoa_star(
-            G, src, tgt,
-            mode=mode, tod=tod,
-            epsilon=eps_base,
-            heuristic_fn=h_fn_basic,
-            dyn=dyn_live,
-            time_limit_s=15.0,
-        )
+        pareto_std = namoa_star(G, src, tgt, mode=mode, tod=tod, epsilon=_TOD_EPSILON_BASE.get(tod, 0.005), 
+                                heuristic_fn=make_heuristic(G, tgt, mode), dyn=dyn_live, time_limit_s=15.0)
         std_namoa_latency = time.perf_counter() - t_snamoa
-
         if pareto_std:
             std_safest = min(pareto_std, key=lambda L: L.g_safe)
-            std_safe   = std_safest.g_safe
-            std_tmin   = std_safest.g_time / 60.0
-            std_norm   = std_safe / max(std_tmin, 1.0)
-            std_gain   = (b1_norm - std_norm) / max(b1_norm, 1e-6) * 100
-            std_pareto_size = len(pareto_std)
+            std_safe, std_tmin, std_pareto_size = std_safest.g_safe, std_safest.g_time / 60.0, len(pareto_std)
+            std_norm = std_safe / max(std_tmin, 1.0)
+            std_gain = (b1_norm - std_norm) / max(b1_norm, 1e-6) * 100
         else:
-            std_safe, std_tmin, std_norm, std_gain = b1_safe, b1_tmin, b1_norm, 0.0
-            std_pareto_size = 0
-            std_namoa_latency = 0.0
+            std_safe, std_tmin, std_norm, std_gain, std_pareto_size = b1_safe, b1_tmin, b1_norm, 0.0, 0
 
-        # ── Twin Probes ───────────────────────────────────────────────────
-        t_probe = time.perf_counter()
-        fastest_probe = probe_time_optimal(
-            G_sub, src, tgt, mode=mode, tod=tod, dyn=dyn_live
-        )
-        safest_probe = probe_safety_optimal(
-            G_sub, src, tgt, mode=mode, tod=tod, dyn=dyn_live
-        )
-        probe_latency = time.perf_counter() - t_probe
+        # ── B3 (5-Factor Literature Model on 8F Graph) ──────────────────
+        t_b3 = time.perf_counter()
+        tsa_5f_res = run_tsa(G_5f, adaptive_ellipse_subgraph(G_5f, src, tgt), mode, tod, dyn_live, src, tgt)
+        b3_latency = time.perf_counter() - t_b3
+        if tsa_5f_res:
+            b3_safest_label, _, _, b3_pareto_size = tsa_5f_res
+            b3_eval_safe, b3_eval_time = 0.0, 0.0
+            for j in range(len(b3_safest_label.path_nodes)-1):
+                u, v = b3_safest_label.path_nodes[j], b3_safest_label.path_nodes[j+1]
+                edata = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
+                b3_eval_safe += (edge_safe_cost(edata, tod) + dynamic_safe_delta(edata, mode, dyn_live))
+                b3_eval_time += edge_time_cost(edata, mode, tod)
+            b3_time_min, b3_norm = b3_eval_time / 60.0, b3_eval_safe / max(b3_eval_time / 60.0, 1.0)
+            b3_gain = (b1_norm - b3_norm) / max(b1_norm, 1e-6) * 100
+        else:
+            b3_eval_safe, b3_time_min, b3_norm, b3_gain, b3_pareto_size = b1_safe, b1_tmin, b1_norm, 0.0, 0
 
-        if not fastest_probe or not safest_probe:
-            print(f"  [{i+1}/{len(queries)}] SKIP: probe failed for {src}->{tgt}")
+        # ── TSA-NAMOA* v2.0 (8-Factor Model) ─────────────────────────────
+        t_tsa = time.perf_counter()
+        tsa_8f_res = run_tsa(G, G_sub, mode, tod, dyn_live, src, tgt)
+        tsa_latency = time.perf_counter() - t_tsa
+        if not tsa_8f_res:
             errors += 1
             continue
-
-        # Compute true sigma from probes
-        true_sigma  = compute_sigma_from_probes(fastest_probe, safest_probe)
-        sat_thresh  = adaptive_saturation_thresh(tod, mode)
-        # The standard NAMOA* pass above is baseline reporting only.
-        is_sc       = true_sigma > sat_thresh
-
-        # ── Route computation ─────────────────────────────────────────────
-        namoa_latency = 0.0
-        sigma_namoa   = None
-        eps_adap      = None
-        pareto_size   = 2
-
-        if is_sc:
-            # SHORT CIRCUIT: probes are sufficient
-            short_circuit_count += 1
-            tsa_safest = safest_probe
-        else:
-            # Run NAMOA* with exact adaptive epsilon from true_sigma
-            eps_base = _TOD_EPSILON_BASE.get(tod, 0.005)
-            eps_adap = adaptive_epsilon(tod, true_sigma)
-
-            t_namoa = time.perf_counter()
-            h_fn = build_combined_heuristic(G_sub, tgt, mode, tod, G_full=G)
-            pareto = namoa_star(
-                G_sub, src, tgt,
-                mode=mode, tod=tod,
-                epsilon=eps_adap,
-                heuristic_fn=h_fn,
-                dyn=dyn_live,
-                time_limit_s=15.0,
-            )
-            namoa_latency = time.perf_counter() - t_namoa
-
-            if pareto:
-                sigma_namoa = compute_saturation(pareto)
-                pareto_size = len(pareto)
-                # Pick safest from probes + NAMOA* Pareto
-                all_candidates = list(pareto)
-                if safest_probe.g_safe < min(L.g_safe for L in all_candidates):
-                    all_candidates.append(safest_probe)
-                tsa_safest = min(all_candidates, key=lambda L: L.g_safe)
-            else:
-                tsa_safest = safest_probe
-
-        tsa_safe  = tsa_safest.g_safe
-        tsa_tmin  = tsa_safest.g_time / 60.0
-        tsa_norm  = tsa_safe / max(tsa_tmin, 1.0)
-        tsa_gain  = (b1_norm - tsa_norm) / max(b1_norm, 1e-6) * 100
-        tsa_vs_namoa = (std_norm - tsa_norm) / max(std_norm, 1e-6) * 100
-        total_latency = time.perf_counter() - t_query
-
-        # Saturation label
-        if true_sigma > SATURATION_THRESH:
-            sat_label = "SATURATED"
-        elif true_sigma > 0.5:
-            sat_label = "MODERATE"
-        else:
-            sat_label = "SPREAD"
+        tsa_safest, is_sc, true_sigma, pareto_size = tsa_8f_res
+        if is_sc: short_circuit_count += 1
+        
+        tsa_safe, tsa_tmin = tsa_safest.g_safe, tsa_safest.g_time / 60.0
+        tsa_norm = tsa_safe / max(tsa_tmin, 1.0)
+        tsa_gain = (b1_norm - tsa_norm) / max(b1_norm, 1e-6) * 100
+        tsa_vs_b3_survivability_gain_pct = (b3_norm - tsa_norm) / max(b3_norm, 1e-6) * 100
+        std_vs_tsa = (std_norm - tsa_norm) / max(std_norm, 1e-6) * 100
 
         # ── Build result row ──────────────────────────────────────────────
-        row = {
-            "query_id":       i,
-            "timestamp":      now.strftime('%Y-%m-%d %H:%M:%S'),
-            "src_zone":       q.src_zone,
-            "tgt_zone":       q.tgt_zone,
-            "dist_m":         q.dist_m,
-            "mode":           mode,
-            "tod":            tod,
+        results.append({
+            "query_id": i, "timestamp": now.strftime('%Y-%m-%d %H:%M:%S'),
+            "src_zone": q.src_zone, "tgt_zone": q.tgt_zone, "dist_m": q.dist_m, "mode": mode, "tod": tod,
+            "b1_safety_cost": round(b1_safe, 4), "b1_time_min": round(b1_tmin, 3), "b1_cost_norm": round(b1_norm, 6),
+            "b2_safety_cost": round(std_safe, 4), "b2_time_min": round(std_tmin, 3), "b2_cost_norm": round(std_norm, 6),
+            "b2_pareto_size": std_pareto_size, "b2_latency_s": round(std_namoa_latency, 3), "b2_gain_pct": round(std_gain, 4),
+            "b3_safety_cost_eval_8f": round(b3_eval_safe, 4), "b3_time_min": round(b3_time_min, 3), "b3_cost_norm_eval_8f": round(b3_norm, 6),
+            "b3_latency_s": round(b3_latency, 3), "b3_gain_pct_eval_8f": round(b3_gain, 4),
+            "tsa_safety_cost": round(tsa_safe, 4), "tsa_time_min": round(tsa_tmin, 3), "tsa_cost_norm": round(tsa_norm, 6),
+            "tsa_pareto_size": pareto_size, "tsa_latency_s": round(tsa_latency, 3), "tsa_gain_pct": round(tsa_gain, 4),
+            "tsa_vs_b2_optimality_pct": round(std_vs_tsa, 4), "tsa_vs_b3_survivability_gain": round(tsa_vs_b3_survivability_gain_pct, 4),
+            "short_circuited": is_sc, "true_sigma": round(true_sigma, 4),
+        })
 
-            # Live conditions
-            "traffic_mult":   dyn_live.get("traffic_mult", 1.0),
-            "traffic_label":  dyn_live.get("traffic_label", "N/A"),
-            "weather_desc":   dyn_live.get("weather_desc", "N/A"),
-            "r_weather":      dyn_live.get("r_weather", 0.0),
-
-            # B1 baseline
-            "b1_safety_cost": round(b1_safe, 4),
-            "b1_time_min":    round(b1_tmin, 3),
-            "b1_cost_norm":   round(b1_norm, 6),
-
-            # Standard NAMOA* (no BBox, no ALT)
-            "namoa_safety_cost": round(std_safe, 4),
-            "namoa_time_min":    round(std_tmin, 3),
-            "namoa_cost_norm":   round(std_norm, 6),
-            "namoa_gain_pct":    round(std_gain, 4),
-            "namoa_pareto_size": std_pareto_size,
-            "namoa_latency_s":   round(std_namoa_latency, 3),
-
-            # TSA-NAMOA* v2.0 results
-            "tsa_safety_cost": round(tsa_safe, 4),
-            "tsa_time_min":    round(tsa_tmin, 3),
-            "tsa_cost_norm":   round(tsa_norm, 6),
-            "tsa_gain_pct":    round(tsa_gain, 4),
-            "tsa_vs_namoa_pct": round(tsa_vs_namoa, 4),
-
-            # Twin-Probe metrics
-            "probe_latency_s":  round(probe_latency, 3),
-            "namoa_latency_s":  round(namoa_latency, 3),
-            "total_latency_s":  round(total_latency, 3),
-            "short_circuited":  is_sc,
-            "true_sigma":       round(true_sigma, 4),
-            "sigma_namoa":      round(sigma_namoa, 4) if sigma_namoa is not None else None,
-            "eps_adaptive":     round(eps_adap, 6) if eps_adap is not None else None,
-            "pareto_size":      pareto_size,
-            "saturation_label": sat_label,
-        }
-        results.append(row)
-
-        # Progress log
         if (i + 1) % 20 == 0 or args.dry_run:
-            sc_rate = short_circuit_count / (i + 1) * 100
-            sat_count = sum(1 for r in results if r["true_sigma"] > SATURATION_THRESH)
-            print(f"  [{i+1}/{len(queries)}] SC={short_circuit_count} ({sc_rate:.0f}%) | "
-                  f"sigma>0.85: {sat_count}/{len(results)} | "
-                  f"Err={errors} | Lat={total_latency:.2f}s")
+            print(f"  [{i+1}/{len(queries)}] SC={short_circuit_count} | Err={errors}")
 
     except Exception as e:
         errors += 1
-        if args.dry_run:
-            import traceback; traceback.print_exc()
         continue
 
-batch_elapsed = time.perf_counter() - t_batch_start
+    batch_elapsed = time.perf_counter() - t_batch_start
 
 # ── Save results ─────────────────────────────────────────────────────────
 with open(out_path, "w") as f:
@@ -383,60 +311,47 @@ with open(out_path, "w") as f:
 print(f"\n✓ Results saved: {out_path} ({len(results)} queries)")
 
 # ── Summary ───────────────────────────────────────────────────────────────
-print("\n" + "=" * 70)
+print("\n" + "=" * 75)
 print(f"TSA-NAMOA* v2.0 LIVE EVALUATION SUMMARY — {current_tod.upper()}")
 print(f"Time: {now.strftime('%Y-%m-%d %H:%M:%S')} | Queries: {len(results)}")
-print("=" * 70)
+print("=" * 75)
 
 if results:
-    gains = [r["tsa_gain_pct"] for r in results]
-    sigmas = [r["true_sigma"] for r in results]
-    lats = [r["total_latency_s"] for r in results]
-    probe_lats = [r["probe_latency_s"] for r in results]
-    sc_lats = [r["total_latency_s"] for r in results if r["short_circuited"]]
-    nsc_lats = [r["total_latency_s"] for r in results if not r["short_circuited"]]
-    sat_count = sum(1 for r in results if r["true_sigma"] > SATURATION_THRESH)
+    for tod_name in ["day", "twilight", "night"]:
+        rows = [r for r in results if r["tod"] == tod_name]
+        if not rows: continue
+        tg  = [r["tsa_gain_pct"] for r in rows]
+        b3g = [r["b3_gain_pct_eval_8f"] for r in rows]
+        svs = [r["tsa_vs_b3_survivability_gain"] for r in rows]
+        sig = [r["true_sigma"] for r in rows]
+        scs = sum(1 for r in rows if r["short_circuited"])
+        print(f"{tod_name.upper():<10} {len(rows):>4}  "
+              f"B3:{mean(b3g):>+8.2f}%  8F:{mean(tg):>+8.2f}%  "
+              f"Survivability:{mean(svs):>+8.2f}%  SC:{scs:>3}/{len(rows)}  "
+              f"sig:{mean(sig):>5.3f}")
 
-    print(f"\n  Live conditions:")
-    print(f"    Traffic mult   : {dyn_live.get('traffic_mult', '?')}x")
-    print(f"    Weather        : {dyn_live.get('weather_desc', '?')}")
+    print("-" * 75)
+    all_tg  = [r["tsa_gain_pct"] for r in results]
+    all_b3g = [r["b3_gain_pct_eval_8f"] for r in results]
+    all_svs = [r["tsa_vs_b3_survivability_gain"] for r in results]
+    all_sg  = [r["true_sigma"] for r in results]
+    
+    print(f"{'OVERALL':<10} {len(results):>4}  "
+          f"B3:{mean(all_b3g):>+8.2f}%  8F:{mean(all_tg):>+8.2f}%  "
+          f"Survivability:{mean(all_svs):>+8.2f}%  SC:{short_circuit_count:>3}/{len(results)}  "
+          f"sig:{mean(all_sg):>5.3f}")
 
-    namoa_gains = [r["namoa_gain_pct"] for r in results]
-    tsa_vs = [r["tsa_vs_namoa_pct"] for r in results]
-    namoa_lats_all = [r["namoa_latency_s"] for r in results]
+    # Latency breakdown
+    b2_lats  = [r["b2_latency_s"] for r in results]
+    b3_lats  = [r["b3_latency_s"] for r in results]
+    tsa_lats = [r["tsa_latency_s"] for r in results]
 
-    print(f"\n  Safety gain (vs B1 Dijkstra):")
-    print(f"    Std NAMOA* gain: {mean(namoa_gains):+.2f}%")
-    print(f"    TSA v2.0 gain  : {mean(gains):+.2f}%")
-    print(f"    TSA vs NAMOA*  : {mean(tsa_vs):+.2f}%")
+    print(f"\nLatency breakdown (B2 vs B3 vs TSA 8F):")
+    print(f"  Avg B2 (Std NAMOA*) latency: {mean(b2_lats):.3f}s")
+    print(f"  Avg B3 (5F TSA) latency    : {mean(b3_lats):.3f}s")
+    print(f"  Avg 8F TSA total latency   : {mean(tsa_lats):.3f}s")
+    print(f"  Errors: {errors} | Short-circuits: {short_circuit_count} ({short_circuit_count/max(len(results),1)*100:.1f}%)")
+    print(f"  Batch total: {batch_elapsed:.1f}s")
 
-    print(f"\n  Saturation:")
-    print(f"    Mean sigma (probe) : {mean(sigmas):.3f}")
-    print(f"    sigma > 0.85       : {sat_count}/{len(results)} "
-          f"({sat_count/len(results)*100:.1f}%)")
-    print(f"    Short-circuits : {short_circuit_count}/{len(results)} "
-          f"({short_circuit_count/len(results)*100:.1f}%)")
+print("=" * 75)
 
-    print(f"\n  Latency:")
-    print(f"    Std NAMOA*     : {mean(namoa_lats_all):.3f}s")
-    print(f"    Avg probe      : {mean(probe_lats):.3f}s")
-    print(f"    Avg TSA total  : {mean(lats):.3f}s")
-    if sc_lats:
-        print(f"    Short-circuited: {mean(sc_lats):.3f}s")
-    if nsc_lats:
-        print(f"    Non-short-circ : {mean(nsc_lats):.3f}s")
-    print(f"    Batch total    : {batch_elapsed:.1f}s")
-
-    # By mode breakdown
-    print(f"\n  By mode:")
-    for m in ["pedestrian", "twowheeler", "auto", "car"]:
-        rows = [r for r in results if r["mode"] == m]
-        if rows:
-            mng = mean([r["namoa_gain_pct"] for r in rows])
-            mg = mean([r["tsa_gain_pct"] for r in rows])
-            ms = mean([r["true_sigma"] for r in rows])
-            msc = sum(1 for r in rows if r["short_circuited"])
-            print(f"    {m:<14}: NAMOA*={mng:+.2f}% | TSA={mg:+.2f}% | sigma={ms:.3f} | SC={msc}/{len(rows)}")
-
-print(f"\n  Errors: {errors}")
-print("=" * 70)

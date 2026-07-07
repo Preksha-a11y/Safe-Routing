@@ -4,6 +4,7 @@
 
 # --- Large data files (too big for GitHub, regenerate via pipeline) ---
 data/bengaluru_routing_graph.graphml
+data/bengaluru_routing_graph_5f.graphml
 data/bengaluru_network.graphml
 data/bengaluru_network_with_influence.graphml
 data/bengaluru_network_fully_weighted.graphml
