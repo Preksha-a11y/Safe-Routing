@@ -213,7 +213,7 @@ def run_tsa(G_full, G_sub_graph, p_mode, p_tod, p_dyn, p_src, p_tgt):
     else:
         e_adap = adaptive_epsilon(p_tod, tsig)
         h_comb = build_combined_heuristic(G_sub_graph, p_tgt, p_mode, p_tod, G_full=G_full)
-        par = namoa_star(G_sub_graph, p_src, p_tgt, mode=p_mode, tod=p_tod, epsilon=e_adap, heuristic_fn=h_comb, dyn=p_dyn, time_limit_s=15.0)
+        par = namoa_star(G_sub_graph, p_src, p_tgt, mode=p_mode, tod=p_tod, epsilon=e_adap, heuristic_fn=h_comb, dyn=p_dyn, time_limit_s=None)
         if par:
             p_size = len(par)
             cands = list(par)
@@ -238,7 +238,7 @@ for i, q in enumerate(queries):
         # ── B2 (Standard NAMOA*) ──────────────────────────────────────────
         t_snamoa = time.perf_counter()
         pareto_std = namoa_star(G, src, tgt, mode=mode, tod=tod, epsilon=_TOD_EPSILON_BASE.get(tod, 0.005), 
-                                heuristic_fn=make_heuristic(G, tgt, mode), dyn=dyn_live, time_limit_s=15.0)
+                                heuristic_fn=make_heuristic(G, tgt, mode), dyn=dyn_live, time_limit_s=None)
         std_namoa_latency = time.perf_counter() - t_snamoa
         if pareto_std:
             std_safest = min(pareto_std, key=lambda L: L.g_safe)
