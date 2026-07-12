@@ -43,7 +43,14 @@ def make_result(path: List[str], G: nx.MultiDiGraph,
     for i in range(len(path) - 1):
         u, v = path[i], path[i + 1]
         if G.has_edge(u, v):
-            ed = list(G[u][v].values())[0]
+            # NetworkX path is just nodes, we lost the edge key.
+            # Pick the parallel edge that the baseline actually optimized for.
+            if "Safety" in baseline_name or "B2" in baseline_name:
+                ed = min(G[u][v].values(), key=lambda d: edge_safe_cost(d, tod))
+            else:
+                # Default to the time-optimal parallel edge for B1 and others
+                ed = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
+            
             total_time += edge_time_cost(ed, mode, tod)
             total_safe += edge_safe_cost(ed, tod)
 
@@ -70,8 +77,8 @@ def baseline_dijkstra(G: nx.MultiDiGraph,
     """
     def time_weight(u, v, data):
         # MultiDiGraph passes the edge key dict; pick the min-cost parallel edge
-        if isinstance(data, dict) and any(isinstance(k, int) for k in data):
-            # data is {key: edge_data} for parallel edges
+        # GraphML keys are strings (e.g. "0", "1"), so we check if the values are dicts
+        if isinstance(data, dict) and any(isinstance(v, dict) for v in data.values()):
             return min(edge_time_cost(ed, mode, tod) for ed in data.values())
         return edge_time_cost(data, mode, tod)
 

@@ -63,10 +63,64 @@ COLORS = {
 # ── DATA LOADING ──────────────────────────────────────────────────────────────
 
 def load_results(path: str):
-    with open(path) as f:
-        data = json.load(f)
-    passed = [r for r in data if r.get("status") == "PASS"]
-    print(f"Loaded {len(data)} queries, {len(passed)} passed.")
+    live_files = [
+        os.path.join("data", f"tsa_live_results_{tod}.json")
+        for tod in ["day", "twilight", "night"]
+    ]
+    existing_live_files = [f for f in live_files if os.path.exists(f)]
+
+    if path == RESULTS_PATH and existing_live_files:
+        print("Loading live evaluation results from evaluate_tsa_live.py:")
+        data = []
+        for filepath in existing_live_files:
+            print(f"  -> Loading {filepath}")
+            with open(filepath) as f:
+                t_data = json.load(f)
+                if isinstance(t_data, list):
+                    data.extend(t_data)
+    else:
+        with open(path) as f:
+            data = json.load(f)
+
+    # Normalize keys so both evaluation_results.json and live results work identically
+    for r in data:
+        if "namoa_safest_cost" not in r:
+            r["namoa_safest_cost"] = r.get("tsa_safety_cost", r.get("b2_safety_cost", r.get("b1_safety_cost", 0)))
+        if "b1_safety_cost" not in r:
+            r["b1_safety_cost"] = r.get("b1_safety_cost", 0)
+        if "b2_safety_cost" not in r:
+            r["b2_safety_cost"] = r.get("b2_safety_cost", r["namoa_safest_cost"])
+        if "b3_safety_cost_eval_8f" not in r:
+            r["b3_safety_cost_eval_8f"] = r.get("b3_safety_cost_eval_8f", r.get("namoa_safest_cost", 0))
+        if "b3_time_min" not in r:
+            r["b3_time_min"] = r.get("b3_time_min", r.get("namoa_balanced_time_min", 0))
+        if "b3_latency_s" not in r:
+            r["b3_latency_s"] = r.get("b3_latency_s", 0)
+        if "b3_gain_pct_eval_8f" not in r:
+            r["b3_gain_pct_eval_8f"] = r.get("b3_gain_pct_eval_8f", 0)
+        if "tsa_safety_cost" not in r:
+            r["tsa_safety_cost"] = r.get("tsa_safety_cost", r.get("namoa_safest_cost", 0))
+        if "tsa_time_min" not in r:
+            r["tsa_time_min"] = r.get("tsa_time_min", r.get("namoa_balanced_time_min", 0))
+        if "tsa_latency_s" not in r:
+            r["tsa_latency_s"] = r.get("tsa_latency_s", r.get("namoa_time_s", 0))
+        if "tsa_gain_pct" not in r:
+            r["tsa_gain_pct"] = r.get("tsa_gain_pct", r.get("safety_gain_pct", 0))
+        if "namoa_balanced_time_min" not in r:
+            r["namoa_balanced_time_min"] = r.get("tsa_time_min", r.get("b2_time_min", r.get("b1_time_min", 0)))
+        if "namoa_time_s" not in r:
+            r["namoa_time_s"] = r.get("tsa_latency_s", r.get("b2_latency_s", 0))
+        if "b1_time_s" not in r:
+            r["b1_time_s"] = r.get("b1_time_s", 0.5)
+        if "b2_time_s" not in r:
+            r["b2_time_s"] = r.get("b2_time_s", r.get("b2_latency_s", r["namoa_time_s"]))
+        if "safety_gain_pct" not in r:
+            r["safety_gain_pct"] = r.get("tsa_gain_pct", r.get("b2_gain_pct", 0))
+        if "namoa_pareto_size" not in r:
+            r["namoa_pareto_size"] = r.get("tsa_pareto_size", r.get("b2_pareto_size", 1))
+
+    passed = [r for r in data if r.get("status", "PASS") in ("PASS", None)]
+    print(f"Loaded {len(data)} queries, {len(passed)} valid/passed.")
     return data, passed
 
 
@@ -105,41 +159,76 @@ def fig_algorithm_comparison(passed, out_dir):
     namoa_costs = [r.get("namoa_safest_cost", 0) for r in passed]
     b1_costs    = [r.get("b1_safety_cost",   0) for r in passed]
     b2_costs    = [r.get("b2_safety_cost",   0) for r in passed]
-    namoa_times = [r.get("namoa_balanced_time_min", 0) for r in passed]
+    b3_costs    = [r.get("b3_safety_cost_eval_8f", 0) for r in passed]
+    tsa_costs   = [r.get("tsa_safety_cost",  0) for r in passed]
+
     b1_times    = [r.get("b1_time_min",  0) for r in passed]
     b2_times    = [r.get("b2_time_min",  0) for r in passed]
-    namoa_lat   = [r.get("namoa_time_s", 0) for r in passed]
-    b1_lat      = [r.get("b1_time_s",   0) for r in passed]
-    b2_lat      = [r.get("b2_time_s",   0) for r in passed]
+    b3_times    = [r.get("b3_time_min",  0) for r in passed]
+    tsa_times   = [r.get("tsa_time_min", r.get("namoa_balanced_time_min", 0)) for r in passed]
 
-    fig, axes = plt.subplots(1, 3, figsize=(14, 5))
-    fig.suptitle("Algorithm Comparison: NAMOA* vs Baselines", fontsize=14, fontweight="bold")
+    b1_lat      = [r.get("b1_time_s",   0.5) for r in passed]
+    b2_lat      = [r.get("b2_latency_s", r.get("b2_time_s", 0)) for r in passed]
+    b3_lat      = [r.get("b3_latency_s", 0) for r in passed]
+    tsa_lat     = [r.get("tsa_latency_s", r.get("namoa_time_s", 0)) for r in passed]
 
-    algos  = ["B1: Dijkstra", "B2: Safety A*", "NAMOA* (balanced)"]
-    clrs   = [COLORS["b1"], COLORS["b2"], COLORS["namoa"]]
+    algos  = ["B1: Dijkstra", "B2: Std NAMOA*", "B3: 5F Model", "CRISP (8F)"]
+    clrs   = [COLORS["b1"], COLORS["b2"], "#9333EA", COLORS["namoa"]]
     x      = range(len(algos))
+
+    # 1. Figure 1 without Latency comparison (2 subplots)
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+    fig.suptitle("Algorithm Comparison: B1 vs B2 vs B3 vs CRISP", fontsize=14, fontweight="bold")
 
     # Safety cost
     ax = axes[0]
-    ax.bar(x, [safe_avg(b1_costs), safe_avg(b2_costs), safe_avg(namoa_costs)],
+    ax.bar(x, [safe_avg(b1_costs), safe_avg(b2_costs), safe_avg(b3_costs), safe_avg(tsa_costs)],
+           color=clrs, alpha=0.85, edgecolor="white", linewidth=1.2)
+    ax.set_title("Avg Safety Cost\n(lower = safer)", fontsize=11)
+    ax.set_xticks(x); ax.set_xticklabels(algos, rotation=15, ha="right", fontsize=10)
+    ax.set_ylabel("Safety cost (a.u.)")
+    ax.grid(axis="y", alpha=0.3)
+
+    # Travel time
+    ax = axes[1]
+    ax.bar(x, [safe_avg(b1_times), safe_avg(b2_times), safe_avg(b3_times), safe_avg(tsa_times)],
+           color=clrs, alpha=0.85, edgecolor="white", linewidth=1.2)
+    ax.set_title("Avg Travel Time (min)", fontsize=11)
+    ax.set_xticks(x); ax.set_xticklabels(algos, rotation=15, ha="right", fontsize=10)
+    ax.set_ylabel("Minutes")
+    ax.grid(axis="y", alpha=0.3)
+
+    plt.tight_layout()
+    path = os.path.join(out_dir, "fig1_algorithm_comparison.png")
+    plt.savefig(path, dpi=150, bbox_inches="tight")
+    path_no_lat = os.path.join(out_dir, "fig1_algorithm_comparison_no_latency.png")
+    plt.savefig(path_no_lat, dpi=150, bbox_inches="tight")
+    plt.close()
+    print(f"  Saved: {path} (without latency)")
+    print(f"  Saved: {path_no_lat} (without latency copy)")
+
+    # 2. Also save a version with latency just in case
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    fig.suptitle("Algorithm Comparison: B1 vs B2 vs B3 vs CRISP (with Latency)", fontsize=14, fontweight="bold")
+
+    ax = axes[0]
+    ax.bar(x, [safe_avg(b1_costs), safe_avg(b2_costs), safe_avg(b3_costs), safe_avg(tsa_costs)],
            color=clrs, alpha=0.85, edgecolor="white", linewidth=1.2)
     ax.set_title("Avg Safety Cost\n(lower = safer)", fontsize=11)
     ax.set_xticks(x); ax.set_xticklabels(algos, rotation=15, ha="right", fontsize=9)
     ax.set_ylabel("Safety cost (a.u.)")
     ax.grid(axis="y", alpha=0.3)
 
-    # Travel time
     ax = axes[1]
-    ax.bar(x, [safe_avg(b1_times), safe_avg(b2_times), safe_avg(namoa_times)],
+    ax.bar(x, [safe_avg(b1_times), safe_avg(b2_times), safe_avg(b3_times), safe_avg(tsa_times)],
            color=clrs, alpha=0.85, edgecolor="white", linewidth=1.2)
     ax.set_title("Avg Travel Time (min)", fontsize=11)
     ax.set_xticks(x); ax.set_xticklabels(algos, rotation=15, ha="right", fontsize=9)
     ax.set_ylabel("Minutes")
     ax.grid(axis="y", alpha=0.3)
 
-    # Latency
     ax = axes[2]
-    ax.bar(x, [safe_avg(b1_lat), safe_avg(b2_lat), safe_avg(namoa_lat)],
+    ax.bar(x, [safe_avg(b1_lat), safe_avg(b2_lat), safe_avg(b3_lat), safe_avg(tsa_lat)],
            color=clrs, alpha=0.85, edgecolor="white", linewidth=1.2)
     ax.set_title("Avg Query Latency (s)", fontsize=11)
     ax.set_xticks(x); ax.set_xticklabels(algos, rotation=15, ha="right", fontsize=9)
@@ -147,10 +236,10 @@ def fig_algorithm_comparison(passed, out_dir):
     ax.grid(axis="y", alpha=0.3)
 
     plt.tight_layout()
-    path = os.path.join(out_dir, "fig1_algorithm_comparison.png")
-    plt.savefig(path, dpi=150, bbox_inches="tight")
+    path_with_lat = os.path.join(out_dir, "fig1_algorithm_comparison_with_latency.png")
+    plt.savefig(path_with_lat, dpi=150, bbox_inches="tight")
     plt.close()
-    print(f"  Saved: {path}")
+    print(f"  Saved: {path_with_lat}")
 
 
 # ── FIGURE 2: Safety Gain Distribution Histogram ──────────────────────────────
@@ -167,8 +256,8 @@ def fig_safety_gain_histogram(passed, out_dir):
                linewidth=2, label=f"Mean ({safe_avg(gains):.2f}%)")
     ax.set_xlabel("Safety Gain vs Dijkstra (%)", fontsize=12)
     ax.set_ylabel("Number of Queries", fontsize=12)
-    ax.set_title("Distribution of Safety Gains: NAMOA* vs Dijkstra\n"
-                 f"(n={len(passed)}, {safe_pct(gains):.1f}% of queries NAMOA* is safer)",
+    ax.set_title("Distribution of Safety Gains: CRISP vs Dijkstra\n"
+                 f"(n={len(passed)}, {safe_pct(gains):.1f}% of queries CRISP is safer)",
                  fontsize=12)
     ax.legend(fontsize=10)
     ax.grid(alpha=0.3)
@@ -201,7 +290,7 @@ def fig_mode_comparison(passed, out_dir):
         return
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
-    fig.suptitle("Safety Performance by Transport Mode", fontsize=13, fontweight="bold")
+    fig.suptitle("CRISP Safety Performance by Transport Mode (vs Dijkstra Baseline)", fontsize=13, fontweight="bold")
 
     x     = range(len(modes))
     clrs  = [COLORS.get(m, "#6B7280") for m in modes]
@@ -209,7 +298,7 @@ def fig_mode_comparison(passed, out_dir):
     ax = axes[0]
     bars = ax.bar(x, mode_gains, color=clrs, alpha=0.85, edgecolor="white")
     ax.axhline(y=0, color="black", linewidth=0.8, linestyle="--")
-    ax.set_title("Avg Safety Gain vs Dijkstra (%)", fontsize=11)
+    ax.set_title("CRISP Avg Safety Gain vs Dijkstra (%)", fontsize=11)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{l}\n(n={c})" for l, c in zip(mode_labels, mode_counts)],
                        fontsize=9)
@@ -221,7 +310,7 @@ def fig_mode_comparison(passed, out_dir):
 
     ax = axes[1]
     ax.bar(x, mode_pareto, color=clrs, alpha=0.85, edgecolor="white")
-    ax.set_title("Avg Pareto Frontier Size", fontsize=11)
+    ax.set_title("CRISP Avg Pareto Frontier Size", fontsize=11)
     ax.set_xticks(x)
     ax.set_xticklabels(mode_labels, fontsize=9)
     ax.set_ylabel("# of Pareto-optimal routes")
@@ -256,7 +345,7 @@ def fig_tod_comparison(passed, out_dir):
         return
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
-    fig.suptitle("Safety Performance by Time of Day", fontsize=13, fontweight="bold")
+    fig.suptitle("CRISP Safety Performance by Time of Day (vs Dijkstra Baseline)", fontsize=13, fontweight="bold")
 
     x    = range(len(tods))
     clrs = [COLORS.get(t, "#6B7280") for t in tods]
@@ -264,7 +353,7 @@ def fig_tod_comparison(passed, out_dir):
     ax = axes[0]
     bars = ax.bar(x, tod_gains, color=clrs, alpha=0.85, edgecolor="white")
     ax.axhline(y=0, color="black", linewidth=0.8, linestyle="--")
-    ax.set_title("Avg Safety Gain vs Dijkstra (%)", fontsize=11)
+    ax.set_title("CRISP Avg Safety Gain vs Dijkstra (%)", fontsize=11)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{l}\n(n={c})" for l, c in zip(tod_labels, tod_counts)],
                        fontsize=8)
@@ -276,7 +365,7 @@ def fig_tod_comparison(passed, out_dir):
 
     ax = axes[1]
     ax.bar(x, tod_pareto, color=clrs, alpha=0.85, edgecolor="white")
-    ax.set_title("Avg Pareto Frontier Size", fontsize=11)
+    ax.set_title("CRISP Avg Pareto Frontier Size", fontsize=11)
     ax.set_xticks(x)
     ax.set_xticklabels(tod_labels, fontsize=8)
     ax.set_ylabel("# of Pareto-optimal routes")
@@ -319,8 +408,8 @@ def fig_zone_heatmap(passed, out_dir):
 
     ax.set_xticks(range(n)); ax.set_xticklabels(zones, rotation=45, ha="right", fontsize=8)
     ax.set_yticks(range(n)); ax.set_yticklabels(zones, fontsize=8)
-    ax.set_title("Safety Gain Heatmap by Zone Pair (NAMOA* vs Dijkstra)\n"
-                 "Green = NAMOA* safer, Red = Dijkstra safer", fontsize=11)
+    ax.set_title("Safety Gain Heatmap by Zone Pair (CRISP vs Dijkstra)\n"
+                 "Green = CRISP safer, Red = Dijkstra safer", fontsize=11)
 
     for i in range(n):
         for j in range(n):
@@ -347,12 +436,12 @@ def fig_pareto_distribution(passed, out_dir):
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.bar(bins[:-1], counts, color=COLORS["namoa"], alpha=0.85,
            edgecolor="white", align="center")
-    ax.set_xlabel("Pareto Frontier Size (# of routes)", fontsize=12)
+    ax.set_xlabel("CRISP Pareto Frontier Size (# of routes)", fontsize=12)
     ax.set_ylabel("Number of Queries", fontsize=12)
     avg_size = safe_avg(sizes)
     multi = sum(1 for s in sizes if s > 1)
-    ax.set_title(f"Distribution of Pareto Frontier Sizes\n"
-                 f"Mean={avg_size:.2f} | {multi/len(sizes)*100:.1f}% of queries "
+    ax.set_title(f"Distribution of CRISP Pareto Frontier Sizes\n"
+                 f"Mean={avg_size:.2f} | {multi/max(len(sizes),1)*100:.1f}% of queries "
                  f"have multiple Pareto routes", fontsize=11)
     ax.set_xticks(bins[:-1])
     ax.grid(axis="y", alpha=0.3)
@@ -379,13 +468,13 @@ def fig_latency_cdf(passed, out_dir):
     p99 = percentile(latencies, 99)
 
     fig, ax = plt.subplots(figsize=(8, 5))
-    ax.plot(latencies, cdf, color=COLORS["namoa"], linewidth=2, label="NAMOA*")
+    ax.plot(latencies, cdf, color=COLORS["namoa"], linewidth=2, label="CRISP")
     ax.axvline(x=p50, color="green",  linestyle="--", alpha=0.7, label=f"p50 = {p50:.2f}s")
     ax.axvline(x=p95, color="orange", linestyle="--", alpha=0.7, label=f"p95 = {p95:.2f}s")
     ax.axvline(x=p99, color="red",    linestyle="--", alpha=0.7, label=f"p99 = {p99:.2f}s")
     ax.set_xlabel("Query Latency (seconds)", fontsize=12)
     ax.set_ylabel("Cumulative Fraction", fontsize=12)
-    ax.set_title("NAMOA* Query Latency CDF", fontsize=12)
+    ax.set_title("CRISP Query Latency CDF", fontsize=12)
     ax.legend(fontsize=10)
     ax.grid(alpha=0.3)
     ax.set_xlim(left=0)
@@ -412,20 +501,23 @@ def print_summary(passed, all_results):
     print(f"  {'-'*28} {'-'*18} {'-'*16}")
     b1_cost = safe_avg([r.get("b1_safety_cost", 0) for r in passed])
     b2_cost = safe_avg([r.get("b2_safety_cost", 0) for r in passed])
-    nm_cost = safe_avg([r.get("namoa_safest_cost", 0) for r in passed])
+    b3_cost = safe_avg([r.get("b3_safety_cost_eval_8f", 0) for r in passed])
+    nm_cost = safe_avg([r.get("tsa_safety_cost", r.get("namoa_safest_cost", 0)) for r in passed])
     b1_time = safe_avg([r.get("b1_time_min", 0) for r in passed])
     b2_time = safe_avg([r.get("b2_time_min", 0) for r in passed])
-    nm_time = safe_avg([r.get("namoa_balanced_time_min", 0) for r in passed])
+    b3_time = safe_avg([r.get("b3_time_min", 0) for r in passed])
+    nm_time = safe_avg([r.get("tsa_time_min", r.get("namoa_balanced_time_min", 0)) for r in passed])
     print(f"  {'B1: Dijkstra':<28} {b1_cost:<18.4f} {b1_time:>16.2f}")
-    print(f"  {'B2: Safety A*':<28} {b2_cost:<18.4f} {b2_time:>16.2f}")
-    print(f"  {'NAMOA* (balanced)':<28} {nm_cost:<18.4f} {nm_time:>16.2f}")
+    print(f"  {'B2: Std NAMOA*':<28} {b2_cost:<18.4f} {b2_time:>16.2f}")
+    print(f"  {'B3: 5F Literature Model':<28} {b3_cost:<18.4f} {b3_time:>16.2f}")
+    print(f"  {'CRISP (8F Live Model)':<28} {nm_cost:<18.4f} {nm_time:>16.2f}")
     print(f"\n  KEY FINDINGS:")
     print(f"    Avg safety gain vs Dijkstra : {safe_avg(gains):+.2f}%")
-    print(f"    Queries where NAMOA* safer  : {safe_pct(gains):.1f}%")
+    print(f"    Queries where CRISP safer   : {safe_pct(gains):.1f}%")
     print(f"    Max safety gain             : {max(gains):.2f}%")
     print(f"    Avg Pareto frontier size    : {safe_avg(paretos):.2f} routes")
     print(f"    Multi-route queries         : "
-          f"{sum(1 for p in paretos if p > 1)/n*100:.1f}%")
+          f"{sum(1 for p in paretos if p > 1)/max(n,1)*100:.1f}%")
     print(f"    p50 latency                 : {percentile(lats,50):.2f}s")
     print(f"    p95 latency                 : {percentile(lats,95):.2f}s")
     print(f"    p99 latency                 : {percentile(lats,99):.2f}s")

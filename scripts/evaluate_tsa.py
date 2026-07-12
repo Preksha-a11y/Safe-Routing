@@ -45,7 +45,7 @@ from evaluation import (
 from pareto_saturation import (
     compute_saturation, compute_sigma_from_probes,
     adaptive_epsilon, adaptive_saturation_thresh,
-    SATURATION_THRESH, _TOD_EPSILON_BASE,
+    SATURATION_THRESH, _TOD_EPSILON_BASE, save_ema_state,
 )
 from alt_heuristic_helper import build_combined_heuristic
 from route_cache import ROUTE_CACHE   # Fix 1: LRU route cache
@@ -261,7 +261,7 @@ for i, q in enumerate(queries):
             if not fastest_probe or not safest_probe:
                 return None
 
-            true_sigma = compute_sigma_from_probes(fastest_probe, safest_probe)
+            true_sigma = compute_sigma_from_probes(fastest_probe, safest_probe, tod=tod)
             sat_thresh = adaptive_saturation_thresh(tod, mode)
 
             if i < 5:
@@ -451,6 +451,9 @@ print(f"\nTSA v2.0 results saved: {out_path} ({len(results)} queries)")
 with open(sat_path, "w") as f:
     json.dump(saturation_log, f, indent=2)
 print(f"Saturation log saved: {sat_path}")
+
+# Persist EMA probe spread state
+save_ema_state()
 
 print(ROUTE_CACHE.stats)
 

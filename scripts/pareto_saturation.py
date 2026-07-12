@@ -37,7 +37,7 @@ AUTHOR
 
 from __future__ import annotations
 
-import math
+import math, os, json
 from dataclasses import dataclass
 from typing import List, Tuple, Optional
 
@@ -53,7 +53,7 @@ MIN_EPSILON_RATIO  = 0.4    # Minimum ε = 40% of ε_base (prevents ε→0)
 _TOD_SATURATION_THRESH = {
     "day":      0.85,   # baseline
     "twilight": 0.80,   # rush hour: more aggressive → triggers earlier
-    "night":    0.90,   # low crowd: conservative → trust NAMOA* more
+    "night":    0.95,   # low crowd: conservative → trust NAMOA* more
 }
 
 # Per-mode offset: safety-critical modes trigger fallback sooner
@@ -87,10 +87,111 @@ _TOD_EPSILON_BASE = {
 # Scaled up for new WEIGHT_PROFILES (crime=0.7) where raw costs are in the tens of thousands.
 _EMPIRICAL_MAX_SPREAD = 35000.0   # safety-cost units
 
-# Twin-probe sigma is intentionally stricter than the full-front score.
-# The probe pair only approximates the extreme corners, so we calibrate
-# it with a smaller spread budget to avoid over-calling saturation.
-_EMPIRICAL_PROBE_MAX_SPREAD = 25000.0
+
+# ── Adaptive Probe Spread via EMA ──────────────────────────────────────────
+# Instead of hardcoded normalization constants (which are city/graph-specific
+# and go stale when weight profiles change), we track the typical probe
+# spread per TOD using an Exponential Moving Average (EMA).
+#
+# σ = max(0, 1 - spread / ema[tod])
+#
+# The EMA self-calibrates: no hardcoded constants, works on any city/graph.
+# State is persisted to data/ema_probe_state.json between cron runs.
+
+_EMA_DEFAULT_SEED  = 400.0   # reasonable initial estimate; washes out in ~10 queries
+_EMA_DEFAULT_ALPHA = 0.2     # smoothing factor: adapts in ~10 queries
+
+_EMA_STATE_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "data", "ema_probe_state.json",
+)
+
+
+class ProbeSpreadEMA:
+    """Adaptive normalization for Twin-Probe σ via Exponential Moving Average.
+
+    Tracks the typical probe spread per TOD so that σ is always relative
+    to observed conditions — no hardcoded constants needed.
+
+    σ = max(0, 1 - spread / ema[tod])
+
+    - spread ≈ 0       → σ ≈ 1.0  → short-circuit (probes identical)
+    - spread << ema     → σ high   → likely short-circuit
+    - spread ≈ ema      → σ ≈ 0.0  → run full NAMOA* (typical diversity)
+    - spread > ema      → σ < 0    → clamped to 0, definitely run NAMOA*
+    """
+
+    def __init__(self, alpha: float = _EMA_DEFAULT_ALPHA,
+                 seed: float = _EMA_DEFAULT_SEED,
+                 state_path: str | None = None):
+        self.alpha = alpha
+        self.seed = seed
+        self.ema: dict[str, float] = {}   # {tod: current_ema}
+        if state_path and os.path.exists(state_path):
+            self._load(state_path)
+
+    def compute_sigma(self, fastest_label, safest_label,
+                      tod: str = "day") -> float:
+        """Compute σ from probe labels using EMA-normalized spread.
+
+        Also updates the EMA with the new observation (update happens
+        AFTER σ is computed, so this query's spread doesn't influence
+        its own σ).
+
+        Returns
+        -------
+        float : σ ∈ [0.0, 1.0]
+        """
+        spread = math.sqrt(
+            (fastest_label.g_time - safest_label.g_time) ** 2 +
+            (fastest_label.g_safe - safest_label.g_safe) ** 2
+        )
+
+        # Look up current EMA for this TOD (seed if first time)
+        current_ema = self.ema.get(tod, self.seed)
+
+        # Compute σ BEFORE updating EMA
+        if current_ema <= 0:
+            sigma = 1.0 if spread <= 0 else 0.0
+        else:
+            sigma = max(0.0, 1.0 - spread / current_ema)
+
+        # Update EMA with this observation
+        if tod not in self.ema:
+            self.ema[tod] = spread if spread > 0 else self.seed
+        else:
+            self.ema[tod] = self.alpha * spread + (1 - self.alpha) * self.ema[tod]
+
+        return round(sigma, 4)
+
+    def save(self, path: str | None = None):
+        """Persist EMA state to disk (survives between cron runs)."""
+        path = path or _EMA_STATE_PATH
+        with open(path, "w") as f:
+            json.dump(self.ema, f, indent=2)
+
+    def _load(self, path: str):
+        """Load persisted EMA state."""
+        try:
+            with open(path) as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                self.ema = {k: float(v) for k, v in data.items()}
+        except (json.JSONDecodeError, ValueError):
+            pass   # corrupted file → start fresh from seed
+
+
+# Module-level singleton — created once at import time.
+_probe_ema = ProbeSpreadEMA(
+    alpha=_EMA_DEFAULT_ALPHA,
+    seed=_EMA_DEFAULT_SEED,
+    state_path=_EMA_STATE_PATH,
+)
+
+
+def save_ema_state(path: str | None = None):
+    """Persist the module-level EMA state.  Call at end of batch / after routing."""
+    _probe_ema.save(path)
 
 
 # ── Saturation Score ───────────────────────────────────────────────────────
@@ -134,18 +235,23 @@ def compute_saturation(pareto_front: List) -> float:
 
 # ── Twin-Probe Sigma (TSA-NAMOA* v2.0) ────────────────────────────────────
 
-def compute_sigma_from_probes(fastest_label, safest_label) -> float:
+def compute_sigma_from_probes(fastest_label, safest_label, tod: str = "day") -> float:
     """Compute true σ from two extreme probe routes (Twin-Probe v2.0).
 
-    This is mathematically equivalent to compute_saturation() but works
-    with exactly two Labels instead of a full Pareto front.  The two
-    probes are the extreme corners of the Pareto front, so their spread
-    equals the maximum possible spread — making this exact, not estimated.
+    Uses an Exponential Moving Average (EMA) of observed probe spreads
+    as the normalization denominator, making σ self-calibrating across
+    any city, graph, or weight profile — no hardcoded constants needed.
+
+    σ = max(0, 1 - spread / ema[tod])
+
+    The EMA is updated AFTER σ is computed (so this query's spread
+    does not influence its own σ decision).
 
     Parameters
     ----------
     fastest_label : Label with (g_time, g_safe) from Probe-1 (time-optimal)
     safest_label  : Label with (g_time, g_safe) from Probe-2 (safety-optimal)
+    tod           : 'day' | 'twilight' | 'night'
 
     Returns
     -------
@@ -153,12 +259,7 @@ def compute_sigma_from_probes(fastest_label, safest_label) -> float:
         0.0 = large spread between probes (rich Pareto front expected)
         1.0 = probes converged to same point (fully saturated)
     """
-    spread = math.sqrt(
-        (fastest_label.g_time - safest_label.g_time) ** 2 +
-        (fastest_label.g_safe - safest_label.g_safe) ** 2
-    )
-    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_PROBE_MAX_SPREAD)
-    return round(sigma, 4)
+    return _probe_ema.compute_sigma(fastest_label, safest_label, tod=tod)
 
 
 # ── Adaptive Epsilon ───────────────────────────────────────────────────────
@@ -282,7 +383,6 @@ def inject_safety_fallback(
         import sys, os
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
         from router import a_star_safety_only, Label
-        from alt_heuristic_helper import build_combined_heuristic
     except ImportError:
         return pareto_front, False
 
@@ -294,13 +394,8 @@ def inject_safety_fallback(
     dyn_safety_only = dict(dyn)
     dyn_safety_only["traffic_mult"] = 1.0   # neutralise traffic saturation
 
-    # Fix C: use ellipse subgraph for fallback search too.
-    # G_full is kept for ALT landmark lookups (precomputed on full graph).
-    try:
-        from bbox_filter import adaptive_ellipse_subgraph
-        G_sub = adaptive_ellipse_subgraph(G, source, target)
-    except ImportError:
-        G_sub = G
+    # Use full graph for fallback search too
+    G_sub = G
 
     safest_fallback = a_star_safety_only(
         G_sub, source, target,

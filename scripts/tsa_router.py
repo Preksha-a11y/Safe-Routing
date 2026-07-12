@@ -80,8 +80,8 @@ from pareto_saturation import (
     SaturationReport,
     SATURATION_THRESH,
     _TOD_EPSILON_BASE,
+    save_ema_state,
 )
-from alt_heuristic_helper import build_combined_heuristic
 
 # ── TSA-NAMOA* Algorithm Identity ─────────────────────────────────────────
 
@@ -171,12 +171,8 @@ def tsa_find_safe_routes(
                        "weather_desc": "N/A", "traffic_label": "N/A",
                        "traffic_fetched_at": 0.0, "weather_fetched_at": 0.0}
 
-    # ── Step 3: BBox filter ──────────────────────────────────────────────
-    try:
-        from bbox_filter import adaptive_ellipse_subgraph
-        G_sub = adaptive_ellipse_subgraph(G, source, target)
-    except ImportError:
-        G_sub = G
+    # Use full graph directly
+    G_sub = G
 
     if verbose:
         print("\n[TSA-NAMOA* v2.0] {} -> {} | Mode={} | TOD={}".format(
@@ -205,7 +201,7 @@ def tsa_find_safe_routes(
         }
 
     # Compute true sigma from the two extreme routes
-    true_sigma = compute_sigma_from_probes(fastest_probe, safest_probe)
+    true_sigma = compute_sigma_from_probes(fastest_probe, safest_probe, tod=tod)
     sat_thresh = adaptive_saturation_thresh(tod, mode)
 
     if verbose:
@@ -283,7 +279,7 @@ def tsa_find_safe_routes(
               eps, true_sigma))
 
     t_namoa_start = time.perf_counter()
-    h_fn   = build_combined_heuristic(G_sub, target, mode, tod, G_full=G)
+    h_fn   = make_heuristic(G_sub, target, mode)
     pareto = namoa_star(
         G_sub, source, target,
         mode      = mode,
