@@ -40,9 +40,9 @@ from typing import List, Dict, Optional
 # ── Defaults ──────────────────────────────────────────────────────────────────
 DEFAULT_STORE_PATH  = os.path.join("data", "crime_events.jsonl")
 DEFAULT_CSV_PATH    = os.path.join("data", "bengaluru_crimes_2023_geocoded.csv")
-LAMBDA_T            = 0.01        # per day  → half-life = ln(2)/0.01 ≈ 69.3 days
-MAX_AGE_DAYS        = 700         # ~1.5 × (1% threshold 460 days) — prune hard cutoff
-MIN_TEMPORAL_W      = 0.001       # skip events below 0.1% remaining influence
+LAMBDA_T            = 0.0231      # per day  → half-life = ln(2)/0.0231 ≈ 30 days
+MAX_AGE_DAYS        = 150         # cap maximum age to slightly over 4 months
+MIN_TEMPORAL_W      = 0.0625      # skip events below 6.25% remaining influence (120-day cutoff)
 
 _store_lock = threading.Lock()    # thread-safe appends from live crime workers
 

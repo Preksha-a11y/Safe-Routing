@@ -318,7 +318,7 @@ def load_fir_records():
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 def main():
     print("=" * 60)
-    print("Merge RSS + FIR Crime Signals -- CRISP v1.0")
+    print("Merge RSS Crime Signals -> Event Store -- CRISP v2.7c")
     print("=" * 60)
 
     # FIX #12: Geocoding verification
@@ -333,13 +333,8 @@ def main():
         json.dump(verification, f, indent=2)
     print("  Saved -> data/geocoding_verification.json")
 
-    # FIX #8: Load FIR records
-    print("\n[FIX #8] Loading FIR records...")
-    fir_records = load_fir_records()
-    print(f"  FIR records loaded: {len(fir_records)}")
-
-    # FIX #8: Geocode RSS events
-    print("\n[FIX #8] Geocoding RSS crime events...")
+    # Geocode RSS events
+    print("\nGeocoding RSS crime events...")
     rss_records, stats = load_rss_events()
     print(f"  RSS events total:        {stats['total']}")
     print(f"  Already had coords:      {stats['already_coords']}")
@@ -349,41 +344,32 @@ def main():
     print(f"  Failed (no location):    {stats['failed']}")
     print(f"  Total geocoded RSS:      {len(rss_records)}")
 
-    # Merge
-    all_signals = fir_records + rss_records
-    print(f"\n  MERGED TOTAL: {len(fir_records)} FIR + {len(rss_records)} RSS = {len(all_signals)} crime signals")
+    try:
+        from crime_event_store import append_event
+    except ImportError:
+        print("ERROR: Could not import crime_event_store. Make sure you are running from project root.")
+        return
 
-    # Output
-    output = {
-        "version": "v1.0",
-        "generated": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "summary": {
-            "fir_records": len(fir_records),
-            "rss_records": len(rss_records),
-            "total_signals": len(all_signals),
-            "rss_geocoding_stats": stats,
-        },
-        "sources": {
-            "fir_2023": "Karnataka State Police FIR data, 2023",
-            "rss_stream": "LLM-extracted crime events from RSS feeds (IndianExpress, TheHindu, TOI, NDTV), 2026"
-        },
-        "signals": all_signals
-    }
-
-    with open("data/merged_crime_signals.json", "w") as f:
-        json.dump(output, f, indent=2)
+    print("\nAppending geocoded RSS events to Unified Event Store...")
+    appended = 0
+    for rec in rss_records:
+        try:
+            append_event(
+                lat=rec["lat"],
+                lon=rec["lon"],
+                severity=rec["severity_score"],
+                source=rec["source"],
+                date_str=rec["date"]
+            )
+            appended += 1
+        except Exception as e:
+            print(f"  Failed to append event: {e}")
 
     print("\n" + "=" * 60)
-    print("PAPER-READY STATEMENT")
+    print("PIPELINE UPDATE COMPLETE (v2.7c)")
     print("=" * 60)
-    print(f"  Crime model augmented: {len(fir_records)} FIR records")
-    print(f"  + {len(rss_records)} geocoded RSS events")
-    print(f"  = {len(all_signals)} total crime signals")
-    print(f"  Geocoding verified for {verification['inside_study_area']} locations")
-    print(f"  (within 500m accuracy, cross-ref OpenStreetMap Nominatim)")
-    print()
-    print("  Saved -> data/merged_crime_signals.json")
-    print("  Saved -> data/geocoding_verification.json")
+    print(f"  {appended} new live crimes successfully pushed to crime_events.jsonl!")
+    print(f"  Next step: run 'python scripts/crime_graph_rebuild.py --rebuild-now'")
     print("=" * 60)
 
 
