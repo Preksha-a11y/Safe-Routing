@@ -33,7 +33,7 @@ from datetime import datetime
 sys.path.insert(0, "src")
 
 OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://localhost:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral:7b-instruct-v0.3-q4_K_M")
 
 print("=" * 65)
 print("Day 21: LLM Accuracy Evaluation — CRISP v1.0")

@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 sys.stdout.reconfigure(encoding="utf-8")
 
 OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://localhost:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral:7b-instruct-v0.3-q4_K_M")
 
 RSS_FEEDS = [
     ("Google_BLR_Crime",  "https://news.google.com/rss/search?q=bangalore+crime&hl=en-IN&gl=IN&ceid=IN:en"),
