@@ -1,8 +1,11 @@
-﻿import sys, os, json, hashlib, urllib.request
+import sys, os, json, hashlib, urllib.request, re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 sys.stdout.reconfigure(encoding="utf-8")
+
+OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://localhost:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral")
 
 RSS_FEEDS = [
     ("Google_BLR_Crime",  "https://news.google.com/rss/search?q=bangalore+crime&hl=en-IN&gl=IN&ceid=IN:en"),
@@ -63,95 +66,199 @@ def is_crime_bengaluru(title,desc):
     text=(title+" "+desc).lower()
     return any(k in text for k in BENGALURU_KEYWORDS) and any(k in text for k in CRIME_KEYWORDS)
 
-def extract_crime_type(text):
+def extract_crime_type_regex(text):
     text=text.lower()
     for kw,ct in CRIME_TYPE_MAP.items():
         if kw in text: return ct
     return "other"
 
-def extract_location(text):
+def extract_location_regex(text):
     text_l=text.lower()
     matches=[(a,c) for a,c in LOCATION_MAP.items() if a in text_l and a not in ("bengaluru","bangalore")]
     if matches: return max(matches,key=lambda x:len(x[0]))
     if "bengaluru" in text_l or "bangalore" in text_l: return "bengaluru",LOCATION_MAP["bengaluru"]
     return None,None
 
+def check_ollama():
+    try:
+        r = urllib.request.urlopen(OLLAMA_URL.replace("/api/generate", "") + "/api/tags", timeout=5)
+        data = json.loads(r.read())
+        models = [m["name"] for m in data.get("models", [])]
+        if not any(OLLAMA_MODEL.split(":")[0] in m for m in models):
+            print(f"  ⚠ Model '{OLLAMA_MODEL}' not found. Falling back to Regex.")
+            return False
+        return True
+    except Exception as e:
+        return False
+
+def llm_extract(text: str, timeout: int = 20) -> dict:
+    snippet = text[:250].replace("\n", " ").strip()
+    prompt = (
+        f'News: {snippet}\n\n'
+        f'Extract JSON with keys: location (Bengaluru area or null), '
+        f'crime_type (theft/assault/murder/fraud/drugs/harassment/burglary/accident/other), '
+        f'severity (high/medium/low), time_of_incident (or null).\n'
+        f'Respond with JSON only:'
+    )
+    payload = json.dumps({
+        "model":  OLLAMA_MODEL,
+        "prompt": prompt,
+        "stream": False,
+        "options": {"temperature": 0.0, "num_predict": 200}
+    }).encode()
+    url = OLLAMA_URL
+    if not url.endswith("/api/generate"):
+        url = url.rstrip("/") + "/api/generate"
+    try:
+        req = urllib.request.Request(
+            url, data=payload, method="POST",
+            headers={"Content-Type": "application/json"}
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = resp.read()
+            raw = json.loads(body)["response"].strip()
+        m = re.search(r'\{.*\}', raw, re.DOTALL)
+        if m:
+            try:
+                return json.loads(m.group(0))
+            except json.JSONDecodeError:
+                pass
+        result = {}
+        loc_m = re.search(r'"location"\s*:\s*"([^"]+)"', raw)
+        cri_m = re.search(r'"crime_type"\s*:\s*"([^"]+)"', raw)
+        sev_m = re.search(r'"severity"\s*:\s*"([^"]+)"', raw)
+        if loc_m: result["location"] = loc_m.group(1)
+        if cri_m: result["crime_type"] = cri_m.group(1)
+        if sev_m: result["severity"] = sev_m.group(1)
+        if result: return result
+        return {"error": "no_json"}
+    except Exception as e:
+        return {"error": str(e)}
+
 def dedup_key(url,title): return hashlib.sha256((url+title).encode()).hexdigest()[:16]
 
-now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-print("="*60)
-print("  LIVE RSS CRIME FETCH -- CRISP v1.0")
-print("  " + now_str + " IST")
-print("="*60)
+def main():
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    print("="*60)
+    print("  LIVE RSS CRIME FETCH -- CRISP v1.0")
+    print("  " + now_str + " IST")
+    print("="*60)
+    
+    ollama_ready = check_ollama()
+    if ollama_ready:
+        print(f"  [LLM] Ollama online ({OLLAMA_MODEL}). Using LLM extraction.")
+    else:
+        print(f"  [LLM] Ollama unreachable or model missing. Falling back to Regex extraction.")
 
-print("\n[1] Fetching RSS feeds...")
-all_items=[]
-for name,url in RSS_FEEDS:
-    all_items.extend(fetch_rss(name,url))
-print(f"\n  Total raw items: {len(all_items)}")
+    print("\n[1] Fetching RSS feeds...")
+    all_items=[]
+    for name,url in RSS_FEEDS:
+        all_items.extend(fetch_rss(name,url))
+    print(f"\n  Total raw items: {len(all_items)}")
 
-print("\n[2] Filtering Bengaluru crime articles...")
-seen=set(); crime_articles=[]
-for item in all_items:
-    key=dedup_key(item["url"],item["title"])
-    if key in seen: continue
-    seen.add(key)
-    if is_crime_bengaluru(item["title"],item["description"]):
-        crime_articles.append(item)
-print(f"  Crime articles found: {len(crime_articles)}")
+    print("\n[2] Filtering Bengaluru crime articles...")
+    seen=set(); crime_articles=[]
+    for item in all_items:
+        key=dedup_key(item["url"],item["title"])
+        if key in seen: continue
+        seen.add(key)
+        if is_crime_bengaluru(item["title"],item["description"]):
+            crime_articles.append(item)
+    print(f"  Crime articles found: {len(crime_articles)}")
 
-print("\n[3] Geocoding + extracting crime types...")
-new_events=[]; geocoded=city_fallback=failed=0
-for art in crime_articles:
-    text=art["title"]+" "+art["description"]
-    crime_type=extract_crime_type(text)
-    loc_name,coords=extract_location(text)
-    if coords is None: failed+=1; continue
-    lat,lon=coords
-    if loc_name in ("bengaluru","bangalore"): city_fallback+=1
-    else: geocoded+=1
-    new_events.append({"lat":lat,"lon":lon,"crime_type":crime_type,
-        "severity_score":SEVERITY_MAP.get(crime_type,1),
-        "source":"rss_live_"+art["source"].lower(),"location":loc_name,
-        "geocode_method":"regex_location_map",
-        "date":datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        "title":art["title"][:120],"url":art["url"][:200]})
-print(f"  Specific location geocoded: {geocoded}")
-print(f"  City-level fallback:        {city_fallback}")
-print(f"  Failed (no location):       {failed}")
-print(f"  Total new events ready:     {len(new_events)}")
+    print("\n[3] Geocoding + extracting crime types...")
+    new_events=[]; geocoded=city_fallback=failed=0
+    for art in crime_articles:
+        text=art["title"]+" "+art["description"]
+        
+        crime_type = None
+        loc_name = None
+        coords = None
+        sev_score = 1
+        method = "regex_location_map"
+        
+        if ollama_ready:
+            llm_out = llm_extract(text)
+            if "error" not in llm_out:
+                crime_type = llm_out.get("crime_type")
+                loc_raw = llm_out.get("location")
+                sev_raw = llm_out.get("severity")
+                method = "llm_extraction"
+                
+                if loc_raw and isinstance(loc_raw, str):
+                    loc_match, coords_match = extract_location_regex(loc_raw)
+                    loc_name = loc_match or loc_raw.lower()
+                    coords = coords_match
+                
+                if not crime_type or not isinstance(crime_type, str):
+                    crime_type = extract_crime_type_regex(text)
+                
+                if sev_raw == "high": sev_score = 3
+                elif sev_raw == "medium": sev_score = 2
+                else: sev_score = 1
+            else:
+                crime_type = extract_crime_type_regex(text)
+                loc_name, coords = extract_location_regex(text)
+                sev_score = SEVERITY_MAP.get(crime_type, 1)
+        else:
+            crime_type = extract_crime_type_regex(text)
+            loc_name, coords = extract_location_regex(text)
+            sev_score = SEVERITY_MAP.get(crime_type, 1)
 
-print("\n[4] Merging into crime_events_stream.json...")
-stream_path="data/crime_events_stream.json"
-existing=[]
-if os.path.exists(stream_path):
-    with open(stream_path,encoding="utf-8") as f: existing=json.load(f)
-    print(f"  Existing stream: {len(existing)} events")
-existing_titles={e.get("title","")[:60] for e in existing}
-truly_new=[e for e in new_events if e.get("title","")[:60] not in existing_titles]
-print(f"  Truly new (after dedup): {len(truly_new)}")
-for ev in truly_new:
-    existing.append({"event_id":dedup_key(ev["url"],ev["title"]),
-        "source":ev["source"],"title":ev["title"],"description":"","url":ev["url"],
-        "published_at":ev["date"]+"T00:00:00Z",
-        "fetched_at":datetime.now(timezone.utc).isoformat(),
-        "keywords_hit":[ev["crime_type"]],"raw_text":ev["title"],
-        "location":ev["location"],"crime_type":ev["crime_type"],
-        "severity":str(ev["severity_score"]),"lat":ev["lat"],"lon":ev["lon"],"processed":True})
-with open(stream_path,"w",encoding="utf-8") as f:
-    json.dump(existing,f,indent=2,ensure_ascii=False)
-print(f"  Saved -> {stream_path}  ({len(existing)} total events)")
+        if not coords:
+            loc_name, coords = extract_location_regex(text)
 
-print("\n[5] Running merge_rss_crimes.py to update crime signals...")
-os.system("python -X utf8 scripts/merge_rss_crimes.py")
+        if coords is None: failed+=1; continue
+        lat,lon=coords
+        if loc_name in ("bengaluru","bangalore"): city_fallback+=1
+        else: geocoded+=1
+        
+        new_events.append({"lat":lat,"lon":lon,"crime_type":crime_type,
+            "severity_score":sev_score,
+            "source":"rss_live_"+art["source"].lower(),"location":loc_name,
+            "geocode_method":method,
+            "date":datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "title":art["title"][:120],"url":art["url"][:200]})
+            
+    print(f"  Specific location geocoded: {geocoded}")
+    print(f"  City-level fallback:        {city_fallback}")
+    print(f"  Failed (no location):       {failed}")
+    print(f"  Total new events ready:     {len(new_events)}")
 
-print("\n" + "="*60)
-print("  TOP NEW CRIMES FETCHED TODAY:")
-for ev in truly_new[:15]:
-    loc = ev["location"][:18]
-    ct  = ev["crime_type"].upper()[:10]
-    ttl = ev["title"][:48]
-    print(f"  [{ct:10}] {loc:18} | {ttl}")
-if not truly_new:
-    print("  (No new events -- all articles already in dataset)")
-print("="*60)
+    print("\n[4] Merging into crime_events_stream.json...")
+    stream_path="data/crime_events_stream.json"
+    existing=[]
+    if os.path.exists(stream_path):
+        with open(stream_path,encoding="utf-8") as f: existing=json.load(f)
+        print(f"  Existing stream: {len(existing)} events")
+    existing_titles={e.get("title","")[:60] for e in existing}
+    truly_new=[e for e in new_events if e.get("title","")[:60] not in existing_titles]
+    print(f"  Truly new (after dedup): {len(truly_new)}")
+    for ev in truly_new:
+        existing.append({"event_id":dedup_key(ev["url"],ev["title"]),
+            "source":ev["source"],"title":ev["title"],"description":"","url":ev["url"],
+            "published_at":ev["date"]+"T00:00:00Z",
+            "fetched_at":datetime.now(timezone.utc).isoformat(),
+            "keywords_hit":[ev["crime_type"]],"raw_text":ev["title"],
+            "location":ev["location"],"crime_type":ev["crime_type"],
+            "severity":str(ev["severity_score"]),"lat":ev["lat"],"lon":ev["lon"],"processed":True})
+    with open(stream_path,"w",encoding="utf-8") as f:
+        json.dump(existing,f,indent=2,ensure_ascii=False)
+    print(f"  Saved -> {stream_path}  ({len(existing)} total events)")
+
+    print("\n[5] Running merge_rss_crimes.py to update crime signals...")
+    os.system("python -X utf8 scripts/merge_rss_crimes.py")
+
+    print("\n" + "="*60)
+    print("  TOP NEW CRIMES FETCHED TODAY:")
+    for ev in truly_new[:15]:
+        loc = (str(ev.get("location")) or "unknown")[:18]
+        ct  = (str(ev.get("crime_type")) or "unknown").upper()[:10]
+        ttl = str(ev.get("title", ""))[:48]
+        print(f"  [{ct:10}] {loc:18} | {ttl}")
+    if not truly_new:
+        print("  (No new events -- all articles already in dataset)")
+    print("="*60)
+
+if __name__ == "__main__":
+    main()
