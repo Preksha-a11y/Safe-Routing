@@ -91,7 +91,7 @@ def check_ollama():
     except Exception as e:
         return False
 
-def llm_extract(text: str, timeout: int = 20) -> dict:
+def llm_extract(text: str, timeout: int = 120) -> dict:
     snippet = text[:250].replace("\n", " ").strip()
     prompt = (
         f'News: {snippet}\n\n'
