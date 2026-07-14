@@ -801,12 +801,16 @@ def find_safe_routes(G: nx.MultiDiGraph,
 
 
 # ── GRAPH LOADER ──────────────────────────────────────────────────────────────
-def load_routing_graph(path: str = "data/bengaluru_routing_graph.graphml") -> nx.MultiDiGraph:
+_DEFAULT_GRAPH_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'bengaluru_routing_graph.graphml')
+
+def load_routing_graph(path: str = None) -> nx.MultiDiGraph:
     """Load the routing graph, normalise types, precompute derived attributes.
 
     Computes safe_weight_twilight on load (interpolated between day and night)
     so no re-run of risk_engine.py is needed for twilight support.
     """
+    if path is None:
+        path = _DEFAULT_GRAPH_PATH
     print(f"Loading routing graph from {path}...")
     G = nx.read_graphml(path, node_type=str)
     if not isinstance(G, nx.MultiDiGraph):

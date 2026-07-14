@@ -272,7 +272,10 @@ def fetch_gdelt(timeout: int = 15) -> List[CrimeNewsEvent]:
                     "User-Agent": "Mozilla/5.0 (compatible; CRISP/2.7b Research)"
                 })
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    data = json.loads(resp.read().decode("utf-8", errors="replace"))
+                    try:
+                        data = json.loads(resp.read().decode("utf-8", errors="replace"))
+                    except json.JSONDecodeError:
+                        data = {}
                 fetched = True
                 break
 

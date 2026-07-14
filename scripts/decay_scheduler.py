@@ -63,11 +63,35 @@ logging.basicConfig(
 )
 log = logging.getLogger("DecayScheduler")
 
+# ── File-based lock (Bug #12: prevent race with crime_graph_rebuild) ──────────
+LOCK_FILE = os.path.join(_ROOT_DIR, "data", ".rebuild.lock")
+
+def acquire_lock():
+    """Acquire a file-based lock. Returns True on success, False if locked."""
+    if os.path.exists(LOCK_FILE):
+        # Check if lock is stale (older than 10 minutes)
+        if time.time() - os.path.getmtime(LOCK_FILE) > 600:
+            log.warning("Stale lock detected (>10 min), removing: %s", LOCK_FILE)
+            os.remove(LOCK_FILE)
+        else:
+            return False
+    with open(LOCK_FILE, 'w') as f:
+        f.write(str(os.getpid()))
+    return True
+
+def release_lock():
+    """Release the file-based lock."""
+    if os.path.exists(LOCK_FILE):
+        os.remove(LOCK_FILE)
+
 
 # ── Rebuild job ───────────────────────────────────────────────────────────────
 def _do_rebuild() -> None:
     log.info("=" * 55)
     log.info("Scheduled rebuild triggered")
+    if not acquire_lock():
+        log.warning("Rebuild skipped — another rebuild is already in progress (lock: %s)", LOCK_FILE)
+        return
     try:
         from crime_graph_rebuild import run_rebuild
         stats = run_rebuild()
@@ -78,6 +102,8 @@ def _do_rebuild() -> None:
         }))
     except Exception as e:
         log.error("Rebuild FAILED: %s", e, exc_info=True)
+    finally:
+        release_lock()
 
 
 def _do_prune() -> None:

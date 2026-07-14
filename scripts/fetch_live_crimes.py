@@ -1,4 +1,4 @@
-import sys, os, json, hashlib, urllib.request, re
+import sys, os, json, hashlib, html, urllib.request, re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
@@ -53,10 +53,13 @@ def fetch_rss(name, url):
             raw=r.read()
         root=ET.fromstring(raw)
         for item in root.findall(".//item"):
-            title=(item.findtext("title") or "").strip()
-            desc=(item.findtext("description") or "").strip()
-            link=(item.findtext("link") or "").strip()
-            items.append({"source":name,"title":title,"description":desc,"url":link})
+            try:
+                title=html.unescape((item.findtext("title") or "").strip())
+                desc=html.unescape((item.findtext("description") or "").strip())
+                link=(item.findtext("link") or "").strip()
+                items.append({"source":name,"title":title,"description":desc,"url":link})
+            except Exception as e:
+                print(f"    [WARN] Skipped malformed item: {e}")
         print(f"  [{name}] {len(items)} items")
     except Exception as e:
         print(f"  [{name}] FAILED: {e}")
@@ -168,8 +171,9 @@ def main():
 
     print("\n[3] Geocoding + extracting crime types...")
     new_events=[]; geocoded=city_fallback=failed=0
-    for art in crime_articles:
+    for i, art in enumerate(crime_articles):
         text=art["title"]+" "+art["description"]
+        print(f"  -> Processing article {i+1}/{len(crime_articles)}: {art['title'][:40]}...", end=" ", flush=True)
         
         crime_type = None
         loc_name = None
@@ -184,6 +188,7 @@ def main():
                 loc_raw = llm_out.get("location")
                 sev_raw = llm_out.get("severity")
                 method = "llm_extraction"
+                print("[LLM OK]")
                 
                 if loc_raw and isinstance(loc_raw, str):
                     loc_match, coords_match = extract_location_regex(loc_raw)
@@ -200,10 +205,12 @@ def main():
                 crime_type = extract_crime_type_regex(text)
                 loc_name, coords = extract_location_regex(text)
                 sev_score = SEVERITY_MAP.get(crime_type, 1)
+                print("[REGEX FALLBACK]")
         else:
             crime_type = extract_crime_type_regex(text)
             loc_name, coords = extract_location_regex(text)
             sev_score = SEVERITY_MAP.get(crime_type, 1)
+            print("[REGEX OK]")
 
         if not coords:
             loc_name, coords = extract_location_regex(text)

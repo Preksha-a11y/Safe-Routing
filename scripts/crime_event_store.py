@@ -33,6 +33,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import platform
 import threading
 from datetime import datetime, date, timezone
 from typing import List, Dict, Optional
@@ -45,6 +46,33 @@ MAX_AGE_DAYS        = 150         # cap maximum age to slightly over 4 months
 MIN_TEMPORAL_W      = 0.0625      # skip events below 6.25% remaining influence (120-day cutoff)
 
 _store_lock = threading.Lock()    # thread-safe appends from live crime workers
+
+
+def _file_lock(f):
+    """Acquire cross-process file lock (Windows + Unix)."""
+    try:
+        if platform.system() == 'Windows':
+            import msvcrt
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except (OSError, IOError):
+        pass   # best-effort: if lock fails, proceed anyway
+
+
+def _file_unlock(f):
+    """Release cross-process file lock."""
+    try:
+        if platform.system() == 'Windows':
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_UN)
+    except (OSError, IOError):
+        pass
 
 
 # ── Core helpers ──────────────────────────────────────────────────────────────
@@ -188,7 +216,10 @@ def append_event(
     os.makedirs(os.path.dirname(store_path) or ".", exist_ok=True)
     with _store_lock:
         with open(store_path, "a", encoding="utf-8") as f:
+            _file_lock(f)
             f.write(json.dumps(event) + "\n")
+            f.flush()
+            _file_unlock(f)
 
 
 # ── Load events with temporal weights ─────────────────────────────────────────

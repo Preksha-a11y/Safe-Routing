@@ -258,6 +258,7 @@ def renormalize_graph(G: nx.MultiDiGraph) -> dict:
 
         # Log-normalise (same as risk_engine.py)
         r_crime = math.log1p(raw_crime) / math.log1p(max_crime)
+        r_crime = max(0.0, min(1.0, r_crime))
         data["r_crime_normalized"] = r_crime
 
         # Retrieve unchanged factors

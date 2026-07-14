@@ -149,7 +149,9 @@ except Exception as _e:
 
 # ── Load graphs ───────────────────────────────────────────────────────────
 print("\nLoading routing graphs...")
-G = load_routing_graph(os.path.join(_ROOT, "data/bengaluru_routing_graph.graphml"))
+_graph_8f_path = os.path.join(_ROOT, "data/bengaluru_routing_graph.graphml")
+G = load_routing_graph(_graph_8f_path)
+_graph_8f_mtime = os.path.getmtime(_graph_8f_path)
 print(f"  Graph 8F: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges")
 
 G_5f_path = os.path.join(_ROOT, "data/bengaluru_routing_graph_5f.graphml")
@@ -223,6 +225,13 @@ def run_tsa(G_full, G_sub_graph, p_mode, p_tod, p_dyn, p_src, p_tgt):
     return ts_safest, is_shc, tsig, p_size
 
 for i, q in enumerate(queries):
+    # Bug #6: Check if graph file has been updated on disk and reload if needed
+    current_mtime = os.path.getmtime(_graph_8f_path)
+    if current_mtime > _graph_8f_mtime:
+        print("  [RELOAD] Graph file updated on disk, reloading...")
+        G = load_routing_graph(_graph_8f_path)
+        _graph_8f_mtime = current_mtime
+
     src, tgt = q.src_node, q.tgt_node
     mode, tod = q.mode, current_tod
 

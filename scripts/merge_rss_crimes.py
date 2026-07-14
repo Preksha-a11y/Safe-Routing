@@ -14,7 +14,7 @@ Outputs:
 """
 
 import json, csv, os, sys, math, re
-from datetime import datetime
+from datetime import datetime, timezone
 
 # ── STUDY AREA ────────────────────────────────────────────────────────────────
 LAT_MIN, LAT_MAX = 12.85, 13.10
@@ -356,7 +356,7 @@ def main():
     # Output
     output = {
         "version": "v1.0",
-        "generated": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "summary": {
             "fir_records": len(fir_records),
             "rss_records": len(rss_records),

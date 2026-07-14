@@ -25,6 +25,7 @@ import json
 import os
 from datetime import datetime, timezone
 from typing import Dict
+from zoneinfo import ZoneInfo
 
 # ── CONSTANTS ─────────────────────────────────────────────────────────────────
 # Bengaluru city center coordinates (used for weather fetch)
@@ -268,7 +269,8 @@ def get_traffic_multiplier(hour: int = None) -> Dict:
       traffic_label : str    e.g. "morning_rush"
     """
     if hour is None:
-        hour = datetime.now().hour  # Uses local system time
+        # IST timezone — ensures correct time-of-day even on non-IST servers
+        hour = datetime.now(ZoneInfo("Asia/Kolkata")).hour
 
     for start, end, mult, label in TRAFFIC_SCHEDULE:
         if start <= hour < end:
@@ -302,7 +304,8 @@ def get_time_period(hour: int = None) -> Dict:
       hour           : int   the hour used
     """
     if hour is None:
-        hour = datetime.now().hour
+        # IST timezone — ensures correct time-of-day even on non-IST servers
+        hour = datetime.now(ZoneInfo("Asia/Kolkata")).hour
 
     # Day: 5am to 5pm (expanded to include early morning — not rush hour)
     if 5 <= hour < 17:
@@ -314,9 +317,11 @@ def get_time_period(hour: int = None) -> Dict:
     else:
         period = "night"
 
+    result = LIGHT_PERIOD_MULT[period]
+    result = max(0.0, min(1.0, result))
     return {
         "time_period":  period,
-        "r_light_mult": LIGHT_PERIOD_MULT[period],
+        "r_light_mult": result,
         "hour":         hour
     }
 

@@ -17,6 +17,8 @@ def _latlon(G: nx.MultiDiGraph, node: str) -> Tuple[float, float]:
 
 def _haversine_m(lat1, lon1, lat2, lon2) -> float:
     """Haversine distance in metres with math domain error protection."""
+    if any(v is None for v in (lat1, lon1, lat2, lon2)):
+        return float('inf')
     R = 6_371_000.0
     phi1, phi2 = math.radians(lat1), math.radians(lat2)
     dphi = phi2 - phi1

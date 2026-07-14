@@ -90,7 +90,7 @@ services:
     environment:
       POSTGRES_DB: vigilant_minds
       POSTGRES_USER: vigilant
-      POSTGRES_PASSWORD: v1g1l4nt
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-v1g1l4nt}
     volumes:
       - pgdata:/var/lib/postgresql/data
     restart: unless-stopped
@@ -118,7 +118,7 @@ services:
       DB_PORT: 5432
       DB_NAME: vigilant_minds
       DB_USER: vigilant
-      DB_PASS: v1g1l4nt
+      DB_PASS: ${DB_PASSWORD:-v1g1l4nt}
       POLL_INTERVAL_S: 300
     volumes:
       - ./data:/app/data
