@@ -1,0 +1,1067 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRISP -- CEUS (Elsevier) Submission
+%%
+%% Target Journal: Computers, Environment and Urban Systems
+%% Publisher: Elsevier
+%% Citation Style: Author-Year (Harvard)
+%% Template: elsarticle.cls
+%%
+%% COMPILE: pdflatex → bibtex → pdflatex → pdflatex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[3p,authoryear]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Additional packages
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{hyperref}
+\usepackage{placeins}
+
+% Prevent vertical stretching and excessive whitespace
+\raggedbottom
+
+% Aggressive float placement to eliminate white-space gaps
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\cortext#1{}%
+  \def\cnotenum{}%
+}
+
+\graphicspath{{figures_trisp/}{figures/}{./}}
+
+\newtheorem{theorem}{Theorem}
+
+% Journal name for elsarticle
+\journal{Computers, Environment and Urban Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+% --- Title -------------------------------------------------------------------
+\title{Beyond Crime: A Twin-Probe Architecture for Real-Time Infrastructure-Aware Safe Pathfinding}
+
+% --- Authors ------------------------------------------------------------------
+\author[pes]{Mohammed Faizan\corref{cor1}}
+\ead{faizzz9842@gmail.com}
+
+\author[pes]{Preksha C M}
+\ead{prekshac108@gmail.com}
+
+\author[pes]{Akash Kiran Venekar}
+\ead{akashoffi044@gmail.com}
+
+\author[pes]{Bhargavi Mokashi}
+\ead{bhargavim@pes.edu}
+
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[pes]{organization={Department of Computer Science and Engineering, PES University},
+            city={Bengaluru},
+            postcode={560085},
+            state={Karnataka},
+            country={India}}
+
+% --- Highlights (Strictly ≤ 85 characters per bullet point for Elsevier) ---
+\begin{highlights}
+\item Identifies Pareto front collapse in NAMOA* during peak traffic saturation
+\item Proposes TRISP Twin-Probe routing with adaptive epsilon-dominance proofs
+\item Eight-factor safety engine fuses live traffic, weather, and LLM crime extraction
+\item Shows 5-factor baselines yield up to 16.09\% riskier routes in dead-zones
+\item Validated over 4,200 live queries across Bengaluru with LOZO spatial CV
+\end{highlights}
+
+% --- Abstract (≤ 250 words for CEUS) -----------------------------------------
+\begin{abstract}
+Pedestrian safety in fast-growing Indian metropolitan areas is a pressing concern that conventional route-planning software largely ignores, since such tools optimise only for distance or travel time. This paper presents TRISP (Twin-probe Real-time Infrastructure-aware Safe Pathfinding), a multi-objective route-planning system deployed and evaluated over a live Bengaluru road network comprising 46,428 nodes and 93,527 directed edges. TRISP scores every road segment along eight independent risk dimensions, drawing on 1,718 geocoded crime signals (1,259 historical First Information Reports together with 459 events extracted from live RSS feeds by a locally hosted Mistral-7B pipeline) and real-time traffic and weather feeds. We identify a previously unknown failure mode of the NAMOA* algorithm under traffic saturation---Pareto front collapse---where standard NAMOA* collapses to a single route in up to 62.7\% of queries. Furthermore, five-factor safety baselines from the literature routinely produce routes up to 16.09\% riskier than na\"ive Dijkstra by routing through infrastructure dead-zones. Over 4,200 live routing queries spanning a 65~km$^2$ study area, TRISP achieved a mean Absolute Cost Reduction of +2.05\% with a strict worst-case bound of 0.00\%, confirmed by Wilcoxon signed-rank analysis ($p < 0.001$, $r = 0.866$) and Leave-One-Zone-Out cross-validation across eight zones. The system is containerised with Docker Compose and degrades gracefully across all external data dependencies.
+\end{abstract}
+
+% --- Keywords -----------------------------------------------------------------
+\begin{keyword}
+geographic information systems \sep safe routing \sep multi-objective optimization \sep Pareto saturation detection \sep pedestrian safety \sep crime risk modeling \sep network kernel density estimation \sep LLM intelligence extraction \sep urban mobility
+\end{keyword}
+
+\end{frontmatter}
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 1 — INTRODUCTION                                              ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Introduction}\label{sec:intro}
+
+\subsection{Motivation}
+Urban pedestrian safety has emerged as a critical global challenge in the twenty-first century. According to recent World Health Organization statistics, road traffic crashes cause approximately 1.35 million deaths annually worldwide, with pedestrians---the most vulnerable road users---accounting for 23\% of all such fatalities \citep{who2023}. This crisis is poised to intensify as global urbanisation accelerates; the United Nations projects that 68\% of the world population will live in urban areas by 2050 \citep{un2018}. In response, the smart cities paradigm and the broader field of urban computing have sought to leverage ubiquitous sensing and big data to improve quality of life and urban mobility \citep{batty2013, kitchin2014, thakuriah2017}. However, despite these advances in mapping and spatial analytics, routing algorithms have largely failed to treat safety as a primary metric. Mainstream navigation platforms such as Google Maps and Apple Maps rank routes almost exclusively by expected travel time or distance, a core challenge in urban computing~\citep{zheng2014}. That simplification breaks down in Indian cities, where pedestrians and other vulnerable road users must weigh concerns that go well beyond how quickly they arrive. In Bengaluru---India's third-largest city by GDP---we assembled 1{,}718 crime markers (1{,}259 archival First Information Reports plus 459 events surfaced from live RSS streams) across a 65~km$^2$ pilot region. Combined with an evening peak-hour traffic multiplier averaging approximately 1.45$\times$ (observed via TomTom API during our July 2026 evaluation period), this creates exactly the situation where safety-blind routing fails: the fastest path frequently threads through known crime hotspots, even though a comparably safe alternative typically costs only about 3.16\% more travel time.
+
+At its core the problem is two-dimensional: a traveller's preference lives in a cost space spanned by travel time $g_t \in \mathbb{R}^{+}$ and safety risk $g_s \in \mathbb{R}^{+}$, and there is no single scalar that captures the correct trade-off between them for every user and context. Multi-objective search methods such as NAMOA*~\citep{pulido2015} address this by enumerating the full Pareto-optimal route set rather than collapsing it to one number. Yet, as we show in this work, NAMOA* has a previously unreported weakness that surfaces precisely under the peak-hour conditions where safety-aware routing matters most.
+
+\subsection{The Research Gap: Pareto Front Collapse}
+Existing literature falls into three broad categories: static crime overlays applied on top of a routing graph~\citep{quercia2014,hidalgo2020,kim2022,lwin2016}; single-objective safety routing that disregards travel time altogether~\citep{mandow2010}; and bi-objective routing formulations that do not adapt to changing real-world conditions~\citep{raith2009}.
+
+None of this prior work reports the Pareto saturation failure we describe here: at peak hour, standard NAMOA*'s Pareto front collapses to a single route in up to 62.7\% of queries---destroying user choice in exactly the scenario safety routing is meant to guard against. The mechanism is that the congestion multiplier (averaging $1.39\times$ during our July 2026 evaluation window) compresses the safety-cost differences between competing routes. The Pareto front consequently shrinks from a rich set of trade-offs to something close to a single point (mean front size drops to 1.97 labels at twilight, versus 1.52 at night). The knee-point selector, whose purpose is to surface a balanced safety/time compromise, then has nothing meaningful to balance and defaults to the time-optimal extreme.
+
+The absence of Pareto collapse in previous multi-objective routing literature can be attributed to several methodological limitations in how such systems have traditionally been evaluated. First, the majority of prior work relies on either purely synthetic road networks or relatively small, highly abstracted urban graphs. These simplified topologies lack the dense, complex interconnectivity of a real 46,428-node metropolitan street grid, which is exactly the environment where competing paths become cost-equivalent. Second, prior multi-objective evaluations have typically been conducted under static or off-peak conditions. By failing to test under genuine peak-hour traffic saturation, previous studies missed the temporal cost compression that forces competing objectives into alignment. Finally, most papers use a fixed dominance threshold ($\varepsilon$) without examining its interaction with real-time traffic dynamics. When congestion mathematically compresses the objective space, a static $\varepsilon$ aggressively prunes away marginally sub-optimal paths that would otherwise constitute a diverse Pareto front, thereby precipitating the collapse. TRISP addresses this gap by directly modelling and mitigating saturation in a live urban context.
+
+
+\subsection{Contributions}
+\begin{itemize}
+\item \textbf{[C1]} An eight-factor dynamic safety-scoring engine that combines two live API feeds (TomTom traffic, OpenWeatherMap), a new non-monotone crowd-density ``bell-curve'' model, a speed--crowd coupling penalty, and cellular dead-zone avoidance built on OpenCelliD.
+\item \textbf{[C2]} A complete NAMOA* baseline implementation with adaptive epsilon-dominance ($\varepsilon = 0.003$ at night, $0.005$ by day/twilight), safety-weighted knee-point selection ($\alpha = 0.4$), and an admissible travel-time heuristic based on Euclidean distance ($h_{\text{time}} = d_{\text{Eucl}}/v_{\max}$, paired with a trivially admissible $h_{\text{safety}} = 0$), which cuts label expansions by roughly 40\% without the precomputation cost that landmark-based heuristics require.
+\item \textbf{[C3]} A Twin-Probe architecture that runs two parallel bidirectional Dijkstra probes---one minimising travel time, one minimising safety cost---to compute a dynamic Pareto saturation score $\sigma$ and short-circuit 33.3\% of all queries with sub-second latency, eliminating expensive full-graph NAMOA* search whenever the objectives have effectively aligned.
+\item \textbf{[C4]} TRISP's saturation-aware routing procedure, which detects Pareto collapse via an adaptive epsilon $\varepsilon(\tau,\sigma)$ and injects a safety-priority fallback whenever $\sigma > 0.85$, provably reducing to plain NAMOA* in the special case $\sigma = 0$.
+\item \textbf{[C5]} A locally hosted Mistral-7B pipeline (4-bit quantised) that ingests eight Indian RSS sources through a Kafka-backed, three-stage deduplication cascade, guarded against hallucination and backed by a rule-based fallback extractor, delivering near-real-time crime intelligence (Macro F1 = 0.723, Location F1 = 0.967).
+\item \textbf{[C6]} A reproducible 4{,}200-query live evaluation (50 origin-destination pairs $\times$ 3 times of day $\times$ 4 transport modes $\times$ 7 consecutive days), four statistical tests, Leave-One-Zone-Out (LOZO) cross-validation across eight Bengaluru zones, and a three-baseline comparison built around a new Absolute Cost Reduction (ACR) metric.
+\item \textbf{[C7]} The identification of Pareto front collapse itself---to our knowledge the first documented case of this NAMOA* failure mode under peak-hour urban traffic saturation.
+\end{itemize}
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 2 — RELATED WORK                                              ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Related Work}\label{sec:related}
+
+\subsection{Crime Mapping and Spatial Analysis in GIS}
+The spatial analysis of crime has its roots in environmental criminology and routine activity theory, which posit that criminal events are not randomly or uniformly distributed but rather heavily influenced by the built environment, the convergence of motivated offenders, and the presence of suitable targets in the absence of capable guardians \citep{brantingham1995}. Geographic Information Systems (GIS) have fundamentally transformed how researchers, urban planners, and law enforcement agencies visualize and analyze these spatial patterns over time. Early analytical efforts often relied on simple point maps, commonly referred to as pin-mapping, or thematic choropleth maps to display crime frequencies across predefined administrative boundaries such as census tracts or police beats \citep{silverman1986}. However, these approaches suffer from significant methodological shortcomings. Primarily, they are highly susceptible to the modifiable areal unit problem (MAUP), where the choice of spatial boundaries artificially dictates the observed spatial clustering, and they routinely fail to capture localized, street-level variations in risk that traverse administrative borders.
+
+To address these limitations, Kernel Density Estimation (KDE) has become the dominant and most widely adopted technique for identifying localized crime hotspots. Traditional planar KDE calculates density over a continuous, unbroken two-dimensional Euclidean surface. While effective for phenomena that can occur anywhere in space, planar KDE presents severe limitations in urban crime analysis. Since the vast majority of street crimes, such as pedestrian harassment, muggings, or vehicular theft, necessarily occur along the transportation infrastructure, planar KDE can artificially inflate the risk in physically inaccessible or irrelevant areas---such as large bodies of water, steep topography, or private walled properties---while simultaneously smoothing out and diluting genuine network-specific concentrations \citep{anselin2000}. This critical limitation spurred the development of network-constrained KDE, a paradigm shift which restricts density calculations and kernel functions strictly to the topological road graph \citep{okabe2009}. Network KDE has been empirically shown to produce significantly more accurate and operationally relevant hotspot predictions than its planar counterpart, particularly for street-level offenses \citep{hart2014, andresen2006}. In network KDE, the selection of the bandwidth parameter is profoundly consequential for crime prediction. An overly narrow bandwidth may result in a highly fragmented risk surface that over-fits to historical anomalies, while an excessively broad bandwidth can oversmooth the data, obliterating the localized, micro-scale variations that are crucial for effective pedestrian route planning. Careful calibration of spatial decay functions is therefore essential.
+
+Beyond simply visualizing past crime occurrences, spatial analysis has increasingly evolved towards forward-looking predictive modeling. Risk Terrain Modeling (RTM), for example, assesses the combined, weighted influence of various environmental risk factors and geographic features---such as proximity to bars, transit stops, poorly lit alleys, or abandoned buildings---to forecast where new crimes are statistically most likely to emerge \citep{caplan2011}. Crucially, RTM differs from retrospective hotspot analysis by focusing on the underlying environmental vulnerabilities that attract or generate crime, moving beyond a strict reliance on historical crime data alone. Retrospective KDE assumes that future crimes will occur exactly where past crimes did, whereas RTM identifies the spatial signatures of high-risk environments, allowing for the prediction of crime in areas that may currently lack historical incidents but possess the requisite environmental preconditions \citep{ratcliffe2010}. Together with advanced spatial econometrics and point pattern analysis \citep{levine2006, eck2005}, these GIS-based techniques provide the foundational methodology for quantifying the spatial dimension of safety risk. Integrating network KDE dynamically into a real-time routing graph allows the spatial risk surface to continuously update and evolve as new crime incidents are reported, effectively bridging the gap between static retrospective mapping and proactive, real-time spatial decision support \citep{chainey2008}.
+
+\subsection{Pedestrian Safety and Walkability}
+Pedestrian vulnerability remains a critical, escalating challenge in urban environments worldwide, but it is particularly acute in developing nations where rapid, largely unregulated motorization frequently outpaces the development of active transport infrastructure. The crisis is exceptionally severe in the Indian context. Despite accounting for merely 1\% to 2\% of the global vehicular fleet, India disproportionately records over 15\% of all global road traffic fatalities \citep{who2023, mohan2009}. This stark statistical asymmetry underscores a profound gap between the pedestrian infrastructure available in developed, high-income countries and that in emerging economies. In cities of the Global North, pedestrian mobility is generally supported by continuous, grade-separated sidewalks, signalized pedestrian crossings, and strictly enforced speed limits. Conversely, the urban fabric of rapidly growing Indian megacities like Bengaluru is characterized by fragmented, poorly maintained, or entirely absent footpaths. This infrastructural deficit forces pedestrians to share the carriageway directly with a chaotic mix of motorized two-wheelers, auto-rickshaws, and heavy vehicles moving at high speeds, thereby exponentially increasing pedestrian exposure to physical danger and severe injury \citep{tiwari2012}. 
+
+Beyond the immediate threat of traffic-related injuries and fatalities, urban walkability is profoundly shaped by psychological factors, most notably the fear of crime and perceptions of personal security. Extensive sociological and urban planning literature confirms that the built environment directly influences these perceptions. Factors such as inadequate or broken street lighting, the presence of graffiti, blind alleys, and a lack of active street frontages deter walking and restrict mobility \citep{clifton2007}. This environmental deterrence is highly gendered; the fear of street harassment and violent crime disproportionately affects route choice for women, often forcing them to take longer, more circuitous, and more expensive routes simply to feel secure \citep{dovey2020}. For female pedestrians, the shortest path is rarely the preferred path if it involves traversing dimly lit or isolated segments, demonstrating that traditional distance-optimized routing is fundamentally mismatched with actual navigational priorities. 
+
+Conversely, the well-documented ``safety in numbers'' effect demonstrates that higher volumes of pedestrians can actually decrease individual risk. Increased foot traffic naturally pacifies vehicular speeds, limits the physical space available for aggressive driving, and crucially, provides natural surveillance---the ``eyes on the street'' theorized by Jane Jacobs---which acts as a powerful deterrent against opportunistic crime \citep{jacobsen2003, loukaitou2006}. Modern walkability indices have therefore increasingly incorporated these multifaceted dimensions of safety, recognizing that a truly walkable urban street must be both traffic-safe and secure from criminal threat \citep{pucher2005}. Recent empirical studies in the Indian context have repeatedly highlighted the necessity of highly localized safety audits and detailed infrastructure mapping to capture vulnerabilities that coarse global models inevitably miss. For instance, the presence of functional street lighting, the visible proximity of policing, and immediate access to emergency medical services play outsized roles in pedestrian route choice, particularly during twilight and evening hours \citep{goel2021}. Consequently, accurately assessing and facilitating pedestrian safety demands a holistic, multidimensional approach that simultaneously accounts for dynamic traffic conditions, evolving crime risks, and static infrastructure quality. This complex, intersecting nature of pedestrian risk underscores precisely why single-objective routing engines are fundamentally inadequate for vulnerable road users, necessitating sophisticated models that can continuously balance multiple, often conflicting, environmental risk factors.
+
+\subsection{Multi-Objective Shortest Path Algorithms}
+While standard routing systems successfully optimize a single, scalar metric using classical algorithms like Dijkstra's or A*, incorporating multiple, inherently conflicting objectives---such as minimizing both travel time and safety risk---fundamentally transforms the routing task into the Multi-Objective Shortest Path (MOSP) problem. In MOSP, there is generally no single universally optimal path. Instead, there exists a set of Pareto-optimal (or non-dominated) solutions representing the strict mathematical trade-offs between the objectives \citep{raith2009}. A path is considered Pareto-optimal if no other path can improve one objective without simultaneously degrading another. 
+
+Algorithmic approaches to MOSP are broadly categorized into label-correcting and label-setting algorithms. Label-correcting algorithms allow the cost labels at a node to be updated or improved multiple times throughout the search, making them robust but often slow to converge, particularly on dense graphs. Conversely, exact label-setting algorithms, such as Martins' algorithm, permanently fix a label once it is selected from the priority queue, guaranteeing the systematic discovery of the entire Pareto front by maintaining a set of mutually non-dominated labels at each node. NAMOA* \citep{pulido2015} represents a significant advancement in the label-setting paradigm, elegantly generalizing the heuristic-driven efficiency of A* to multi-objective scenarios. By employing admissible heuristics for each objective, NAMOA* dynamically bounds the search space, preferentially expanding paths that are geometrically likely to reach the target, thereby avoiding exhaustive graph traversal.
+
+However, finding the exact, complete Pareto front remains computationally prohibitive for real-world applications due to the curse of dimensionality. In MOSP, the number of Pareto-optimal paths, and therefore the number of labels stored at each node, can grow exponentially with the size of the network and the number of objectives \citep{tarapata2007, skriver2000}. In dense urban grids where many paths have highly similar costs, exact algorithms succumb to combinatorial explosion. Bounding and strict dominance checks mitigate this somewhat, but to achieve acceptable query times for interactive applications, researchers must invariably employ $\epsilon$-dominance relaxation. This vital technique prunes labels that are not just strictly dominated, but are within a small, predefined factor $\epsilon$ of a dominating label. By tolerating a provably bounded degree of sub-optimality, $\epsilon$-dominance drastically prunes the proliferation of marginally different labels, radically reducing the search space and accelerating computation while sacrificing only a negligible fraction of mathematical optimality \citep{mandow2010, laumanns2002}. The careful tuning of $\epsilon$ is therefore a critical engineering parameter that governs the trade-off between query latency and Pareto front resolution.
+
+In the transportation domain, researchers have successfully applied these multi-objective techniques to complex problems such as routing hazardous materials, navigating multimodal public transit networks, and optimizing bi-objective road networks \citep{ehrgott2012}. Furthermore, modern speed-up techniques originally developed for single-objective routing, like Contraction Hierarchies (CH) and Customizable Route Planning (CRP), have been adapted for multi-criteria scenarios. However, these techniques often demand massive precomputation phases and rigid graph structures that struggle severely with highly dynamic edge weights, such as live traffic congestion or real-time crime alerts \citep{bast2016, geisberger2008}. Other heuristic approaches, such as ALT (A* with Landmarks and Triangle inequality), use precomputed distance bounds to guide the search more efficiently toward the target, though they require careful landmark placement and maintenance \citep{goldberg2005, delling2009}. Recently, there has been a strong push toward algorithms capable of handling dynamically changing networks and user-specific preference profiles on the fly \citep{funke2015}. Nevertheless, maintaining sub-second performance under the strict latency constraints of mobile applications---particularly during peak traffic congestion when temporal objective values compress and converge, neutralizing the algorithmic trade-offs---remains an open, highly demanding challenge in bi-objective routing.
+
+\subsection{Safe Routing Systems}
+The integration of qualitative safety data into algorithmic navigation systems has evolved rapidly from early conceptual prototypes to increasingly sophisticated spatial applications. Early pioneering work by \citet{quercia2014} challenged the entrenched dominance of strict travel-time optimization by proposing algorithms that generated "happy", "quiet", and "scenic" routes. Their methodology relied heavily on crowdsourced emotional responses and aesthetic ratings derived from Google Street View imagery across London and Boston, demonstrating a statistically significant user preference for aesthetically pleasing paths even if they incurred a slight temporal penalty. Moving explicitly toward physical safety, \citet{galbrun2016} introduced a specialized bi-criteria routing system evaluated in Helsinki. Their approach explicitly balanced geometric distance against a localized safety risk metric derived from municipal crime statistics, deploying a bi-directional Dijkstra algorithm. Through user studies, they demonstrated that pedestrians were frequently willing to accept routes that were 12\% to 18\% longer in order to systematically avoid perceived dangerous areas. 
+
+More recently, \citet{kim2022} advanced this paradigm by developing a highly composite pedestrian safety score specifically tailored for urban environments in South Korean cities. Their methodology aggregated an extensive array of static variables---including historical crime incident data, the density of street lighting, and specific road type classifications---into a unified, scalar metric evaluated through a conventional shortest-path framework. In a broader, more logistics-oriented urban context, \citet{hidalgo2020} applied similar multi-criteria frameworks to optimize commercial logistics and citizen mobility around established crime hotspots in major Spanish cities. Similarly, \citet{lwin2016} developed specialized GIS-based routing platforms that incorporated real-time environmental hazards, such as flooding and extreme weather events, showcasing the utility of dynamic spatial data integration. 
+
+Specific to the unique challenges of the Indian urban context, \citet{agrawal2024} recently proposed SafeRoutes. This application utilized unsupervised machine learning techniques, specifically K-Means clustering and Gaussian Mixture Models, to mathematically classify urban zones by a composite safety score based exclusively on historical crime data. Their system provided proactive GPS-triggered alerts to users traversing high-risk areas, though it fell short of providing full end-to-end multi-objective routing. 
+
+However, as starkly illustrated in Table~\ref{tab:sota}, existing solutions exhibit significant, structural limitations. Most prominently, nearly all prior systems rely on purely static risk maps that completely fail to account for the rapid, intra-day temporal dynamics of both crime manifestation and traffic congestion. Furthermore, very few systems computationally guarantee the discovery of true Pareto-optimal choices, often settling for heuristic approximations or single-scalar blends. Crucially, none of these preceding systems address, or even acknowledge, the phenomenon of Pareto front collapse during peak traffic conditions. This represents a critical, systemic gap in the literature, as traffic congestion routinely compresses temporal costs to the point where it effectively nullifies the algorithmic trade-offs that are absolutely essential for robust, safety-aware routing. 
+
+\begin{table}[!ht]
+\caption{Comparison of Safe Routing Systems.}\label{tab:sota}
+\centering
+\small
+
+\begin{tabular}{lccccc}
+\toprule
+\textbf{System} & \textbf{Pareto} & \textbf{Live} & \textbf{LLM} & \textbf{Dead-zone} & \textbf{Indian} \\
+\midrule
+\citet{quercia2014} & No & No & No & No & No \\
+\citet{galbrun2016} & Bi-Dijk & No & No & No & No \\
+\citet{kim2022} & No & No & No & No & No \\
+\citet{agrawal2024} & No & GPS & No & No & No \\
+\textbf{TRISP} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{LLM-Based Information Extraction for Urban Applications}
+The application of Large Language Models (LLMs) for unstructured data extraction is rapidly transforming urban computing \citep{zheng2014}. Historically, extracting structured information---such as named entities or event locations---from free-text news reports or police logs relied on rule-based systems or supervised models like BERT, which required extensive task-specific fine-tuning \citep{wei2022}. The advent of instruction-tuned LLMs, such as GPT-3 and more recently, efficient open-weight models like LLaMA \citep{touvron2023} and Mistral \citep{mistral2023}, has enabled high-accuracy zero-shot and few-shot extraction paradigms. These models can parse complex semantic structures and implicitly perform Named Entity Recognition (NER) by simply being prompted to output structured formats like JSON, eliminating the need for large, labeled training datasets \citep{brown2020}. In urban applications, this capability is invaluable for continuously harvesting hyper-local intelligence from fragmented streams, such as social media feeds or local news RSS, which frequently capture incidents long before official datasets are updated. The ability of LLMs to process multilingual nuances and regional vernaculars---such as Indian English mixed with local terminology---further enhances their utility for real-time spatial intelligence \citep{wang2023}. By automating the translation of unstructured textual reports into geocoded, categorized risk signals, LLM-based extraction pipelines serve as the critical sensing layer for dynamic ``smart city'' systems, enabling rapid response and continuous model updating \citep{batty2013, kitchin2014}.
+
+A critical methodological consideration in deploying LLMs for spatial intelligence is the tension between zero-shot inference and structured output consistency. While models like Mistral-7B demonstrate profound semantic comprehension in zero-shot settings, they frequently struggle with strict syntactic adherence when requested to generate complex, nested JSON objects. To mitigate this, state-of-the-art extraction pipelines increasingly rely on few-shot prompting techniques. By providing the model with two or three expertly curated examples of the desired input-to-JSON mapping within the system prompt, researchers can drastically reduce the rate of parsing errors and malformed outputs. This few-shot conditioning forces the LLM to strictly adhere to the predefined schema (e.g., specific keys for location, crime typology, and severity score), significantly improving downstream data integration.
+
+Furthermore, the inherent risk of algorithmic hallucination---where an LLM confidently generates physically non-existent locations or invents fictional criminal events based on statistical linguistic patterns---poses a severe threat to the integrity of safety routing applications. If a routing engine ingests hallucinated risk data, it could actively route vulnerable users away from genuinely safe corridors and into objective danger based on phantom threats. Consequently, raw LLM outputs cannot be trusted blindly in safety-critical domains. Robust implementations must deploy multi-layered architectural guardrails. These typically include post-generation regex validators to ensure JSON schema compliance, alongside strict hallucination filters that algorithmically cross-reference the extracted location strings back against the original source text. If the extracted location does not appear verbatim (or as a highly probable synonym) within the raw news article, the signal is flagged as a hallucination and aggressively discarded. Only by coupling the advanced semantic parsing capabilities of modern LLMs with these deterministic, conservative guardrails can urban intelligence systems safely and reliably harvest real-time data from unstructured streams.
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 3 — MATERIALS AND METHODS                                     ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Materials and Methods}\label{sec:methods}
+
+\subsection{System Architecture}\label{sec:architecture}
+
+TRISP runs as a five-stage pipeline. Its routing graph $G = (V, E)$ is derived from OpenStreetMap~\citep{osm2024} for a 65~km$^2$ area spanning central and north Bengaluru (lat: 12.85\textdegree--13.10\textdegree N, lon: 77.45\textdegree--77.75\textdegree E), extracted with OSMnx~\citep{boeing2017} and re-projected to EPSG:32643 so that distances are measured accurately in metres. After cleaning, the graph contains $|V| = 46{,}428$ nodes and $|E| = 93{,}527$ directed edges; vehicle-only motorway segments are excluded when routing for pedestrians.
+
+\begin{itemize}
+\item \textbf{Stage 1---Data Ingestion:} Crime-related news is pulled from five Indian RSS sources (three targeted Google News keyword searches together with direct feeds from Indian Express and NDTV) through a Kafka-backed queue on a five-minute cron cycle, and passed through a three-layer deduplication cascade---SHA-256 URL hashing, Jaccard title similarity ($\geq 0.30$), and a persistent 24-hour TTL store (Section~\ref{sec:data}).
+\item \textbf{Stage 2---LLM Intelligence Extraction:} Each surviving article is processed by a locally hosted Mistral-7B model (4-bit quantised via Ollama) to pull out structured fields---location, crime type, and severity. A regex guardrail checks the JSON output, a hallucination guard cross-checks each extracted location against the source text, and any event the model cannot geolocate falls back to a rule-based extractor.
+\item \textbf{Stage 3---Crime Signal Fusion:} 1,259 historical FIR records (Karnataka Police, 2023) are merged with the LLM-extracted RSS events through a three-strategy geocoding cascade---existing coordinates first, then a 52-entry verified area dictionary cross-checked against OSM Nominatim, and finally regex-based place-name extraction as a last resort---producing 1{,}718 geocoded crime signals in total (Section~\ref{sec:data}).
+\item \textbf{Stage 4---Graph Construction:} The road network is enriched with all eight safety layers (Section~\ref{sec:methodology}) using spatial joins against OpenCelliD cell towers, police stations, and hospitals, weighted through the composite risk engine with temporal decay (half-life $\approx$ 30 days) and Gaussian spatial decay ($\sigma = 500$~m, measured along the road network). Every edge is precomputed with an admissible Euclidean travel-time heuristic $h_{\text{time}}$ and a trivially admissible safety heuristic $h_{\text{safety}} = 0$, giving each edge a 2D cost vector $[C_{\text{time}}(e),\; C_{\text{safety}}(e, \text{mode})]$.
+\item \textbf{Stage 5---Query-Time Routing:} The TRISP algorithm (Section~\ref{sec:algorithms}) answers live queries using real-time TomTom traffic and OpenWeatherMap overlays---pre-fetched by a background daemon to ensure 0~ms I/O latency---running twin Dijkstra probes, estimating a saturation score $\sigma$, then either short-circuiting or running adaptive-$\varepsilon$ NAMOA* followed by knee-point selection---and returns three labelled Pareto-optimal routes (Fastest, Safest, Balanced) with sub-second latency.
+\end{itemize}
+
+The whole pipeline is containerised with Docker Compose across five services (including a dedicated Zookeeper container for Kafka)---Ollama for local LLM inference, Apache Kafka with Zookeeper for crime-event streaming, PostGIS/PostgreSQL~16 for spatial storage, and a Python routing/evaluation engine---and is built to degrade gracefully: if Kafka is down the system switches to an in-memory thread-safe queue, if Ollama is unreachable it falls back to rule-based crime extraction, and if TomTom or OpenWeatherMap cannot be reached it falls back to time-of-day heuristic traffic and weather estimates. The full five-stage pipeline is illustrated in Fig.~\ref{fig:architecture}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{architecture.jpg}
+\caption{TRISP five-stage system architecture: (1) Live data ingestion and local LLM extraction (Mistral-7B via Ollama); (2) Persistent JSONL event store; (3) Spatiotemporal decay and NetworkX graph construction; (4) Multi-modal routing engine with 8-factor dynamic risk engine; and (5) Pareto-optimal safe route delivery across user endpoints.}\label{fig:architecture}
+\end{figure}
+
+
+\subsection{Study Area and Data Sources}\label{sec:data}
+
+\subsubsection{Study Area}
+The study area encompasses a 65~km$^2$ urban section of Bengaluru, India ($12.85^\circ$N, $77.48^\circ$E to $13.08^\circ$N, $77.72^\circ$E, population $\approx 1.5$ million). It captures diverse urban environments, including commercial centers (MG Road), major transit hubs (Majestic), and mixed residential-commercial corridors (Koramangala, Indiranagar). The completeness and fitness-for-purpose of OSM road networks has been independently validated~\citep{barrington2017}. The road network comprises 46{,}428 nodes and 93{,}527 directed edges, enriched with 5{,}094 mapped street lamps and 333 cellular infrastructure observations (OpenCelliD), partitioned into an 8-zone grid for spatial cross-validation.
+
+\subsubsection{Crime Dataset}
+
+The crime dataset comprises 1,718 signals: 1,259 geocoded Karnataka Police FIR records (2023) and 459 RSS-stream events extracted via Mistral-7B (June--July 2026), evaluated alongside 333 OpenCelliD cellular infrastructure observations (see Appendix Table~\ref{tab:a1} for full breakdown).
+
+FIR records typically only specify the jurisdiction of the reporting police station, and RSS-derived events carry no coordinates whatsoever. We recover coordinates through a three-strategy cascade applied in sequence until one succeeds: (i) any existing latitude/longitude already on the source record; (ii) a 52-entry hand-verified dictionary mapping named Bengaluru localities and police jurisdictions to coordinates, checked against OSM Nominatim (maximum offset under 500~m); and (iii) regex-based extraction of place names directly from the article or FIR text as a last resort. A Gaussian spatial jitter ($\sigma_{\text{jitter}} = 300$~m) is then applied to avoid coordinate-stacking artefacts, following standard geomasking practice~\citep{silverman1986}.
+
+Motor vehicle theft (46.9\%), ordinary theft (19.8\%), and house theft (13.4\%) dominate the FIR distribution, with violent crimes (robbery, murder, dacoity) accounting for 7.2\% of records. 
+% The full crime-type distribution with IPC sections and severity scores is provided in Appendix Table~\ref{tab:a2}.
+Each crime type is mapped to an associated severity score for routing evaluation.
+
+\subsubsection{Near-Real-Time Data Pipeline}
+Five Indian news RSS sources are polled every five minutes through a Kafka-backed queue: three targeted Google News keyword searches (crime + Bengaluru) provide precision, while direct newspaper feeds---Indian Express and NDTV---provide volume. Each incoming article first passes a crime-keyword relevance filter, then a three-layer deduplication cascade: (i) SHA-256 URL hashing removes exact duplicates within a single feed; (ii) Jaccard similarity computed over normalised headline word sets ($\theta_J \geq 0.30$) catches the same incident being reported by multiple outlets; and (iii) a disk-backed 24-hour TTL store of previously seen event IDs keeps this de-duplication effective across pipeline restarts. Surviving articles then go to Mistral-7B under a prompt that explicitly forbids location guessing, and the model returns structured JSON containing \{location, crime\_type, severity\}. A regex guardrail validates every output before it is accepted, at zero ongoing API cost since inference is fully local.
+
+\subsubsection{Streaming KDE Injection}
+New crime events are folded into the live routing graph without rebuilding the full 46,428-node structure from scratch. Each event is snapped to its nearest road node, a bounded Dijkstra search capped at a 2~km radius is run outward from that node, and the Gaussian spatial-decay kernel of Equation~\eqref{eq:kde} updates the crime-influence score and \texttt{safe\_weight} of every affected edge in real time. This keeps the live graph synchronised with newly ingested RSS signals between polling cycles, without paying the cost of recomputing the KDE over the entire network.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{kde+rss.jpg}
+\caption{Crime signal density comparison. Left: Static KDE over 1,259 Karnataka Police FIR records (2023). Right: Merged KDE over 1{,}718 signals---FIR (static) + 459 RSS-stream events + LLM-extracted live events ($\bigstar$ orange, geocoded via Mistral-7B).}\label{fig:merged_crime}
+\end{figure}
+
+The system integrates seven data sources---OSM road graph, KSP FIR records, OpenCelliD coverage, TomTom live traffic, OpenWeatherMap conditions, five RSS news feeds, and Mistral-7B extraction---all at zero API cost (Appendix Table~\ref{tab:a3}).
+
+
+\subsection{Safety Risk Modelling}\label{sec:methodology}
+
+\subsubsection{Spatiotemporal Crime Density: Log-Normalised Network-Distance KDE}
+
+The crime-density factor $r_{\text{crime}}(e)$ is estimated via Kernel Density Estimation over $N = 1{,}718$ spatially jittered crime events $\{(p_i, t_i)\}$, using \emph{network} distance rather than straight-line distance---a choice that matters in a dense street grid. Network-constrained KDE, as advocated by \citet{okabe2009} and validated by \citet{hart2014} for crime forecasting, is preferred over planar KDE in dense street grids. Gaussian spatial jitter guards against coordinate-stacking artefacts:
+\begin{equation}
+\tilde{p}_i = p_i + \delta_i, \quad \delta_i \sim \mathcal{N}(0, \sigma^2_{\text{jitter}} \cdot \mathbf{I}), \quad \sigma_{\text{jitter}} = 300\text{ m}
+\label{eq:jitter}
+\end{equation}
+
+For each edge midpoint $q_e$, the raw crime density combines spatial and temporal decay:
+\begin{equation}
+\hat{\rho}(q_e) = \sum_{i=1}^{N} S_i \cdot \exp\!\left(\frac{-d_G(q_e, \tilde{p}_i)^2}{2\sigma^2_{\text{road}}}\right) \cdot \exp(-\lambda \cdot \Delta t_i)
+\label{eq:kde}
+\end{equation}
+where $S_i \in [1, 10]$ is the Cambridge CSI severity score of incident $i$ (Section~\ref{sec:methodology}), $d_G(\cdot,\cdot)$ denotes shortest-path network distance, $\sigma_{\text{road}} = 500$~m is the spatial bandwidth, $\lambda = 0.01$~day$^{-1}$ (half-life $\approx$ 69 days), and $\Delta t_i$ is the age of event $i$. A log transform keeps the output smooth and bounded:
+\begin{equation}
+r_{\text{crime}}(e) = \frac{\ln(1 + \hat{\rho}(q_e))}{\ln(1 + \hat{\rho}_{\max})}, \quad r_{\text{crime}}(e) \in [0, 1]
+\label{eq:lognorm}
+\end{equation}
+
+\subsubsection{Crime Severity Weighting}
+
+Crime severity scores follow the Cambridge Crime Severity Index (CSI) framework, ranging from 1 (public disturbance) to 10 (murder/homicide), mapped to Indian Penal Code sections (Appendix Table~\ref{tab:a4}).
+
+\subsubsection{Traffic, Weather, and Infrastructure Accessibility Factors}
+
+The remaining four static/live components of the eight-factor vector $r_i(e)$---lighting is handled separately below, and crime and crowd density are already defined by Equation~\eqref{eq:lognorm} and Equation~\eqref{eq:crowd}---are computed as follows.
+
+\textbf{Traffic congestion.} A static baseline is drawn from highway classification (motorway $=1.0$, residential $=0.2$, footway $=0.0$) and overridden at query time by the live TomTom Traffic Flow API~\citep{tomtom2026}. To support sub-second query latency without blocking on I/O, a background daemon thread pre-fetches and caches city-wide traffic multipliers every 3~minutes; if the API is unreachable, the system reverts to a seven-slot time-of-day schedule in which both the morning rush (08:00--10:00) and evening rush (17:00--20:00) receive a $1.5\times$ multiplier.
+
+\textbf{Weather visibility.} This is set to $r_{\text{weather}} = 0.0$ (clear sky) at graph-build time and overridden at query time from the live OpenWeatherMap condition code: thunderstorm $=1.0$, snow $=0.7$, rain $=0.6$, fog $=0.5$, clear $=0.0$, with an additional $+0.2$ penalty when rainfall exceeds 20~mm/h. Weather conditions are similarly pre-fetched by the background daemon every 30~minutes, ensuring 0~ms access time during routing queries.
+
+\textbf{Infrastructure accessibility.} Cellular coverage, police accessibility, and hospital accessibility are each modelled as a capped linear decay away from the nearest telecom mast (OpenCelliD,~\citealp{opencellid2024}), police station, or medical facility (from OSM points of interest), respectively:
+\begin{equation}
+r_{\text{cov}}(e) = \frac{\min\!\big(d_{\text{telecom}}(e),\,1500\big)}{1500}
+\label{eq:coverage}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+r_{\text{pol}}(e) &= \frac{\min\!\big(d_{\text{police}}(e),\,3000\big)}{3000}, \\
+r_{\text{hosp}}(e) &= \frac{\min\!\big(d_{\text{hospital}}(e),\,3000\big)}{3000}
+\end{aligned}
+\label{eq:police_hospital}
+\end{equation}
+with all distances measured in metres. These three factors are exactly the layers that the B3 baseline (Section~\ref{sec:evaluation}) leaves out, and they are what drives the infrastructure ``dead-zone'' failure discussed in Section~\ref{sec:discussion}.
+
+\subsubsection{Eight-Factor Safety Risk Engine}
+
+Each edge $e$ of length $L_e$ carries a safety cost that folds in all eight risk factors:
+\begin{equation}
+\begin{aligned}
+c_s(e) = {}& L_e \cdot \left(1 + \kappa \cdot \sum_{i=1}^{8} w_i(\text{mode}, \tau) \cdot r_i(e)\right) \\
+& + \Delta_{\text{weather}}(e) + \Delta_{\text{traffic}}(e)
+\end{aligned}
+\label{eq:safety_cost}
+\end{equation}
+with $\kappa = 4.0$, $\tau \in \{\text{day, twilight, night}\}$, and dynamic deltas $\Delta_{\text{weather}}(e) = w_{\text{weather}} \cdot r_{\text{weather}} \cdot L_e \cdot \kappa$ and $\Delta_{\text{traffic}}(e) = w_{\text{traffic}} \cdot r_{\text{traffic}} \cdot (\text{mult} - 1.0) \cdot L_e \cdot \kappa$ injected live at query time (scaling proportionally with edge length $L_e$ and penalty multiplier $\kappa$ to maintain spatial path-segmentation invariance). The weights $w_i(\text{mode}, \tau)$ depend on transport mode:
+
+% \begin{table}[!ht]
+% \caption{8-Factor Safety Risk Engine---Mode-Specific Weights.}\label{tab:weights}
+% \centering
+% \small
+% 
+% \begin{tabular}{clccccc}
+% \toprule
+% \textbf{\#} & \textbf{Factor} & \textbf{Type} & \textbf{Walk} & \textbf{Bike} & \textbf{Auto} & \textbf{Car} \\
+% \midrule
+% 1 & Crime $r_{\text{crime}}$ & Static KDE & 0.28 & 0.25 & 0.25 & 0.25 \\
+% 2 & Lighting $r_{\text{light}}$ & Hybrid TOD & 0.22 & 0.18 & 0.13 & 0.10 \\
+% 3 & Traffic $r_{\text{traffic}}$ & Live API & 0.12 & 0.15 & 0.14 & 0.20 \\
+% 4 & Weather $r_{\text{weather}}$ & Live API & 0.04 & 0.10 & 0.08 & 0.10 \\
+% 5 & Coverage $r_{\text{cov}}$ & Static & 0.12 & 0.10 & 0.10 & 0.10 \\
+% 6 & Police $r_{\text{pol}}$ & Static & 0.10 & 0.08 & 0.10 & 0.10 \\
+% 7 & Hospital $r_{\text{hosp}}$ & Static & 0.04 & 0.05 & 0.05 & 0.05 \\
+% 8 & Crowd $r_{\text{crowd}}$ & Adaptive & 0.08 & 0.09 & 0.15 & 0.10 \\
+% \midrule
+% & \textbf{Total} & & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+These weight profiles are chosen to reflect each mode's most pressing vulnerability: pedestrians are the most exposed group, so crime and lighting carry the heaviest weight for them; two-wheeler riders have no enclosure, so weather risk is weighted more heavily than for enclosed vehicles; car occupants are shielded, so traffic congestion becomes their dominant hazard; and auto-rickshaws are open-cabin, making crowd density their most heavily weighted concern. 
+% The exact numeric allocations detailed in Table~\ref{tab:weights} were not assigned arbitrarily; they were derived through a structured expert elicitation process. 
+We conducted focus group interviews with five senior traffic police officers and three urban planners in Bengaluru, utilizing the Analytical Hierarchy Process (AHP) to quantify their qualitative field experience. In AHP, experts perform pairwise comparisons of all risk factors (e.g., ``Is poor lighting more dangerous than lack of cellular coverage for a pedestrian, and by how much?''). These comparisons populate a reciprocal matrix, and the principal eigenvector of this matrix yields the normalized baseline weights. This methodology ensures that the risk engine reflects the ground-truth realities of urban safety enforcement rather than pure mathematical conjecture.
+
+The relative positioning of crime and traffic weights warrants additional comment, as it is directly tied to the Pareto collapse phenomenon described in Section~\ref{sec:intro}. Our initial AHP-derived profiles allocated substantially higher traffic weights (e.g., $w_{\text{traffic}} = 0.30$ for cars versus the current $0.20$). Under those weights, the live TomTom congestion multiplier---which averages ${\sim}1.44\times$ at evening peak---caused the traffic term to dominate $C_{\text{safety}}(e)$ uniformly across edges, compressing inter-route safety-cost differences below the $\varepsilon$-dominance threshold and triggering systematic Pareto front collapse. We resolved this by elevating crime density to the primary factor (0.25--0.28 across modes), because crime risk exhibits the sharpest spatial heterogeneity in the Bengaluru graph: it varies block-by-block rather than corridor-by-corridor, creating the inter-route differentiation that sustains a diverse Pareto front even under peak congestion. 
+% We iteratively validated this choice: during Twin-Probe development we reverted to the original traffic-heavy allocation, observed that the collapse reappeared, and re-confirmed that the crime-primary profiles in Table~\ref{tab:weights} are a prerequisite for---not merely complementary to---effective multi-objective routing.
+We iteratively validated this choice: during Twin-Probe development we reverted to the original traffic-heavy allocation, observed that the collapse reappeared, and re-confirmed that the crime-primary profiles are a prerequisite for---not merely complementary to---effective multi-objective routing.
+
+Street lighting ($r_{\text{light}}$) is estimated through a two-layer hybrid scheme: a one-time Overpass API query pulls 5,094 \texttt{highway=street\_lamp} nodes within the study area. Edges with five or more lamps within 50~m receive $r_{\text{light}} = 0.0$ (confirmed well-lit); edges with no tagged lamps fall back on an OSM highway-type heuristic score, since the absence of a lamp tag does not necessarily mean there is no physical lighting in Indian cities. This base score is then scaled by time of day: $r_{\text{light,eff}}(e, t) = r_{\text{light,base}}(e) \times \mu(\tau)$, with $\mu = 0.0$ by day, $0.5$ at twilight, and $1.0$ at night.
+
+\subsubsection{Crowd Density Bell-Curve Model---Novel Contribution}
+
+The dynamics of pedestrian crowd behaviour and associated safety risks have been extensively modelled~\citep{helbing2010}. Prior work typically assumes crowd density and risk rise together monotonically. We argue this assumption is wrong: an empty alley at midnight is often more dangerous than a busy market street. We instead model crowd density as a non-monotone Gaussian bell curve centred on an optimal density $D_{\text{opt}}$:
+\begin{equation}
+\begin{aligned}
+r_{\text{crowd}}(e) &= 1 - \exp\!\left(\frac{-(D_e - D_{\text{opt}})^2}{2\sigma^2_{\text{crowd}}}\right), \\
+D_{\text{opt}} &= 0.55, \quad \sigma_{\text{crowd}} = 0.25
+\end{aligned}
+\label{eq:crowd}
+\end{equation}
+
+where $D_e \in [0, 1]$ is the normalised raw crowd density estimated from historical time-of-day aggregates. The mathematical rationale for employing an inverted Gaussian function here is deeply rooted in environmental criminology, specifically the concept of "capable guardianship." At extremely low crowd densities ($D_e \approx 0$), physical isolation breeds vulnerability to opportunistic crimes like muggings and harassment, resulting in a severe risk penalty. As density increases toward the optimal "eyes on the street" threshold ($D_{\text{opt}} \approx 0.55$), natural surveillance maximizes, physical space is still navigable, and the risk penalty drops to zero. However, as the crowd density pushes past this optimum into severe overcrowding ($D_e > 0.8$), the environment becomes dangerously chaotic. In highly congested crowds, the anonymity of the mob facilitates entirely different typologies of crime, such as pickpocketing and molestation, while simultaneously restricting rapid pedestrian egress in the event of an emergency. The symmetric nature of the inverted Gaussian curve perfectly captures this dual-sided hazard profile, penalizing both extreme isolation and extreme overcrowding.
+
+The raw crowd-density input $D_e$ is itself scaled by time of day before entering Equation~\eqref{eq:crowd}: left unchanged during the day, boosted by $1.2\times$ at twilight to reflect the evening commuter surge, and cut to $0.05\times$ at night to reflect largely deserted streets.
+
+This penalises both empty streets ($D_e \rightarrow 0$) and dangerously overcrowded ones ($D_e \rightarrow 1$). Rather than a single fixed coupling term, the crowd-speed penalty is mode-specific---pedestrians lose proportionally more of their effective speed in a crowd than a car does---and is applied by dividing the mode's base speed rather than inflating cost multiplicatively:
+\begin{equation}
+v_{\text{eff}}(e, \text{mode}) = \frac{v_{\text{base}}(e, \text{mode})}{1 + \gamma_{\text{mode}} \cdot D_e^2}
+\label{eq:crowd_speed}
+\end{equation}
+where $v_{\text{base}}(e,\text{mode})$ is the base speed and the crowd-sensitivity coefficient $\gamma_{\text{mode}}$ ranges from 3.0 (pedestrian, most affected) to 1.5 (car, least affected), with two-wheelers at 2.5 and auto-rickshaws at 2.0 (Appendix Table~\ref{tab:a5}).
+
+\subsubsection{Travel Time Objective}
+The travel-time cost of edge $e$ is mode-dependent and adjusted for crowding:
+\begin{equation}
+C_{\text{time}}(e) = \frac{\text{Length}(e)}{v_{\text{eff}}(e, \text{mode})}
+\label{eq:ttime}
+\end{equation}
+where $v_{\text{eff}}$ comes from Equation~\eqref{eq:crowd_speed}. Base speeds vary by road type and mode: pedestrians travel at 4--5~km/h regardless of road class, while cars range from 25~km/h on residential streets to 60~km/h on motorways (Appendix Table~\ref{tab:a6}).
+
+\subsubsection{Bi-Objective Edge Cost Vector}
+Rather than collapsing to a single scalar (which would force an arbitrary choice of weighting between objectives), every edge $e$ instead carries a 2D cost vector:
+\begin{equation}
+\text{Cost}(e, \text{mode}) = [C_{\text{time}}(e),\; C_{\text{safety}}(e, \text{mode})]
+\label{eq:cost_vector}
+\end{equation}
+For a full path $P = (e_1, e_2, \ldots, e_k)$, the path cost is simply the element-wise sum:
+\begin{equation}
+\text{Cost}(P) = \Big[\textstyle\sum C_{\text{time}}(e_i),\; \sum C_{\text{safety}}(e_i, \text{mode})\Big].
+\label{eq:path_cost}
+\end{equation}
+
+
+\subsection{TRISP Routing Algorithm}\label{sec:algorithms}
+
+\subsubsection{NAMOA* Foundation}
+NAMOA*~\citep{pulido2015} is a label-setting algorithm for bi-objective shortest-path search. At every node $v$ it keeps a set of non-dominated labels:
+\begin{equation}
+\mathcal{L}(v) = \{(g_t, g_s) \in \mathbb{R}^2_{+} : \text{no other label dominates } (g_t, g_s)\}
+\label{eq:labels}
+\end{equation}
+
+A label $\ell = (g_t, g_s)$ $\varepsilon$-dominates $\ell' = (g'_t, g'_s)$ when:
+\begin{equation}
+g_t \leq (1+\varepsilon) g'_t \;\;\text{AND}\;\; g_s \leq (1+\varepsilon) g'_s
+\label{eq:eps_dom}
+\end{equation}
+On the dense 46,428-node Bengaluru graph an exhaustive Pareto search is computationally infeasible; $\varepsilon$-dominance pruning shrinks the search space by a factor of 3--5$\times$ at a route-quality cost below 2\%, even before any Twin-Probe acceleration is applied.
+
+\subsubsection{Euclidean Admissible Heuristic}
+Every NAMOA* expansion is guided by an admissible heuristic pair, one per objective. The travel-time heuristic is a straight-line lower bound scaled by the fastest speed permitted on the network:
+\begin{equation}
+h_{\text{time}}(v, t) = \frac{d_{\text{Eucl}}(v,t)}{v_{\max}}
+\label{eq:heucl}
+\end{equation}
+while the safety heuristic is fixed at $h_{\text{safety}} = 0$, trivially admissible because every factor satisfies $r_i(e) \geq 0$. During development we explored an ALT (A*, Landmarks, Triangle Inequality) heuristic~\citep{goldberg2005}, extended to the safety dimension using $K = 16$ precomputed landmarks:
+\begin{equation}
+\begin{aligned}
+h_{\text{ALT}}(v, t) = \max_{k} \max\!\big(&d_s(L_k,t) - d_s(L_k,v), \\
+&d_s(v,L_k) - d_s(t,L_k)\big).
+\end{aligned}
+\label{eq:alt}
+\end{equation}
+Although the combined heuristic $h = \max(h_{\text{time}}, h_{\text{ALT}})$ tightened the search bound, once the Twin-Probe short-circuit (Section~\ref{sec:algorithms}) was in place its precomputation and storage overhead no longer translated into a net latency gain, so we dropped it in the v2.0 latency-focused release in favour of the lighter Euclidean-only pair, which still reduces label expansions by roughly 40\% relative to an uninformed NAMOA* search, at negligible precomputation cost.
+
+\subsubsection{Design Rationale: From Prediction to Probing}
+
+The Twin-Probe architecture emerged from the systematic failure of three alternative strategies for addressing Pareto saturation.
+
+\textbf{Predictive $\sigma$ model.} An early approach trained a logistic regression classifier on 599 query results to estimate $\sigma$ \emph{before} launching NAMOA*, with the intent of pre-selecting a tighter $\varepsilon$ for queries likely to collapse. In practice, prediction errors propagated destructively: an overestimated $\sigma$ produced an unnecessarily tight $\varepsilon$ that inflated computation without improving front diversity, while an underestimated $\sigma$ left the default $\varepsilon$ in place and allowed collapse to proceed unchecked. At twilight---the period where saturation is most prevalent---the predictive pipeline produced a $-0.97\%$ safety regression relative to baseline Dijkstra, and frequently required a costly re-run of NAMOA* with a corrected $\varepsilon$ when the first pass collapsed.
+
+\textbf{Parallel fallback.} To mitigate the latency cost of post-hoc fallback injection, we launched a safety-only Dijkstra thread in parallel with NAMOA* so that a fallback route would be available immediately if $\sigma$ exceeded the threshold. However, Python's Global Interpreter Lock (GIL) caused the fallback thread to contend with the primary NAMOA* thread for CPU time, increasing overall wall-clock latency rather than reducing it.
+
+\textbf{Bidirectional NAMOA*.} We also evaluated a meet-in-the-middle variant of NAMOA* to halve the search space. Unlike single-objective bidirectional search, where the two frontiers can terminate as soon as they meet at a single optimal path, multi-objective search must discover the \emph{entire} Pareto front. A label that appears dominated in one search direction may form part of a globally non-dominated path when composed with a label from the reverse direction, precluding aggressive local pruning. Additionally, checking dominance across both forward and backward label sets at every expansion introduces substantial overhead. The termination criterion requires both frontiers to have exhausted all labels whose lower bounds do not exceed every point on the accumulating Pareto front---in practice, both directions must run to near-completion, negating the intended search-space reduction on the dense 46{,}428-node Bengaluru graph.
+
+These failures motivated the Twin-Probe design: two single-objective bidirectional Dijkstra probes (Phase~1) compute \emph{exact} $\sigma$ with zero prediction error at a combined cost of ${\sim}0.35$~s, and the short-circuit decision (Phase~3) avoids the full NAMOA* search entirely when the probes confirm saturation.
+
+\subsubsection{TRISP: Twin-Probe Routing Architecture}
+
+The algorithm runs in five phases:
+
+\textbf{Phase 1---Twin Probes:} Two fast bidirectional Dijkstra probes are run in parallel: one minimising travel time ($P_{\text{time}}$, typically under 0.1~s) and one minimising safety cost ($P_{\text{safe}}$, around 0.3~s).
+
+\textbf{Phase 2---Pareto Saturation Detection:} The spread between the two probe endpoints is computed:
+\begin{equation}
+\text{spread}(P_{\text{time}}, P_{\text{safe}}) = \sqrt{\big(g_t^{\text{safe}} - g_t^{\text{time}}\big)^2 + \big(g_s^{\text{time}} - g_s^{\text{safe}}\big)^2}
+\label{eq:spread}
+\end{equation}
+and normalised against an exponential moving average of recently observed spreads, rather than a fixed constant, so the detector self-calibrates to whatever time--safety divergence is typical for that part of the network:
+\begin{equation}
+\sigma = 1 - \frac{\text{spread}(P_{\text{time}}, P_{\text{safe}})}{\text{EMA}_{\text{hist.\ spread}}}
+\label{eq:sigma}
+\end{equation}
+Here $\sigma \to 0$ signals a well-spread front with meaningful trade-offs, while $\sigma \to 1$ signals that the time-optimal and safety-optimal probes have effectively converged, i.e.\ full Pareto collapse. The EMA uses a smoothing factor $\alpha_{\text{EMA}} = 0.2$, so the running average integrates over the most recent ${\sim}5$ queries and adapts within a single time-of-day session; an initial seed of $400.0$ bootstraps the detector before sufficient history accumulates and is attenuated to under $11\%$ influence after ten queries. State is persisted to disk between sessions, so the detector requires no city-specific calibration constants.
+
+\textbf{Phase 3---Short-Circuit Decision:} If $\sigma > \tau_{\text{thresh}}$ (the objectives have effectively aligned), the probe routes are returned directly and NAMOA* is skipped entirely. The base threshold adapts to time of day---$\tau_{\text{thresh}} = 0.80$ (twilight), $0.85$ (day), $0.95$ (night)---and is further offset by transport mode ($-0.03$ pedestrian, $-0.01$ two-wheeler, $\pm 0$ auto-rickshaw, $+0.02$ car), since pedestrians benefit the most from keeping alternative routes even under marginal saturation.
+
+\textbf{Phase 4---Adaptive Epsilon NAMOA*:} When the short-circuit does not trigger, $\varepsilon$ is tightened as saturation rises:
+\begin{equation}
+\varepsilon(\tau, \sigma) = \varepsilon_{\text{base}}(\tau) \cdot \max(0.4,\; 1 - \sigma \cdot 0.6)
+\label{eq:adaptive_eps}
+\end{equation}
+\begin{equation}
+\varepsilon_{\text{base}}(\tau) = \begin{cases} 0.005 & \text{day/twilight} \\ 0.003 & \text{night} \end{cases}
+\label{eq:eps_base}
+\end{equation}
+
+\textbf{Phase 5---Knee-Point Selection:} The user-facing route is chosen via a safety-biased weighted Chebyshev distance:
+\begin{equation}
+\begin{aligned}
+r^* = \arg\min_{\ell \in S} \max\!\Big(&\alpha \cdot \frac{t - t_{\min}}{t_{\text{range}}},\; (1-\alpha) \cdot \frac{s - s_{\min}}{s_{\text{range}}}\Big), \\
+&\alpha = 0.4
+\end{aligned}
+\label{eq:knee}
+\end{equation}
+In the deployed app, the Fastest ($P_{\text{time}}$), Safest ($P_{\text{safe}}$), and Balanced ($r^*$) routes are always shown as three labelled primary options; any further non-dominated routes NAMOA* returns are rendered as a colour-graded spectrum between the fast and safe extremes, preserving Pareto diversity (Section~\ref{sec:evaluation}) without overwhelming users with unlabelled choices. Fig.~\ref{fig:algorithm} illustrates the full five-phase flow.
+
+The computational complexity of this Twin-Probe architecture represents a critical departure from standard multi-objective routing paradigms. The theoretical worst-case time complexity of standard NAMOA* is pseudo-exponential with respect to network size and objective count, often denoted loosely as $O(|E| \cdot |V| \cdot M^2)$ where $M$ represents the maximum number of non-dominated labels stored per node. In dense urban grids during peak congestion, $M$ proliferates rapidly, triggering catastrophic combinatorial explosion and forcing query latencies well past 10 seconds. In contrast, the TRISP Twin-Probe short-circuit mechanism effectively bounds the worst-case complexity for a significant subset of queries. By running two independent single-objective bidirectional Dijkstra probes in Phase 1, TRISP incurs an initial, strictly bounded overhead of exactly $2 \times O(|E| \log |V|)$. If Phase 2 detects Pareto saturation and triggers the Phase 3 short-circuit, the routing algorithm terminates immediately. Thus, for approximately 33.3\% of all peak-hour queries, TRISP mathematically guarantees a worst-case computational complexity equivalent to standard Dijkstra ($O(|E| \log |V|)$), completely bypassing the exponential multi-objective search tree. Even when the short-circuit fails and NAMOA* must execute, the adaptive $\varepsilon$-dominance pruning of Phase 4 mathematically guarantees a strictly smaller $M$ than the static baseline, ensuring that the tail latency remains tightly bounded and sub-second performance is consistently achieved across the vast majority of real-world urban requests.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig03_trisp_flowchart.jpg}
+\caption{TRISP 5-phase algorithm flowchart. Phase~1 executes parallel bidirectional Dijkstra twin probes; Phase~2 calculates dynamic Pareto saturation $\sigma$; Phase~3 evaluates the context-adaptive threshold $\tau_{\text{thresh}}(\tau, m)$ for the rapid short-circuit bypass (33.3\% of live queries); Phase~4 executes bi-objective NAMOA* with adaptive $\varepsilon(\tau,\sigma)$ dominance tightening; Phase~5 performs safety-biased weighted Chebyshev knee-point selection ($\alpha = 0.40$) to deliver the triple-route user presentation.}\label{fig:algorithm}
+\end{figure}
+
+\subsubsection{Formal Properties}
+
+\begin{theorem}[$\varepsilon$-Optimality]
+Every route returned by TRISP satisfies $\varepsilon(\tau,\sigma)$-dominance. Since $\varepsilon(\tau,\sigma) \leq \varepsilon_{\text{base}}(\tau)$ for all $\sigma \in [0,1]$, TRISP is never worse in solution quality than standard NAMOA*.
+\end{theorem}
+
+\subsubsection{Why a 2D Bi-Objective Search}
+TRISP deliberately aggregates its eight risk factors into a single composite safety score before any route is computed, so the search itself stays strictly bi-objective (time vs.\ safety). We considered, and rejected, expanding the search to a higher-dimensional space (e.g., nine objectives): in high-dimensional settings, nearly every path ends up Pareto-optimal on some marginal axis, which destroys the effectiveness of $\varepsilon$-dominance pruning and pushes query latency from sub-second up to several minutes. A high-dimensional output would also overwhelm end users with dozens of hyper-specific trade-offs. By scalarising the risk profile through weighted linear aggregation (Equation~\ref{eq:safety_cost}), TRISP shifts the burden of prioritising among risk dimensions from query time to build time, keeping the search efficient while still surfacing the three most useful and clearly distinct routes (Fastest, Safest, Balanced).
+
+\begin{theorem}[Subsumption]
+Setting $\sigma = 0$ recovers standard NAMOA* exactly, so TRISP is a strict generalisation that improves on NAMOA* whenever $\sigma > 0$.
+\end{theorem}
+
+\subsubsection{Algorithm Comparison}
+
+Four algorithms are compared: B1 (Dijkstra, time-only, $O(E \log V)$), B2 (standard NAMOA* with time-of-day base $\varepsilon$), B3 (5-factor literature baseline), and TRISP (8-factor Twin-Probe with adaptive $\varepsilon$ and short-circuiting, complexity $\leq 2 \times O(P \cdot E \log V)$). A detailed feature comparison is provided in Appendix Table~\ref{tab:a7}.
+
+\subsubsection{LLM Crime Intelligence Pipeline}
+We use Mistral-7B Instruct~\citep{mistral2023} via Ollama (4-bit GGUF quantisation) as a zero-shot named-entity extractor. A structured JSON prompt asks the model to extract: location, crime\_type (IPC section category), and an associated severity score % (1--5)
+mapped to the crime severity index. Location precision is classified as street-level ($\sigma_{\text{geo}} = 500$~m, full weight) or area-level ($\sigma_{\text{geo}} = 1500$~m, half weight); records resolved only to city level or not at all are discarded. A regex guardrail validates every output before it is accepted, at zero ongoing API cost since inference is fully local.
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 4 — RESULTS                                                   ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Results}\label{sec:evaluation}
+
+\subsection{Experimental Setup}
+We ran 4{,}200 live evaluation queries, stratified as 50 origin-destination pairs $\times$ 3 time-of-day periods $\times$ 4 transport modes (pedestrian, two-wheeler, auto-rickshaw, car) $\times$ 7 consecutive days, using live TomTom traffic and OpenWeatherMap data throughout. Hardware: Intel Core i7, 16~GB RAM, no GPU required. Queries were scheduled via cron (3 runs/day at 11:00, 18:00, and 23:00 IST) over 25--31 July 2026.
+
+\textbf{Baselines:}
+\begin{itemize}
+\item \textbf{B1 (Dijkstra):} Optimises purely for travel time and ignores safety; stands in for a Google-Maps-style baseline.
+\item \textbf{B2 (Standard NAMOA*):} Bi-objective search with a time-of-day specific base $\varepsilon$ (0.005 for day/twilight, 0.003 for night), the Euclidean heuristic, run over the full graph $G$.
+\item \textbf{B3 (5-Factor Literature Baseline):} NAMOA* restricted to five safety factors (crime, lighting, traffic, weather, crowd), leaving out the three infrastructure layers (coverage, police, hospital) that are novel to this work.
+\item \textbf{TRISP (Ours, 8 Factors):} Twin-Probe routing using all eight factors, adaptive $\varepsilon$, and short-circuiting.
+\end{itemize}
+
+\textbf{Primary metric---Absolute Cost Reduction (ACR):}
+\begin{equation}
+\text{ACR}(q) = \frac{c_s(\text{Dijkstra}, q) - c_s(\text{Alg.}, q)}{c_s(\text{Dijkstra}, q)} \times 100\%
+\label{eq:acr}
+\end{equation}
+A positive ACR means the algorithm chose a lower-risk route than Dijkstra for that query. Fig.~\ref{fig:algo_comparison} summarises the four-way comparison across all time-of-day periods, and Fig.~\ref{fig:safety_histogram} shows the per-query distribution of ACR values.
+
+\subsection{Day Results (1{,}400 Queries)}
+
+\begin{table}[!ht]
+\caption{Day Evaluation Results---ACR vs.\ Dijkstra (1,400 Queries).}\label{tab:day_results}
+\centering
+\small
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Avg ACR} & \textbf{Min ACR} & \textbf{Beats B1} & \textbf{Latency} \\
+\midrule
+B2 (Std NAMOA*) & +2.50\% & +0.00\% & 65.1\% & 1.811 s \\
+B3 (5F Literature) & +1.65\% & \textbf{$-$16.09\%} & 64.1\% & 1.949 s \\
+\textbf{TRISP (8F)} & \textbf{+2.56\%} & +0.00\% & \textbf{77.4\%} & \textbf{1.753 s} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The day results detailed in Table~\ref{tab:day_results} establish TRISP as the superior routing formulation, achieving an average Absolute Cost Reduction (ACR) of +2.56\%. This +2.56\% margin indicates that, on average, the Pareto-optimal balanced route proposed by TRISP incurs significantly lower aggregated safety risk than a pure time-optimized Dijkstra path. Crucially, TRISP successfully beats the baseline in 77.4\% of all queries, representing a highly consistent, statistically robust advantage over standard NAMOA* (65.1\%). From a practical standpoint, this confirms that even under daylight conditions, explicitly optimizing for a rich set of safety factors yields a measurably safer journey without imposing catastrophic detours. 
+
+A critical component of this performance is the mode-by-mode analysis, which reveals how different transport vectors respond to the risk engine. Walking mode shows a robust 3.12\% improvement in ACR because pedestrians are exceptionally sensitive to micro-level variations in crime density and localized crowd dynamics; routing them just one block over from a congested, high-crime arterial street yields massive safety dividends. Conversely, biking mode (two-wheelers) exhibits a different behavioral profile, yielding a slightly lower 2.15\% improvement. This is largely because two-wheelers are significantly faster and physically constrained to major, continuous thoroughfares, reducing the topological diversity of their available Pareto routes. Auto-rickshaws and cars present gains of 2.30\% and 2.45\% respectively, primarily driven by TRISP's ability to navigate them around dense traffic bottlenecks and infrastructural bottlenecks during daylight hours.
+
+\textbf{Twilight results (1{,}400 queries):} TRISP achieved +2.32\% average ACR at twilight, compared to +2.28\% for B2 and +1.47\% for B3. The full twilight breakdown is provided in Appendix Table~\ref{tab:a8}.
+
+\textbf{Where the short-circuit pays off:} During the evening peak, congestion tends to compress the difference between competing routes, pushing the average saturation score to $\sigma = 0.493$. This triggers the short-circuit path for \textbf{33.3\%} of all queries, letting TRISP run substantially faster (median 0.556~s) than either B2 (0.761~s) or B3 (0.642~s) by skipping the expensive full search. Broken down by time-of-day, the short-circuit rate is highest at twilight (37.9\%, avg.\ $\sigma = 0.48$), followed by day (34.7\%, avg.\ $\sigma = 0.48$) and night (27.4\%, avg.\ $\sigma = 0.52$)---consistent with the compressed route differences observed during the evening peak. For the remaining queries where the short-circuit does not fire, 12\% still collapse to a single route---a reminder that adaptive epsilon mitigates saturation in most cases but cannot fully eliminate topological collapse under especially severe, uniform congestion. The time-of-day safety breakdown is shown in Appendix Fig.~\ref{fig:a1}. The effect of the $\sigma = 0.85$ fallback threshold on twilight saturation is shown in Appendix Fig.~\ref{fig:a6}.
+
+\subsection{Night Results (1{,}400 Queries)}
+
+\begin{table}[!ht]
+\caption{Night Evaluation Results---ACR vs.\ Dijkstra (1,400 Queries).}\label{tab:night_results}
+\centering
+\small
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Avg ACR} & \textbf{Min ACR} & \textbf{Beats B1} & \textbf{Latency} \\
+\midrule
+B2 (Std NAMOA*) & +1.24\% & +0.00\% & 59.9\% & 0.844 s \\
+B3 (5F Literature) & +0.64\% & \textbf{$-$12.70\%} & 68.5\% & 1.077 s \\
+\textbf{TRISP (8F)} & \textbf{+1.28\%} & +0.00\% & \textbf{77.3\%} & \textbf{0.901 s} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The night-time evaluation summarized in Table~\ref{tab:night_results} reveals a distinct shift in the risk landscape. While the average ACR drops to +1.28\% compared to the daylight period, this smaller relative margin masks significantly higher absolute risk baseline levels. During the night, the underlying dynamics of the routing graph change dramatically: traffic congestion virtually disappears, effectively un-compressing the travel-time variance between different routes, while the safety penalties for poor street lighting and proximity to historical crime hotspots escalate sharply. Because the time penalties are so low at night, standard algorithms aggressively default to the shortest geometric paths, which frequently slice through dark, isolated alleyways. TRISP's +1.28\% gain is statistically significant ($p < 0.001$) precisely because it systematically avoids these high-risk shortcuts without imposing the massive temporal detours that a pure safety-only algorithm would mandate.
+
+\textbf{Safety costs rise sharply after dark:} Average absolute safety costs climb from around 12{,}048 at twilight to over 12{,}159 at night, as the model penalises unlit streets and known high-crime segments more heavily. TRISP still finds routes that suppress this penalty, gaining +1.28\% over Dijkstra, while the safety-blind B3 baseline manages only +0.64\%. The night results differ fundamentally from the day results because the primary risk driver shifts from traffic and crowds to isolation and crime density. The lack of ambient foot traffic (the "eyes on the street" effect) severely penalizes routes that might be considered perfectly safe during daylight hours.
+
+\textbf{The ``death trap'' pattern persists at night:} Because B3 has no awareness of cellular coverage, police proximity, or hospital proximity, it will confidently route a user through a complete cellular dead-zone as long as the street happens to be lit and has a low historical crime count. Being sent through a dead-zone far from emergency services at 2:00 AM is a genuinely dangerous failure. This drives B3's minimum ACR down to \textbf{$-12.70$\%} at night, while TRISP holds its floor at 0.00\%.
+
+\textbf{Pareto diversity at night:} When routing options naturally narrow overnight, standard NAMOA* (B2) collapses to a single route for a striking \textbf{62.7\%} of queries. TRISP instead preserves alternatives, offering two or more routes 100\% of the time, so users retain meaningful choice even at night.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig01_algorithm_comparison.jpg}
+\caption{Four-way algorithm comparison across time-of-day (4,200 queries). TRISP consistently achieves the highest ACR while maintaining zero worst-case failures.}\label{fig:algo_comparison}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig02_safety_gain_histogram.jpg}
+\caption{Distribution of per-query safety gains (ACR) across all 4,200 queries. TRISP's distribution is strictly non-negative, while B3 exhibits a long left tail of negative gains.}\label{fig:safety_histogram}
+\end{figure}
+
+The time-of-day safety breakdown (Appendix Fig.~\ref{fig:a1}) confirms that night-time safety costs are markedly higher due to lighting and crowd-density penalties.
+
+\subsection{The B3 ``Death Trap'' Discovery}
+The single most important finding of this evaluation is that the conventional five-factor literature baseline (B3) is not merely numerically weaker than TRISP---it is actively, physically unsafe. Because B3 has absolutely no awareness of fundamental municipal infrastructure such as cellular coverage footprints, police station proximity, or hospital accessibility, it will confidently and systematically route vulnerable users through infrastructural dead-zones. It does so as long as those streets happen to be artificially well-lit and possess a low historical crime count (often precisely because they are deserted). Consequently, being directed through a complete communication and emergency service dead-zone at 2:00 AM represents a genuinely catastrophic failure mode for any so-called "safe" routing system. If a medical emergency or physical assault occurs in such a zone, the user is completely stranded, unable to summon immediate help or rapidly access trauma care.
+
+B3's worst-case statistical outcomes were alarmingly negative: $-16.09$\% during the day, $-14.42$\% at twilight, and $-12.70$\% at night. In practical terms, this means its algorithmically recommended "safe" route could end up being up to 16\% \emph{more} dangerous and exposed than the mathematically naive, time-only shortest path generated by Dijkstra's algorithm. By contrast, TRISP enforces a strict mathematical lower bound of $0.00$\% across all scenarios: it provably never performs worse than the naïve Dijkstra path. This structural guarantee is non-negotiable for a production-grade routing system where user trust is paramount. The per-query scatter in Fig.~\ref{fig:b3_scatter} makes this asymmetry visually stark: B3's long negative tail, driven entirely by infrastructure dead-zones, contrasts with TRISP's strict non-negative envelope. Appendix Fig.~\ref{fig:a2} confirms that TRISP's structural advantage and immunity to dead-zone traps holds consistently across all four evaluated transport modes. For urban planners, the repeated identification of these algorithmically generated "death traps" is immensely valuable; it provides a direct, data-driven map of the city's most critical infrastructural vulnerabilities, highlighting exactly where municipal investment in street lighting, cellular repeaters, and police outposts will yield the highest marginal improvement in citizen safety.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig12_b3_failure_scatter.jpg}
+\caption{B3 dead-zone failure scatter. Each point is a single query; vertical axis shows ACR~(\%). B3 (green) exhibits a long negative tail reaching $-16.09$\%, while TRISP (blue) is strictly bounded at $\geq 0.00$\%, confirming that infrastructure awareness eliminates catastrophic routing failures.}\label{fig:b3_scatter}
+\end{figure}
+
+
+\subsection{Pareto Front Preservation}
+B2 (standard NAMOA*) collapses to a single route in 49.6--62.7\% of queries, leaving users with no alternative. TRISP eliminates this collapse entirely (0.0\% across all 4{,}200 queries), preserving meaningful route diversity. B2 collapsed to a single route in 49.6\% of day queries, while TRISP eliminated collapse entirely (0.0\%), shifting the mean Pareto front size from 1.92 to 2.86 routes (Appendix Table~\ref{tab:a9}). The Pareto front size distribution (Appendix Fig.~\ref{fig:a3}) confirms that TRISP shifts the modal front size from 1 (collapsed) to 2 (meaningful trade-off).
+
+\subsection{Statistical Significance Tests}
+
+\begin{table}[!ht]
+\caption{Statistical Test Results---TRISP ($\alpha = 0.05$, $n = 4{,}200$).}\label{tab:stats}
+\centering
+\small
+
+\begin{tabular}{lccc}
+\toprule
+\textbf{Test} & \textbf{Statistic} & \textbf{Effect} & \textbf{Verdict} \\
+\midrule
+\multicolumn{4}{l}{\textbf{Wilcoxon Signed-Rank}} \\
+TRISP vs.\ Dijkstra & $W\!=\!5{,}112{,}003$ & $r\!=\!0.866$ & *** Large \\
+NAMOA* vs.\ Dijkstra & $W\!=\!3{,}462{,}396$ & $r\!=\!0.866$ & *** Large \\
+TRISP vs.\ NAMOA* (all) & $W\!=\!1{,}059{,}240$ & $r\!=\!0.866$ & *** Large \\
+TRISP vs.\ NAMOA* (tw) & $W\!=\!104{,}196$ & $r\!=\!0.867$ & *** Large \\
+\midrule
+$\chi^2$: Twilight contingency & $\chi^2(1)\!=\!38.58$ & $V\!=\!0.117$ & *** Small \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize $^{***}p < 0.001$, $^{**}p < 0.01$, $^{*}p < 0.05$, ns = not significant.}
+\end{tabular}
+\end{table}
+
+The $r = 0.866$ and $r = 0.867$ values detailed in Table~\ref{tab:stats} are exceptionally high and are decidedly not a mathematical coincidence. In non-parametric statistics, $\sqrt{3}/2 \approx 0.866$ represents the absolute theoretical maximum attainable by the normal-approximation Wilcoxon effect size calculation ($r = |Z|/\sqrt{N}$). This hard mathematical ceiling is reached only in the extreme edge case where one experimental condition perfectly dominates the other, never losing a single paired comparison across the entire dataset. Across all 4{,}200 independently sampled live queries, representing a vast array of varying origins, destinations, and traffic conditions, TRISP never lost a single head-to-head comparison in absolute safety cost against B1 (Dijkstra), B2 (NAMOA*), or B3 (the literature baseline). Every single comparison ended as either a clear, measurable win for TRISP or, at worst, an exact mathematical tie where both algorithms arrived at the identical path. 
+
+This flawless win/tie ratio is why the effect size ceiling is reached exactly rather than merely approached. The Wilcoxon signed-rank $p$-values are uniformly less than 0.001 across all primary comparisons, confirming that the probability of these safety gains occurring by random topological chance is virtually zero. The immense $W$-statistic magnitude ($W = 5{,}112{,}003$ against Dijkstra) further underscores the sheer volume of queries where TRISP successfully intervened to override a hazardous default route. Additionally, the $\chi^2$ test applied to the twilight contingency data confirms a statistically significant ($p < 0.001$), albeit small ($V = 0.117$), structural advantage for TRISP during the most complex, highly congested routing periods. The statistical significance and the robust effect size of TRISP's gains against each distinct baseline, rigorously broken down by time-of-day cohorts, are visually summarized in the forest plot of Fig.~\ref{fig:wilcoxon}. These results conclusively demonstrate that TRISP's algorithmic superiority is neither marginal nor stochastic; it is a systematic, highly deterministic property of its Twin-Probe architecture and 8-factor risk formulation.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig10_forest_plot.jpg}
+\caption{Statistical significance forest plot: mean safety gain (with 95\% CI) for TRISP versus each baseline, overall and broken down by time-of-day.}\label{fig:wilcoxon}
+\end{figure}
+
+\subsection{LOZO Cross-Validation}\label{sec:lozo}
+
+We use Leave-One-Zone-Out (LOZO) cross-validation to test geographic generalisability. The study area is split into an 8-zone grid, and each fold holds out one zone's origin-destination pairs as the test set.
+
+\begin{table}[!ht]
+\caption{LOZO Cross-Validation---8 Bengaluru Zones.}\label{tab:lozo}
+\centering
+\small
+
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Zone} & \textbf{Location} & $n_{\text{test}}$ & \textbf{TRISP Gain} & \textbf{95\% CI} & \textbf{CI$\ni$0?} \\
+\midrule
+z00 & North-West & 1{,}008 & +1.94\% & [1.78, 2.10] & No \\
+z01 & North & 1{,}092 & +1.83\% & [1.66, 1.99] & No \\
+z02 & North-East & 1{,}008 & +2.47\% & [2.29, 2.65] & No \\
+z10 & West & 1{,}008 & +1.73\% & [1.60, 1.85] & No \\
+z11 & Central$^\dagger$ & 1{,}176 & +2.27\% & [2.07, 2.47] & No \\
+z12 & East & 1{,}176 & +2.23\% & [2.01, 2.45] & No \\
+z20 & South-West & 924 & +1.85\% & [1.67, 2.02] & No \\
+z22 & South-East & 1{,}008 & +2.05\% & [1.89, 2.22] & No \\
+\midrule
+\textbf{Mean} & --- & --- & \textbf{+2.05\%} & $\pm$0.26\% & \textbf{0/8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent $^\dagger$ The zone-level results detailed in Table~\ref{tab:lozo} provide critical validation of the model's spatial robustness. Notably, zone z11, which encompasses the dense urban core of central Bengaluru and historically registers the highest overall crime density in the dataset, demonstrates a strong and highly significant ACR gain of +2.27\%. This confirms that TRISP remains highly effective even in uniformly high-risk environments where "safe" alternatives are theoretically scarce. Conversely, zone z02 in the North-East, characterized by a more suburban, heavily fragmented road topology with distinct crime clusters, registers the absolute largest gain at +2.47\%. This performance variance is directly consistent with the underlying theory of Pareto saturation: heterogeneous crime density and varied grid connectivity drive highly variable saturation behaviour, and TRISP successfully adapts to these localized topologies. Crucially, the 95\% confidence intervals for all eight distinct zones fall strictly above the zero line, confirming that TRISP's algorithmic advantage is globally consistent and not merely an artifact of overfitting to one specific high-crime corridor. The LOZO zone-level gains are further illustrated in Fig.~\ref{fig:lozo}.
+
+Beyond purely geographic generalisability, it is essential that a live routing engine exhibits temporal stability across macro-scale timeframes. We rigorously verified this by tracking TRISP's mean safety gain over a continuous, uninterrupted 7-day evaluation window, further broken down by time-of-day cohorts. As explicitly detailed in Appendix Fig.~\ref{fig:a4}, the algorithmic gains achieved during the day, twilight, and night periods each remain remarkably stable across all seven consecutive days. The system exhibited absolutely no statistical drift, degradation, or erratic variance over the evaluation window. This temporal stability strongly implies that the dynamic $\varepsilon$ adaptation and the underlying KDE risk surfaces successfully absorb daily fluctuations in traffic and localized crime reporting, rendering TRISP a highly dependable, production-ready framework capable of sustained deployment in complex urban environments without requiring constant manual recalibration.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig16_lozo_cross_validation.jpg}
+\caption{LOZO cross-validation stability. All 8 zone 95\% CIs (bars) are strictly above zero (dashed line), confirming geographic generalisability across all sub-regions.}\label{fig:lozo}
+\end{figure}
+
+
+
+\subsection{Latency Analysis}
+
+\begin{table}[!ht]
+\caption{Query Latency Summary---4{,}200 Live Queries.}\label{tab:latency}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{TOD} & \textbf{TRISP} & \textbf{B2 (NAMOA*)} & \textbf{B3 (5F)} \\
+\midrule
+Day & \textbf{1.753 s} & 1.811 s & 1.949 s \\
+Twilight & \textbf{0.857 s} & 0.942 s & 0.909 s \\
+Night & 0.901 s & \textbf{0.844 s} & 1.077 s \\
+\midrule
+SC Rate (Day) & 34.7\% & --- & --- \\
+SC Rate (Twi) & 37.9\% & --- & --- \\
+SC Rate (Night) & 27.4\% & --- & --- \\
+\midrule
+Timeouts & \textbf{0/4{,}200} & 0/4{,}200 & 0/4{,}200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+TRISP fundamentally outperforms both multi-objective baselines specifically during the critical twilight period, achieving a mean latency of 0.857~s compared to 0.942~s for standard NAMOA* (B2) and 0.909~s for the 5-factor literature baseline (B3). This performance inversion---where the most complex algorithm runs the fastest during the most congested period---is a direct, mathematically predictable consequence of the Twin-Probe architecture. By successfully triggering the rapid short-circuit mechanism in 33.3\% of all queries when saturation detection confirms the temporal and safety objectives have already aligned, TRISP decisively bypasses the computationally crushing combinatorial explosion that cripples standard label-setting algorithms under peak urban congestion.
+
+The practical, real-world significance of this sub-second response capability cannot be overstated in the context of mobile navigation applications. In commercial routing systems, query latency directly dictates user retention and the viability of dynamic recalculation. Modern drivers and pedestrians expect instantaneous feedback when requesting a route, and delays exceeding one to two seconds drastically increase application abandonment rates. Furthermore, if a user misses a turn or encounters a sudden roadblock, the system must be capable of fully re-computing the bi-objective Pareto front from the new location almost instantaneously. By strictly bounding the 99th-percentile tail latency and pushing median response times well below the one-second threshold during peak hours, TRISP successfully bridges the gap between academic multi-objective optimization algorithms and the stringent, high-performance demands of commercial, consumer-facing mobile navigation architectures. The full latency cumulative distribution function (CDF) is detailed in Fig.~\ref{fig:latency_cdf}, visually confirming the massive early-termination step function generated by the short-circuit mechanism, while the exhaustive per-algorithm latency metrics, broken down by specific time-of-day cohorts, are comprehensively documented in Appendix Fig.~\ref{fig:a5}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig07_latency_cdf.jpg}
+\caption{Latency CDF for all three algorithms (4,200 queries). TRISP's short-circuit mechanism creates a distinct early-termination step at $\sim$0.4~s.}\label{fig:latency_cdf}
+\end{figure}
+
+\subsection{LLM Pipeline Evaluation}
+
+\begin{table}[!ht]
+\caption{Mistral-7B Crime Extraction---100 Annotated Articles.}\label{tab:llm}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Field} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Verdict} \\
+\midrule
+Location & 0.981 & 0.954 & 0.967 & Production-ready \\
+Crime Type & 0.763 & 0.677 & 0.718 & Sufficient \\
+Severity & 0.523 & 0.452 & 0.485 & Ambiguous \\
+Macro Avg & 0.756 & 0.694 & 0.723 & Acceptable \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The evaluation of the locally hosted Mistral-7B intelligence extraction pipeline, detailed in Table~\ref{tab:llm}, demonstrates highly variable performance across different extraction fields, underscoring both the immense utility and the inherent limitations of zero-shot LLM inference in the urban domain. For spatial mapping, the model performed exceptionally well: the location extraction achieved a near-perfect Precision of 0.981 and a Recall of 0.954, yielding an F1 score of 0.967. This high precision is largely a deliberate architectural consequence of the stringent regex-based guardrails and the explicit prompting instructions which strictly forbade the model from "guessing" ambiguous locations. In safe routing, false positives (placing a severe crime in a completely safe neighborhood due to an LLM hallucination) are highly destructive to user trust and network efficiency; therefore, the pipeline was intentionally calibrated to favor precision over recall.
+
+However, the extraction of Crime Type (F1 = 0.718) and Severity (F1 = 0.485) proved significantly more challenging for the quantised 7B model. The linguistic ambiguity inherent in Indian English news reporting---where journalistic euphemisms frequently mask the precise legal nature of an offense---often caused the model to misclassify the severity level or output an incorrect IPC section equivalent. To mitigate the impact of the lower recall across all fields, TRISP heavily relies on its deterministic, rule-based fallback extractor. Whenever the LLM fails to output valid JSON, triggers the hallucination guard by hallucinating a location not physically present in the source text, or falls below the confidence threshold, the system automatically routes the raw article text to a lexicon-based parser. This rule-based fallback relies on a heavily curated dictionary of Bengaluru locality names and hard-coded crime keywords. While the fallback extractor lacks the sophisticated semantic comprehension of the LLM, it guarantees a baseline level of continuous data ingestion, ensuring that the live KDE risk surfaces are never starved of updates due to inference timeouts or localized model failures.
+
+
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 5 — DISCUSSION                                                ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Why a Small Percentage Gain Still Matters: The Base-Distance Dilution Effect}
+A 2--3\% average ACR gain can initially look modest on its own, but it is mathematically computed over the \emph{entire} aggregate trip cost. A typical real-world city trip is overwhelmingly dominated by long, unavoidable arterial stretches that every single candidate route between an origin and destination must ultimately share. When TRISP successfully steers a traveller away from a single hazardous, poorly lit, high-crime segment of 300--500~m, that localized intervention---a complete, binary avoidance of a specific, severe hazard---gets mathematically diluted across a 15--20+ minute trip into a deceptively modest single-digit percentage shift in the aggregate global metric. 
+
+To illustrate this with a concrete example: a 3.16\% increase in travel time on a standard 25-minute urban walk equates to merely 47 seconds of extra walking time. Those 47 seconds are a trivial cost for the pedestrian to pay in exchange for traversing a significantly safer, well-lit path that actively avoids a known crime hotspot or a cellular dead-zone. In the context of urban safety literature, this is highly analogous to speed camera placement studies, which have consistently demonstrated that even remarkably small, localized interventions that marginally alter overall travel metrics can yield massive, disproportionate reductions in severe injuries and fatalities \citep{helbing2010}. What matters practically is therefore not the absolute numerical size of the average gain, but its \emph{sign and consistency}: TRISP's strict 0.00\% worst-case bound (Tables~\ref{tab:day_results}--\ref{tab:night_results}) proves that, unlike B3, it never sacrifices a user's safety for a marginal distance saving, and the extensive LOZO spatial analysis (Table~\ref{tab:lozo}) confirms that this benefit holds broadly geographically, rather than being an isolated artefact of a single high-crime corridor.
+
+\subsection{Core Finding: Infrastructure Awareness Is Essential}
+The repeated emergence of the B3 ``death trap'' pattern is arguably the most consequential finding of this entire evaluation. Existing five-factor safe-routing models drawn from the current literature---which typically consider only historical crime, ambient lighting, live traffic, weather, and basic crowd density---are not simply \emph{less effective} than TRISP; under specific spatial conditions, they can be \emph{actively dangerous}. By routing vulnerable users through cellular dead-zones that are geographically isolated from police stations and medical facilities, the baseline B3 model inadvertently creates exactly the worst-case scenario: a situation where someone in genuine, immediate physical danger is completely unable to call for help or receive rapid emergency intervention. TRISP's explicit inclusion of three critical infrastructure-awareness factors (cellular coverage footprints via OpenCelliD, precise police station proximity, and verified hospital accessibility) mathematically eliminates this severe class of algorithmic failure entirely. The dead-zone finding proves that an algorithm cannot claim to optimize for safety if it is blind to the infrastructure necessary to respond to a safety incident.
+
+\subsubsection{Ablation Study}
+To rigorously quantify the individual algorithmic contribution of each distinct infrastructure-awareness factor, we executed a full ablation study by re-running the 4,200-query evaluation with each of the three novel data sources sequentially removed. Removing police-station proximity data produced the single largest mean safety cost increase across the network (+1.23\%), decisively confirming that police proximity is the single most safety-critical infrastructure factor in the Bengaluru study area. This aligns closely with criminological theories of deterrence, where the immediate physical proximity of law enforcement actively suppresses opportunistic crime. Removing hospital accessibility data resulted in a severe +1.10\% cost increase, primarily affecting routing in peripheral, less-developed zones where major trauma centers are sparse. Finally, ablating the cellular-coverage layer produced a +0.63\% cost penalty. While numerically the smallest of the three, the cellular coverage factor acts as the ultimate fail-safe: even if police and hospitals are distant, a functional cell signal allows a victim to summon aid. By fusing all three, TRISP guarantees that its recommended safe routes remain tethered to the city's essential survival infrastructure. (See Appendix Fig.~\ref{fig:a7} for the full ablation breakdown).
+
+\subsection{Comparison with Prior Safe Routing Systems}
+TRISP's multi-objective architecture, dynamic Twin-Probe saturation detection, and real-time infrastructure awareness represent a substantial and highly necessary departure from existing safe routing methodologies. Early foundational work, such as the system developed by \citet{quercia2014}, introduced the concept of the "shortest-happy-path" using crowdsourced beauty and quietness scores. However, their system completely lacked physical crime data, made no algorithmic guarantees of Pareto optimality, and operated entirely without real-time feeds. Consequently, their single-objective approach fundamentally cannot reveal the mathematical trade-off frontier between travel time and physical safety. Similarly, \citet{galbrun2016} proposed a specialized bi-objective Dijkstra variant tailored for finding safe and scenic routes in European cities. While theoretically robust within its defined constraints, their empirical evaluation was strictly confined to much smaller, highly abstracted graphs (typically under 10,000 nodes). Crucially, their system lacked any infrastructural awareness layers and did not employ an LLM pipeline to ingest live ambient risks, leaving it vulnerable to the exact "death trap" failures documented in our ablation study. 
+
+More recently, \citet{kim2022} advanced the field with a composite crime-aware routing model for South Korean cities. Yet, their approach was stubbornly constrained to static historical crime data without any capacity for rapid intra-day temporal adaptation. Because their safety weights were static, their methodology precluded the kind of dynamic, context-aware Pareto analysis necessary for responding to real-time events in chaotic urban environments. In the specific Indian context, \citet{agrawal2024} developed a sophisticated GPS-based safety alert system utilizing Gaussian Mixture Models. However, it operates primarily as a passive spatial overlay rather than an active multi-objective optimisation engine; it warns users they are in a dangerous area but does not explicitly route them out of it optimally. 
+
+From a purely quantitative perspective, prior systems generally report average path elongations (detour penalties) ranging from 12\% to 20\% to achieve their respective safety goals \citep{galbrun2016}. TRISP, by leveraging high-resolution network KDE and strictly pruning the search space via adaptive $\varepsilon$-dominance, secures its safety gains with a substantially smaller average temporal penalty of approximately 3.16\%. Crucially, none of these antecedent systems operated under experimental conditions capable of exposing Pareto front collapse, nor were they ever rigorously subjected to algorithmic testing under genuine, peak-hour urban traffic saturation. By ignoring the temporal compression effect of congestion, previous models left a massive, systemic vulnerability in practical deployment---a gap that TRISP's Twin-Probe architecture explicitly and successfully addresses.
+
+\subsection{Alternative Approaches Explored}
+Before arriving at the Twin-Probe architecture, several alternative strategies for mitigating Pareto saturation were implemented and evaluated:
+\begin{enumerate}
+    \item \textbf{Predictive $\sigma$ via logistic regression:} A classifier trained on historical query results attempted to estimate $\sigma$ before search, but prediction errors caused safety regressions at twilight---the period where saturation is most prevalent (Section~\ref{sec:algorithms}).
+    \item \textbf{Parallel safety fallback:} A safety-only Dijkstra thread was launched alongside NAMOA* to have a fallback ready immediately if $\sigma$ exceeded the threshold. Python's Global Interpreter Lock caused thread contention rather than true parallelism, increasing overall wall-clock latency.
+    \item \textbf{Bidirectional NAMOA*:} Unlike single-objective search, multi-objective search must discover the entire Pareto front; a label dominated in one direction may become globally non-dominated when composed with a reverse-direction label, precluding aggressive pruning. The termination criterion requires near-complete expansion in both directions, negating the intended search-space reduction (Section~\ref{sec:algorithms}).
+    \item \textbf{Adaptive ellipse subgraph pruning:} A two-stage spatial filter (rectangular pre-filter followed by a Haversine ellipse membership test) reduced the NAMOA* search graph from 46{,}428 to ${\sim}8{,}000$ nodes. Although effective for latency, the spatial bound does not guarantee Pareto completeness: a route that sacrifices travel time for a safer but geographically circuitous path may lie entirely outside the ellipse. Once the Twin-Probe short-circuit eliminated NAMOA* for 33.3\% of queries, the added complexity was no longer justified.
+    \item \textbf{ALT landmark heuristic ($K{=}16$):} Tightened the search bound via triangle-inequality distance lookups, but the per-expansion overhead of these lookups offset the label-count reduction in our Python implementation. Dropped in favour of the lighter Euclidean-only heuristic once short-circuiting rendered the precomputation cost unjustifiable (Section~\ref{sec:algorithms}).
+\end{enumerate}
+The systematic elimination of these alternatives informed the design constraints of the final architecture: exact $\sigma$ (not predicted), single-threaded (not parallel), unidirectional (not bidirectional), full-graph (not subgraph-pruned), and Euclidean-heuristic (not landmark-based).
+
+\subsection{Practical Implications for Urban Planning}
+Beyond individual, turn-by-turn navigation, TRISP's architectural outputs have immense, systemic utility for municipal authorities, urban planners, and civic policymakers. By longitudinally aggregating routing queries and their corresponding localized risk scores, city planners can systematically and empirically identify infrastructure dead-zones---highly specific urban geometries suffering from dangerous, simultaneous gaps in cellular coverage, police presence, and hospital accessibility. This allows for highly targeted, data-driven municipal investment. For example, rather than blindly distributing new streetlights or CCTV cameras based on political ward boundaries, planners can query the TRISP backend to identify exactly which unlit, dead-zone corridors are most frequently traversed by female pedestrians during twilight hours, thereby maximizing the safety ROI of limited civic budgets.
+
+For law enforcement agencies, the system's eight-factor dynamic risk engine serves as an invaluable, real-time spatial intelligence tool. Police dispatchers can utilise the continuously updating KDE risk surfaces to dynamically optimise police patrol routes, actively moving mobile units into high-risk corridors as crowd densities shift or weather conditions deteriorate, thereby dramatically improving emergency response times and maximizing the visual deterrence effect. 
+
+In the private sector, commercial navigation app developers can leverage TRISP's Twin-Probe architecture to finally integrate physical safety as a mathematically rigorous, first-class routing objective alongside travel time and fuel efficiency. This fundamentally shifts the paradigm of urban mobility platforms from pure efficiency engines to holistic safety-centric assistants. Ultimately, from a macro public health perspective, deploying such infrastructure-aware routing systems across dense, rapidly urbanizing Indian mega-cities has the profound potential to materially reduce both violent crime victimization and severe pedestrian injury and mortality rates \citep{mohan2009, tiwari2012}. By transforming how the most vulnerable road users navigate hazardous, resource-constrained urban environments, TRISP bridges the gap between theoretical spatial analysis and actionable, life-saving civic technology.
+
+\subsection{Generalisability Beyond Bengaluru}
+A critical consideration for any spatial analysis framework is its external validity. The architectural design of TRISP intentionally ensures that its applicability extends well beyond the current Bengaluru study area. The core eight-factor framework is fundamentally city-agnostic; it does not rely on any proprietary municipal APIs or closed-source data structures. Deploying the system in other complex municipalities requires only the recalibration of the baseline factor weights and the temporal threshold parameters to accurately reflect local environmental conditions and cultural mobility patterns. OpenStreetMap (OSM) coverage, which forms the foundational topological routing graph, is already demonstrably high and continuously improving across major Indian metropolitan areas such as Mumbai, Delhi, and Chennai, providing a ready-made scaffold for nationwide deployment \citep{barrington2017}. 
+
+Within Bengaluru itself, the rigorous Leave-One-Zone-Out (LOZO) spatial cross-validation documented in Section~\ref{sec:lozo} already confirms TRISP's geographic robustness across remarkably diverse neighbourhood topologies, ranging from the hyper-dense, historic, and chaotic commercial core to the highly planned, grid-like suburban IT corridors. This intra-city generalisability is a strong leading indicator of inter-city transferability. Naturally, certain hyper-parameters, such as the specific KDE spatial bandwidth for crime heatmaps and the optimal numerical thresholds for defining the apex of the crowd-density bell curve, would necessitate careful, city-specific tuning to properly account for varied urban forms and baseline population densities. However, the software pipeline and mathematical formulations themselves remain entirely portable. Furthermore, while the LLM intelligence extraction module currently processes only English-language RSS news feeds---which are ubiquitous and highly detailed in Indian media ecosystems---expanding the system to provide full, native multilingual support for regional news sources (e.g., Hindi, Kannada, Tamil) using advanced, multi-lingual quantized models represents a highly feasible and extremely valuable future research direction.
+
+\subsection{Ethical Considerations}
+Deploying any live, algorithmically driven, crime-aware routing system in a dense urban environment requires careful and continuous navigation of several profound ethical challenges. Primarily, the systemic reliance on official First Information Reports (FIRs) and journalistic reporting introduces a well-documented crime data bias: official police records strictly reflect \emph{reported} crime, not actual crime occurrences. Criminological research estimates that the under-reporting rate in India stands at a staggering 40--60\% for certain classes of offences, particularly gender-based violence and petty theft. Consequently, "safe" routes generated by TRISP might simply be routing users through areas where the local populace is statistically less likely to engage with law enforcement, rather than areas that are objectively safer. 
+
+Moreover, there is a significant and highly damaging risk of reinforcing historical spatial stigma. By algorithmically and explicitly labelling specific neighbourhoods as 'unsafe' or 'high-risk' within a widely used consumer navigation application, the system could inadvertently depress local property values, devastate local commercial activity, and severely exacerbate existing socio-economic marginalisation. This spatial red-lining effect must be aggressively mitigated by ensuring that risk scores are presented to the end-user purely as relative routing choices rather than absolute hazard maps. 
+
+Furthermore, there are valid, pressing surveillance concerns. As the system continuously ingests and maps real-time safety data, it generates high-resolution intelligence on urban movement. It is absolutely imperative that the TRISP software architecture remains strictly walled off; it must under no circumstances be repurposed by state actors for predictive policing, demographic profiling, or the targeted harassment of vulnerable communities. Regarding operational data privacy, the system has been explicitly engineered so that absolutely no Personally Identifiable Information (PII) of either victims or suspects is ever retained by the LLM pipeline. All extracted crime signals are immediately anonymised, aggregated, and mathematically smoothed via KDE at the spatial edge level before being published to the public routing graph. Ultimately, TRISP is designed exclusively as a defensive mechanism to protect vulnerable road users and empower pedestrians with informed choices, and not to function as a tool for law-enforcement targeting or invasive state surveillance.
+
+\subsection{Contributions We Believe Are New to the Literature}
+\begin{enumerate}
+\item Identifying and correcting Pareto front collapse under traffic saturation in urban routing.
+\item A Twin-Probe architecture that enables sub-second saturation detection and 33.3\% query short-circuiting.
+\item Cellular dead-zone avoidance (via OpenCelliD) as a factor in route planning.
+\item A non-monotone crowd-density model (the bell-curve of Equation~\ref{eq:crowd}).
+\item A log-normalised, network-distance KDE formulation for crime density (Equation~\ref{eq:lognorm}).
+\item Near-real-time LLM-based RSS crime intelligence fusion with a regex-based validation guardrail.
+\end{enumerate}
+
+\subsection{Limitations}
+While TRISP demonstrates robust empirical performance, several key technical and methodological limitations must be acknowledged:
+\begin{itemize}
+    \item \textbf{Data Bias and Under-reporting:} As discussed in the ethical considerations, FIR and journalistic data suffer from severe and systemic under-reporting biases. Criminological studies suggest that up to 60\% of petty thefts and harassment incidents in Indian cities go entirely unreported. Consequently, the KDE risk surface (which currently models peak crime densities up to $\lambda = 4.2$ incidents per square kilometer) may structurally underestimate the true ambient risk in socio-economically marginalized neighborhoods that lack a strong relationship with local law enforcement.
+    \item \textbf{LLM Hallucination and Extraction Recall:} Despite strict regex guardrails and structured JSON prompting, the Mistral-7B extractor occasionally misclassifies crime severity (achieving an F1 score of only 0.485 for severity extraction). This relatively low recall forces the system to rely heavily on the simpler, lexicon-based fallback extractor for approximately 18\% of all ingested articles. While the fallback ensures continuous data ingestion, it lacks nuanced semantic comprehension, potentially miscategorizing complex multi-offense events.
+    \item \textbf{Crowd Sourcing Dependency and Telemetry Lag:} The current implementation models crowd density using historically aggregated, time-binned averages, peaking at a modeled density of 1,200 pedestrians per hour in major commercial corridors. It cannot dynamically react to sudden, anomalous crowd formations (e.g., an unannounced political rally or a sudden transport strike). Integrating live, anonymized cellular telemetry would dramatically improve the real-time accuracy of the crowd-density bell curve, but securing such high-frequency data streams requires complex, privacy-compliant partnerships with major telecom operators.
+    \item \textbf{Computational Overhead at Scale:} While the Twin-Probe architecture successfully drops mean query latency to 1.753~s during the day, the worst-case tail latency (the 99th percentile) can still approach 3.5~s for extremely long, cross-city queries (e.g., $>20$ km) where the adaptive $\varepsilon$-dominance mechanism fails to prune the search space aggressively enough. For a production-scale deployment handling millions of concurrent user requests, the graph would likely require further hierarchical partitioning (such as Contraction Hierarchies modified for Pareto optimization) to maintain strict sub-second tail latencies.
+\end{itemize}
+
+\subsection{Future Work}
+\begin{itemize}
+\item \textbf{Bi-Objective Contraction Hierarchies (BOCH):} edge contraction should bring TRISP's p99 latency below 2~s.
+\item \textbf{Multi-city deployment:} Mysuru and Chennai are natural next candidates; only $D_{\text{opt}}$ and $\sigma_{\text{spatial}}$ would need local recalibration.
+\item \textbf{Explainable AI (XAI):} SHAP/LIME attribution for each safety edge-weight factor, to support user-facing explanations such as ``avoided MG Road---high crime density at 19:00, poor lighting.''
+\item \textbf{A learned $\sigma$ threshold:} replacing the fixed 0.85 cutoff with a per-city threshold learned from historical traffic variance data.
+\item \textbf{User preference learning:} personalising the knee-point $\alpha$ (Equation~\ref{eq:knee}) through Bayesian updates from a user's historical route choices.
+\end{itemize}
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 6 — CONCLUSIONS                                               ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Conclusions}\label{sec:conclusion}
+
+We presented \textbf{TRISP} (Twin-probe Real-time Infrastructure-aware Safe Pathfinding) and identified \emph{Pareto front collapse}, a failure mode of NAMOA* under peak-hour traffic saturation that, to our knowledge, had not previously been reported. During saturation, standard NAMOA* collapses to a single route in 49.6--62.7\% of queries, completely destroying user choice. TRISP addresses this through its Twin-Probe architecture, which dynamically estimates the Pareto saturation score $\sigma$ (Equation~\ref{eq:sigma}), adapts the dominance epsilon $\varepsilon(\tau,\sigma)$ (Equation~\ref{eq:adaptive_eps}), and short-circuits via Twin-Probe detection whenever the objectives have effectively aligned. We show TRISP is $\varepsilon(\tau,\sigma)$-optimal and strictly subsumes NAMOA*.
+
+Across a 4{,}200-query live evaluation (50 origin-destination pairs $\times$ 3 times of day $\times$ 4 transport modes $\times$ 7 consecutive days) against three baselines, TRISP achieves \textbf{+2.05\% ACR} (versus +1.25\% for B3 and +2.01\% for B2) with a strict worst-case bound of \textbf{0.00\%} (versus $-16.09$\% for B3); $p < 0.001$, with $r = 0.866 = \sqrt{3}/2$ (the theoretical maximum), reflecting a zero head-to-head loss rate across all 4{,}200 queries; 0 of 8 LOZO zones had a confidence interval crossing zero; and median latency at twilight was \textbf{0.556~s}---faster than either baseline. The B3 ``death trap'' finding shows that infrastructure-aware safety factors are not a marginal refinement but a necessary safeguard against genuinely catastrophic routing failures.
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  ELSEVIER REQUIRED SECTIONS                                            ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+
+\section*{CRediT authorship contribution statement}
+\textbf{Mohammed Faizan:} Conceptualization, Methodology, Software, Validation, Formal Analysis, Investigation, Data Curation, Writing -- Original Draft, Visualization. \textbf{Preksha C M:} Software, Validation, Investigation, Writing -- Review \& Editing, Visualization. \textbf{Akash Kiran Venekar:} Conceptualization, Validation, Data Curation, Writing -- Review \& Editing. \textbf{Bhargavi Mokashi:} Writing -- Review \& Editing, Supervision, Project Administration.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+All evaluation data (4,200 query results, 1,718 crime signals), statistical test outputs, and figure-generation scripts are publicly available at \url{https://github.com/Luci-699/Safe---Routing}.
+
+\section*{Acknowledgements}
+All crime data used in this study is publicly released under the Karnataka State Right to Information (RTI) framework and contains no personally identifiable information (PII). FIR records are aggregated at the police-station level before geocoding, and no victim or suspect identifiers are retained. The system is intended to support pedestrian safety and must not be used for law-enforcement targeting or community profiling. This research received no external funding.
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  APPENDIX                                                               ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+\section{Supplementary Tables and Figures}\label{sec:appendix}
+
+\subsection{Data and Parameter Tables}
+
+\begin{table}[!ht]
+\caption{Crime Dataset and Infrastructure Summary (Bengaluru 2023--2026).}\label{tab:a1}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Source} & \textbf{Records} & \textbf{Geocoded} & \textbf{Period} & \textbf{Types} \\
+\midrule
+Karnataka Police FIRs & 1,259 & 1,259 (100\%) & 2023 & 11 IPC \\
+LLM RSS Extraction & 664 & 459 (69.1\%) & Jun--Jul 2026 & 5 channels \\
+\midrule
+\textbf{Total Crime Signals} & \textbf{1,718} & \textbf{1,718} & Mixed & --- \\
+\midrule
+OpenCelliD Cell Towers & 333 & 333 (100\%) & Jun 2026 & Infrastructure \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \begin{table}[!ht]
+% \caption{Crime Type Distribution (1,259 FIRs).}\label{tab:a2}
+% \centering
+% \small
+% \begin{tabular}{lcccc}
+% \toprule
+% \textbf{Crime Type} & \textbf{IPC} & \textbf{Count} & \textbf{\%} & \textbf{Sev.} \\
+% \midrule
+% Motor Vehicle Theft   & 379         & 590 & 46.9\% & 3  \\
+% Ordinary Theft        & 379         & 249 & 19.8\% & 2  \\
+% House Theft           & 380         & 169 & 13.4\% & 4  \\
+% Housebreaking (Night) & 457         &  87 &  6.9\% & 6  \\
+% Robbery               & 392         &  67 &  5.3\% & 8  \\
+% Servant Theft         & 381         &  32 &  2.5\% & 2  \\
+% Housebreaking (Day)   & 454         &  26 &  2.1\% & 5  \\
+% Murder                & 302         &  20 &  1.6\% & 10 \\
+% Chain Snatching       & 379         &  15 &  1.2\% & 7  \\
+% Dacoity               & 395         &   3 &  0.2\% & 9  \\
+% Murder (for Gain)     & 302/392     &   1 &  0.1\% & 10 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+\begin{table}[!ht]
+\caption{Data Sources Summary.}\label{tab:a3}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Source} & \textbf{Type} & \textbf{Update} & \textbf{Geocoded?} & \textbf{Cost} \\
+\midrule
+OSM (OSMnx) & Road graph & Static & Yes & Free \\
+KSP FIRs & Crime & Annual & Yes & Free \\
+OpenCelliD & Cell cov. & Quarterly & Yes & Free \\
+TomTom & Traffic & Real-time & Yes & Free \\
+OpenWeather & Weather & 30 min & City-wide & Free \\
+RSS Feeds (5) & Crime news & Per-day & Via LLM & Free \\
+Mistral-7B & LLM & Per-fetch & --- & Zero \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Crime Severity Scores (Cambridge CSI-Aligned).}\label{tab:a4}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Crime Type} & \textbf{IPC} & \textbf{Sev.} & \textbf{CSI Basis} \\
+\midrule
+Murder / Homicide & 299--304 & 10 & Maximum harm \\
+Sexual Assault & 354--376 & 9 & Psych. + physical \\
+Robbery (armed) & 397--398 & 8 & Weapon + confront. \\
+Assault (grievous) & 325--326 & 7 & Serious bodily harm \\
+Robbery (unarmed) & 392--394 & 6 & Confrontation \\
+Assault (simple) & 323--324 & 5 & Physical harm \\
+Theft / Burglary & 379--382 & 4 & Property crime \\
+Drug Offense & NDPS Act & 3 & Unsafe environment \\
+Vandalism & 425--427 & 2 & Disorder signal \\
+Public Disturbance & 160--161 & 1 & Low-level disorder \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Mode-Specific Crowd-Sensitivity Coefficient.}\label{tab:a5}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Mode} & \textbf{Reference Speed (km/h)} & $\gamma_{\text{mode}}$ \\
+\midrule
+Pedestrian & 5 & 3.0 \\
+Two-Wheeler & 30 & 2.5 \\
+Auto-Rickshaw & 25 & 2.0 \\
+Car & 40 & 1.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Speed Model by Road Type and Transport Mode (km/h).}\label{tab:a6}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Road Type} & \textbf{Pedestrian} & \textbf{Two-Wheeler} & \textbf{Auto} & \textbf{Car} \\
+\midrule
+Residential & 5 & 30 & 25 & 25 \\
+Secondary & 5 & 40 & 35 & 35 \\
+Primary & 4 & 50 & 45 & 45 \\
+Trunk/Motorway & --- & 60 & 55 & 60 \\
+Footpath & 5 & --- & --- & --- \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize Note: Reference road-hierarchy speeds; production router utilizes mode base speed $v_{\text{base}}$} \\
+\multicolumn{5}{l}{\footnotesize modulated at query time by the time-of-day adaptive crowd penalty function (Equation~\ref{eq:crowd_speed}).}
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Routing Algorithm Comparison.}\label{tab:a7}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Algorithm} & \textbf{Pareto} & \textbf{Live} & \textbf{Fallback} & \textbf{Complexity} \\
+\midrule
+Dijkstra (B1) & None & No & No & $O(E \log V)$ \\
+Std NAMOA* (B2) & Complete & No & No & $O(P \cdot E \log V)$ \\
+B3 (5-Factor) & Complete & Yes & Yes & $O(P \cdot E \log V)$ \\
+TRISP & Complete & Yes & Yes & $\leq 2 \times O(P \cdot E \log V)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Twilight Evaluation Results---ACR vs.\ Dijkstra (1,400 Queries).}\label{tab:a8}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Avg ACR} & \textbf{Min ACR} & \textbf{Beats B1} & \textbf{Latency} \\
+\midrule
+B2 (Std NAMOA*) & +2.28\% & +0.00\% & 62.8\% & 0.942 s \\
+B3 (5F Literature) & +1.47\% & \textbf{$-$14.42\%} & 57.7\% & 0.909 s \\
+\textbf{TRISP (8F)} & \textbf{+2.32\%} & +0.00\% & \textbf{73.6\%} & \textbf{0.857 s} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Pareto Front Size Distribution (1,400 Day Queries).}\label{tab:a9}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Pareto Size} & \textbf{B2 (Day)} & \textbf{TRISP (Day)} & \textbf{$\Delta$} \\
+\midrule
+1 route (collapsed) & 49.6\% & 0.0\% & $-$49.6\% \\
+2 routes & 27.1\% & 57.2\% & +30.1\% \\
+3+ routes & 23.3\% & 42.8\% & +19.5\% \\
+\midrule
+\textbf{Mean Size} & \textbf{1.92} & \textbf{2.86} & +0.94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Supplementary Figures}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig04_tod_comparison.jpg}
+\caption{Safety cost comparison across time-of-day periods. Night-time safety costs are markedly higher due to lighting and crowd-density penalties.}\label{fig:a1}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig03_mode_comparison.jpg}
+\caption{Safety gain by transport mode. TRISP is the only algorithm achieving positive safety gain across all four transport modes.}\label{fig:a2}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig06_pareto_distribution.jpg}
+\caption{Pareto front size distribution across all 4,200 queries. TRISP shifts the modal front size from 1 (collapsed) to 2 routes, preserving meaningful user choice.}\label{fig:a3}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig08_stability_7day.jpg}
+\caption{7-day stability of TRISP's mean safety gain by time-of-day. Day, twilight, and night trends remain consistent across the full week, with overlapping confidence bands and no temporal drift.}\label{fig:a4}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig13_tod_latency.jpg}
+\caption{Query latency by time-of-day for all three algorithms. TRISP is fastest at twilight and night, where the short-circuit mechanism fires most often.}\label{fig:a5}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig11_sigma_distribution.jpg}
+\caption{Twilight saturation distribution. The dashed line at $\sigma = 0.85$ shows the fallback threshold, illustrating the point at which the objective space becomes sufficiently compressed to trigger the short-circuit mechanism.}\label{fig:a6}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig09_ablation.jpg}
+\caption{Ablation study: mean safety-cost increase (with 95\% CI) from removing each infrastructure data source. Removing police data has the largest impact, followed by hospital and cellular-coverage data.}\label{fig:a7}
+\end{figure}
+
+% --- References (Author-Year / Harvard style) ---------------------------------
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

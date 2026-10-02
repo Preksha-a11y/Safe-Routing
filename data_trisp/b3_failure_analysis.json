@@ -1,0 +1,92 @@
+{
+  "overall": {
+    "label": "Overall",
+    "n": 4200,
+    "b3_failures": 797,
+    "b3_failure_rate": 18.98,
+    "trisp_failures": 0,
+    "trisp_failure_rate": 0.0,
+    "b3_avg_degradation": -2.9317,
+    "b3_worst_case": -16.0894,
+    "b3_std_degradation": 4.123
+  },
+  "by_tod": {
+    "day": {
+      "label": "TOD: Day",
+      "n": 1400,
+      "b3_failures": 247,
+      "b3_failure_rate": 17.64,
+      "trisp_failures": 0,
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -3.8448,
+      "b3_worst_case": -16.0894,
+      "b3_std_degradation": 4.4236
+    },
+    "twilight": {
+      "label": "TOD: Twilight",
+      "n": 1400,
+      "b3_failures": 350,
+      "b3_failure_rate": 25.0,
+      "trisp_failures": 0,
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -2.433,
+      "b3_worst_case": -14.419,
+      "b3_std_degradation": 3.8198
+    },
+    "night": {
+      "label": "TOD: Night",
+      "n": 1400,
+      "b3_failures": 200,
+      "b3_failure_rate": 14.29,
+      "trisp_failures": 0,
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -2.6769,
+      "b3_worst_case": -12.6967,
+      "b3_std_degradation": 4.0839
+    }
+  },
+  "by_distance": {
+    "<2km": {
+      "label": "Distance: <2km",
+      "n": 420,
+      "b3_failures": 27,
+      "b3_failure_rate": 6.43,
+      "trisp_failures": 0,
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -0.7328,
+      "b3_worst_case": -2.5247,
+      "b3_std_degradation": 0.6366
+    },
+    "2-5km": {
+      "label": "Distance: 2-5km",
+      "n": 3780,
+      "b3_failures": 770,
+      "b3_failure_rate": 20.37,
+      "trisp_failures": 0,
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -3.0088,
+      "b3_worst_case": -16.0894,
+      "b3_std_degradation": 4.1721
+    },
+    "5-10km": {
+      "label": "Distance: 5-10km",
+      "n": 0,
+      "b3_failures": 0,
+      "trisp_failures": 0,
+      "b3_failure_rate": 0,
+      "trisp_failure_rate": 0,
+      "b3_avg_degradation": 0,
+      "b3_worst_case": 0
+    },
+    ">10km": {
+      "label": "Distance: >10km",
+      "n": 0,
+      "b3_failures": 0,
+      "trisp_failures": 0,
+      "b3_failure_rate": 0,
+      "trisp_failure_rate": 0,
+      "b3_avg_degradation": 0,
+      "b3_worst_case": 0
+    }
+  }
+}

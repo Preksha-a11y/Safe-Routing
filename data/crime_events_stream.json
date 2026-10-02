@@ -9205,5 +9205,3558 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true
+  },
+  {
+    "event_id": "b88653511476a7f7",
+    "source": "rss_live_google_blr_crime",
+    "title": "Eleven arrested for luring victims via prostitution ads on Locanto app, robbing them in Bengaluru - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNNnRSYW4xXzRBVG1NTDJpWHMyXzZBUWRORnpqWWdFalpqYVBDb1A2aE0zQTI2Wkg4cmtGUG16OUZwaXNiZXpCQ1FHaFY1RmV3UWYyVzdWeGNtSXRsb1pyMTJ5UG5HS01lRXdSUGRjZTY3Z2FERDd",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512264+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Eleven arrested for luring victims via prostitution ads on Locanto app, robbing them in Bengaluru - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ce3092c6813a1b31",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru Law Student Killed For Breaking Up With Man Who Lied About Divorce - NDTV",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPTnp5NzJWZmVKcXZ4T1lUa1g4LXVlUlp1M3hIZmpMNVBCSHJ6Q3NFcXZ2Rk1UYWtDdVBfeVpuTkZNZEVnWXVxSWNPSnpPQW9ISlVSU0tPT3dGRzVIeHE4UjNuWmxkV2JFcHVtNjhJYm5ZbDZiYXN",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512283+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru Law Student Killed For Breaking Up With Man Who Lied About Divorce - NDTV",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ecb522b3fa8f6880",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru suitcase murder: Debt-ridden neighbour kills elderly woman for gold - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQjM4Zk02Qm4xQ2RrSG5JdVNfblo1QXdTcnRCMWxmNjZkOXlub3ZmeWNweVQ4amhUR2hvNjVWNGJDeG1RMUVtY1pscnQ4TFhWRExLZjdsRWE2aTdMYWJUNWFEYnRXVm8wWGFRQzFTYWRMemVNRVh",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512290+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru suitcase murder: Debt-ridden neighbour kills elderly woman for gold - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "6a241110560bc234",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru police seize drugs worth Rs 15 crore in major crackdown; 17 arrested - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNcTdKUUR2NFlHLWdJRHZmZ2RpeFZvaXFfeGtSOVVQb0s0cDhNbnppU1RCcThBLVZSbWp4a2xVeDB1QkJkcXZBY1ZKNHpmSWFlZE8zaFNFclZSckhheHhqQ2pqNDZ1cTFLeUhOaUJBSzg3bEJHYXN",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512294+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Bengaluru police seize drugs worth Rs 15 crore in major crackdown; 17 arrested - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "d2764beaf07d725c",
+    "source": "rss_live_google_blr_crime",
+    "title": "‘Attackers weren’t hawkers’: Vendors’ body decries assault on Bengaluru civic body team - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOVFRFVExydjBaT3F3RUdHRWplOXZiTERrYnk1LWdyYWloOUpEV1hHRTNqSkxtaTdCSC02bzdpQldocnIzc2k1Y0RlODUtWTZELVdKTnI5MXJMR2hXd2EyRWExYmgtU0JtdW9jN3NmajhQQ2dqSmV",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512305+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "‘Attackers weren’t hawkers’: Vendors’ body decries assault on Bengaluru civic body team - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "956bc5faed7802ca",
+    "source": "rss_live_google_blr_crime",
+    "title": "11 arrested in Bengaluru for honey trap, robbery racket - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQWjhuRGhzalQtdFFnVVFEMXdXTE9SR0hKbnI0V1ZRMGRRdjJzM2R0dDN4VjY1cFdPUlREYjZNZUotTEFCVXlkdF9wcEE5YV96NkpkWGV3NmlMTXN1dGc3cnZkcFhnU1AtUE45ZzI3dTQ0VXRsNG8",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512308+00:00",
+    "keywords_hit": [
+      "robbery"
+    ],
+    "raw_text": "11 arrested in Bengaluru for honey trap, robbery racket - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "robbery",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5ee5518986926f92",
+    "source": "rss_live_google_blr_crime",
+    "title": "‘Murder-for-gain’: Bengaluru man kills neighbour for gold to repay gaming debts, dumps body in lake - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNbURiRTlKM1RSZ0tVSnhORlBtdkYwU0Rrb2U2Y195QmtWT3dINFRrR19EcTVRa19DS3ctU0ZuZnNDYTU5Vy1NWGVsZDZ0bExlRjlUOThsdDNlZ19VY0J0MWVRY0JFdS1jN3EySUdFeTh2X0Q4bTd",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512313+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "‘Murder-for-gain’: Bengaluru man kills neighbour for gold to repay gaming debts, dumps body in lake - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "42ca8760dcc10ac3",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru girl lured on pretext of temple visit, forced to drink alcohol and raped - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSGhCQUczUWNudnFvSkhPemxoc2VRcm1pZFpQNlU3ZHhPSllkcXhIazJpNUlCTzNEZExmeGh3SXZQZ2ctUldGZjAwcnlLa3JHZmNJZTlrcjRvZmF6TzVGTXh5aXhFVS1TM0Y5bm9ob2h3QW03eUR",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512320+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru girl lured on pretext of temple visit, forced to drink alcohol and raped - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "f0e9687ee6cd7e67",
+    "source": "rss_live_google_blr_crime",
+    "title": "'Months of torture': Bengaluru woman dies by suicide after 'dowry harassment'; husband, father-in-law arr - The Times of",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOLVRGeWs4SE5uaUV2Tm1DRXZNTDY2bVZYaTNVTzF5ZDFyeWMwMXpIaU16VVQ1dXU4bWN5ckstUEtJakZsRkE3TXltZDFialQxRlhhMHRERjRvbWVKVjhaR2puR3hZXzZ0dmRsVWVkTWZrZU9KSXB",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512325+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "'Months of torture': Bengaluru woman dies by suicide after 'dowry harassment'; husband, father-in-law arr - The Times of",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1c399705bf278f98",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru triple murder case: Accused planned to dispose of mother’s body before father-daughter visit - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxObE9XcUNOaWQ5aThJZV9TcGRmQ1h6bF8tZWFtVXp6RGNMOEg0Rk56cS1CdXpTOU9MQ2c3eDdsU1Z1SVFscUszeEdyM0tCX0RvQjB6NWpBUzZYZG04dGZTcmx0RWZYSkJ2VElDQ05HdDdBbTZJdnl",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512331+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru triple murder case: Accused planned to dispose of mother’s body before father-daughter visit - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "cec7132fdd863136",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru triple murder accused Kenneth taken into custody in Puducherry - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUGZ5SXVKeG5PUXE5b1YzYUxwYk14TVU4Rl9LRGdkV1pKSEFmVGJZLXdyeUJXNGhOQTVxSU1DYjZwT045ckJ1Y2RQanJmVm1LbGRnNFQ1aGlrTzFKLVdXeFp0VElyMUE0aWE5eWF3SGdMdHlDeml",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512335+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru triple murder accused Kenneth taken into custody in Puducherry - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ad4fe0446bbb3725",
+    "source": "rss_live_google_blr_crime",
+    "title": "How to kill, clean, and move bodies: Techie’s prompts reveal AI ‘accomplice’ in Bengaluru triple murder - The Indian Exp",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYUFKSjU3MUpQVGlYVDBEYksyN0l6d25ERkNDLTN2RVYtU1FFWHNEM0lXSFRvWFpOS3ExMEprbVNMcWdscUp3aS1RX0ViMzVKbktYSUpSQVVueDI5N3VNazRqS0pJR0xGTEI5dDBmQy1Oc0ptcG4",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512338+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "How to kill, clean, and move bodies: Techie’s prompts reveal AI ‘accomplice’ in Bengaluru triple murder - The Indian Exp",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "f22bfae202a106ce",
+    "source": "rss_live_google_blr_crime",
+    "title": "Video | Wayanad Landslide Kills 2 | Tamil Nadu Political Row | Bengaluru Crime & Road Rage - NDTV",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTUtmOU8tX0J6ZzF1anJzZnc3SEZCYy1ZaDJHSGJLTHBIdFR2VW5FM0xYdTRSX0o0ZHdVMGJWTVExQll5VVREY0REbmVYbTFSQjBrdmxSMENhQUpNU3g0aUJQYTgyZGJFTng3MEgwb29qVTBhYUR",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512341+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Video | Wayanad Landslide Kills 2 | Tamil Nadu Political Row | Bengaluru Crime & Road Rage - NDTV",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "14a630f4ccfb36c7",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru triple murder: Daughter held in Puducherry after family killings, partner absconding - The News Minute",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPM1lhWDdRbU42QmhHT09iVWNPNDhXU1NLS08yc1JwT01mZ2tDQXAyYWNqb0x4aE5KM29SVmItYUNnVzVHUHpyM0J6UE41eFVWcldDTDNITzBkVnlHcGtQTm5xbk1Kb2Q3QXhKTzY4Ny1kYW54b1B",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512345+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru triple murder: Daughter held in Puducherry after family killings, partner absconding - The News Minute",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5e34115a8cd0fa86",
+    "source": "rss_live_google_blr_crime",
+    "title": "Two-day festival at Bangalore International Centre examines crime through history, gender, power - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZmp5Xzd6RWZpem5MZUY2Y2tDd25kQUxVMmk3d3JHeHU3VUNPOEdBUzlOMWRGOFduR1ZWV1QtVm1TQjhZSUlNeHZzY0Q5blJmUUxqZnlrU1BDV0Z5VUNRY1FsZGlXS2Z2eEh4WDJlX1kzQU9vNV9",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512348+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Two-day festival at Bangalore International Centre examines crime through history, gender, power - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "795326e1da0aa192",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru triple murder linked to family feud, Rs 30 lakh debt - MSN",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPLW1DWUdGb3VkeXNqTG9UaGhnZXA1ZXBwT2hObzhsSE1oZXVSb05zZUs0dXJxcjRzU3VDeXRQelNuSFFfVU5VRXRXR1IxbVpqbUFBa05iamJKbl82NlozaUZlNXZoNEUtVFNUaHNBV1lEaElrOUx",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512351+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru triple murder linked to family feud, Rs 30 lakh debt - MSN",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1d67b2071ae6b43f",
+    "source": "rss_live_google_blr_crime",
+    "title": "Fake traders, real gold: Conmen pose as Delhi wholesalers, flee with Rs 3 crore jewellery from Bengaluru firm - The Indi",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZXJ1MlRNYmM1aG1JMXpHMHFOUVNOYkNxd0QzVUFrMG9zM21TWV9zZWlYQkJFR0xOX0tTRzlGY2dMcDhHYjk2dXBXYjdSMXpHZFhVNjF4d3dId0Jabld6Nmo0WV9hZG55X3liTFg0UURpTExyaVJ",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512354+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Fake traders, real gold: Conmen pose as Delhi wholesalers, flee with Rs 3 crore jewellery from Bengaluru firm - The Indi",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1eb31c7245f63321",
+    "source": "rss_live_google_blr_crime",
+    "title": "Family opposed live-in relationship: Bengaluru engineer's chilling confession after triple murder | India News - Hindust",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPLUpjR3lpTklNYjh3cWdPdWVoSlo4b0dOT0RYR2t4VGxyZHBTVVgwZFNvYkhaaDZINDc2aGJ6cDVxXzJjdWdISC1ZckNXenhIRXpkcVpZUnkzN3p5WXVJT2t0TUhNRkFWY2V4ejJ2VEhqUlFubHc",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512358+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Family opposed live-in relationship: Bengaluru engineer's chilling confession after triple murder | India News - Hindust",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "f0cede4d5f8facd9",
+    "source": "rss_live_google_blr_crime",
+    "title": "Gang in Merc kidnaps, robs cabby & friend over woman in Bengaluru - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZzQwRTVkUWtJaFF5Yk5uSkN6QWxFYkFGOE1jTlYtTW1QdW5NWXBLWFpDbnJkTWdKSnlaYWVtTzJPTDN0U2VoMHlPOUp2cGRSa1RHVGZmX3UwZ1pGaHNoallhd2lsQ1p0WGkzWXRZblc3alRNdXh",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512361+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Gang in Merc kidnaps, robs cabby & friend over woman in Bengaluru - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5c73786c3203a3a8",
+    "source": "rss_live_google_blr_police",
+    "title": "Narcotics worth ₹15.29 crore seized, 17 persons arrested in Bengaluru - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVFJPTDA3TWRaY0pLNXdrWG1kN056MkZOcGFxd1ZEczRyRTc1M0R0ME9aaHNrS1VQRENmYTVpZW5XMVJMLTVoY1cyRUM3a2J3V3cweEFSb2Q5MmdzYkRnNlhlMV8tM253ellTM1hhOU9Qc1VIREt",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512372+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Narcotics worth ₹15.29 crore seized, 17 persons arrested in Bengaluru - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a7521ed5799c58ca",
+    "source": "rss_live_google_blr_police",
+    "title": "10 Arrested for Attacking Civic Officials During Bengaluru Eviction Drive - NDTV",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVm0zcVpvV3g1ai1LZS1oMkRtTUZwOVBqXzlZQ0U2NGF2WXVMcGFmM3N4WXhvc2ViRmY5VW83Wm9KOUNUS1dTUUJiOFZTeWhIcHZZQ2dCNDJhOTZ3NkdvcGFHdFlUVl9aSEFUSGdaalRrTV9PeFc",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512375+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "10 Arrested for Attacking Civic Officials During Bengaluru Eviction Drive - NDTV",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ebb52026e41c467a",
+    "source": "rss_live_google_blr_police",
+    "title": "Eggs hurled at BJP MLA amid Bengaluru protests over police action at Jantar Mantar; five arrested - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPOFlNMnJhSW1MYjItWWZFZmZ4QWFfbFllczUxd25yTDNwR3FIT29lelBuLWRaU3gtdVBob1lGY2RZOWV4YXZfN1Vva2tPeXJWZGRCdWIyNFRtS094bGF0S0RKdXZXRnRubUw2TWxBUFRpWU0xd2t",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512378+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Eggs hurled at BJP MLA amid Bengaluru protests over police action at Jantar Mantar; five arrested - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "b1d526dcfbfe8931",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Police Seize Narcotics Worth Rs 15.29 Crore, Arrest 17 People - ETV Bharat",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNLTNKMV8yWW0weTVsZ2p6YUt4S1ZRdDNlVXowN2NqLTBKS1lITUJkZDF0Mko5bVBRLXBud29YSndHNWNVN1dqNjlZd1pONF9IYktCRjNkR1VTV1ZtcmFyZjVtZzdXNE5iRjE5NlY3UDB1eFpwc0R",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512381+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Bengaluru Police Seize Narcotics Worth Rs 15.29 Crore, Arrest 17 People - ETV Bharat",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "c31f3230a96c5137",
+    "source": "rss_live_google_blr_police",
+    "title": "Assault on GBA officials: Bengaluru police arrest Namma Karnataka Sene president Basawaraj Padukote - The South First",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPLUR5QXJGSVlSeFpWb24yc2UxV0F1YWV5cGpZOGEtLUZBcHJ4Q0RrX0lBcHktTnh6MEtGOWpfazhUZmZFWGlYaEtQMlhqZDh6YlpyQ0xzczhvaWlfbW5aNzFaYVJ2ODdjYVpGaWpSb2FpdVJmUVZ",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512384+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Assault on GBA officials: Bengaluru police arrest Namma Karnataka Sene president Basawaraj Padukote - The South First",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "abf8a169790bd21d",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru civic body officials assaulted during anti-encroachment drive, 10 arrested - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOYXFzVkc0MEdrbS0wdlVyYS0zTG5reFFFYmdPSGpIN2pzYW9RY213RnRFTHcyeHdLMTdVcHhFdFVlNzY2a081NEZseEdlbThDOE9YZXJWYks3aVZhLVpncUJZNkYwaDZjN2NnbjJodEVBQ1luT1F",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512387+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru civic body officials assaulted during anti-encroachment drive, 10 arrested - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "449bd2bb1896b2a3",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru biryani vendor arrested over 'abusive' reel against PM Narendra Modi during Freedom Park NEET p - The Times of",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxQb21Sb2Y5LUNieGdVTWxPWlRkRVZGNU4zUW1EajhNSmhUbGZ1eWxLb0Q5VFlXLTU3dmh5QTN5NGZBN1FXTjZLdFQ3bW81RHBUdmppU3dIYi0teDIyYWJoRG9IaXpfY2RRUDMybkxMYkNSSm1XcVR",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512390+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru biryani vendor arrested over 'abusive' reel against PM Narendra Modi during Freedom Park NEET p - The Times of",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "d959ef585532a30d",
+    "source": "rss_live_google_blr_police",
+    "title": "17 held as Bengaluru police seize Rs 15.29 crore worth of drugs - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWWJPNWQ2bUplaFI0cVNieDBNSFRaRU9QR3pucDlXcV96enlNWTRGSzhwRjl3UkhDWUd3SzFheTdFSUJ4SmlxRzRuaXFSQndBY3VDbEJLQ2RzU3Z4bmRRWTQyV0g1ZTBzc2tINEVyZ1BLOWRKZ3p",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512393+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "17 held as Bengaluru police seize Rs 15.29 crore worth of drugs - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "67b2986e0c70dcf6",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: Police bust ₹100-crore land grab attempt; 11 arrested for forging records - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPYkhiSTJPNzZQaVlsbnE4Yl9BZERIX1ZCVFlGc2FLc2RGWHFyclBiSXJyUzExTFg3WlQ0SnBaRU5wRk14ZENXWDI2TVFpLU51dXM2T0MxMFJJUVlJUkd5WmhWV1dMMHl4NXhFZy1BRFA2VkNpVEt",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512398+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru: Police bust ₹100-crore land grab attempt; 11 arrested for forging records - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "e2c0e26484f033c8",
+    "source": "rss_live_google_blr_police",
+    "title": "Greater Bengaluru Authority officials assaulted during anti-encroachment drive, 10 arrested - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOMzA1Q3RSQ1NMUk5VcmJHSE14MGJJUEZjLTE1cHFBRHFWWXZ5VU55cEtzWV92ZG1JUXlCbWtySWI1Xzh5cGdJaHM4XzBjS0k3S2hxNkt6ZGstNkREb3hYZlFRdG04aDF3aFoyZmg4YjM5NERJWjd",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512402+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Greater Bengaluru Authority officials assaulted during anti-encroachment drive, 10 arrested - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "41591584612ad87f",
+    "source": "rss_live_google_blr_police",
+    "title": "GBA engineer assaulted during footpath clearance drive in Bengaluru, 5 detained - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNdXlDZE51ZGtIN0ZuenpTQ0ZTT2JueEEzV0xIR0hkN3Rpd3ZSTTdVVzViemdrTVRqQi0tNlEzUlcxWi1qN1BDc2paZGNESUY5TzBDblA2WHIyWXc4amd3RHJLQ1p4WmV1clkwOGdaVTVtUHdERlg",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512405+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "GBA engineer assaulted during footpath clearance drive in Bengaluru, 5 detained - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1f0f8c1bcf0131c3",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru police seize drugs worth Rs 15 crore in major crackdown; 17 arrested - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOVk1MWjBhWUNhMW8xNXhnbG1CY1hGNlBtSUdrb0JKX1paZEhhZ2NFdU93TENuclJYVXg0blNkUzNMVmpra040WjZnelNzblJFUXZRTmNVZ1pXdkJJLWlTdE5nbWJQTEdCU3doOGNsTXkxZlZNQ1F",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512408+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Bengaluru police seize drugs worth Rs 15 crore in major crackdown; 17 arrested - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "c7392492c657a32c",
+    "source": "rss_live_google_blr_police",
+    "title": "Man from MP arrested for illegally manufacturing, selling firearms in Bengaluru - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOLUwzMDFmaXNxUk9xOERvYURzM1NTam1Qc3BKaFlMNEtZS29LVmZaTG43U3hBaDlodVZLWjVEeUsyeWZQd3pBbTVDNHhPdGRzeG5jdk16NmtBdTZGUmNkLUV2YWNfQXctUUFaOXVHa2Z6aXMwcDN",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512411+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Man from MP arrested for illegally manufacturing, selling firearms in Bengaluru - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "99f17a32f18c59e3",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru lake suitcase murder: Neighbour held for killing 61-year-old woman - India Today",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPZlpOZE5vTV9sZkF4V0dGLXAzYkZLVnBRcGdxVWtEbzhIdGtaMkVFMEJIdTNEV2pWQ3VMTFFSamhVdnNxMHBtbjBaemk0VkE0eXRRVzc1dzZ4TWp2WVZDYUZLZ2xVWmhnYy1YdHNQY3hzeGI1djJ",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512414+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru lake suitcase murder: Neighbour held for killing 61-year-old woman - India Today",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5c70ae4db313c434",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru civic officials attacked during footpath clearance; 10 arrested - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdlhpWUxYZTJxNXlTQ0loV0ktSi1BY2FmdkpiVHAzRXJMUzN1SlY0c2VuWjhyMFlkV0t0WEZTaVZNcFRESjVsLUpOWVFWOHF6am15Z2JFVFF1bjhfREtROVdZenBKalpvekpBaEM4MVVibzVaUTB",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512417+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru civic officials attacked during footpath clearance; 10 arrested - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "df7a64eba3d86777",
+    "source": "rss_live_google_blr_police",
+    "title": "Suitcase murder: Youth arrested for killing elderly neighbour for gold in Bengaluru - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNempjb1BNNWpIbkRJUk9ZWkc0QVpFcmFpbl9jS1VxU2xmRk9LaXZQWUhyZWdpN3VpM2NFYmNOdVJmbjNVa2V0dVByUEstaWpsZDVRWTlIVms3Uy1oMVVGWVdLOHhvWnF0b1RuaXR0UURwQXpVT0p",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512419+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Suitcase murder: Youth arrested for killing elderly neighbour for gold in Bengaluru - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "d2d52e0f90636f8c",
+    "source": "rss_live_google_blr_police",
+    "title": "Gang Involved In Luring Public Into Prostitution Arrested By Police In Bengaluru - Deccan Chronicle",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOaTlIYUFGZWR4eENSdHlndC1yUEVneF90Y01pLXQwLUY5aVFCa3Z5THdoSUI1Rl8yOFk5TFZWSm5hLTVVTVRNWXJRMk9DUDFIZFZ6UEZjcGpGVkN6ODBfTTcyRXVJenFCc1B1OUVEVldBRnFlMFJ",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512422+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Gang Involved In Luring Public Into Prostitution Arrested By Police In Bengaluru - Deccan Chronicle",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "949e1c4717c1cf56",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru crime: Minor girl forced to drink alcohol, sexually assaulted; 3 arrested - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPRW5SeUVLc0FlTDNibnhpNTZuTjJOTk10bVhTWTFqd2xQV1pmZ1k2Ym13eE9sbFJGNkpUZk9taVpRUW5Gbkg0bGhyWnM4MElaYUFHY0Y3LXRZbXBxd1Z4ZEU2cmRocXFfWi1TT3pSSEVmajI4WDN",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512425+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru crime: Minor girl forced to drink alcohol, sexually assaulted; 3 arrested - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "685b330fe5ea1f9f",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Police seek AI chatbot records in triple murder investigation - Telangana Today",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRV80TjZXSUNxVVBKdG5sQU8ya3lLTmphbWU2U2o5bzk2VjQzeXk1TTN6LUVmVmdPQ0cyRzZBMWwxQ25rLW9OeG9IX3U4X2lxSi1lNGNMS0VIRTBwV3hxMHVVb04wRE9xZnpkeDFra0hKem5lWVB",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512428+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru Police seek AI chatbot records in triple murder investigation - Telangana Today",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "01e0e6a1f0ffffb9",
+    "source": "rss_live_google_blr_police",
+    "title": "5 arrested for posing as CCB cops, extorting gym trainer with drug case threat in Bengaluru - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNaF96TUdyQ1ZXOEh1aWRkYm9VOWZiOV9tcHMtblM4NExNTGE0RnVZLThUUFN6RmJWcTNSV3FyM2dCNHFOTTQxcXpXWU9kMkJyWmw4SjQ2SUlPMjUyWVRxTzdPSGlTdEFPTHFKaS1tZXkyVjg0SzN",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512431+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "5 arrested for posing as CCB cops, extorting gym trainer with drug case threat in Bengaluru - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "c7139239c3fc4229",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Police SI Arrested In Dowry And Domestic Abuse Case - NDTV",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNaVZTX215aFBqSHEtem5TX3VfRjVmNWdjSjBMTUwySEVWQm1wSFhBT3pLcnpZSG8tZkF1UnVhbnQ4RXFHVUktNHJUYkhvc0o0R280Y2hUeUswbHJTSTRzOU52SHNjRzhCZ0daZl95OW9iTlMxWG5",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512434+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru Police SI Arrested In Dowry And Domestic Abuse Case - NDTV",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "790a46bbe84c38bd",
+    "source": "rss_live_google_blr_police",
+    "title": "Narcotics worth Rs 28 crore seized; 7 interstate peddlers held in Bengaluru - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOeWpPZ3dCTC1XOG1xOU9rdlh5cGpuNkhINUsxOFVuX0R6cml0Y09SWDdwX1U1RUpiallORDBhd2VCcVlvTlZCZVE5VDR1eThJV21VWmttbVlKeVI5VHNsNHZld25JQkIxelM4SlBQbjZkOWJnZXV",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512437+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Narcotics worth Rs 28 crore seized; 7 interstate peddlers held in Bengaluru - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a95dc46fdc66a8ea",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: North Division police crack 70 property crime cases; arrest 94 - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdUFvU2Z4aTBPVnk5SV9RUW9rMHllaW5Qam9LSWNTSDVHRjRhUmVGX1dEU21uaE0tQjVPM0UtbjBhQzNwTm5jZmZjbEFEQURDX1Z5OXN0RThZMjc0dEl2WXNFSUtSWXJEbjNEb1hEeXJ4cUVRV1d",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512440+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru: North Division police crack 70 property crime cases; arrest 94 - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "fac747ae30d45016",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Man Kills Elderly Neighbour After Jewellery Theft, Dumps Body In Lake - ETV Bharat",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPU2hocVF4bXdKTUN5QzJaMHFRSkdYQlZhd3lDc2xRU2FNbTN1Mkc4QU5VR0pES1Nnc3pjcDR0Tmh0amNURTRnRDc3Y3JQMzFzYlFBZmhXRHp3ZS1KMng0TkRqVlNnR2JFY0VfY0NGUXdPN2pWYUF",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512443+00:00",
+    "keywords_hit": [
+      "theft"
+    ],
+    "raw_text": "Bengaluru Man Kills Elderly Neighbour After Jewellery Theft, Dumps Body In Lake - ETV Bharat",
+    "location": "bengaluru",
+    "crime_type": "theft",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "d19a9252f03e6aa6",
+    "source": "rss_live_google_blr_police",
+    "title": "Biggest coordinated anti-narcotics operations;17 Notorious Drug peddlers arrested,Narcotics Worth Rs.30.58 Crore Seized ",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQZ3RjcWl2Sl92cUluakl1bDF3RnNHS3NPNlFoVzNtUFowbjV3X3otUHhjdTlWbEl2aUxLNmwyNUgwanQwcHgyaXRxZF9jd3lkWjlhSHRwelN1elp6VlhZa3ZRQTcxLUtKWmU2RDR6Q2tKcERGUkJ",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512446+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Biggest coordinated anti-narcotics operations;17 Notorious Drug peddlers arrested,Narcotics Worth Rs.30.58 Crore Seized ",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ab6d182f4a079ba5",
+    "source": "rss_live_google_blr_police",
+    "title": "Street vendors’ body condemns attack on Bengaluru civic officials - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbDBRMWUydGZWZ1BkVkNySW83bW42NDZtNUREaGdqX01fUmh2c2ZtZXE5czVHVmVYQzRnc1dwZGxrZDVzMkltYXdnelZDWHpGTlcyeGJPUHZBamtoVjNPeGJGMzdEODk4Ql9HR1EtSVNKOUFXNUp",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512451+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Street vendors’ body condemns attack on Bengaluru civic officials - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "4e99b2a80c6f4884",
+    "source": "rss_live_google_blr_police",
+    "title": "10 arrested after GBA engineer assaulted during Bengaluru footpath clearance drive - The News Minute",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPaURFQkN0N1RKbU95ZWUtbUg3QmhaaklPWlVpN0FEYXh4OERyRWhVdDJIY04tOU5FVlE1dnlKdG9NdXdRZGRTVHJMZy1IX3JLTWtlU2RiWjNGRHhXRzJrWFQ0cm1OU1lyanlrdWF1NjNaWW9ZaWV",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512454+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "10 arrested after GBA engineer assaulted during Bengaluru footpath clearance drive - The News Minute",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5436108eee0d9989",
+    "source": "rss_live_google_blr_police",
+    "title": "6 months, a plan to kill & an AI tool: What police found in Bengaluru triple murder - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNT0NGYWtnTzlVZWVhXzcycHdhT1NkTlJhWElsYXNuNnlDeGNiaEtYSENZSm1IdmJiUnBfZ0hsdlExOFpyRWc3S0d1dlBGbUlGb3pRREk2UXQyM2NZMXJhcTNJTXNVSWJpaUUwMl9INXlfeHpOWDl",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512457+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "6 months, a plan to kill & an AI tool: What police found in Bengaluru triple murder - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "fe0359464a0c4497",
+    "source": "rss_live_google_blr_police",
+    "title": "Ten arrested for assaulting GBA staff in Bengaluru - The News Mill",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOQmd6TG5mMlZjY3N6MFI3bnRNUTdReHJsTDN4bWd0ZzlaWFdzRVhWRnZXbGh4ZjhEY0ZmTzVDb3dMRl9mMWVsd3BodmRhUFdWM1lmZVpSRHdKV3pvcmUwWEhFbkJITFRFbmNmUUlYVGJrR2hiYkh",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512460+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Ten arrested for assaulting GBA staff in Bengaluru - The News Mill",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "81ee7411ab64b2d1",
+    "source": "rss_live_google_blr_police",
+    "title": "Visiting card found in murder victim's pocket helps police crack case in Bengaluru; two arrested - The New Indian Expres",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNdXBydVJHOVVuMHphd2ZQdTF0M1pOOEhSVVdiVE5jMUlqd0R1clNhdUE5bVppa1RJLVhBZFNmS2UwTm03TjlCR0xmQTY4S2tIQmRfRm9nYkYxYnhrVnlyQ1pRdXo0TnhuVDlPMmROaXJTZkFZbVF",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512463+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Visiting card found in murder victim's pocket helps police crack case in Bengaluru; two arrested - The New Indian Expres",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "79b43e0b4c4a8d78",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Police Arrest 13 in Rs 100 Cr Land Fraud Case - Deccan Chronicle",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNTkFCeDlwaHktWFRoVGpLalc0Rl8xUFoycUdmZkxYeGtsOE9ZRno4SHZsOFl4TW9VTUcwUHNycVJsQ1U1R1IzUkJjTkhMS2dVdU5YX0RlRlFGXzdNMktacUJ0S2F3OWVHVlh0R3Y3R0ZsNFkyQl9",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512466+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Bengaluru Police Arrest 13 in Rs 100 Cr Land Fraud Case - Deccan Chronicle",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "2608ef5670b03b3b",
+    "source": "rss_live_google_blr_police",
+    "title": "Son Arrested for Allegedly Beating Father to Death in Bengaluru - Country and Politics",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSldvODZDbndfRDB2STdqSEU5MVJ4U05odHFIZEdOX3E1YjNPaTEwX0FHYW5PcWIxLVZXSzBQSkJSOGMzQjY1bFNYNjFCN3lBcjhhYkNiMzFEYmdxdUdPQl82TTEwa2lEeWhLZHlpTS1Ib3ZNRVN",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512469+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Son Arrested for Allegedly Beating Father to Death in Bengaluru - Country and Politics",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "b9b744153f4b6b6f",
+    "source": "rss_live_google_blr_police",
+    "title": "Video | Bengaluru News | Bengaluru Police SI Arrested In Dowry And Domestic Abuse Case - NDTV",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPTmg1ZzhFVU1PMUF1aVRUX3NqenIzYmpnV3RWcVRDb3BPMEozbUJIR2JyOUp5MFhKdklFWERzSktialRiN1ZMWXdWd0ZnczdIMU1NeE1wZ0ZYQ0ZZQnhLSzduMWlCSXZLLWpReU1UUHVQUUNhbEZ",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512472+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Video | Bengaluru News | Bengaluru Police SI Arrested In Dowry And Domestic Abuse Case - NDTV",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "8e1b8936599b3b9b",
+    "source": "rss_live_google_blr_police",
+    "title": "Police inspector accused of dowry harassment, assault in Bengaluru - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQa2tHZVMtZWVBVG9leXpsaHJBY29TTDd5MTExUlE4aDZMdmpycFRHTlFldDktOEJsNUUwOG1CQlpncjItUWo3YnBuLUtqcjR1YlVEbTYyR1FQODVlRllVaVE1aWt4WmFadnc3Qk9YbEZfcE4wdEt",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512475+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Police inspector accused of dowry harassment, assault in Bengaluru - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "8bd81c598898531e",
+    "source": "rss_live_google_blr_police",
+    "title": "Five held for posing as CCB officers, kidnapping gym trainer in Bengaluru - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPQVZzbE1TVEJxU1AtTV9odVAtSEhvTVBKNDZjU0U3VUtiS3pYcmRBNmNiTl9qRUM3ZEV0V1lTWEVjeU0xWmhpRGo1T09tMm5jaXp3dlZ5V2VtWkZ6TWJOeFpDOHBXTnd3UXRrd0djdXNIeGlGaVc",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512478+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Five held for posing as CCB officers, kidnapping gym trainer in Bengaluru - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "47357c6c2dae1db0",
+    "source": "rss_live_google_blr_police",
+    "title": "Greater Bengaluru Authority's Footpath Clearance Drive Turns Chaotic: Ten Arrested - Devdiscourse",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPQVNpY2FRY3dadi00clRvbTMtYzRmUy1jaEJBNlY3N0NWQ1pNREZrRERxWUFYNmRkV1A5a2daMzI4TlFxclI2U3oteVVWSUZIUEtJbmtOc0JIdVhjQ1FqVS0yY2o5anVxR0FTM3BmeXlRY0pyNFh",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512481+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Greater Bengaluru Authority's Footpath Clearance Drive Turns Chaotic: Ten Arrested - Devdiscourse",
+    "location": "btm",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9166,
+    "lon": 77.6101,
+    "processed": true
+  },
+  {
+    "event_id": "25d304e981743c64",
+    "source": "rss_live_google_blr_police",
+    "title": "Two brothers arrested following alleged fatal stabbing of woman in Bengaluru - ANI News",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQMlJqMmx5NFhRdWt3MkVrLUJfYlQ2Q1pCSVhCc1ZMZUpTaHJEUmhWME00NmkxWGRoeGhJYXlseHUxNG95NnhjejlhSW9QQ1JPbjN4V1VjWHNhTjRFU3FhY0pzN3VhWC0xQkhuODAxWVVvV1hURGF",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512484+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Two brothers arrested following alleged fatal stabbing of woman in Bengaluru - ANI News",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "84c8fd2a8c642e55",
+    "source": "rss_live_google_blr_police",
+    "title": "K’taka: Bengaluru suitcase murder case solved, 21-year-old arrested - thehawk.in",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeVNXNGV5Zk9RZmxmcHJqT29VMHVEcHZKX2hrTU9UMEtYYlo4VzRDU3d4cXMzam5tb1NTSGpTeVh0MmpVZUp1enJUNEtjaktodUpDX3I1SThuZkJva1pzbkFKWFJ2YmwzRnZzME4wNERnczRndTA",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512488+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "K’taka: Bengaluru suitcase murder case solved, 21-year-old arrested - thehawk.in",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "6ebfc8cbd9870508",
+    "source": "rss_live_google_blr_police",
+    "title": "22-year-old law student allegedly stabbed to death in Bengaluru; Police arrest two accused - The South First",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNRVA0TGhlRkJnR0RaWmVYRDBVRUN5aVE5S1M0c1pEYWlncnJ0U1g0eU1LSVIwQVZyeXhnVWVkeXNsMmI2M2hxQ3NjNU5YdHB0cWJZOTZoV1FUeEdXMlI2NlV4Zm1qR1VKVU1ncDA1MnJvWW5oaTV",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512492+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "22-year-old law student allegedly stabbed to death in Bengaluru; Police arrest two accused - The South First",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "861a1737dc460791",
+    "source": "rss_live_google_blr_police",
+    "title": "PSI arrested for dowry harassment, threatening wife, father-in-law in Bengaluru - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPaGNfQVRpbm0yRnNLWHhCUVZuOUM2Ul9fS1dicWFHdk5HMkE5TjBWMkt0ZFV2bXpLQnlwWUZjNmRYdzVyMkpoaXlwOWRKMEZyenEteVNMbjJMUEQzMVhpWkM0eVZIX0w1RkxlZk84WXE1YkZkR1U",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512496+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "PSI arrested for dowry harassment, threatening wife, father-in-law in Bengaluru - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "063db065f3907edf",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Footpath Eviction Drive Turns Violent: Ten Arrested - Devdiscourse",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZXlDNllyWWxVOUxiaXc5VENOMDhDcENmQTFkMTF0Zm02MENFZnJsMzkweXpyMXhWYUdQT3l1MnNMZlVrQlZSTk1ZN1kxRDl4VnluSXY2Zkh4V1p1QV9yMmZTMjZSS05tX09rdXMwZmF4dF85a2F",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512499+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru Footpath Eviction Drive Turns Violent: Ten Arrested - Devdiscourse",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "c5978b54e668c839",
+    "source": "rss_live_google_blr_police",
+    "title": "11 Arrested For Assault On GBA Officials During Footpath Clearing Drive In Shivajinagar - News18",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOY2Nvc3VrZHNJYXA3Q0xUREc4NlhQN2RaejlGSVRvMmM2M05KazRFRUo5TlRWY2xsZllnd0FiQnJNMDgwMFBINzg1bnFXWTZpZDVicFpyYXhTa2VmeDgyWlI1c3ZWem5obGttM0RrOTIyV25VTTB",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512502+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "11 Arrested For Assault On GBA Officials During Footpath Clearing Drive In Shivajinagar - News18",
+    "location": "shivajinagar",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.985,
+    "lon": 77.601,
+    "processed": true
+  },
+  {
+    "event_id": "c7b006fc28a0cd73",
+    "source": "rss_live_google_blr_police",
+    "title": "GBA officials assaulted during anti-encroachment drive, 10 arrested | Bengaluru - Hindustan Times",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOLWF5N3VObTBlMXlveHRkSjJmeUFUcHYzclM2QlVQRTRQN0R3VE9mZ0pQQ3hQMlpKTWNONGtEbFN1NUxWelpRU1hYdmJ4M1oyMmhqRHlFVVFOZ0U2VTZBTGFsYkZFNXozYU9KSnBwWk9MX3JSbVF",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512506+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "GBA officials assaulted during anti-encroachment drive, 10 arrested | Bengaluru - Hindustan Times",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a41e56166eaaa58f",
+    "source": "rss_live_google_blr_police",
+    "title": "Three arrested for chasing, assaulting family in road rage on Bengaluru-Mysuru Expressway - The News Minute",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOc3lCMFRabDR5QThZSnR5cHZBaXA0ODJMMkNESXJCRnM0Z0o3U2FVVlRxRnRqVlV4ZEJCdG5IVzdCbXd2bFFMMXdvcWhTOW04U2c0WlduTjFQbzRnR1BmdmMxdlU0OVJNZnJSS19Dcm9kUkxLNE5",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512509+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Three arrested for chasing, assaulting family in road rage on Bengaluru-Mysuru Expressway - The News Minute",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "c55e15d87701cbb0",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru police arrest 13 in Rs 100 crore land fraud involving revenue officials - The News Mill",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORENCSkNvcFprSlNkNkxmOGRrblNFZXJhYmRxaHM5c1hQNGRmTm1Td0o1SU9oR3E5Q2hRTDJHLS1GZ0V3X3FFdXhodG1vc2pkeXFaWEx2WEZPM0t6cGlVY2RLYnNhWVRDTmZqc0tsQjFfUWVLVHA",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512511+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Bengaluru police arrest 13 in Rs 100 crore land fraud involving revenue officials - The News Mill",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "0c833e88a138b830",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: Whistleblower who recorded child abuse videos at Capgemini daycare arrested - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNX0VoYWNwa1l3c0dnckVtendEUkJNZUNXc3Rma3IyRHdaWnlVYXc2MEdlb2Y3X3VaelRmckdwYjFVLVFISE10U09mSWNuM1lKbmFGdGhleTF1cllqcjI5SHNvMktqWFZmbXdfR0hGU1U4dkJJVDN",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512514+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru: Whistleblower who recorded child abuse videos at Capgemini daycare arrested - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "593c040e4a5332d5",
+    "source": "rss_live_google_robbery",
+    "title": "Bengaluru Engineer Allegedly Lured Through Gay Dating App, Attacked And Robbed By Four Men - News18",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxONGVkaDFpOTVsVUlMWEdxM19mWmhBZlJLLVdTRWRHS0p3SWhSaXl2MVllZTBIemM1alVaZ1JtbWRGQ01NMEhmbUhaSUFnai1HeTk0LUxCdWVNb1VjQXc3MEVsZ053ZWl4OWRST1MxWG9QYlZ4LXd",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512517+00:00",
+    "keywords_hit": [
+      "robbery"
+    ],
+    "raw_text": "Bengaluru Engineer Allegedly Lured Through Gay Dating App, Attacked And Robbed By Four Men - News18",
+    "location": "bengaluru",
+    "crime_type": "robbery",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9f17cf2b4b9e14ce",
+    "source": "rss_live_google_robbery",
+    "title": "Bengaluru horror: Woman gangraped, family robbed at home in armed attack by five men | India News - Hindustan Times",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOQ2ZnUmhkRHJ2a1N6R21XdUlMT1FZTHJpZmZYNWszd1BYa1VwV1dSZnhDQXR6YzFjM2dVWm9PUEJXaENwX2FwTFNMZHJMLVA3WDhsd1NxVkVlSWkxWm5wRDJUMlZZTmFPUEJMdFRSa3l6MFBMR1Q",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512520+00:00",
+    "keywords_hit": [
+      "robbery"
+    ],
+    "raw_text": "Bengaluru horror: Woman gangraped, family robbed at home in armed attack by five men | India News - Hindustan Times",
+    "location": "bengaluru",
+    "crime_type": "robbery",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "4b7bf62cfded9105",
+    "source": "rss_live_google_robbery",
+    "title": "ATM cash van heist in Bengaluru: Rs 7 crore robbed by gang posing as I-T and RBI officers - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQQTJEeXNERk9vSVhLYXhCU2hqM3JZZnB6LUtvcWNYWm1RcjIxWjFReWJxdmlDM2JOYkR6Umc5Mzl0X21ZMlJGdnByWEt0UjdYaDJDWXVjTGd4LUNVeVJaMmJLZFBFU05LelhpRG52X1czYjhlZk5",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512523+00:00",
+    "keywords_hit": [
+      "robbery"
+    ],
+    "raw_text": "ATM cash van heist in Bengaluru: Rs 7 crore robbed by gang posing as I-T and RBI officers - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "robbery",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1818b031ee96d864",
+    "source": "rss_live_google_robbery",
+    "title": "Watch: Shocking CCTV footage captures bike-borne men attacking, robbing man in Bengaluru; MP demands action | Bengaluru ",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPTFhWOXRFTzdfSlRINllQV0tNVUxyR1FibjVhNzNkZlU5X04xdG8yR2dPOEtrVlZ0b0ZnT2k5RjdJVnc5aUpRTUoyUVd3QlR6eWJEaVN6TGN2WlJKcVYwVEExemhsajYzSjZXYnRZbEVaWXZiTy1",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512527+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Watch: Shocking CCTV footage captures bike-borne men attacking, robbing man in Bengaluru; MP demands action | Bengaluru ",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "b8caa768de725f53",
+    "source": "rss_live_google_robbery",
+    "title": "Rahul Gandhi to lead Aug 5 protest in Bengaluru over vote theft - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQazljNUZrRTE3QThOeTBJTkdyZDRXeDRla3JJUVZyeGVGMjNVa0JYcllFdkxJa2hQUzY5WWxDSlItcTcyaGxyUEVUUFNwcHVYSzJ6THlMMXRIcGlTYzZXeV82MEZkMUdJeWZLRHM1VWN6cHlxZjA",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512530+00:00",
+    "keywords_hit": [
+      "theft"
+    ],
+    "raw_text": "Rahul Gandhi to lead Aug 5 protest in Bengaluru over vote theft - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "theft",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "75053dd38a7b0424",
+    "source": "rss_live_google_robbery",
+    "title": "Bengaluru PG turns into nightmare as woman robbed at knifepoint in broad daylight - The Economic Times",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQU1UzUF90bzdlV0JHLUsyMk5rNmVPV3NkOGJyS044UHFGbE90RVRiWDZzdnUtcHpHYWZaTm1SZ3p5RlVSWFJyOWtNcjloNTBjQ3RMZjNFdC1WRjBYUWJVV2JUOEZDZ2hfcWk5ODZhSjU4bW40QzI",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512533+00:00",
+    "keywords_hit": [
+      "robbery"
+    ],
+    "raw_text": "Bengaluru PG turns into nightmare as woman robbed at knifepoint in broad daylight - The Economic Times",
+    "location": "bengaluru",
+    "crime_type": "robbery",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a8a783bd3ee92b8a",
+    "source": "rss_live_google_robbery",
+    "title": "Nightmare on Bengaluru’s streets: Mugging, assault cases at night on the rise - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNkdTSXhweXpaNXRjblhtdy1nckJONUg5RTd0Qmd1UHd0NnVPYXd0cFNreUJrbVAwZ01SWlRLX3lkYlN5aERRNXpmV3lrWldMZEE5V3k0UWNVbHU0eHRyQnpIQ3pGNV9IeXBlRlZtV2VXU2tBTTV",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512537+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Nightmare on Bengaluru’s streets: Mugging, assault cases at night on the rise - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a6e0dad0da61faf7",
+    "source": "rss_live_google_robbery",
+    "title": "Congress leader robbed during morning walk in Bengaluru, attacked for resisting mobile theft - NewsFirst Prime",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNNmFfSUptSHRxWTcwLUV0U0NidUpzNHdxQ3VWM1RzN0xCYi1pWWYwQnBnRU5QTGptRmRobVl3d3BlQWNhbzgwSkFUOXhNc21aeGs1ZVM0QmhlQW9CUjkydVBnTEFYT09wa19mMmdkRUFxaGFYYzJ",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512540+00:00",
+    "keywords_hit": [
+      "robbery"
+    ],
+    "raw_text": "Congress leader robbed during morning walk in Bengaluru, attacked for resisting mobile theft - NewsFirst Prime",
+    "location": "bengaluru",
+    "crime_type": "robbery",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "85deb4db12b56790",
+    "source": "rss_live_google_robbery",
+    "title": "Pune Crime News: Person Robbed at Gunpoint on Mumbai-Bengaluru Highway - Pune Mirror",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcFhxYWMzcENMZXZsaVl4YmNuYzUzck9aRHFwV0tnYnlTb2xlZF9zbXM3eTlhTndpb3BvemViaS1rT1ZUcWNwU2tPY1lWVWhad3BFN3Q1TkZUZlV5S2hVaXdaQkIyc2EzTlMzMGd4TDNYV3FNcGl",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512542+00:00",
+    "keywords_hit": [
+      "robbery"
+    ],
+    "raw_text": "Pune Crime News: Person Robbed at Gunpoint on Mumbai-Bengaluru Highway - Pune Mirror",
+    "location": "bengaluru",
+    "crime_type": "robbery",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9245b6502f44893f",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru suitcase murder: Debt-ridden neighbour kills elderly woman for gold",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-suitcase-murder-neighbour-arrested-thimmappa-lake-jayamma-10798918/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512545+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru suitcase murder: Debt-ridden neighbour kills elderly woman for gold",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "41e38be2f1903381",
+    "source": "rss_live_indianexpress_blr",
+    "title": "‘Attackers weren’t hawkers’: Vendors’ body decries assault on Bengaluru civic body team",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/attackers-werent-hawkers-vendors-body-decries-assault-on-bengaluru-civic-body-team-10798253/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512549+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "‘Attackers weren’t hawkers’: Vendors’ body decries assault on Bengaluru civic body team",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "93a3fc621946c7eb",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Rare First Edition Constitution replica draws visitors at Bengaluru bookstore",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/first-edition-constitution-replica-constitution-corner-bengaluru-10798019/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512552+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Rare First Edition Constitution replica draws visitors at Bengaluru bookstore",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5885d27b53ca13a6",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru girl lured on pretext of temple visit, forced to drink alcohol and raped",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-girl-lured-temple-visit-alcohol-sexual-assault-10797142/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512555+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru girl lured on pretext of temple visit, forced to drink alcohol and raped",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9d4d3a985a87fc16",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru civic body officials assaulted during anti-encroachment drive, 10 arrested",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-gba-officials-assaulted-footpath-encroachment-drive-10-arrested-10796871/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512558+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru civic body officials assaulted during anti-encroachment drive, 10 arrested",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "c079f2c1524322aa",
+    "source": "rss_live_indianexpress_blr",
+    "title": "How to kill, clean, and move bodies: Techie’s prompts reveal AI ‘accomplice’ in Bengaluru triple murder",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-triple-murder-ai-tool-police-investigation-10793339/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512562+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "How to kill, clean, and move bodies: Techie’s prompts reveal AI ‘accomplice’ in Bengaluru triple murder",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "70924d737e0d4c3c",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Right-wing activists assault 2 Bangladeshis for ‘illegal stay’ near Bengaluru, booked",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/right-wing-activists-assault-2-bangladeshis-for-illegal-stay-near-bengaluru-booked-10792806/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512566+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Right-wing activists assault 2 Bangladeshis for ‘illegal stay’ near Bengaluru, booked",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "4bb7f59a26494621",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru schoolboy attempts suicide after ‘punishment by teacher’; FIR filed",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-student-attempts-suicide-teacher-punishment-fir-10787963/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512569+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru schoolboy attempts suicide after ‘punishment by teacher’; FIR filed",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "6f8f2ebc298a35ea",
+    "source": "rss_live_indianexpress_blr",
+    "title": "‘My boss’ll talk to you’: Kidnapper poses as Bengaluru cop before investigator",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/fake-ccb-officers-bengaluru-gym-trainer-kidnapping-extortion-five-arrested-10786240/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512573+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "‘My boss’ll talk to you’: Kidnapper poses as Bengaluru cop before investigator",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "c4b6c66ef3804d58",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru cop arrested as lawyer wife accuses him of dowry harassment, assault",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-police-sub-inspector-dowry-harassment-lawyer-complaint-10785977/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512576+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru cop arrested as lawyer wife accuses him of dowry harassment, assault",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "f8e11b594592b70f",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Fake Facebook profile of this Bengaluru DCP dupes many even after FIR",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-ips-officer-impersonation-fake-facebook-profile-karnataka-cyber-fraud-10785772/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:03:19.512579+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Fake Facebook profile of this Bengaluru DCP dupes many even after FIR",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "da0bcb58c1243c21",
+    "source": "rss_live_ndtv_india",
+    "title": "How To Poison Someone, Burn Body: Bengaluru Man Asks AI Before Triple Murders",
+    "description": "",
+    "url": "https://www.ndtv.com/india-news/how-to-poison-someone-burn-body-bengaluru-man-asks-ai-before-triple-murders-11811562#publisher=newsstand",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:23:57.099510+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "How To Poison Someone, Burn Body: Bengaluru Man Asks AI Before Triple Murders",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ef581d14c2f926ec",
+    "source": "rss_live_google_blr_crime",
+    "title": "Sikkim woman murdered by partner in Bengaluru over suspicion of friendship with man; accused arrested - ANI News",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQRm5JMGZnUlA5clEyTE9BQWVlTHNHTmNITkh5eHdINGQtVzZlNnkwMFVNNV9vVzZnU3JqYzhNTFI0THBvUjlOWnNfQVJfblhXN0pMd09HbC02X2Q1VEd4bDJKeEpZekE2QmgzME40WkJkN25XZlF",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T15:44:26.100023+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Sikkim woman murdered by partner in Bengaluru over suspicion of friendship with man; accused arrested - ANI News",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "c559fc2659386826",
+    "source": "rss_live_google_blr_police",
+    "title": "Namma Karnataka Sene chief Basawaraj arrested for assault on GBA officials during footpath clearance drive; total arrest",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNeVRkSy12eEZRVFJEcmpKdER2LTZGYnFMcElHbTdFSkVhWnREZnNDSi1jbU1wZHpWT2RpdDVJcVdOUjcwU2VhRnJLQ1BxYTJNcl9UUTNpOHBXRVgtTmREWTdtR0pGR0N5YlhrM2Z4Y2RLTXpyeUh",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.508642+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Namma Karnataka Sene chief Basawaraj arrested for assault on GBA officials during footpath clearance drive; total arrest",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "e9282da687ab754b",
+    "source": "rss_live_google_blr_police",
+    "title": "Namma Karnataka Sene chief arrested for assault on govt officials during anti-encroachment drive - thehawk.in",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNzlSc3pWUWVQWm9sNEpoUjg2VklER1U5RGVlUWxYRWxzc1M3SUdfS2xlUXF4V01nZ3c1M3pyVlJxVzdSZ0pMWHhzS21tajY2MEtVTzNVTlAtSXU5SkMzbmtHQnk0TTB2VlhSTEMtQmlfdVRObjM",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.508696+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Namma Karnataka Sene chief arrested for assault on govt officials during anti-encroachment drive - thehawk.in",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "be8348b6307e89cd",
+    "source": "rss_live_google_blr_police",
+    "title": "Karnataka police sub-inspector arrested for dowry harassment and threatening family with machete - The News Mill",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaEpucl9hVlJSOHI1LURrRGh4Qk1tOGRBMU8xV2hhM0xPb1pOYjAwdkdvX3BIY0VSeFpqQ21RUnIwYmhwMURUUWxWak1VQS03dm9FeU5BMXJIMFdXeGxqZkhvWVk3eHNJVXBraVNuc1I1WlpOTjJ",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.508704+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Karnataka police sub-inspector arrested for dowry harassment and threatening family with machete - The News Mill",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ba545bd6d572a7e1",
+    "source": "rss_live_google_robbery",
+    "title": "Drug-addicted youths assault auto driver, steal vehicle in city - newskarnataka.com",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeHdCcVJZbDlienBNZVV4OElsUW8zcFdPOC1DRlRSU3otZnNEN1NFbHRfQ1RIVGRsdGJYTXpqajhkN2NkdmswQlZYMnl3NFRnYjZOV1FsekZSUWQ5ZUJBSXRuaHR4UkhBTGhFZlJhSnd3Vm5wcGp",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.508711+00:00",
+    "keywords_hit": [
+      "theft, assault"
+    ],
+    "raw_text": "Drug-addicted youths assault auto driver, steal vehicle in city - newskarnataka.com",
+    "location": "bengaluru",
+    "crime_type": "theft, assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "90fc224b4e19e305",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Karnataka Police crack down on communal posts after nurse’s murder at bus depot",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bantwal-murder-karnataka-police-cases-communal-misinformation-10795264/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.509077+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Karnataka Police crack down on communal posts after nurse’s murder at bus depot",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "7ee3aaa837bd35af",
+    "source": "rss_live_indianexpress_blr",
+    "title": "CBI arrests Karnataka pharma firm MD in bribery case; seizes cash, gold",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/cbi-arrests-kapl-md-anurag-danayak-bribery-case-cash-gold-seized-10791071/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.509089+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "CBI arrests Karnataka pharma firm MD in bribery case; seizes cash, gold",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "cc62ba4a1911dc40",
+    "source": "rss_live_indianexpress_blr",
+    "title": "To curb theft, Karnataka to put temple donation boxes under CCTV watch",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/karnataka-temple-donation-box-cctv-parameshwara-central-control-room-10789726/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.509103+00:00",
+    "keywords_hit": [
+      "theft"
+    ],
+    "raw_text": "To curb theft, Karnataka to put temple donation boxes under CCTV watch",
+    "location": "bengaluru",
+    "crime_type": "theft",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5b87c2b5a5ab6063",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Karnataka planning green data centres, India’s first public AI university: Shivakumar",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/karnataka-green-ai-data-centres-ai-university-plans-10785504/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.509108+00:00",
+    "keywords_hit": [
+      "null"
+    ],
+    "raw_text": "Karnataka planning green data centres, India’s first public AI university: Shivakumar",
+    "location": "bengaluru",
+    "crime_type": "null",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "cd3972e81340d1ff",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Karnataka woman accused of performing ‘black magic’ on judge, arrested",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/karnataka-black-magic-case-woman-arrested-chikkaballapura-courtroom-10785466/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.509112+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Karnataka woman accused of performing ‘black magic’ on judge, arrested",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "b393bf1b5bf67efb",
+    "source": "rss_live_indianexpress_blr",
+    "title": "‘Gold-plated’ lies: How Karnataka gang cheated banks of Rs 27 lakh for over a year",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/gold-plated-lies-how-karnataka-gang-cheated-banks-of-rs-27-lakh-for-over-a-year-10784868/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.509116+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "‘Gold-plated’ lies: How Karnataka gang cheated banks of Rs 27 lakh for over a year",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "3726414889852aaa",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Pakistani woman, son held in Karnataka for overstaying visa, holding Indian documents",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/pakistani-woman-son-held-in-karnataka-for-overstaying-visa-holding-indian-documents-10782176/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.509856+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Pakistani woman, son held in Karnataka for overstaying visa, holding Indian documents",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5cbc32c19a737eb7",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Karnataka defends 430-acre HMT forest land recovery amid Kumaraswamy attack",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/karnataka-hmt-forest-land-row-eshwar-khandre-kumaraswamy-bengaluru-10777241/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.509873+00:00",
+    "keywords_hit": [
+      "politics"
+    ],
+    "raw_text": "Karnataka defends 430-acre HMT forest land recovery amid Kumaraswamy attack",
+    "location": "bengaluru",
+    "crime_type": "politics",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "e779b89488db05db",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Karnataka officer ‘drugged, stripped, filmed’ in Rs 10 lakh extortion bid; 1 arrested",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/karnataka-officer-drugged-assaulted-extortion-gym-trainer-arrested-10777215/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.510283+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Karnataka officer ‘drugged, stripped, filmed’ in Rs 10 lakh extortion bid; 1 arrested",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "f5528cbd48c3ac3e",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Karnataka cop arrested under Pocso after minor alleges sexual assault",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/karnataka-cop-arrested-under-pocso-after-minor-alleges-sexual-assault-10774042/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.510291+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Karnataka cop arrested under Pocso after minor alleges sexual assault",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "3f17f903933de9f4",
+    "source": "rss_live_indianexpress_blr",
+    "title": "26-year-old SIR supervisor killed in accident on way to work in Karnataka",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/karnataka-electoral-roll-revision-blo-supervisor-death-sir-protests-10772569/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.510698+00:00",
+    "keywords_hit": [
+      "accident"
+    ],
+    "raw_text": "26-year-old SIR supervisor killed in accident on way to work in Karnataka",
+    "location": "bengaluru",
+    "crime_type": "accident",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "d9a1e39b512d62be",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Karnataka car blast probe uncovers crude bomb supply chain, 4 arrested",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/tumakuru-car-explosion-crude-bomb-supply-chain-arrests-10766343/",
+    "published_at": "2026-07-23T00:00:00Z",
+    "fetched_at": "2026-07-23T16:44:06.510740+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Karnataka car blast probe uncovers crude bomb supply chain, 4 arrested",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "46d9f1e947bb6ef1",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru man strangles live-in partner to death — how Instagram friendship turned to murder mystery - livemint.com",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQcTBLRUJJSXFRdGJhZTQtUE9aN0FsYzVMWlRMTndjczA0UFc2WVpsX1pZbmNFV3cxVF93b0pMU2tWUF96WUM5eVVFUUxZMVdubGl2NGpkTlNxcnBrOU1qcmtXSEhtZWhiLTB6cm51VHNkWFkzaDQ",
+    "published_at": "2026-07-24T00:00:00Z",
+    "fetched_at": "2026-07-24T17:01:11.372981+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru man strangles live-in partner to death — how Instagram friendship turned to murder mystery - livemint.com",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "61761a02e01a9c6a",
+    "source": "rss_live_google_blr_police",
+    "title": "Man arrested by Bengaluru Police for hurling abuses at PM Modi on video - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdE0tdUloeDJhTk1KaVR0c2M5WFczeFU1Wm14ek1RaVlDdGduTmhzQTNWSzViZGZ0MFFsV1M5SmowQzdIYnBhcXVuRmRkX0VJQmI4ZE1TSnROeEtELU5QUGp1M0JmLVBvVU9jcGE1ZkI1OW1FcHh",
+    "published_at": "2026-07-24T00:00:00Z",
+    "fetched_at": "2026-07-24T17:01:11.373008+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Man arrested by Bengaluru Police for hurling abuses at PM Modi on video - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "961bbe4904fe310c",
+    "source": "rss_live_google_blr_police",
+    "title": "9 Karnataka Congress workers arrested for throwing eggs at BJP MLA - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQ1RlY2FJN0ItVFdNSkNJb3ZyRnB5NDlhUGdWV1pxZG52bVpRY1hiS2VadERuMXdiUzRLMTJlb2Z4QzlscUJ3Zk5NTjBZbld3VnFndVJNUWMwVG9HMnBPcTRBcUtMV3NvRXhleFpzRTczUElfU2d",
+    "published_at": "2026-07-24T00:00:00Z",
+    "fetched_at": "2026-07-24T17:01:11.373015+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "9 Karnataka Congress workers arrested for throwing eggs at BJP MLA - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "90362891bc677963",
+    "source": "rss_live_google_blr_police",
+    "title": "Two arrested for printing fake ₹500 notes in Bengaluru; counterfeit currency, printer seized - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPXzg2cFNXblVwSUhzRENEV1dHU3lONnA3aS1xdU1IamY3Q3FuYk8zeXdLTl94SHh2czBMcXNqNXFMc1NOZHI4QUJscXhPR0g3NS1Rb2dvMEI3Q2NWZnFfbFRuVHo3QnZzMGJ6NVpzYnNBODAwa1g",
+    "published_at": "2026-07-24T00:00:00Z",
+    "fetched_at": "2026-07-24T17:01:11.373021+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Two arrested for printing fake ₹500 notes in Bengaluru; counterfeit currency, printer seized - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "6ba616bbb89323fc",
+    "source": "rss_live_google_blr_police",
+    "title": "Biryani vendor in Bengaluru arrested for offensive reel against PM - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPOU5IakV3SzVYQVk2SUpFempHNEhlaXptdzFrdXB2MUw5TVBMaDNNbG8wSWxIMUo0dmlhUFVPLTVQdmEyR253bXI4bXNFa1lmUmF1YnBwNUNqSENzZ3drcE92Mnk3MjluRWdveS1uMWhRMXdkSkN",
+    "published_at": "2026-07-24T00:00:00Z",
+    "fetched_at": "2026-07-24T17:01:11.373025+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Biryani vendor in Bengaluru arrested for offensive reel against PM - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "3b9439146a11cdbe",
+    "source": "rss_live_google_blr_police",
+    "title": "Karnataka: Cop arrested for threatening in-laws with machete; accused of dowry harassment - ANI News",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVlB4MVFpRmJQNmd1dkd0WlpUZ2V3dHZ0dkVHdlN2T0d0WGFqZ05YaEl0MXBIQWNtVUpvdUNjMG52UFR2UGhJUlpKN2FwQndESDhzNklQVzY1eVlHWjQwREhXaVFVYlJIQlRDWWlUbF9OS2FnUDI",
+    "published_at": "2026-07-24T00:00:00Z",
+    "fetched_at": "2026-07-24T17:01:11.373029+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Karnataka: Cop arrested for threatening in-laws with machete; accused of dowry harassment - ANI News",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "180df368590581d9",
+    "source": "rss_live_google_blr_police",
+    "title": "Clash between two Nepali groups near Bengaluru’s Vidhana Soudha; four arrested - The News Minute",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOanU1b0haMHBJT0ZEalNQby1QbWszcXI3NFNiZ0QwdjhJcWlDMV8wRlcwM1FsRmhyZXVEd3JONHpkSXM1Ql9LU08wcERsaWdUVWZqa3Vqd2tyUTRtVUpzcEdGb2ZJZVdKWC1hUE5mbzdXLWRQcm4",
+    "published_at": "2026-07-24T00:00:00Z",
+    "fetched_at": "2026-07-24T17:01:11.373034+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Clash between two Nepali groups near Bengaluru’s Vidhana Soudha; four arrested - The News Minute",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "88442daca94becdf",
+    "source": "rss_live_google_robbery",
+    "title": "Woman gang-raped, robbed inside her home in Bengaluru, three arrested: Report | Bengaluru - Hindustan Times",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNLVBVZXRTNGs5VW9FdmRYYnllZnhadGM1aGVOdXNzSjh5UGZHQUJUeGxGRFdFZmNWOU1SWmJVa2pQbDYzX183OVBWWUdJcjdfWWliZUw3UERzdzZvdDdlOGs3RWszWENEX0hYWjVPUG1TUVAwTGd",
+    "published_at": "2026-07-24T00:00:00Z",
+    "fetched_at": "2026-07-24T17:01:11.373041+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Woman gang-raped, robbed inside her home in Bengaluru, three arrested: Report | Bengaluru - Hindustan Times",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a1ebc2c5e1811927",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru doctor arrested for assaulting couple over Bangladesh claim - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMzZrV2Z1STk1Ty16Ry00VUVXR1ZwOUlaR0hEdDQ2elBnMGNWN0VqUWFsTm1LcXltQUdBcjJKVVpVeWVyZ1lpTFVwcnRESHFaOGt5STlsbk9FeURXdmdYd1M2ZTN0bGJvNU9rUTFGMWVBTXpYMl9",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.491933+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru doctor arrested for assaulting couple over Bangladesh claim - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a9d1726328e6da06",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru gym trainer murder: No anticipatory bail for realtor, advocate - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNQU1qQ3JsSlJfTGpSVFoxa1YxNmFfZVpJc04ya1U1bVdLUnVzbGtDWEF2MkdmdDh5bWxOX2pkVlVyTVNQRV9pRE43VEpCVWhIWTkxdkRZMFY3Nk8xckx2aXA2N0xEbmpPbDBzclBYbHJhcjdVZUh",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.491966+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru gym trainer murder: No anticipatory bail for realtor, advocate - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "558f88e3541daea7",
+    "source": "rss_live_google_blr_crime",
+    "title": "Karnataka man arrested for his baby’s murder, cops say ‘was upset over second girl’ - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVlpKY1A4c1NSalp4bmpSN1p6YlN4T0p4LVZUbkdyU2F0dTNENzFidU1OS25lZk9zQUJ5T0dQWEtCYjRqRXo5Y2ZEamhBTGNTcWxubTBxRXktWmpXNjRVa3JmaVU5QVFUVzVwa2NKV2tiR2lFRDB",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.491982+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Karnataka man arrested for his baby’s murder, cops say ‘was upset over second girl’ - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "6ba7e2f1f5cd729c",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru: 32 mobile forensic labs launched to modernise crime probe - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVnB3X2R2cXN6bnNwOHpMNno5VEhpWlBTaTRDUVdHMko2NkI2MzA2SEV6ZW1yZWhKdVFEMWIwbHp5M1BJRHlBei1GSUs0ajRTelRLVV9ubjZkSEtKdDRpeFFra29oTENyNEVYSHkyZTlyWl9ZdTl",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.491991+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru: 32 mobile forensic labs launched to modernise crime probe - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ba4aec4a8d1343bb",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Police Arrest Kerala Man For Selling Bank Account Details To Cyber Fraudsters - ETV Bharat",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZXl2bTk3dkN0WVB4SjR0blNUUWdnWW41RnViV1UtUmNQRmgzRkl6NTNVV2RZNFVNR0dVTkQ5NUlqaF9saXh1emJmQ3ZGZXc3V0RMUE1LVUl4bmFXRkVIUjBELVR3bWtWUHZpYUQtOFFIWDFsVFI",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.491999+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Bengaluru Police Arrest Kerala Man For Selling Bank Account Details To Cyber Fraudsters - ETV Bharat",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1c416a8a908ebb72",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru | CCB arrests seven, including two rowdies, in robbery case - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOalVXdmpFY2ozOVlTYk5SLXkwT2tCdmtQei1hdUFGRVFPcnV0RTdnZ254cVVlRGs4X1k4Vll4UEJma3RTN0ZhcFA5RmRfR0pKZTRfaVZlTGdyZlhvV21EdlZmTXpWX3dOejVRMDN0S3J6TnE3cC0",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492008+00:00",
+    "keywords_hit": [
+      "burglary"
+    ],
+    "raw_text": "Bengaluru | CCB arrests seven, including two rowdies, in robbery case - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "burglary",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "450aff63805cc4e3",
+    "source": "rss_live_google_blr_police",
+    "title": "Man arrested for sexually assaulting cow in Bengaluru - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSTBIZDlQM2hIVElrTHQ4WmlQbEtoeUFWUFdLbkpPVXZOaVZlUUozNjgyOXlPMkR6Q29QSEg1eUNzeE9LU3NTbTBfZlpHVGZvZmItSDRkaUJTZ05yd2VNTHpWdFd3NVB5a0JVYlRaai1hLVNMekx",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492015+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Man arrested for sexually assaulting cow in Bengaluru - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a12b22c8a4c4fc15",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru woman arrested for helping grandson bury minor girl's body after murder - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPOUxxSWZGZ1Y3YWc1UXBCVWNERk5EeDRoWWRHcVVjVEtMSS1fZTdtUHBjMGJkUnVrbXZOOC1hUkVKMGR5MG9pdHcxN3FzdkJJdm5xb1BuSjVmWklPb2V3cnJmMW9RSDNzSm9ibGtPTDJReVNESTB",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492028+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru woman arrested for helping grandson bury minor girl's body after murder - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a53fbc678dbeabae",
+    "source": "rss_live_google_blr_police",
+    "title": "10 arrested for assaulting Greater Bengaluru Authority Staff - News Arena India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSlozNzUtNEUzZDlTeWNKdjhBNlg5cEpXdFdLd29YNnpvUWpvVklVTTEyal8zTXE5SS1NT3hTRzk4M0tvVk9YTFdsZENnYjFIUWRKQ3Y3N3k1OV91aVktdWZKN1NYeTZPRGxOS2FfdjktdE9SYjF",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492036+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "10 arrested for assaulting Greater Bengaluru Authority Staff - News Arena India",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "726dc2afb799de0a",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: Flipkart agent arrested for sexual harassment | India News - Hindustan Times",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUnluQUhISVZQYnpqX1l0eFA5U1pSLXk1dXg4bTRhVmVYZ0pqSHpBaC01RWlqaGFJU09JSkljNEdYclF5QUtsZWVfNHdHYnRJU1llX0lSVEVmYkh1TjUydXA4c3kweExUVlVLSEJZdTdCcWJGYjV",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492043+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru: Flipkart agent arrested for sexual harassment | India News - Hindustan Times",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "92a526b07fef5b2c",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru police launch manhunt after BMTC bus harassment video goes viral",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-police-launch-search-after-bmtc-bus-harassment-video-goes-viral-10803448/",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492050+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru police launch manhunt after BMTC bus harassment video goes viral",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "6e0272518b30bf08",
+    "source": "rss_live_indianexpress_blr",
+    "title": "‘We salute you’: Minister honours officials attacked during Bengaluru footpath drive",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-gba-officials-civic-body-assault-footpath-drive-krishna-byre-gowda-10803003/",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492059+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "‘We salute you’: Minister honours officials attacked during Bengaluru footpath drive",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "dd8cfe7b5efbbaf2",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru doctor arrested for assaulting couple over Bangladesh claim",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-doctor-arrested-assault-couple-bangladesh-claim-10802850/",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492068+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru doctor arrested for assaulting couple over Bangladesh claim",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "984827d10a865713",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Karnataka man arrested for his baby’s murder, cops say ‘was upset over second girl’",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/karnataka-newborn-killed-father-arrested-second-girl-water-sump-10802775/",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492077+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Karnataka man arrested for his baby’s murder, cops say ‘was upset over second girl’",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "7db19cc8e8888321",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru gym trainer murder: No anticipatory bail for realtor, advocate",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-gym-trainer-murder-anticipatory-bail-rejected-prasad-rao-lokesh-10802747/",
+    "published_at": "2026-07-25T00:00:00Z",
+    "fetched_at": "2026-07-25T15:53:56.492084+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru gym trainer murder: No anticipatory bail for realtor, advocate",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "e1a36a0fe73c271a",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: Two brothers arrested for murder of woman Amrutha - The News Mill",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQT18tNUhPVF9pRXlTV1RiUkNEU2Nya3dwOUZmb00zYnh0NG9yc0pEWHduLUZHREJrSjFoZWpCV2ZXaXhvUFFnYlo0cVk5RjNyYmtaSEJlT1RNMlo3dkFEU28yWl92a2FZVEpIOHZlVjVEOVMxUHl",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008667+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru: Two brothers arrested for murder of woman Amrutha - The News Mill",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "c2dea1f95c8b00fd",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru doctor arrested for assaulting Bangladeshi couple - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPYkRUZWJPXzFCdzNpTWJOTlNsZmpYVlAtWkxHYzRJTTNfenlTUUY0R2hZdzE1S0hSYUszQ0xLOG9yLXZRVWE2eC1mOUtJMkJZNWk3NlRKRlllbUhkY2c0T1hjczRweTlma1FUZEoxdlczXzl5UzQ",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008699+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru doctor arrested for assaulting Bangladeshi couple - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "e26540b2ba54a2d5",
+    "source": "rss_live_google_blr_police",
+    "title": "Namma Karnataka Sene chief arrested for assault on GBA officials during footpath clearance drive - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNeVRkSy12eEZRVFJEcmpKdER2LTZGYnFMcElHbTdFSkVhWnREZnNDSi1jbU1wZHpWT2RpdDVJcVdOUjcwU2VhRnJLQ1BxYTJNcl9UUTNpOHBXRVgtTmREWTdtR0pGR0N5YlhrM2Z4Y2RLTXpyeUh",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008712+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Namma Karnataka Sene chief arrested for assault on GBA officials during footpath clearance drive - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "f8cdca3917715e09",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru horror: Man arrested for sexually assaulting cow - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSTBIZDlQM2hIVElrTHQ4WmlQbEtoeUFWUFdLbkpPVXZOaVZlUUozNjgyOXlPMkR6Q29QSEg1eUNzeE9LU3NTbTBfZlpHVGZvZmItSDRkaUJTZ05yd2VNTHpWdFd3NVB5a0JVYlRaai1hLVNMekx",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008720+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru horror: Man arrested for sexually assaulting cow - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9e780491e6ee8039",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: Flipkart delivery executive barges into woman's house, flashes her; arrested - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOU3BoZG5FWVh2NlY0czVJdWRMNGRsZUJOZlp0cXU0TzZxMFo0QWFIQjFEdkJIbjZoRldZTng1M000b2NSWDBPdUxlLTFSNTZiNFQwdnJOXzU0QzlfUktoR1RQUjQyTE51dzJTZFotdExrbE5iNGx",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008726+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru: Flipkart delivery executive barges into woman's house, flashes her; arrested - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ebbbe05ea62112e8",
+    "source": "rss_live_google_blr_police",
+    "title": "BMTC 'window seat' scam busted in Bengaluru, 2 arrested | Tap to know more | Inshorts - Inshorts",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPRUQ1TmxHVUFTOU1ENEZtbE9EakhJRDl3ek9lcncteVZCUnREdTNBbzctNGZTT2NTY0RQTmloeFUySEV4RE1IZ1AxY3pONlY5dEUzSWdNV0ljbTZtTzNENl9Sa08tdkJGMDJhYlRodW9fUENDelJ",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008731+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "BMTC 'window seat' scam busted in Bengaluru, 2 arrested | Tap to know more | Inshorts - Inshorts",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "4601c0b516f495ba",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: 22-year-old man from Nepal dies of assault, 5 arrested on murder charges - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQRnlpajlXUWRKZzlZT01zUkFaSVduUy1MYnk1Rnp3NGZpRy1taWs4SjExSTV5QlU3YXN1SExJSE9idk0zVlNtYk5mNGc0MkxPYjJLUko5UUJUNnVPcy1TbzhoZ2VqTzYyMTBaQmQ5aUdfUEFUblh",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008735+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru: 22-year-old man from Nepal dies of assault, 5 arrested on murder charges - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "106f7f03d471845b",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru PSI accused of dowry harassment,assault; wife approaches DG-IGP, arrested by Kengeri police - Country and Poli",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPN2NoRFBzTVUtZTJubkYxVTdNZlp4ZDdjcVozdGQ3RzROZm1GeHRqcXRkNnpDa0Y0d256ZWpEQnY0eUdQdEh1UmY2ek1WNlM0NHp5RFdXM2lmYjJDaEpQR0R2YWZtejhONWVSWGk1dUdyNGktVUt",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008740+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru PSI accused of dowry harassment,assault; wife approaches DG-IGP, arrested by Kengeri police - Country and Poli",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "bdd8d1fc5f6f9bcb",
+    "source": "rss_live_google_blr_police",
+    "title": "Three held after viral road rage assault on car driver on Mysuru-Bengaluru Expressway - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOVjNtTF9oSHJYMV9SZFc2MF90WmJta1VkcXF2X1kzZ1ZlSDVKZlI5M2VDUXFsN0RUOEhpUWY2RXBha1ZKM290b0RLdGJyeW0xcFBfX1NZSmx1RTZkSHBDNUdkcVJGU0JBdU5tNzdRR1ZZZTdWbnZ",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008751+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Three held after viral road rage assault on car driver on Mysuru-Bengaluru Expressway - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "2dbf6b949549856c",
+    "source": "rss_live_google_robbery",
+    "title": "Bengaluru Businessman, Driver Abducted and Robbed of Rs 1.09 Crore: Attacked With Knives, Beer Bottles - Times Now",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPUjhjRmctWWRQQkpVZWdGc05MREpjb3F3dzVRMWo3MmR2ZVpLUGR0UUZzU0Iyd3ZFc3preVNDcmdqbmxYWDFHRGJ4VzRpbFltVEl4bUtZNzA3OTF1OVdLVHhlbUpqQkJRamRFeEQyb0lWSEdPU1J",
+    "published_at": "2026-07-26T00:00:00Z",
+    "fetched_at": "2026-07-26T16:14:28.008756+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru Businessman, Driver Abducted and Robbed of Rs 1.09 Crore: Attacked With Knives, Beer Bottles - Times Now",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a519ebc2fe902bee",
+    "source": "rss_live_google_blr_crime",
+    "title": "‘Leaving on time feels like a crime’: Bengaluru woman shocked after seeing the US office empty by evening - The Times of",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQaFl5UUR3bTZabGp4aEZoS1lfVjk2bkZWRlpxeW5CR3pTMmxXVlpVd0swU1lUU3RscjlIWW9LeTZNa2l2VUdHVVdNNUlway01bUdncmY2RThyRE5zUWFHQ21QdTREV20wZXJaV1VvbnNuOXJxdGl",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610329+00:00",
+    "keywords_hit": [
+      "null"
+    ],
+    "raw_text": "‘Leaving on time feels like a crime’: Bengaluru woman shocked after seeing the US office empty by evening - The Times of",
+    "location": "bengaluru",
+    "crime_type": "null",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9f7a5ce43c99ffd2",
+    "source": "rss_live_google_blr_crime",
+    "title": "Man, His Daughter Arrested By Bengaluru CCB For Duping Youth By Promising Them Jobs - ETV Bharat",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOMlZCdHQySFZoWnplWlIzMmswTmRFT0ZrbmlUWEhnbU1FaVJrM0U0OHUyZVIwV3NkSFRrbzAzeDRqOXNCTmw2VkJETDQwaWdFaTRZSXlGdFlSbFZqenpyUzJFdWVtYVAtMFNPUTVSTE9YZ2VsRmJ",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610356+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Man, His Daughter Arrested By Bengaluru CCB For Duping Youth By Promising Them Jobs - ETV Bharat",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "585e7fd037dc54b3",
+    "source": "rss_live_google_blr_police",
+    "title": "Video | Bengaluru Police File FIR Over Pro-Sharjeel Imam, Umar Khalid Posters At Protest - NDTV",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNGNON0xlbE9yLUhHU2V1SWkwbFVPN001Y1FkYnRBSzBPcDh2bzIyN05sLWFZLTd0VVJsQWxYY2xsU1V0cG5PSlE2YkhuY3plcWZkWnB1UnQ5SDhwdnhpTmtScGdlT1NQVUdMZDZ2MV9oS2VoanN",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610361+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Video | Bengaluru Police File FIR Over Pro-Sharjeel Imam, Umar Khalid Posters At Protest - NDTV",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "e3b5edb1de032eaf",
+    "source": "rss_live_google_blr_police",
+    "title": "Doctor held for assaulting Bangladeshi couple in Bengaluru - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMmJLcHVlVkZCLWhqS25jd3Y3RkN3TDlzWC1WZTVqRGNkeXY4Mm12YldYdEpSMjh4X2tmMzZQRHo1Nld4eDc2clYwLW5uUWVOQlEyVXgtalZXVEdvRmd2ZGZRQjh0SV9nQlR2YmRubGpUaVNYb2s",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610366+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Doctor held for assaulting Bangladeshi couple in Bengaluru - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "34a4714c9d3193c7",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: Man arrested for drug peddling, illegally storing weapons - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQX1hpWUlJWWhscUdwRHBUMldqMkdqOC1VdUJOU1Y4ZEowb0x0TXU0cGhHZ2taMjAzTFc0d2tEQmV4dVBqUHpTenZoWGRJdi1hbXNIaVFyZldzMmVoLWlHT0tXM2RJYVpIdHI3RE1mYnBNZE05VEV",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610373+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Bengaluru: Man arrested for drug peddling, illegally storing weapons - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "548a44896534d874",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru PSI arrested for allegedly assaulting wife over dowry demand - Udayavani",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbnBwb1pRbEduX3ZvMEJwYnF3NkJyQlVHb21lX0kwYmo0ZHM2cGliYkEwR29EdlV3TW54YXdWYXBBdU56bThTTGpFYXBOSWx0eWRHYlkzX2IwTDBJT2c2dnZKeGJ0MVdJYmdJLVNEaXVGa1RFaXR",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610377+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru PSI arrested for allegedly assaulting wife over dowry demand - Udayavani",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "f29f4ad572922cbf",
+    "source": "rss_live_google_blr_police",
+    "title": "23-year-old woman allegedly raped at a dinner party in Bengaluru; five arrested - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQYXRnTE1RLWx3QTRobzV1MTlXRDF0TkJSLXNLQndHSzR3Q3JCc1VmOFpZUWY5RUNiWTlreElPYXFZcFdIXzlNdW1wTnRrY1dtWUtvRERsTFBHNVhzTUtPQl94MjZQekdQSDlWQzBmY3Bodmw1bWF",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610380+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "23-year-old woman allegedly raped at a dinner party in Bengaluru; five arrested - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "08c96eb62af68aaf",
+    "source": "rss_live_google_blr_police",
+    "title": "Six Revenue officials among 10 arrested over alleged ₹100-crore Bengaluru land grab - The South First",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQbVdtRkp2SVBiSngyRHNhSTFES2ZLNXdlMDBCSllFSFVyQjQ3cWk0aGVoNUEzcnBvdWMtc2xRQ0JIbWY1ZnhnTmhTbmMyMXBRQ1hfajFENnBJbW9KdG5xd0pZSV9sMHdaMWNyRmYyMTVFODFuZlB",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610387+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Six Revenue officials among 10 arrested over alleged ₹100-crore Bengaluru land grab - The South First",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1f283a3d3bcd308b",
+    "source": "rss_live_google_blr_police",
+    "title": "Young Woman Raped At Birthday Party In Bengaluru; Five Arrested - ETV Bharat",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSE05Y0k1akNoaU9CUkNBV3pzYzlsbElqaWwzWTFGQmVPQmpHekw3Zm1wVmpYU1libUJlZ3JOc0t2b3FjZk4xRHV5OXBkQ1R1SFBzb29zQmk0UVBXQkhtNDNXSW5FTlA4d20xQ0Izcmx5WS1CbGo",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610390+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Young Woman Raped At Birthday Party In Bengaluru; Five Arrested - ETV Bharat",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5a7c22a85624165c",
+    "source": "rss_live_google_blr_police",
+    "title": "Two Brothers Arrested After Woman Dies Following Stabbing in Bengaluru - Daily Pioneer",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbFV5YlhMMm1xZnZKOUFXQzBjMjZKNW1HZnk5YlNLZmNVSFdQbklhX3F6TWtNQmV5clRQSmJwQ2R1UXFUZlJ5eW5qenZDNGZOQTg4NF9IQ0tkanFjdHRKQ3NXdWtHdGhJcVJvWTI3N09jZzFGOUp",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610393+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Two Brothers Arrested After Woman Dies Following Stabbing in Bengaluru - Daily Pioneer",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "037488892d21d3b3",
+    "source": "rss_live_google_robbery",
+    "title": "Horrifying video shows Bengaluru woman groped, harassed and robbed in New Year’s Day shocker - The News Minute",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQLTUzTnBVR0VKaE5LTlhjQU41ZVlvdTltU29LVGRSeVJsOF9hdWVrSVNrRDQwZENLRnR0d2NzZEVzMWlmUVh4MFRic1VaVmZacHBkQU9YemZ6RV8zenFYQlNaVExkUmRfd0F6RWtYRjRvU1NMWEt",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610398+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Horrifying video shows Bengaluru woman groped, harassed and robbed in New Year’s Day shocker - The News Minute",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "920008970daba112",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru cracks down on garbage dumping, registers first FIR against 4",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-garbage-dumping-bncc-first-fir-banaswadi-10805583/",
+    "published_at": "2026-07-27T00:00:00Z",
+    "fetched_at": "2026-07-27T15:47:41.610401+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru cracks down on garbage dumping, registers first FIR against 4",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9ea82adc0fb1fe17",
+    "source": "rss_live_google_blr_crime",
+    "title": "No bail for Bengaluru lawyer who took money to arrange gym trainer’s murder - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQWng1MVM4VUctTjVGWVBHYUNhdUhmLUVzVFVjemk3aHJLb3BuTGg5dkJyb2pRN2RlTWR1Q21wWWhsdFh1UGY5STdqc05wY2NEUDJVdlZVNE1XTmdmMks2OGViaVdpRUpkN3hXS1NTc1dtZll3c1d",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815791+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "No bail for Bengaluru lawyer who took money to arrange gym trainer’s murder - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "363ac6b6055a827c",
+    "source": "rss_live_google_blr_crime",
+    "title": "Property crimes rise due to surge in vehicle thefts in Bengaluru - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNWFaVUJVamZyZ3B3a1dyMXc1N3pJVThjX1JXSFpHdENRbnFjYjQzMG45SlgtakM0S0xuX0swX2VoUUl5dWJrOXU3S2pGWko1T1VRQTlFMmhLOTFOMXFsRXVBa0FRRm4xRmlzRk41VER0RWhCWV9",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815828+00:00",
+    "keywords_hit": [
+      "theft"
+    ],
+    "raw_text": "Property crimes rise due to surge in vehicle thefts in Bengaluru - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "theft",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "542a921c2b7a96d1",
+    "source": "rss_live_google_blr_crime",
+    "title": "Solving Crime | ‘Why did you kill my mother?’: How a 3-year-old’s courtroom outburst led to a conviction in just 13 days",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZXJiLTJjSE5pOE00VEtxQ2NLR3hUUnJiNVAxMHZtY1djS0g3Tzh0NHFiSEpGdDgxYmxlOUR2WFI5empCaE55S3NERDRrdnBTZkdwbUJZbXBYTFZKVDVxMkRIQnI0clNMNEdsekV0V0hpSk9nbk1",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815842+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Solving Crime | ‘Why did you kill my mother?’: How a 3-year-old’s courtroom outburst led to a conviction in just 13 days",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "8bb5777affc0a551",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru fruit vendor arrested for sexually harassing woman waiting for cab - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQSmxSSWJfdDBlam5RWmJDTmc4WUtNTHJ0OXZuVFNUWlFsNFQ2Mi1JNE9PQjdKZWhvMTk3X1JXTXNUaWtrOXZTOXozQXpaTGRQVnFzWUk2ZXhDdkQtWkZRLThJZXFVc3RRc2Z5eVFqdGRrNEdQRlp",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815850+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru fruit vendor arrested for sexually harassing woman waiting for cab - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "710e41a32d5da2f9",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru police arrest man accused of sexually harassing woman waiting for cab - The South First",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQWlZWVd1Z0RfTXVlaGFzZEZFTkpKNER4cGhnWjhBTHNiV1RNQXdjMFdNQmNOMmNhbXlxRlkxeGdoVnRwQWsxUndBRmZVWHREV05MVGJQODIyUVN4ZW5QMldNeWJiMFNKTW5sTi1YamVPRXhMekp",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815857+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru police arrest man accused of sexually harassing woman waiting for cab - The South First",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "6e0637fa090fa20c",
+    "source": "rss_live_google_blr_police",
+    "title": "Man Arrested For 'Sexually Harassing' Woman Waiting For Cab In Bengaluru - ETV Bharat",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdW9oUTlmU1lpREgydDVVM3h6R2pMZnNrbE05enBiYThOUFU4RmtaM0t3emdOOVF3ZGxnUzN4M3FrT3V3bDF0RmlOMmJIQXRlZHZlZ3BoNUlVM1I1M3BQTXhLbEFYbTkxSGJteWhJRjF3TEpUREN",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815864+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Man Arrested For 'Sexually Harassing' Woman Waiting For Cab In Bengaluru - ETV Bharat",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "d5c32fb85560fd7a",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru man arrested for making obscene remarks to woman waiting for cab - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPdVBWNmdpV2ZQWXpRRDJIN2hPMi14Y21QSFBvRUJGWVAxTzJRUGRhcUZHckpKT0NJUzhLZEk5Ujl5TkloYllxRE9tWjBBc1F5SVdUVno2eHN3bGt4d2c3c2lrVEU3TkdESWUzY292S0ZleF92dUJ",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815871+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru man arrested for making obscene remarks to woman waiting for cab - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "91756cf548f933df",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru man arrested for sexual harassment allegations - The News Mill",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOY05LSmI0dlloUW9LZVZQeTZ1UWtmR3J2emEyR05hOUloWUl6eklvbDlBcEdpbGx2ZEt1RVZWNkJYWE9IdTMxUmNxSmtKY1ZfMThEdVYwU1BSbWxDUnNGOVc2Y2x2ODdmMnh5aXNrRFlreUdxdDV",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815877+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru man arrested for sexual harassment allegations - The News Mill",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "948f5c8395c0709a",
+    "source": "rss_live_google_blr_police",
+    "title": "'What's your rate?': Bengaluru woman alleges harassment while waiting for cab; accused arrested - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPeDl5YmtCbE9JV0c3Z2VjUXdLUjltYzA2elFoeWlsbUhubEl1S3p6UXZjVzk2Uk9tZVdIVHFIbDczeFVrWmlSU3FZZVJwZnpQN3N3VmdnOGM3c1lXajZucHNqdlVMdEtwazQzQmNIdU5ZbDJfTkt",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815884+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "'What's your rate?': Bengaluru woman alleges harassment while waiting for cab; accused arrested - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "8b48fd93154f6681",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: Four arrested for forging RCs of cars; eight vehicles worth ₹1.74 crore seized - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOT19Ta2pmd0ZzOWhVbHhDVEdFSHNNX3ZxX0ZpZVNWWEdBZnlkWEFYc3NpUEY2WGU4alB1alNWN1AyXzhwNVZrNVZHb0NmWUJIWTA5WTRmUHBCemhWemQ5NnRrZlUzemp4WV9VWUdBOUdDcWMzRWd",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815892+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Bengaluru: Four arrested for forging RCs of cars; eight vehicles worth ₹1.74 crore seized - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "2f2fd1f086186f86",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Police arrests 13, including revenue officials, in Rs 100 cr land fraud case - ANI News",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPSkpTanNuLUFKMlYweXI0WTFPUWpwT3lGTWttQmQ3OVhkSnF1T1F6QmZaS1luUkdqOWdyellvTThpVjlJU2JwcUp2SHlnWm5SM2poTHFfb3BIcVBQN0NjanQ2Z2RIcl9TNGh4bHFOUUpxNnhFUEV",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815898+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Bengaluru Police arrests 13, including revenue officials, in Rs 100 cr land fraud case - ANI News",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "90f138f184cd05e9",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru doctor arrested for allegedly assaulting couple over citizenship dispute - Medical Dialogues",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQaXhiX1N0UTBwenpsakpuYXd5SUpKQmQtRXAxV211NUpQcWVXajVrcEZRWEs2SWRXVUM1bF9RWWlHTWwzMUtRNmNHRTFHcTBhZXZjM0Z5dlVOaXhDdUNnRVNYcG1wM2R5cm9KODNLWEVvQS1XNDR",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815909+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru doctor arrested for allegedly assaulting couple over citizenship dispute - Medical Dialogues",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1e2ba7d58a8109a6",
+    "source": "rss_live_google_blr_police",
+    "title": "Black magic racket busted in Karnataka, 7 arrested - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUV9UQkZfXzVwMWlRXy1OWlVsbVd5dldnVDhtcXVOQW5iS2N0M3JHS2JNVGF1RnNueG5TUWZMUFYwaGRUcmptbVBjem9oZDNFWjlKanczRGJmdVJkcTluZ2tyTmVFeXVPaHhvaXkwTWtaTS1qV0d",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815916+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Black magic racket busted in Karnataka, 7 arrested - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "2b58ff92a54a04bf",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru man arrested for making obscene remarks to woman waiting for cab",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-sexual-harassment-case-fruit-vendor-arrest-instagram-video-10807293/",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815922+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru man arrested for making obscene remarks to woman waiting for cab",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "13a08196e8835fc0",
+    "source": "rss_live_indianexpress_blr",
+    "title": "No bail for Bengaluru lawyer who took money to arrange gym trainer’s murder",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/court-rejects-bail-advocate-contract-killing-bengaluru-gym-trainer-vijay-kumar-10806795/",
+    "published_at": "2026-07-28T00:00:00Z",
+    "fetched_at": "2026-07-28T16:43:42.815930+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "No bail for Bengaluru lawyer who took money to arrange gym trainer’s murder",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "3f23fa9b4dd8423b",
+    "source": "rss_live_google_blr_crime",
+    "title": "Bengaluru: Seven arrested, including two rowdy-sheeters, for plotting revenge - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdVVvV1BUZ0JQWXMxampmSmpWYjJMV0Z6N0FaR0JTWXpSLUJVYlZuazZVdmpNV3JOSTk5a1BoUXhMTktkYkFfY1JPYVhTVXRZNHRfM29Hd3YwbEtGSU5WUHVKbGtkMUFIR01WZkRBV01TYTBvRVg",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.934939+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru: Seven arrested, including two rowdy-sheeters, for plotting revenge - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "dd024910135a3b4f",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Police arrested man for reporting Bangladeshi illegal immigrants, Karnataka HC stays probe: Details - opindia.",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRzlDTGZTV3BhZ3FON3lCaXFFRGZzQml3cDZ5MkJTRi1WaG1sanBuUU50ZU9TSzZfUi1NdmdQMnFpQzdqY3pTOGp5eDk1a253QXpvaGY5R1kyWjU3ZG1wSS1sbE12ME9uQmpqVUpTVXg5cWNjaDV",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.934972+00:00",
+    "keywords_hit": [
+      "legal issue"
+    ],
+    "raw_text": "Bengaluru Police arrested man for reporting Bangladeshi illegal immigrants, Karnataka HC stays probe: Details - opindia.",
+    "location": "bengaluru",
+    "crime_type": "legal issue",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "ec7e71c2ab4094f7",
+    "source": "rss_live_google_blr_police",
+    "title": "Man arrested for harassing woman waiting for cab in Bengaluru - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOby1mYjNOUGJBWmNBbnFPX3FucGFOUXNuOGtNSWxJaWMzcG1sX1ZEdlluNDRUOGJQeDdZQV9KRldlZWVkckcyYWxOZ1E3UldZVFdad25wOXJUaGhvN1lLRTVLRWpBbUxzNFliU19ZejZDVDRVTzF",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.934984+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Man arrested for harassing woman waiting for cab in Bengaluru - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1a998f3ec8296ba9",
+    "source": "rss_live_google_blr_police",
+    "title": "Raid on HSR Layout villa over rave party in Bengaluru; three arrested - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPa3puTjVEclFyTWlBNUlzZlVLMTAtR2lrdkhadm1GdDg2bWlpX0E3cTJBc1ZTZ2x6TmZHXzVGZkVydzBjRDYwZjAzRkxUbU9HZU9TcE9aendmQ1ZqWlRpRFV1NXRpME5MVklBM1RhZnBFV2RaYnZ",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.934992+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Raid on HSR Layout villa over rave party in Bengaluru; three arrested - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "55d7c6b0b8f63fb5",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru police bust fake RC racket; four arrested, luxury cars seized - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPWVlxZk9kUGNGZDN5U0VMdHVpU0Jrbjd5YVM4enVBWG11QnFnQ2RodGhWZ2lSWVZneU9oYUtRZVBvRDNNa0hlNTRpQ2V1QTQxNTdKNDFER0M5M0xJOHg4TzdkNE1VYWJGWlhKaU1QSzIxZUVHZzV",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.935005+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Bengaluru police bust fake RC racket; four arrested, luxury cars seized - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "e25f6f9720192fec",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: Serial wedding house theft accused arrested; 340 gm gold recovered - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQMUdNMjRTTlliMmF6bGxkNXVXS09Rek1INlRwY1ZZQmpNdWdlNkZWeGg2VDZqT24yb3hhcVpuSjNZeFh1NWpSV0RIS0VXX1IwdkJzdzB1ZHF5U1pXTGdNT3AyS0UtcTZvclBBaDRpaWh1M2VSel9",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.935012+00:00",
+    "keywords_hit": [
+      "burglary"
+    ],
+    "raw_text": "Bengaluru: Serial wedding house theft accused arrested; 340 gm gold recovered - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "burglary",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5883ae9feceacd6c",
+    "source": "rss_live_google_blr_police",
+    "title": "Two arrested for robbery in Bengaluru's Padarayanapura; gold, cash worth Rs 25.50 lakh recovered - Public TV English",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUkVnMGh3WDh3N1g0Q1pLQnFTV09TZXZMWmlsVXdhcVBXS2FhSmRxcVFHUXJFNktDSTlqcGcwWlRPYXBubG1DcFZsVnZnVWlLcEliWUx3bzU1QUd5Z09RbnlpaWtWeGNIR1hKT01FZjlMcmpSaXV",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.935021+00:00",
+    "keywords_hit": [
+      "burglary"
+    ],
+    "raw_text": "Two arrested for robbery in Bengaluru's Padarayanapura; gold, cash worth Rs 25.50 lakh recovered - Public TV English",
+    "location": "bengaluru",
+    "crime_type": "burglary",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9f3d2beffedc8a0d",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru robbery: Two arrested, Rs 25.5 lakh recovered - The News Mill",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRjhMNVZKOWtienpVUDF3Sk04cXA4NlBXMWN2NFNmSDZHcUZCUmdtSlhjZDRNYVFrYjJTelI3bDhiSnVYWV9qZWxTaXlScXB2eE9Ed2RBcjVna3FMU3RJZlZBY1VVWTJBN2FjbXFyYWt6M252M3p",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.935032+00:00",
+    "keywords_hit": [
+      "burglary"
+    ],
+    "raw_text": "Bengaluru robbery: Two arrested, Rs 25.5 lakh recovered - The News Mill",
+    "location": "bengaluru",
+    "crime_type": "burglary",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "415fe6f41af99bcd",
+    "source": "rss_live_google_blr_police",
+    "title": "Fruit vendor Arrested in record time by Ramamurthynagar police for Sexually Harassing Woman Waiting for Cab in Bengaluru",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQd3Z0Q3Z6aXpuSm8tajZneEJpVS1ibWZ3Nk9mTXBPMGFZWVgtdlJhUHBZWG5qX3llRW1MVl9zRTlwYW9DNVFQTUFXYlhQTWxlYU9wbTBobTFQQXNzN3daLWxNR3VJWGg1ajBIdkVHeGl2ZVd0bGV",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.935038+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Fruit vendor Arrested in record time by Ramamurthynagar police for Sexually Harassing Woman Waiting for Cab in Bengaluru",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9e218a9141eaa8e0",
+    "source": "rss_live_google_blr_police",
+    "title": "Woman arrested for performing 'black magic' on judge's chair in Karnataka court - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQaFdnZGU4R01iNnBERGM5S3ViVHhWTU9HOHFLUVZxVzBTdFVZWmZXd0JrRnd2a2M4YWY5STJIUDdKUGk0UkdBWmx2UThEODI0NGZrQzRTei1tcW9jMU1Qa1k4X2tLLU1UU3JlZHo1SHVCYm5TV21",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.935044+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Woman arrested for performing 'black magic' on judge's chair in Karnataka court - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a627801bd32a4f64",
+    "source": "rss_live_indianexpress_blr",
+    "title": "‘Nothing nice about NICE, farmers robbed’: Court on Bengaluru-Mysuru link project",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/karnataka-high-court-bengaluru-mysuru-nice-project-audit-10809212/",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.935056+00:00",
+    "keywords_hit": [
+      "theft"
+    ],
+    "raw_text": "‘Nothing nice about NICE, farmers robbed’: Court on Bengaluru-Mysuru link project",
+    "location": "bengaluru",
+    "crime_type": "theft",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "8df97badc393b0fe",
+    "source": "rss_live_indianexpress_blr",
+    "title": "‘Only police were provoked’: Civil rights group slams Bengaluru FIR over Umar Khalid posters",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/civil-rights-group-slams-bengaluru-fir-umar-khalid-posters-10809061/",
+    "published_at": "2026-07-29T00:00:00Z",
+    "fetched_at": "2026-07-29T15:20:42.935065+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "‘Only police were provoked’: Civil rights group slams Bengaluru FIR over Umar Khalid posters",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "4d929937656cfc88",
+    "source": "rss_live_google_blr_crime",
+    "title": "Woman stabbed by brother over domestic dispute in Bengaluru - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcFoxbkRaMFU0bzNwVFRMUU9FcjlIYTY0MGpESHFiejhjUlg4aWhHN2M4aEtBNUFYYnY5UGNSRnhRUTNNcXY2dmxGejloUlRJY2lGcXdZU0w5WDZKcDJxc2w0R0I4cmRkLUlUaHE1YzVGck9LUzN",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.116958+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Woman stabbed by brother over domestic dispute in Bengaluru - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "22db709d1b67a83b",
+    "source": "rss_live_google_blr_police",
+    "title": "SIR drive turns violent in Bengaluru: Official punched in face, 2 men arrested - The Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObzBZcVJWenIzSzZOa05CWWpEZHRYdVF0YzZTMTBQaFNGZjlqcHVsWERGTVRZUGV3VEVWS1BWaC1rWjJSY18xY3BTUFQ3WUpwV0NXcTJ5ZWkwbC1wZnhBYlFCZGI4U1dNVXp3amVVckdfSVo5VFc",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.116988+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "SIR drive turns violent in Bengaluru: Official punched in face, 2 men arrested - The Indian Express",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "08d94543294f305a",
+    "source": "rss_live_google_blr_police",
+    "title": "SIR survey team assaulted in Bengaluru's DJ Halli; 2 arrested - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOX2IzVjJFR1h2UWZVSWFSeFdnNG1mYmNockNPeDFHaWVDM2d6NEx3SnZsb216bDdWQkpjXzN0ZHQ5R2twNnRUZWF2dXRQV01oRWppNWV2dlpnU0hjcWVrNXhBZXNiTGp4cWVIb204bHhES0J4bWN",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.116999+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "SIR survey team assaulted in Bengaluru's DJ Halli; 2 arrested - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "e21532a173c21a41",
+    "source": "rss_live_google_blr_police",
+    "title": "US-based doctor loses Rs 1 crore gold in Bengaluru theft; accused arrested - Medical Dialogues",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPb2pOWHF2RWtpT2JFX0FpY0o0T3dBUm9pZXRTSWJUcHhjMFE3azBwRHAzRzRINXUxM1hFM3hhenZ3b3R3RVFsM1pjTllSaWhxUHE1VklveGNyd1BWZmRzZGhPTkpRVEF2LWlSaHd2LXAxWkdEMjh",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.117007+00:00",
+    "keywords_hit": [
+      "burglary"
+    ],
+    "raw_text": "US-based doctor loses Rs 1 crore gold in Bengaluru theft; accused arrested - Medical Dialogues",
+    "location": "bengaluru",
+    "crime_type": "burglary",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "aae689b606dfb0fb",
+    "source": "rss_live_google_blr_police",
+    "title": "CCB police raid illegal house party in Bengaluru; 3 arrested - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOWxtbHljeU9PWDY0V1g0akp1LWpUTmwtNHZlLVBjNndCVDdfWU5zNlhSdlk2T3R6bGk0M1NNUURpLTB2cmUwcVJBVG11eVc3cUV6R3dhYkZZeVpwaFR3WXE1ZXcwR0JLdTBXMXVvR1RUQnpIMTF",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.117020+00:00",
+    "keywords_hit": [
+      "illegal gathering"
+    ],
+    "raw_text": "CCB police raid illegal house party in Bengaluru; 3 arrested - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "illegal gathering",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "4077f99b7d0d3911",
+    "source": "rss_live_google_blr_police",
+    "title": "Cop arrested after woman alleges misconduct on Bengaluru bus - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWnZyamh1UU45cUZKSHY2QTB5aWxxRnJPTzRyRWtxMUtKX3MzRWs4WjA1cXNwZjJwcV9mTUpqRDZYNnRvSjRER3JUTTFFcEdlYVV6c1FVTlFVQVNoTm5tTDQ0dWgwaHR2Y1hkUjJNWFNnLW5neDN",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.117027+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Cop arrested after woman alleges misconduct on Bengaluru bus - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "5b7f02cd6e1fda1e",
+    "source": "rss_live_google_blr_police",
+    "title": "Rave party in Bengaluru villa taken on rent busted; 3 organisers arrested - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQV2U4bGdxcUxlenZ6V21rT2xXVnpuMWlBY1FUSFdpMDlNZFg4enFaSzhaaEEtZllyUnFobERnWmtfQXN4amlUUS1iZnhzWDZxN0tpOXpZWFFYcEFDcWpUeDdJVkxLU0t1MFo0TzZ0LXNwb3dTUHJ",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.117034+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Rave party in Bengaluru villa taken on rent busted; 3 organisers arrested - The Times of India",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "73d76ff447dd952a",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru cop assaulted after college student alleges misconduct on BMTC bus; he files counter-complaint - The Times of ",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNZGJXQVhpMGQzNDdJODBJc0prY0RRUjlzWHdUajF2a1QzSUswZ2puWl9HeVlrbFpEMHRWRjhtSUZscGxyV3h5RU5nMTJONzdoblQzYnpvdnRBNG5yM0pQRThzWXBMWFNyMlUwMThGYTlnNVlfS0d",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.117041+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru cop assaulted after college student alleges misconduct on BMTC bus; he files counter-complaint - The Times of ",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "a32cdfc8085b75ba",
+    "source": "rss_live_google_blr_police",
+    "title": "Rave party busted at HSR Layout villa in Bengaluru; 3 held for organising illegal villa event, allowing h - The Times of",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOR1VJdG5wQUpyZmtVa2RHTXB4TGlnVHhLb2V6bU9aMDNBb1lpZ2RNcWtFS0hKYjRJbXluR090ZGFBcTJPSERhazM3TU93N05Qc2R0TDhiYUdTVy1RUThjUEFWVGotdDkzWXE0U3ExSVVyQU9vZjB",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.117048+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Rave party busted at HSR Layout villa in Bengaluru; 3 held for organising illegal villa event, allowing h - The Times of",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "979b5bf47b9dc61b",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru man arrested for sexual harassment allegations - thenewsmill.com",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOY05LSmI0dlloUW9LZVZQeTZ1UWtmR3J2emEyR05hOUloWUl6eklvbDlBcEdpbGx2ZEt1RVZWNkJYWE9IdTMxUmNxSmtKY1ZfMThEdVYwU1BSbWxDUnNGOVc2Y2x2ODdmMnh5aXNrRFlreUdxdDV",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.117054+00:00",
+    "keywords_hit": [
+      "harassment"
+    ],
+    "raw_text": "Bengaluru man arrested for sexual harassment allegations - thenewsmill.com",
+    "location": "bengaluru",
+    "crime_type": "harassment",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "2938200b8df828c6",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru robbery: Two arrested, Rs 25.5 lakh recovered - thenewsmill.com",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRjhMNVZKOWtienpVUDF3Sk04cXA4NlBXMWN2NFNmSDZHcUZCUmdtSlhjZDRNYVFrYjJTelI3bDhiSnVYWV9qZWxTaXlScXB2eE9Ed2RBcjVna3FMU3RJZlZBY1VVWTJBN2FjbXFyYWt6M252M3p",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.117062+00:00",
+    "keywords_hit": [
+      "burglary"
+    ],
+    "raw_text": "Bengaluru robbery: Two arrested, Rs 25.5 lakh recovered - thenewsmill.com",
+    "location": "bengaluru",
+    "crime_type": "burglary",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "f5e572dd8ac73f2f",
+    "source": "rss_live_indianexpress_blr",
+    "title": "SIR drive turns violent in Bengaluru: Official punched in face, 2 men arrested",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-sir-assault-government-official-two-arrested-10810434/",
+    "published_at": "2026-07-30T00:00:00Z",
+    "fetched_at": "2026-07-30T16:14:35.117068+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "SIR drive turns violent in Bengaluru: Official punched in face, 2 men arrested",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
   }
 ]

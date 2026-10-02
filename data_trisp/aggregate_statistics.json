@@ -1,0 +1,319 @@
+{
+  "overall": {
+    "label": "Overall",
+    "n": 4200,
+    "b1": {
+      "mean_cost": 11808.4324,
+      "mean_time": 22.098
+    },
+    "b2": {
+      "mean_cost": 11563.2326,
+      "mean_time": 22.794,
+      "mean_acr": 2.0058,
+      "acr_ci_lo": 1.9155,
+      "acr_ci_hi": 2.0961,
+      "mean_latency": 1.1988
+    },
+    "b3": {
+      "mean_cost": 11657.6595,
+      "mean_time": 23.128,
+      "mean_acr": 1.2519,
+      "acr_ci_lo": 1.1327,
+      "acr_ci_hi": 1.3711,
+      "mean_latency": 1.3116
+    },
+    "trisp": {
+      "mean_cost": 11557.559,
+      "mean_time": 22.903,
+      "mean_acr": 2.0534,
+      "acr_ci_lo": 1.9629,
+      "acr_ci_hi": 2.1439,
+      "mean_latency": 1.1707
+    },
+    "trisp_vs_b1": {
+      "W": 5112003.0,
+      "p": 0.0,
+      "z": 48.97,
+      "n_eff": 3197,
+      "effect_r": 0.8661,
+      "stars": "***",
+      "cliffs_delta": 0.041,
+      "cliffs_interp": "negligible",
+      "wins": 3197,
+      "win_rate": 76.1
+    },
+    "trisp_vs_b2": {
+      "W": 1059240.0,
+      "p": 0.0,
+      "z": 33.04,
+      "n_eff": 1455,
+      "effect_r": 0.8662,
+      "stars": "***",
+      "cliffs_delta": 0.0011,
+      "cliffs_interp": "negligible",
+      "wins": 1455,
+      "win_rate": 34.6
+    },
+    "trisp_vs_b3": {
+      "W": 1376970.0,
+      "p": 0.0,
+      "z": 35.28,
+      "n_eff": 1659,
+      "effect_r": 0.8662,
+      "stars": "***",
+      "cliffs_delta": 0.0167,
+      "cliffs_interp": "negligible",
+      "wins": 1659,
+      "win_rate": 39.5
+    },
+    "b3_failures": 797,
+    "trisp_failures": 0
+  },
+  "by_tod": {
+    "day": {
+      "label": "TOD: Day",
+      "n": 1400,
+      "b1": {
+        "mean_cost": 11218.0391,
+        "mean_time": 22.218
+      },
+      "b2": {
+        "mean_cost": 10926.8792,
+        "mean_time": 23.031,
+        "mean_acr": 2.4958,
+        "acr_ci_lo": 2.3143,
+        "acr_ci_hi": 2.6773,
+        "mean_latency": 1.8108
+      },
+      "b3": {
+        "mean_cost": 11028.1109,
+        "mean_time": 23.454,
+        "mean_acr": 1.6459,
+        "acr_ci_lo": 1.405,
+        "acr_ci_hi": 1.8868,
+        "mean_latency": 1.9487
+      },
+      "trisp": {
+        "mean_cost": 10919.588,
+        "mean_time": 23.135,
+        "mean_acr": 2.5596,
+        "acr_ci_lo": 2.3773,
+        "acr_ci_hi": 2.7419,
+        "mean_latency": 1.7531
+      },
+      "trisp_vs_b1": {
+        "W": 586986.0,
+        "p": 0.0,
+        "z": 28.51,
+        "n_eff": 1083,
+        "effect_r": 0.8662,
+        "stars": "***",
+        "cliffs_delta": 0.0538,
+        "cliffs_interp": "negligible",
+        "wins": 1083,
+        "win_rate": 77.4
+      },
+      "trisp_vs_b2": {
+        "W": 122760.0,
+        "p": 0.0,
+        "z": 19.28,
+        "n_eff": 495,
+        "effect_r": 0.8665,
+        "stars": "***",
+        "cliffs_delta": 0.0017,
+        "cliffs_interp": "negligible",
+        "wins": 495,
+        "win_rate": 35.4
+      },
+      "trisp_vs_b3": {
+        "W": 141246.0,
+        "p": 0.0,
+        "z": 19.97,
+        "n_eff": 531,
+        "effect_r": 0.8664,
+        "stars": "***",
+        "cliffs_delta": 0.0203,
+        "cliffs_interp": "negligible",
+        "wins": 531,
+        "win_rate": 37.9
+      },
+      "b3_failures": 247,
+      "trisp_failures": 0
+    },
+    "twilight": {
+      "label": "TOD: Twilight",
+      "n": 1400,
+      "b1": {
+        "mean_cost": 12048.0779,
+        "mean_time": 22.381
+      },
+      "b2": {
+        "mean_cost": 11766.4565,
+        "mean_time": 23.418,
+        "mean_acr": 2.2803,
+        "acr_ci_lo": 2.1091,
+        "acr_ci_hi": 2.4515,
+        "mean_latency": 0.9416
+      },
+      "b3": {
+        "mean_cost": 11868.2362,
+        "mean_time": 23.76,
+        "mean_acr": 1.4712,
+        "acr_ci_lo": 1.247,
+        "acr_ci_hi": 1.6954,
+        "mean_latency": 0.9087
+      },
+      "trisp": {
+        "mean_cost": 11761.336,
+        "mean_time": 23.572,
+        "mean_acr": 2.3193,
+        "acr_ci_lo": 2.1482,
+        "acr_ci_hi": 2.4904,
+        "mean_latency": 0.8575
+      },
+      "trisp_vs_b1": {
+        "W": 533028.0,
+        "p": 0.0,
+        "z": 27.83,
+        "n_eff": 1032,
+        "effect_r": 0.8662,
+        "stars": "***",
+        "cliffs_delta": 0.0493,
+        "cliffs_interp": "negligible",
+        "wins": 1032,
+        "win_rate": 73.7
+      },
+      "trisp_vs_b2": {
+        "W": 104196.0,
+        "p": 0.0,
+        "z": 18.5,
+        "n_eff": 456,
+        "effect_r": 0.8665,
+        "stars": "***",
+        "cliffs_delta": 0.0012,
+        "cliffs_interp": "negligible",
+        "wins": 456,
+        "win_rate": 32.6
+      },
+      "trisp_vs_b3": {
+        "W": 195000.0,
+        "p": 0.0,
+        "z": 21.64,
+        "n_eff": 624,
+        "effect_r": 0.8664,
+        "stars": "***",
+        "cliffs_delta": 0.019,
+        "cliffs_interp": "negligible",
+        "wins": 624,
+        "win_rate": 44.6
+      },
+      "b3_failures": 350,
+      "trisp_failures": 0
+    },
+    "night": {
+      "label": "TOD: Night",
+      "n": 1400,
+      "b1": {
+        "mean_cost": 12159.1803,
+        "mean_time": 21.694
+      },
+      "b2": {
+        "mean_cost": 11996.3622,
+        "mean_time": 21.932,
+        "mean_acr": 1.2413,
+        "acr_ci_lo": 1.1479,
+        "acr_ci_hi": 1.3347,
+        "mean_latency": 0.8439
+      },
+      "b3": {
+        "mean_cost": 12076.6314,
+        "mean_time": 22.171,
+        "mean_acr": 0.6386,
+        "acr_ci_lo": 0.5044,
+        "acr_ci_hi": 0.7728,
+        "mean_latency": 1.0774
+      },
+      "trisp": {
+        "mean_cost": 11991.7529,
+        "mean_time": 22.0,
+        "mean_acr": 1.2813,
+        "acr_ci_lo": 1.1883,
+        "acr_ci_hi": 1.3743,
+        "mean_latency": 0.9014
+      },
+      "trisp_vs_b1": {
+        "W": 585903.0,
+        "p": 0.0,
+        "z": 28.49,
+        "n_eff": 1082,
+        "effect_r": 0.8662,
+        "stars": "***",
+        "cliffs_delta": 0.0262,
+        "cliffs_interp": "negligible",
+        "wins": 1082,
+        "win_rate": 77.3
+      },
+      "trisp_vs_b2": {
+        "W": 127260.0,
+        "p": 0.0,
+        "z": 19.45,
+        "n_eff": 504,
+        "effect_r": 0.8665,
+        "stars": "***",
+        "cliffs_delta": 0.0018,
+        "cliffs_interp": "negligible",
+        "wins": 504,
+        "win_rate": 36.0
+      },
+      "trisp_vs_b3": {
+        "W": 127260.0,
+        "p": 0.0,
+        "z": 19.45,
+        "n_eff": 504,
+        "effect_r": 0.8665,
+        "stars": "***",
+        "cliffs_delta": 0.015,
+        "cliffs_interp": "negligible",
+        "wins": 504,
+        "win_rate": 36.0
+      },
+      "b3_failures": 200,
+      "trisp_failures": 0
+    }
+  },
+  "ablation": {
+    "no_cell": {
+      "n": 600,
+      "mean_delta_pct": 0.6304,
+      "ci": [
+        0.4542,
+        0.8066
+      ],
+      "wilcoxon_p": 0.0,
+      "wilcoxon_z": 11.21,
+      "stars": "***"
+    },
+    "no_police": {
+      "n": 600,
+      "mean_delta_pct": 1.2312,
+      "ci": [
+        1.0097,
+        1.4527
+      ],
+      "wilcoxon_p": 0.0,
+      "wilcoxon_z": 13.85,
+      "stars": "***"
+    },
+    "no_hospital": {
+      "n": 600,
+      "mean_delta_pct": 1.1021,
+      "ci": [
+        0.8894,
+        1.3147
+      ],
+      "wilcoxon_p": 0.0,
+      "wilcoxon_z": 13.8,
+      "stars": "***"
+    }
+  }
+}

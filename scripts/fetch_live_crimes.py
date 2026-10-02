@@ -1,10 +1,14 @@
+from ollama import Client
 import sys, os, json, hashlib, html, urllib.request, re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
+
+client = Client(host="http://100.69.213.69:11434")
+
 sys.stdout.reconfigure(encoding="utf-8")
 
-OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://localhost:11434")
+OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://100.69.213.69:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral:7b-instruct-v0.3-q4_K_M")
 
 RSS_FEEDS = [

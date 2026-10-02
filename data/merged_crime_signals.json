@@ -1,13 +1,13 @@
 {
   "version": "v1.0",
-  "generated": "2026-07-14T06:19:33Z",
+  "generated": "2026-07-30T16:14:35Z",
   "summary": {
     "fir_records": 1259,
-    "rss_records": 272,
-    "total_signals": 1531,
+    "rss_records": 459,
+    "total_signals": 1718,
     "rss_geocoding_stats": {
-      "total": 477,
-      "already_coords": 211,
+      "total": 664,
+      "already_coords": 398,
       "from_location": 0,
       "from_regex": 61,
       "failed": 205,
@@ -15328,6 +15328,1876 @@
       "location": "bengaluru",
       "geocode_method": "existing_coords",
       "date": "2026-07-14"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "robbery",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "theft",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9166,
+      "lon": 77.6101,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "btm",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.985,
+      "lon": 77.601,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "shivajinagar",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "robbery",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "robbery",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "robbery",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "theft",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "robbery",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "robbery",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "robbery",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "theft, assault",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "theft",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "null",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "politics",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "accident",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-23"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-24"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-24"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-24"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-24"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-24"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-24"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-24"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-24"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "burglary",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-25"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-26"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "null",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-27"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "theft",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 3,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-28"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "legal issue",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "fraud",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "burglary",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "burglary",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "burglary",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "theft",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "other",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-29"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "burglary",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "illegal gathering",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "drugs",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "harassment",
+      "severity_score": 1,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "burglary",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "assault",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-07-30"
     }
   ]
 }

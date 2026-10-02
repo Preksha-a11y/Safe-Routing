@@ -1,0 +1,68 @@
+{
+  "tests": [
+    {
+      "label": "B2 vs B1 (all)",
+      "W_plus": 0,
+      "z_score": -44.4255,
+      "p_value": 0.0,
+      "n_effective": 2631,
+      "significant_05": true,
+      "effect_size_r": 0.8661,
+      "effect_interp": "large",
+      "mean_gain_pct": 2.0058,
+      "wins": 2631,
+      "losses": 0,
+      "n_total": 4200,
+      "tod_filter": null,
+      "metric": "raw_safety_cost"
+    },
+    {
+      "label": "B2 vs B1 (day)",
+      "W_plus": 0,
+      "z_score": -26.1606,
+      "p_value": 8.320201523150794e-151,
+      "n_effective": 912,
+      "significant_05": true,
+      "effect_size_r": 0.8664,
+      "effect_interp": "large",
+      "mean_gain_pct": 2.4958,
+      "wins": 912,
+      "losses": 0,
+      "n_total": 1400,
+      "tod_filter": "day",
+      "metric": "raw_safety_cost"
+    },
+    {
+      "label": "B2 vs B1 (twilight)",
+      "W_plus": 0,
+      "z_score": -25.6832,
+      "p_value": 2.0024873886426914e-145,
+      "n_effective": 879,
+      "significant_05": true,
+      "effect_size_r": 0.8664,
+      "effect_interp": "large",
+      "mean_gain_pct": 2.2803,
+      "wins": 879,
+      "losses": 0,
+      "n_total": 1400,
+      "tod_filter": "twilight",
+      "metric": "raw_safety_cost"
+    },
+    {
+      "label": "B2 vs B1 (night)",
+      "W_plus": 0,
+      "z_score": -25.1073,
+      "p_value": 4.5898639493227795e-139,
+      "n_effective": 840,
+      "significant_05": true,
+      "effect_size_r": 0.8664,
+      "effect_interp": "large",
+      "mean_gain_pct": 1.2413,
+      "wins": 840,
+      "losses": 0,
+      "n_total": 1400,
+      "tod_filter": "night",
+      "metric": "raw_safety_cost"
+    }
+  ]
+}

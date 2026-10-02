@@ -11,10 +11,16 @@ import geopandas as gpd
 import pandas as pd
 from sqlalchemy import create_engine, text
 import os
+import argparse
 
 DB_URL = 'postgresql://postgres:postgres@localhost:5432/crisp'
 
 def main():
+    parser = argparse.ArgumentParser(description="CRISP v1.0 PostGIS schema setup")
+    parser.add_argument("--force", action="store_true",
+                        help="Drop and recreate tables (WARNING: destroys existing data)")
+    args = parser.parse_args()
+
     print("Connecting to PostGIS database...")
     try:
         engine = create_engine(DB_URL)
@@ -62,9 +68,11 @@ def main():
         
         # Create PostGIS-compatible table with explicit schema
         with engine.begin() as conn:
+            if args.force:
+                print("  [--force] Dropping existing crimes table...")
+                conn.execute(text("DROP TABLE IF EXISTS crimes CASCADE;"))
             conn.execute(text("""
-                DROP TABLE IF EXISTS crimes CASCADE;
-                CREATE TABLE crimes (
+                CREATE TABLE IF NOT EXISTS crimes (
                     id              SERIAL PRIMARY KEY,
                     crime_id        VARCHAR(50),
                     crime_type      VARCHAR(100),
@@ -105,9 +113,11 @@ def main():
         cei_df = pd.read_csv(cei_path)
         
         with engine.begin() as conn:
+            if args.force:
+                print("  [--force] Dropping existing crime_edge_influence table...")
+                conn.execute(text("DROP TABLE IF EXISTS crime_edge_influence;"))
             conn.execute(text("""
-                DROP TABLE IF EXISTS crime_edge_influence;
-                CREATE TABLE crime_edge_influence (
+                CREATE TABLE IF NOT EXISTS crime_edge_influence (
                     id              SERIAL PRIMARY KEY,
                     u               BIGINT,
                     v               BIGINT,

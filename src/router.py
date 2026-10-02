@@ -388,7 +388,7 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
     return pareto_front
 
 
-# ── PUBLIC WRAPPER: Bidirectional → fallback Unidirectional ─────────────────
+# ── PUBLIC WRAPPER ───────────────────────────────────────────────────────
 def namoa_star(G: nx.MultiDiGraph,
                source: str,
                target: str,
@@ -399,39 +399,10 @@ def namoa_star(G: nx.MultiDiGraph,
                time_limit_s: float = 30.0,
                heuristic_fn: callable = None,
                dyn: dict        = None,
-               log_prefix: str  = "[NAMOA*]",
-               bidirectional: bool = False) -> List[Label]:
+               log_prefix: str  = "[NAMOA*]") -> List[Label]:
     """
-    Public NAMOA* entry point.
-
-    bidirectional=False (default): original unidirectional NAMOA* — FASTER.
-                                   Bidirectional NAMOA* is slower for Pareto
-                                   search: both directions must run to completion
-                                   to find all non-dominated paths (unlike
-                                   single-objective where you stop at meeting node).
-                                   Kept as experimental / future-work only.
-
-    bidirectional=True : uses bidir_namoa.namoa_star_bidir (experimental)
-
-    ALL existing callers work unchanged.
+    Public NAMOA* entry point (unidirectional).
     """
-    if bidirectional:
-        try:
-            from bidir_namoa import namoa_star_bidir
-            return namoa_star_bidir(
-                G, source, target,
-                mode=mode, tod=tod,
-                epsilon=epsilon,
-                max_labels=max_labels,
-                time_limit_s=time_limit_s,
-                heuristic_fn=heuristic_fn,
-                dyn=dyn,
-            )
-        except Exception as _bidir_err:
-            # Any error in bidir → fall back silently to unidirectional
-            print(f"  {log_prefix} Bidir fallback to unidir: {_bidir_err}")
-
-    # Unidirectional (original implementation)
     return _namoa_star_unidir(
         G, source, target,
         mode=mode, tod=tod,
@@ -860,9 +831,12 @@ def update_live_crime(G: nx.MultiDiGraph, lat: float, lon: float, severity: floa
     """
     Live in-memory graph update for new crime events (Streaming KDE).
     
-    Finds nearest node, runs 2km bounded Dijkstra, applies Gaussian decay,
-    updates crime_influence and recalculates safe_weights instantly.
-    This avoids having to rebuild the entire graph from disk.
+    Finds nearest edge, runs 2km bounded Dijkstra from both endpoints,
+    applies Gaussian decay, updates crime_influence and recalculates
+    safe_weights instantly.  This avoids rebuilding the entire graph.
+
+    Bug #8 fix: snaps to nearest *edge* (not node) so that crimes near
+    the midpoint of long edges are not missed.
     """
     try:
         import osmnx as ox
@@ -880,17 +854,31 @@ def update_live_crime(G: nx.MultiDiGraph, lat: float, lon: float, severity: floa
     )
     max_crime = max(max_crime, 1.0)
     
-    # 2. Find nearest node
-    nearest_node = ox.distance.nearest_nodes(G, X=lon, Y=lat)
-    nearest_node = str(nearest_node)
-    
-    if nearest_node not in G:
-        print("[Live] Error: Nearest node not found in graph.")
+    # 2. Find nearest edge and use both endpoints as Dijkstra seeds
+    #    (Bug #8 fix: nearest_edges instead of nearest_nodes)
+    try:
+        u_near, v_near, _key = ox.distance.nearest_edges(G, X=lon, Y=lat)
+        seed_nodes = list({str(u_near), str(v_near)})
+    except Exception:
+        # Fallback to nearest node if edge lookup fails
+        nearest_node = str(ox.distance.nearest_nodes(G, X=lon, Y=lat))
+        seed_nodes = [nearest_node]
+
+    seed_nodes = [n for n in seed_nodes if n in G]
+    if not seed_nodes:
+        print("[Live] Error: No valid seed nodes found in graph.")
         return
         
-    # 3. Bounded Dijkstra (2000m)
-    subgraph = nx.ego_graph(G, nearest_node, radius=2000, distance='length')
-    lengths = nx.single_source_dijkstra_path_length(subgraph, nearest_node, weight='length')
+    # 3. Bounded Dijkstra (2000m) from each seed node, merge distances
+    lengths = {}
+    for seed in seed_nodes:
+        subgraph = nx.ego_graph(G, seed, radius=2000, distance='length')
+        seed_lengths = nx.single_source_dijkstra_path_length(subgraph, seed, weight='length')
+        for node, dist in seed_lengths.items():
+            # Keep the shorter distance if reachable from both endpoints
+            if node not in lengths or dist < lengths[node]:
+                lengths[node] = dist
+
     
     SIGMA = 500.0
     W_CRIME = 0.25         # Matches risk_engine.py

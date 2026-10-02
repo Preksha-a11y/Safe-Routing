@@ -215,10 +215,12 @@ def run_tsa(G_full, G_sub_graph, p_mode, p_tod, p_dyn, p_src, p_tgt):
         h_euc = make_heuristic(G_full, p_tgt, p_mode)
         par = namoa_star(G_full, p_src, p_tgt, mode=p_mode, tod=p_tod, epsilon=e_adap, heuristic_fn=h_euc, dyn=p_dyn, time_limit_s=15.0)
         if par:
-            p_size = len(par)
             cands = list(par)
+            if fast_p.g_time < min(L.g_time for L in cands):
+                cands.append(fast_p)
             if safe_p.g_safe < min(L.g_safe for L in cands):
                 cands.append(safe_p)
+            p_size = len(cands) # user-facing set = NAMOA* ∪ probes
             ts_safest = min(cands, key=lambda L: L.g_safe)
         else:
             ts_safest = safe_p
@@ -307,6 +309,12 @@ for i, q in enumerate(queries):
         results.append({
             "query_id": i, "timestamp": now.strftime('%Y-%m-%d %H:%M:%S'),
             "src_zone": q.src_zone, "tgt_zone": q.tgt_zone, "dist_m": q.dist_m, "mode": mode, "tod": tod,
+            "live_traffic_mult": dyn_live.get("traffic_mult"),
+            "live_traffic_label": dyn_live.get("traffic_label"),
+            "live_traffic_source": dyn_live.get("traffic_source"),
+            "live_weather_desc": dyn_live.get("weather_desc"),
+            "live_r_weather": dyn_live.get("r_weather"),
+            "live_weather_source": dyn_live.get("weather_source"),
             "b1_safety_cost": round(b1_safe, 4), "b1_time_min": round(b1_tmin, 3), "b1_cost_norm": round(b1_norm, 6),
             "b2_safety_cost": round(std_safe, 4), "b2_time_min": round(std_tmin, 3), "b2_cost_norm": round(std_norm, 6),
             "b2_pareto_size": std_pareto_size, "b2_latency_s": round(std_namoa_latency, 3), "b2_gain_pct": round(std_gain, 4), "b2_gain_acr_pct": round(std_gain_acr, 4),
