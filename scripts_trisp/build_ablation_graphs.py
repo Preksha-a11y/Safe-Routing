@@ -56,15 +56,15 @@ def main():
     print(f"Max crime influence found: {max_crime}")
     print(f"Max POI count found: {max_poi_count}")
 
-    # Base Weights
-    W_CRIME_BASE = 0.25
-    W_LIGHT_BASE = 0.20
-    W_TRAFFIC_BASE = 0.05
-    W_WEATHER_BASE = 0.05
-    W_CROWD_BASE = 0.15
-    W_COVER_BASE = 0.15
+    # Base Weights (Table 2 Pedestrian Profile)
+    W_CRIME_BASE = 0.28
+    W_LIGHT_BASE = 0.22
+    W_TRAFFIC_BASE = 0.12
+    W_WEATHER_BASE = 0.04
+    W_CROWD_BASE = 0.08
+    W_COVER_BASE = 0.12
     W_POLICE_BASE = 0.10
-    W_HOSPITAL_BASE = 0.05
+    W_HOSPITAL_BASE = 0.04
 
     variants = [
         ("no_cell", W_COVER_BASE, {"cover": 0.0, "police": W_POLICE_BASE, "hospital": W_HOSPITAL_BASE}),

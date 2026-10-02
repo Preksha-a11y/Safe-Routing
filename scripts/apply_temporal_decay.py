@@ -275,9 +275,9 @@ def renormalize_graph(G: nx.MultiDiGraph) -> dict:
 
         length = float(data.get("length", 1.0))
 
-        # Pedestrian profile weights (same as risk_engine.py baseline)
-        W = dict(crime=0.25, light=0.20, traffic=0.05, weather=0.05,
-                 coverage=0.15, police=0.10, hospital=0.05, crowd=0.15)
+        # Pedestrian profile weights (Table 2 / router.py WEIGHT_PROFILES)
+        W = dict(crime=0.28, light=0.22, traffic=0.12, weather=0.04,
+                 coverage=0.12, police=0.10, hospital=0.04, crowd=0.08)
 
         risk_day = (
             W["crime"]    * r_crime      +

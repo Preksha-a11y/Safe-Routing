@@ -59,9 +59,18 @@ MAX_RADIUS      = 2000.0     # max road distance to propagate influence
 PENALTY_MULT    = 4.0        # must match risk_engine.py PENALTY_MULTIPLIER
 MIN_INFLUENCE   = 1e-4       # prune negligible contributions
 
-# Weight profile — must match risk_engine.py
-W = dict(crime=0.25, light=0.20, traffic=0.05, weather=0.05,
-         coverage=0.15, police=0.10, hospital=0.05, crowd=0.15)
+# Weight profiles — mode-specific profiles from Table 2 / router.py
+WEIGHT_PROFILES = {
+    "pedestrian": dict(crime=0.28, light=0.22, traffic=0.12, weather=0.04,
+                       coverage=0.12, police=0.10, hospital=0.04, crowd=0.08),
+    "twowheeler": dict(crime=0.25, light=0.18, traffic=0.15, weather=0.10,
+                       coverage=0.10, police=0.08, hospital=0.05, crowd=0.09),
+    "auto":       dict(crime=0.25, light=0.13, traffic=0.14, weather=0.08,
+                       coverage=0.10, police=0.10, hospital=0.05, crowd=0.15),
+    "car":        dict(crime=0.25, light=0.10, traffic=0.20, weather=0.10,
+                       coverage=0.10, police=0.10, hospital=0.05, crowd=0.10),
+}
+W = WEIGHT_PROFILES["pedestrian"]
 
 
 # ── Spatial decay (road-network Gaussian) ─────────────────────────────────────
@@ -238,7 +247,44 @@ def renormalize_graph(G: nx.MultiDiGraph) -> Dict:
 
         length = float(data.get("length", 1.0))
 
-        # 8-factor composite risk per TOD
+        # Calculate routing weights for each mode-specific profile
+        for mode_name, w_mode in WEIGHT_PROFILES.items():
+            r_day = (w_mode['crime'] * r_c) + \
+                    (w_mode['light'] * 0.0) + \
+                    (w_mode['traffic'] * r_traffic) + \
+                    (w_mode['weather'] * r_weather) + \
+                    (w_mode['coverage'] * r_coverage) + \
+                    (w_mode['police'] * r_police) + \
+                    (w_mode['hospital'] * r_medical) + \
+                    (w_mode['crowd'] * r_crowd_day)
+
+            r_twilight = (w_mode['crime'] * r_c) + \
+                         (w_mode['light'] * r_light_twilight) + \
+                         (w_mode['traffic'] * r_traffic) + \
+                         (w_mode['weather'] * r_weather) + \
+                         (w_mode['coverage'] * r_coverage) + \
+                         (w_mode['police'] * r_police) + \
+                         (w_mode['hospital'] * r_medical) + \
+                         (w_mode['crowd'] * r_crowd_twilight)
+
+            r_night = (w_mode['crime'] * r_c) + \
+                      (w_mode['light'] * r_light_night) + \
+                      (w_mode['traffic'] * r_traffic) + \
+                      (w_mode['weather'] * r_weather) + \
+                      (w_mode['coverage'] * r_coverage) + \
+                      (w_mode['police'] * r_police) + \
+                      (w_mode['hospital'] * r_medical) + \
+                      (w_mode['crowd'] * r_crowd_night)
+
+            r_day = max(0.0, min(1.0, r_day))
+            r_twilight = max(0.0, min(1.0, r_twilight))
+            r_night = max(0.0, min(1.0, r_night))
+
+            data[f'safe_weight_{mode_name}_day'] = length * (1.0 + (r_day * PENALTY_MULT))
+            data[f'safe_weight_{mode_name}_twilight'] = length * (1.0 + (r_twilight * PENALTY_MULT))
+            data[f'safe_weight_{mode_name}_night'] = length * (1.0 + (r_night * PENALTY_MULT))
+
+        # Baseline risk (pedestrian profile)
         risk_day = max(0.0, min(1.0,
             W["crime"]    * r_c          +
             W["light"]    * 0.0          +   # daytime — no light penalty
@@ -274,9 +320,9 @@ def renormalize_graph(G: nx.MultiDiGraph) -> Dict:
         data["risk_index_twilight"]  = risk_twilight
         data["risk_index_night"]     = risk_night
 
-        data["safe_weight_day"]      = length * (1.0 + risk_day      * PENALTY_MULT)
-        data["safe_weight_twilight"] = length * (1.0 + risk_twilight  * PENALTY_MULT)
-        data["safe_weight_night"]    = length * (1.0 + risk_night     * PENALTY_MULT)
+        data["safe_weight_day"]      = data["safe_weight_pedestrian_day"]
+        data["safe_weight_twilight"] = data["safe_weight_pedestrian_twilight"]
+        data["safe_weight_night"]    = data["safe_weight_pedestrian_night"]
 
         updated += 1
 

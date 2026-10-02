@@ -67,53 +67,94 @@ Safe---Routing/
 pip install networkx osmnx scipy numpy matplotlib python-docx shapely
 ```
 
-### Mistral-7B (LLM pipeline)
-```bash
-# Install Ollama
-curl -fsSL https://ollama.com/install.sh | sh
-ollama pull mistral:7b-instruct-v0.3-q4_K_M
-```
+### 🤖 LLM Crime Intelligence Setup (Ollama)
 
-### PostGIS (crime edge influence)
-```
-PostgreSQL 14+ with PostGIS 3.3 extension
-Database: crisp
-Tables: crime_events, edges, crime_edge_influence
+1. **Install and Start Ollama**:
+   * Download and install [Ollama](https://ollama.com).
+   * Ensure Ollama is running (`ollama serve` or via the desktop app).
+
+2. **Pull Your Preferred Model**:
+   ```bash
+   # Recommended default (4-bit quantized Mistral 7B)
+   ollama pull mistral:7b-instruct-v0.3-q4_0
+
+   # Or standard mistral
+   ollama pull mistral
+
+   # Lightweight alternative
+   ollama pull llama3.2
+   ```
+
+3. **Configure the Model**:
+   Set your model in `.env` (or via environment variables):
+   ```env
+   OLLAMA_URL=http://localhost:11434
+   OLLAMA_MODEL=mistral:7b-instruct-v0.3-q4_0
+   ```
+   > **Note:** If Ollama is offline or the specified model is not found, the pipeline **automatically falls back** to the built-in Regex & Gazetteer rule extractor without failing.
+
+---
+
+## 🚀 Reproduction & Daily Pipeline
+
+### 🔄 1. Daily Rebuild Pipeline (Run Nightly ~11:00 PM – 11:30 PM IST)
+
+Run these 3 commands sequentially to ingest fresh crimes, apply temporal & spatial decay, and synchronize graphs:
+
+```bash
+# Step 1: Fetch and extract live RSS crime feeds via Ollama LLM
+python scripts/fetch_live_crimes.py
+
+# Step 2: Rebuild 8-Factor Graph with temporal decay exp(-λt) and road-network Gaussian spatial decay
+python scripts/crime_graph_rebuild.py
+
+# Step 3: Synchronize the 5-Factor Literature Baseline Graph
+python scripts/build_5factor_graph.py
 ```
 
 ---
 
-## 🚀 Quick Start
+### ⏱️ 2. Real-Time Multi-TOD Evaluation (`evaluate_tsa_live.py`)
 
-### 1. Run the full evaluation
+Run the live evaluation across the 3 Times of Day (TODs). The script queries live TomTom Traffic and OpenWeatherMap APIs, runs all 4 routing algorithms (B1 Dijkstra, B2 Standard NAMOA*, B3 5-Factor Baseline, and proposed CRISP TSA-NAMOA* v2.0), and saves query details to `data/tsa_live_results_{tod}_{dow}.json`:
+
 ```bash
-python scripts/evaluate_tsa.py
-# Output: data/tsa_evaluation_results.json
+# ☀️ Day Evaluation (Recommended window: 11:00 AM – 12:00 PM IST)
+python scripts/evaluate_tsa_live.py --tod day
+
+# 🌆 Twilight Evaluation (Recommended window: 5:30 PM – 6:30 PM IST)
+python scripts/evaluate_tsa_live.py --tod twilight
+
+# 🌙 Night Evaluation (Recommended window: 11:00 PM – 11:30 PM IST)
+python scripts/evaluate_tsa_live.py --tod night
 ```
 
-### 2. Run statistical tests
+* **Auto-detection**: If you omit `--tod` and `--dow`, the script automatically detects the current TOD and day of week from your system clock:
+  ```bash
+  python scripts/evaluate_tsa_live.py
+  ```
+* **Dry-run**: Test the first 10 queries only:
+  ```bash
+  python scripts/evaluate_tsa_live.py --dry-run
+  ```
+
+---
+
+### 📊 3. Statistical Analysis & Validation
 ```bash
+# Offline benchmark evaluation on fixed OD pairs
+python scripts/evaluate_tsa.py
+
+# Statistical significance tests
 python scripts/tsa_chi_square.py     # Chi-square tests
 python scripts/tsa_wilcoxon.py       # Wilcoxon signed-rank tests
 python scripts/tsa_lozo_cv.py        # LOZO cross-validation
 ```
 
-### 3. Fetch live crime events
-```bash
-python scripts/fetch_live_crimes.py  # RSS → LLM → geocode
-python scripts/merge_rss_crimes.py   # Merge with FIR baseline
-```
-
-### 4. Generate all figures
+### 📈 4. Generate Figures and Route Maps
 ```bash
 python scripts/generate_tsa_figures.py
-python generate_fig_merged_crime_map.py   # Fig. 3 merged signal map
-```
-
-### 5. Build IEEE Access paper
-```bash
-python build_ieee_clean.py
-# Output: CRISP_IEEE_Access_Paper.docx
+python scripts/generate_tsa_route_map.py
 ```
 
 ---

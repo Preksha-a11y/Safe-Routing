@@ -46,13 +46,13 @@ def make_result(path: List[str], G: nx.MultiDiGraph,
             # NetworkX path is just nodes, we lost the edge key.
             # Pick the parallel edge that the baseline actually optimized for.
             if "Safety" in baseline_name or "B2" in baseline_name:
-                ed = min(G[u][v].values(), key=lambda d: edge_safe_cost(d, tod))
+                ed = min(G[u][v].values(), key=lambda d: edge_safe_cost(d, tod, mode))
             else:
                 # Default to the time-optimal parallel edge for B1 and others
                 ed = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
             
             total_time += edge_time_cost(ed, mode, tod)
-            total_safe += edge_safe_cost(ed, tod)
+            total_safe += edge_safe_cost(ed, tod, mode)
 
     return {
         "baseline":       baseline_name,
@@ -123,7 +123,7 @@ def baseline_safety_astar(G: nx.MultiDiGraph,
             continue
         for u, v, k, ed in G.out_edges(node, keys=True, data=True):
             neighbor = str(v)
-            new_g = g + edge_safe_cost(ed, tod)
+            new_g = g + edge_safe_cost(ed, tod, mode)
             if new_g < best_g.get(neighbor, float("inf")):
                 best_g[neighbor] = new_g
                 new_f = new_g + h(neighbor)
@@ -157,7 +157,7 @@ def baseline_weighted_astar(G: nx.MultiDiGraph,
     sample_safes = []
     for u, v, k, ed in list(G.edges(keys=True, data=True))[:5000]:
         sample_times.append(edge_time_cost(ed, mode, tod))
-        sample_safes.append(edge_safe_cost(ed, tod))
+        sample_safes.append(edge_safe_cost(ed, tod, mode))
 
     max_time = max(sample_times) if sample_times else 1.0
     max_safe = max(sample_safes) if sample_safes else 1.0
@@ -176,11 +176,11 @@ def baseline_weighted_astar(G: nx.MultiDiGraph,
             if isinstance(data, dict) and any(isinstance(k, int) for k in data):
                 ed = min(data.values(),
                          key=lambda e: (_wt * edge_time_cost(e, mode, tod) / _mt +
-                                        _ws * edge_safe_cost(e, tod) / _ms))
+                                        _ws * edge_safe_cost(e, tod, mode) / _ms))
             else:
                 ed = data
             c_time = edge_time_cost(ed, mode, tod) / _mt
-            c_safe = edge_safe_cost(ed, tod) / _ms
+            c_safe = edge_safe_cost(ed, tod, mode) / _ms
             return _wt * c_time + _ws * c_safe
 
         # Euclidean heuristic scaled to scalarized cost

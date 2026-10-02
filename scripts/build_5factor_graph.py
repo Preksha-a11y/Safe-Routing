@@ -39,14 +39,14 @@ def main():
     print(f"Max crime influence found: {max_crime}")
     print(f"Max POI count found: {max_poi_count}")
 
-    # 2. Define Original Weights (to renormalize)
-    W_CRIME = 0.25
-    W_LIGHT = 0.20
-    W_TRAFFIC = 0.05
-    W_WEATHER = 0.05
-    W_CROWD = 0.15
+    # 2. Define Table 2 Pedestrian Base Weights (to renormalize)
+    W_CRIME = 0.28
+    W_LIGHT = 0.22
+    W_TRAFFIC = 0.12
+    W_WEATHER = 0.04
+    W_CROWD = 0.08
     
-    # 3 Infrastructure layers to drop: W_COVER=0.15, W_POLICE=0.10, W_HOSPITAL=0.05
+    # 3 Infrastructure layers to drop: W_COVER=0.12, W_POLICE=0.10, W_HOSPITAL=0.04
     
     sum_5f = W_CRIME + W_LIGHT + W_TRAFFIC + W_WEATHER + W_CROWD
     

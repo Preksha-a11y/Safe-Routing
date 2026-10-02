@@ -35,15 +35,24 @@ def main():
     print(f"Max crime influence found: {max_crime}")
     print(f"Max POI count (crowd density proxy) found: {max_poi_count}")
 
-    # 2. Define Safety Weights (Pedestrian Profile from Research Summary - sum to 1.0)
-    W_CRIME = 0.25
-    W_LIGHT = 0.20
-    W_TRAFFIC = 0.05
-    W_WEATHER = 0.05
-    W_COVER = 0.15
-    W_POLICE = 0.10
-    W_HOSPITAL = 0.05
-    W_CROWD = 0.15
+    # 2. Define Mode-Specific Safety Weights (Table 2 - all rows sum to 1.0)
+    WEIGHT_PROFILES = {
+        # Pedestrian: most vulnerable — crime + lighting critical
+        "pedestrian": dict(crime=0.28, light=0.22, traffic=0.12, weather=0.04,
+                           coverage=0.12, police=0.10, hospital=0.04, crowd=0.08),
+        # Two-wheeler: exposed rider — crime + weather + lighting matter more than traffic
+        "twowheeler": dict(crime=0.25, light=0.18, traffic=0.15, weather=0.10,
+                           coverage=0.10, police=0.08, hospital=0.05, crowd=0.09),
+        # Auto-rickshaw: open cab — crime + lighting, moderate traffic
+        "auto":       dict(crime=0.25, light=0.13, traffic=0.14, weather=0.08,
+                           coverage=0.10, police=0.10, hospital=0.05, crowd=0.15),
+        # Car: enclosed — crime elevated; traffic reduced to prevent dominance
+        "car":        dict(crime=0.25, light=0.10, traffic=0.20, weather=0.10,
+                           coverage=0.10, police=0.10, hospital=0.05, crowd=0.10),
+    }
+
+    # Primary baseline profile (Pedestrian)
+    W_BASE = WEIGHT_PROFILES["pedestrian"]
 
     # 3. Calculate all 8 normalized risk layers and combined safe_weights
     print("Calculating final 8-factor risk metrics for Day (2PM), Twilight (6PM), and Night (2AM)...")
@@ -97,42 +106,78 @@ def main():
         r_crowd_twilight = 1.0 - np.exp(-((D_twilight - D_opt) ** 2) / sigma_sq)
         r_crowd_night = 1.0 - np.exp(-((D_night - D_opt) ** 2) / sigma_sq)
         
-        # Combine all 8 factors into composite risk
-        total_risk_day = (W_CRIME * r_crime) + \
-                         (W_LIGHT * r_light_day) + \
-                         (W_TRAFFIC * r_traffic) + \
-                         (W_WEATHER * r_weather) + \
-                         (W_COVER * r_coverage) + \
-                         (W_POLICE * r_police) + \
-                         (W_HOSPITAL * r_medical) + \
-                         (W_CROWD * r_crowd_day)
-                         
-        total_risk_twilight = (W_CRIME * r_crime) + \
-                              (W_LIGHT * r_light_twilight) + \
-                              (W_TRAFFIC * r_traffic) + \
-                              (W_WEATHER * r_weather) + \
-                              (W_COVER * r_coverage) + \
-                              (W_POLICE * r_police) + \
-                              (W_HOSPITAL * r_medical) + \
-                              (W_CROWD * r_crowd_twilight)
+        length = float(data.get('length', 1.0))
+        PENALTY_MULTIPLIER = 4.0
 
-        total_risk_night = (W_CRIME * r_crime) + \
-                           (W_LIGHT * r_light_night) + \
-                           (W_TRAFFIC * r_traffic) + \
-                           (W_WEATHER * r_weather) + \
-                           (W_COVER * r_coverage) + \
-                           (W_POLICE * r_police) + \
-                           (W_HOSPITAL * r_medical) + \
-                           (W_CROWD * r_crowd_night)
+        # Calculate routing weights for each mode-specific profile
+        for mode_name, w_mode in WEIGHT_PROFILES.items():
+            r_day = (w_mode['crime'] * r_crime) + \
+                    (w_mode['light'] * r_light_day) + \
+                    (w_mode['traffic'] * r_traffic) + \
+                    (w_mode['weather'] * r_weather) + \
+                    (w_mode['coverage'] * r_coverage) + \
+                    (w_mode['police'] * r_police) + \
+                    (w_mode['hospital'] * r_medical) + \
+                    (w_mode['crowd'] * r_crowd_day)
 
-        # Clamping to ensure risk remains in [0.0, 1.0]
+            r_twilight = (w_mode['crime'] * r_crime) + \
+                         (w_mode['light'] * r_light_twilight) + \
+                         (w_mode['traffic'] * r_traffic) + \
+                         (w_mode['weather'] * r_weather) + \
+                         (w_mode['coverage'] * r_coverage) + \
+                         (w_mode['police'] * r_police) + \
+                         (w_mode['hospital'] * r_medical) + \
+                         (w_mode['crowd'] * r_crowd_twilight)
+
+            r_night = (w_mode['crime'] * r_crime) + \
+                      (w_mode['light'] * r_light_night) + \
+                      (w_mode['traffic'] * r_traffic) + \
+                      (w_mode['weather'] * r_weather) + \
+                      (w_mode['coverage'] * r_coverage) + \
+                      (w_mode['police'] * r_police) + \
+                      (w_mode['hospital'] * r_medical) + \
+                      (w_mode['crowd'] * r_crowd_night)
+
+            r_day = max(0.0, min(1.0, r_day))
+            r_twilight = max(0.0, min(1.0, r_twilight))
+            r_night = max(0.0, min(1.0, r_night))
+
+            data[f'safe_weight_{mode_name}_day'] = length * (1.0 + (r_day * PENALTY_MULTIPLIER))
+            data[f'safe_weight_{mode_name}_twilight'] = length * (1.0 + (r_twilight * PENALTY_MULTIPLIER))
+            data[f'safe_weight_{mode_name}_night'] = length * (1.0 + (r_night * PENALTY_MULTIPLIER))
+
+        # Primary baseline risk (Pedestrian profile)
+        total_risk_day = (W_BASE['crime'] * r_crime) + \
+                         (W_BASE['light'] * r_light_day) + \
+                         (W_BASE['traffic'] * r_traffic) + \
+                         (W_BASE['weather'] * r_weather) + \
+                         (W_BASE['coverage'] * r_coverage) + \
+                         (W_BASE['police'] * r_police) + \
+                         (W_BASE['hospital'] * r_medical) + \
+                         (W_BASE['crowd'] * r_crowd_day)
+
+        total_risk_twilight = (W_BASE['crime'] * r_crime) + \
+                              (W_BASE['light'] * r_light_twilight) + \
+                              (W_BASE['traffic'] * r_traffic) + \
+                              (W_BASE['weather'] * r_weather) + \
+                              (W_BASE['coverage'] * r_coverage) + \
+                              (W_BASE['police'] * r_police) + \
+                              (W_BASE['hospital'] * r_medical) + \
+                              (W_BASE['crowd'] * r_crowd_twilight)
+
+        total_risk_night = (W_BASE['crime'] * r_crime) + \
+                           (W_BASE['light'] * r_light_night) + \
+                           (W_BASE['traffic'] * r_traffic) + \
+                           (W_BASE['weather'] * r_weather) + \
+                           (W_BASE['coverage'] * r_coverage) + \
+                           (W_BASE['police'] * r_police) + \
+                           (W_BASE['hospital'] * r_medical) + \
+                           (W_BASE['crowd'] * r_crowd_night)
+
         total_risk_day = max(0.0, min(1.0, total_risk_day))
         total_risk_twilight = max(0.0, min(1.0, total_risk_twilight))
         total_risk_night = max(0.0, min(1.0, total_risk_night))
-        
-        length = float(data.get('length', 1.0))
-        PENALTY_MULTIPLIER = 4.0
-        
+
         # Store all normalized safety layers for the dynamic router & UI
         data['r_crime_normalized'] = float(r_crime)
         data['r_light_day'] = float(r_light_day)
@@ -152,9 +197,9 @@ def main():
         data['risk_index_night'] = float(total_risk_night)
         
         # Calculate routing weights
-        data['safe_weight_day'] = length * (1.0 + (total_risk_day * PENALTY_MULTIPLIER))
-        data['safe_weight_twilight'] = length * (1.0 + (total_risk_twilight * PENALTY_MULTIPLIER))
-        data['safe_weight_night'] = length * (1.0 + (total_risk_night * PENALTY_MULTIPLIER))
+        data['safe_weight_day'] = data['safe_weight_pedestrian_day']
+        data['safe_weight_twilight'] = data['safe_weight_pedestrian_twilight']
+        data['safe_weight_night'] = data['safe_weight_pedestrian_night']
 
     nx.write_graphml(G, out_path)
     print(f"Routing graph with 8-factor engine saved to {out_path}")

@@ -145,12 +145,17 @@ def edge_time_cost(edge_data: dict, mode: str, tod: str) -> float:
     return length / max(speed_eff, 0.1)
 
 
-def edge_safe_cost(edge_data: dict, tod: str) -> float:
+def edge_safe_cost(edge_data: dict, tod: str, mode: Optional[str] = None) -> float:
     """Return pre-computed safe_weight for this edge (output of risk_engine.py).
 
     Supports 3 time periods: day | twilight | night
+    and mode-specific profiles: pedestrian | twowheeler | auto | car
     safe_weight_twilight is computed in load_routing_graph() from day/night.
     """
+    if mode:
+        key_mode = f"safe_weight_{mode}_{tod}"
+        if key_mode in edge_data:
+            return float(edge_data[key_mode])
     key = f"safe_weight_{tod}"
     val = edge_data.get(key, None)
     if val is None:
@@ -341,7 +346,7 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
 
             # Compute edge costs
             dt = edge_time_cost(edge_data, mode, tod)
-            ds = edge_safe_cost(edge_data, tod) + dynamic_safe_delta(edge_data, mode, dyn or {})
+            ds = edge_safe_cost(edge_data, tod, mode) + dynamic_safe_delta(edge_data, mode, dyn or {})
 
             new_g_time = g_time + dt
             new_g_safe = g_safe + ds
@@ -455,7 +460,7 @@ def a_star_safety_only(G: nx.MultiDiGraph,
         for neighbor, edges in G[curr_node].items():
             for key, edge_data in edges.items():
                 e_time = edge_time_cost(edge_data, mode, tod)
-                e_safe = edge_safe_cost(edge_data, tod) + dynamic_safe_delta(edge_data, mode, dyn)
+                e_safe = edge_safe_cost(edge_data, tod, mode) + dynamic_safe_delta(edge_data, mode, dyn)
                 
                 new_g_time = curr_label.g_time + e_time
                 new_g_safe = curr_label.g_safe + e_safe
@@ -522,7 +527,7 @@ def probe_time_optimal(G: nx.MultiDiGraph,
         # Pick the minimum-time parallel edge (same as Dijkstra chose)
         best_ed = min(G[u][v].values(), key=lambda ed: edge_time_cost(ed, mode, tod))
         total_time += edge_time_cost(best_ed, mode, tod)
-        total_safe += edge_safe_cost(best_ed, tod) + dynamic_safe_delta(best_ed, mode, dyn or {})
+        total_safe += edge_safe_cost(best_ed, tod, mode) + dynamic_safe_delta(best_ed, mode, dyn or {})
 
     elapsed = _time.time() - t0
     print(f"  {log_prefix} Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "
@@ -567,10 +572,10 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
         # MultiDiGraph: edge_data is {key: attr_dict} for parallel edges
         if any(isinstance(k, int) for k in edge_data):
             return min(
-                edge_safe_cost(ed, tod) + dynamic_safe_delta(ed, mode, _dyn)
+                edge_safe_cost(ed, tod, mode) + dynamic_safe_delta(ed, mode, _dyn)
                 for ed in edge_data.values()
             )
-        return edge_safe_cost(edge_data, tod) + dynamic_safe_delta(edge_data, mode, _dyn)
+        return edge_safe_cost(edge_data, tod, mode) + dynamic_safe_delta(edge_data, mode, _dyn)
 
     try:
         length, path = nx.bidirectional_dijkstra(G, source, target, weight=safe_weight)
@@ -587,10 +592,10 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
         # Pick the minimum-safety parallel edge (same as Dijkstra chose)
         best_ed = min(
             G[u][v].values(),
-            key=lambda ed: edge_safe_cost(ed, tod) + dynamic_safe_delta(ed, mode, _dyn)
+            key=lambda ed: edge_safe_cost(ed, tod, mode) + dynamic_safe_delta(ed, mode, _dyn)
         )
         total_time += edge_time_cost(best_ed, mode, tod)
-        total_safe += edge_safe_cost(best_ed, tod) + dynamic_safe_delta(best_ed, mode, _dyn)
+        total_safe += edge_safe_cost(best_ed, tod, mode) + dynamic_safe_delta(best_ed, mode, _dyn)
 
     elapsed = _time.time() - t0
     print(f"  {log_prefix} Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "
@@ -881,7 +886,7 @@ def update_live_crime(G: nx.MultiDiGraph, lat: float, lon: float, severity: floa
 
     
     SIGMA = 500.0
-    W_CRIME = 0.25         # Matches risk_engine.py
+    W_CRIME = WEIGHT_PROFILES["pedestrian"]["crime"]  # 0.28, matches Table 2 & risk_engine.py
     PENALTY_MULTIPLIER = 4.0 # Matches risk_engine.py
     
     edges_updated = 0

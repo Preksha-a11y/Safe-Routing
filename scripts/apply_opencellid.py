@@ -30,15 +30,15 @@ COVERAGE_MAX_DIST = 1500   # beyond this metres -> r_coverage = 1.0
 PENALTY_MULTIPLIER = 4.0   # must match risk_engine.py
 
 # Weight profiles for safe_weight recomputation
-# (must match router.py WEIGHT_PROFILES)
+# (must match Table 2 & router.py WEIGHT_PROFILES)
 WEIGHT_PROFILES = {
-    "pedestrian": dict(crime=0.25, light=0.20, traffic=0.05, weather=0.05,
-                       coverage=0.15, police=0.10, hospital=0.05, crowd=0.15),
-    "cyclist":    dict(crime=0.20, light=0.15, traffic=0.15, weather=0.10,
+    "pedestrian": dict(crime=0.28, light=0.22, traffic=0.12, weather=0.04,
+                       coverage=0.12, police=0.10, hospital=0.04, crowd=0.08),
+    "twowheeler": dict(crime=0.25, light=0.18, traffic=0.15, weather=0.10,
+                       coverage=0.10, police=0.08, hospital=0.05, crowd=0.09),
+    "auto":       dict(crime=0.25, light=0.13, traffic=0.14, weather=0.08,
                        coverage=0.10, police=0.10, hospital=0.05, crowd=0.15),
-    "auto":       dict(crime=0.20, light=0.10, traffic=0.20, weather=0.10,
-                       coverage=0.10, police=0.10, hospital=0.05, crowd=0.15),
-    "car":        dict(crime=0.15, light=0.05, traffic=0.30, weather=0.15,
+    "car":        dict(crime=0.25, light=0.10, traffic=0.20, weather=0.10,
                        coverage=0.10, police=0.10, hospital=0.05, crowd=0.10),
 }
 # Use pedestrian weights as primary (most safety-critical)

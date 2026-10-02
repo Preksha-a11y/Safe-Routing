@@ -123,11 +123,18 @@ CRIME_TYPE_MAP = {
     "arrested": "general_crime", "fir": "general_crime", "police": "general_crime",
 }
 
-# Severity by crime type
+# Severity by crime type (Cambridge CSI-aligned: 1 to 10 scale)
 SEVERITY_MAP = {
-    "homicide": "high", "sexual_assault": "high", "kidnapping": "high",
-    "robbery": "medium", "assault": "medium",
-    "theft": "low", "fraud": "low", "general_crime": "low",
+    "homicide": 10,
+    "sexual_assault": 9,
+    "kidnapping": 8,
+    "robbery": 7,
+    "assault": 6,
+    "burglary": 5,
+    "theft": 4,
+    "drugs": 3,
+    "fraud": 2,
+    "general_crime": 2,
 }
 
 
@@ -179,10 +186,10 @@ Strict rules:
   Choose from: {locations}
   If the location is NOT explicitly mentioned, set to null. DO NOT GUESS.
 - crime_type: one of: {crime_types}
-- severity: high, medium, or low
+- severity: integer from 1 to 10 based on Crime Severity Index (CSI) (e.g., homicide=10, sexual_assault=9, kidnapping=8, robbery=7, assault=6, theft=4, fraud/general_crime=2)
 
-Example (location mentioned): {{"location": "koramangala", "crime_type": "robbery", "severity": "medium"}}
-Example (location unclear):   {{"location": null, "crime_type": "homicide", "severity": "high"}}
+Example (location mentioned): {{"location": "koramangala", "crime_type": "robbery", "severity": 7}}
+Example (location unclear):   {{"location": null, "crime_type": "homicide", "severity": 10}}
 
 JSON:"""
     return prompt
@@ -222,7 +229,6 @@ def guardrail(extracted: Dict, raw_text: str = "") -> Dict:
     Also checks location against raw_text to prevent hallucination."""
     valid_types = {"homicide", "robbery", "theft", "assault",
                    "sexual_assault", "kidnapping", "fraud", "general_crime"}
-    valid_sevs  = {"high", "medium", "low"}
 
     # Normalise location — Mistral sometimes returns a list, take first element
     loc_raw = extracted.get("location") or ""
@@ -260,11 +266,27 @@ def guardrail(extracted: Dict, raw_text: str = "") -> Dict:
             ct = "general_crime"
     extracted["crime_type"] = ct
 
-    # Normalise severity
-    sev = (extracted.get("severity") or "").lower().strip()
-    if sev not in valid_sevs:
-        sev = SEVERITY_MAP.get(extracted["crime_type"], "low")
-    extracted["severity"] = sev
+    # Normalise severity (1-10 integer based on CSI)
+    sev = extracted.get("severity")
+    try:
+        sev_int = int(float(sev))
+        if 1 <= sev_int <= 10:
+            extracted["severity"] = sev_int
+        else:
+            extracted["severity"] = SEVERITY_MAP.get(extracted["crime_type"], 2)
+    except (TypeError, ValueError):
+        if isinstance(sev, str):
+            s = sev.lower().strip()
+            if s == "high":
+                extracted["severity"] = 9
+            elif s == "medium":
+                extracted["severity"] = 6
+            elif s == "low":
+                extracted["severity"] = 3
+            else:
+                extracted["severity"] = SEVERITY_MAP.get(extracted["crime_type"], 2)
+        else:
+            extracted["severity"] = SEVERITY_MAP.get(extracted["crime_type"], 2)
 
     # Add coordinates
     if extracted["location"]:
@@ -369,7 +391,7 @@ def rule_based_extract(title: str, description: str) -> Dict:
     return {
         "location":   found_loc,
         "crime_type": found_type,
-        "severity":   SEVERITY_MAP.get(found_type, "low"),
+        "severity":   SEVERITY_MAP.get(found_type, 2),
         "lat":        coords[0],
         "lon":        coords[1],
         "method":     "rule_based",
@@ -382,11 +404,11 @@ def build_risk_overlay(extracted_events: List[Dict],
     """Build a risk score overlay from extracted crime events.
 
     Uses exponential decay: risk_delta = severity_weight * exp(-lambda * days_ago)
+    where severity_weight is scaled to [0.1, 1.0] from 1-10 CSI severity.
     Keyed by location name → risk delta (to be added to base risk score).
 
     The router merges this overlay at query time for near-real-time updates.
     """
-    SEVERITY_WEIGHTS = {"high": 1.0, "medium": 0.5, "low": 0.2}
     overlay = {}
     now = datetime.now(timezone.utc)
 
@@ -394,7 +416,7 @@ def build_risk_overlay(extracted_events: List[Dict],
         loc = ev.get("location")
         lat = ev.get("lat")
         lon = ev.get("lon")
-        sev = ev.get("severity", "low")
+        sev = ev.get("severity", 2)
         pub = ev.get("published_at", "")
 
         if not loc or not lat:
@@ -419,7 +441,14 @@ def build_risk_overlay(extracted_events: List[Dict],
         except Exception:
             days_ago = 0
 
-        weight = SEVERITY_WEIGHTS.get(sev, 0.2)
+        # Compute weight from CSI severity (1-10 scale normalized to [0.1, 1.0])
+        try:
+            sev_val = float(sev)
+            weight = max(0.1, min(1.0, sev_val / 10.0))
+        except (TypeError, ValueError):
+            SEVERITY_WEIGHTS = {"high": 1.0, "medium": 0.6, "low": 0.3}
+            weight = SEVERITY_WEIGHTS.get(str(sev).lower(), 0.2)
+
         delta  = weight * math.exp(-decay_lambda * days_ago)
 
         if loc not in overlay:

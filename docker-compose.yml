@@ -1,7 +1,7 @@
 # docker-compose.yml -- Vigilant Minds V2.7b Full Stack
 #
 # Services:
-#   ollama    -- LLM inference (llama3.2:3b for production)
+#   ollama    -- LLM inference (mistral:7b-instruct-q4_0 for production)
 #   kafka     -- Crime news event stream
 #   zookeeper -- Kafka dependency
 #   postgres  -- PostGIS crime risk database
@@ -9,10 +9,10 @@
 #
 # Quick start:
 #   docker compose up -d
-#   docker exec -it vigilant-ollama ollama pull llama3.2:3b
+#   docker exec -it vigilant-ollama ollama pull mistral:7b-instruct-q4_0
 #   docker exec -it vigilant-pipeline python src/live_pipeline.py
 #
-# GPU (recommended for llama3.2):
+# GPU (recommended for mistral:7b-instruct-q4_0):
 #   Add NVIDIA Container Toolkit, then uncomment deploy.resources section
 
 version: "3.9"
@@ -112,7 +112,7 @@ services:
         condition: service_healthy
     environment:
       OLLAMA_URL: http://ollama:11434
-      OLLAMA_MODEL: llama3.2:3b
+      OLLAMA_MODEL: mistral:7b-instruct-q4_0
       KAFKA_BOOTSTRAP: kafka:9092
       DB_HOST: postgres
       DB_PORT: 5432

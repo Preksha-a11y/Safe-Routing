@@ -14,7 +14,7 @@ Each run:
   3. Filters to queries matching the current TOD (~200 queries)
   4. Uses live_factor_cache for real TomTom traffic + OWM weather
   5. Runs Twin-Probe TSA-NAMOA* v2.0 on each query
-  6. Saves results to data/tsa_live_results_{tod}.json
+  6. Saves results to data/tsa_live_results_{tod}_{dow}.json
 
 CRON SCHEDULE (IST — add to crontab)
 -------------------------------------
@@ -24,8 +24,9 @@ CRON SCHEDULE (IST — add to crontab)
 
 USAGE
 -----
-  python scripts/evaluate_tsa_live.py             # auto-detect TOD
-  python scripts/evaluate_tsa_live.py --dry-run    # first 10 queries only
+  python scripts/evaluate_tsa_live.py                            # auto-detect TOD and DOW
+  python scripts/evaluate_tsa_live.py --dry-run                   # first 10 queries only
+  python scripts/evaluate_tsa_live.py --tod night --dow friday   # manual override
 """
 
 import os, sys, json, time, argparse, math
@@ -54,34 +55,42 @@ from pareto_saturation import (
 # ── CLI ─────────────────────────────────────────────────────────────────
 parser = argparse.ArgumentParser(description="TSA-NAMOA* v2.0 Live Cron Evaluation")
 parser.add_argument("--dry-run", action="store_true", help="First 10 queries only")
+parser.add_argument("--tod", choices=["day", "twilight", "night"], default=None,
+                    help="Override Time-of-Day (default: auto-detected from clock)")
+parser.add_argument("--dow", default=None,
+                    help="Override Day-of-Week (e.g. friday, monday; default: auto-detected)")
 args = parser.parse_args()
 
 def mean(xs): return sum(xs)/len(xs) if xs else 0.0
 
-# ── Auto-detect TOD from current time ────────────────────────────────────
+# ── Auto-detect TOD and DOW from current time ────────────────────────────
 now  = datetime.now()
 hour = now.hour
+auto_dow = now.strftime('%A').lower()
 
 # v2.0 TOD classification: twilight = evening rush only (17-20)
 if 5 <= hour < 17:
-    current_tod = "day"
+    auto_tod = "day"
 elif 17 <= hour < 20:
-    current_tod = "twilight"
+    auto_tod = "twilight"
 else:
-    current_tod = "night"
+    auto_tod = "night"
+
+current_tod = args.tod if args.tod else auto_tod
+current_dow = args.dow.lower() if args.dow else auto_dow
 
 timestamp_str = now.strftime('%Y-%m-%d_%H%M')
 print("=" * 70)
-print(f"TSA-NAMOA* v2.0 LIVE Evaluation — {current_tod.upper()}")
+print(f"TSA-NAMOA* v2.0 LIVE Evaluation — {current_tod.upper()} ({current_dow.capitalize()})")
 print(f"Time: {now.strftime('%Y-%m-%d %H:%M:%S IST')} (hour={hour})")
 print("=" * 70)
 
 # ── Output paths ─────────────────────────────────────────────────────────
 if args.dry_run:
-    out_path = os.path.join(_ROOT, f"data/tsa_live_dryrun_{current_tod}.json")
-    print(f"[DRY-RUN] Output: tsa_live_dryrun_{current_tod}.json")
+    out_path = os.path.join(_ROOT, f"data/tsa_live_dryrun_{current_tod}_{current_dow}.json")
+    print(f"[DRY-RUN] Output: tsa_live_dryrun_{current_tod}_{current_dow}.json")
 else:
-    out_path = os.path.join(_ROOT, f"data/tsa_live_results_{current_tod}.json")
+    out_path = os.path.join(_ROOT, f"data/tsa_live_results_{current_tod}_{current_dow}.json")
 
 # ── Start live factor cache for REAL traffic + weather ───────────────────
 try:
@@ -249,7 +258,7 @@ for i, q in enumerate(queries):
         for j in range(len(b1.get("path_nodes", []))-1):
             u, v = b1["path_nodes"][j], b1["path_nodes"][j+1]
             edata = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
-            b1_eval_safe += (edge_safe_cost(edata, tod) + dynamic_safe_delta(edata, mode, dyn_live))
+            b1_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live))
             b1_eval_time += edge_time_cost(edata, mode, tod)
             
         b1_safe, b1_tmin = b1_eval_safe, b1_eval_time / 60.0
@@ -279,7 +288,7 @@ for i, q in enumerate(queries):
             for j in range(len(b3_safest_label.path_nodes)-1):
                 u, v = b3_safest_label.path_nodes[j], b3_safest_label.path_nodes[j+1]
                 edata = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
-                b3_eval_safe += (edge_safe_cost(edata, tod) + dynamic_safe_delta(edata, mode, dyn_live))
+                b3_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live))
                 b3_eval_time += edge_time_cost(edata, mode, tod)
             b3_time_min, b3_norm = b3_eval_time / 60.0, b3_eval_safe / max(b3_eval_time / 60.0, 1.0)
             b3_gain = (b1_norm - b3_norm) / max(b1_norm, 1e-6) * 100

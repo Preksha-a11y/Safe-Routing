@@ -164,7 +164,7 @@ def llm_extract(text: str, timeout: int = 120) -> dict:
         f'News: {snippet}\n\n'
         f'Extract JSON with keys: location (Bengaluru area or null), '
         f'crime_type (theft/assault/murder/fraud/drugs/harassment/burglary/accident/other), '
-        f'severity (high/medium/low), time_of_incident (or null).\n'
+        f'severity (integer 1-10 based on Crime Severity Index), time_of_incident (or null).\n'
         f'Respond with JSON only:'
     )
 
@@ -208,11 +208,11 @@ def llm_extract(text: str, timeout: int = 120) -> dict:
         result = {}
         loc_m = re.search(r'"location"\s*:\s*"([^"]+)"', raw)
         cri_m = re.search(r'"crime_type"\s*:\s*"([^"]+)"', raw)
-        sev_m = re.search(r'"severity"\s*:\s*"([^"]+)"', raw)
+        sev_m = re.search(r'"severity"\s*:\s*"?(\d+)"?|"severity"\s*:\s*"([^"]+)"', raw)
         tim_m = re.search(r'"time_of_incident"\s*:\s*"([^"]+)"', raw)
         if loc_m: result["location"]         = loc_m.group(1)
         if cri_m: result["crime_type"]       = cri_m.group(1)
-        if sev_m: result["severity"]         = sev_m.group(1)
+        if sev_m: result["severity"]         = sev_m.group(1) or sev_m.group(2)
         if tim_m: result["time_of_incident"] = tim_m.group(1)
         if result:
             return result
@@ -252,7 +252,14 @@ def crime_match(llm_crime, gt_crime) -> bool:
 def severity_match(llm_sev, gt_sev) -> bool:
     if not llm_sev or not gt_sev:
         return False
-    return llm_sev.lower().strip() == gt_sev.lower().strip()
+    try:
+        s_val = int(float(llm_sev))
+        if s_val >= 8: llm_tier = "high"
+        elif s_val >= 5: llm_tier = "medium"
+        else: llm_tier = "low"
+    except (TypeError, ValueError):
+        llm_tier = str(llm_sev).lower().strip()
+    return llm_tier == str(gt_sev).lower().strip() or str(llm_sev).strip() == str(gt_sev).strip()
 
 
 # ── MAIN ──────────────────────────────────────────────────────────────────────

@@ -125,9 +125,9 @@ def regex_extract_location(text: str) -> str | None:
 
 # ── SEVERITY MAP ──────────────────────────────────────────────────────────────
 SEVERITY_MAP = {
-    "murder":     3, "assault":    2, "robbery":    2,
-    "burglary":   2, "drugs":      2, "fraud":      1,
-    "theft":      1, "harassment": 1, "accident":   1, "other": 1,
+    "murder":     10, "assault":    6, "robbery":    7,
+    "burglary":   5,  "drugs":      3, "fraud":      2,
+    "theft":      4,  "harassment": 4, "accident":   2, "other": 1,
 }
 
 
@@ -184,8 +184,21 @@ def load_rss_events():
     for ev in events:
         lat, lon = ev.get("lat"), ev.get("lon")
         crime_type = ev.get("crime_type") or "other"
-        severity = ev.get("severity") or "low"
         location = ev.get("location") or ""
+
+        # Determine severity score (1-10 CSI)
+        sev_raw = ev.get("severity")
+        try:
+            sev_int = int(float(sev_raw))
+            if 1 <= sev_int <= 10:
+                sev_score = sev_int
+            else:
+                sev_score = SEVERITY_MAP.get(crime_type, 1)
+        except (TypeError, ValueError):
+            if str(sev_raw).lower() == "high": sev_score = 9
+            elif str(sev_raw).lower() == "medium": sev_score = 6
+            elif str(sev_raw).lower() == "low": sev_score = 3
+            else: sev_score = SEVERITY_MAP.get(crime_type, 1)
 
         # Strategy 1: already has valid coords
         if lat and lon:
@@ -195,7 +208,7 @@ def load_rss_events():
                     geocoded.append({
                         "lat": lat, "lon": lon,
                         "crime_type": crime_type,
-                        "severity_score": SEVERITY_MAP.get(crime_type, 1),
+                        "severity_score": sev_score,
                         "source": "rss_stream",
                         "location": location,
                         "geocode_method": "existing_coords",
@@ -216,7 +229,7 @@ def load_rss_events():
                 geocoded.append({
                     "lat": lat, "lon": lon,
                     "crime_type": crime_type,
-                    "severity_score": SEVERITY_MAP.get(crime_type, 1),
+                    "severity_score": sev_score,
                     "source": "rss_stream",
                     "location": normalise_location(location),
                     "geocode_method": "location_field",
@@ -240,7 +253,7 @@ def load_rss_events():
                     geocoded.append({
                         "lat": lat, "lon": lon,
                         "crime_type": crime_type,
-                        "severity_score": SEVERITY_MAP.get(crime_type, 1),
+                        "severity_score": sev_score,
                         "source": "rss_stream",
                         "location": loc_name,
                         "geocode_method": "regex_text",

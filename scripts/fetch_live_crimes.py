@@ -1,15 +1,18 @@
-from ollama import Client
 import sys, os, json, hashlib, html, urllib.request, re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-
-client = Client(host="http://100.69.213.69:11434")
+# Load .env if present
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
+except ImportError:
+    pass
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://100.69.213.69:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral:7b-instruct-v0.3-q4_K_M")
+OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://localhost:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral:7b-instruct-v0.3-q4_0")
 
 RSS_FEEDS = [
     ("Google_BLR_Crime",  "https://news.google.com/rss/search?q=bangalore+crime&hl=en-IN&gl=IN&ceid=IN:en"),
@@ -66,8 +69,8 @@ CRIME_TYPE_MAP = {
     "molestation":"harassment","rape":"assault","fraud":"fraud","cheating":"fraud",
     "drugs":"drugs","narcotics":"drugs","kidnap":"assault","hit and run":"accident",
 }
-SEVERITY_MAP = {"murder":3,"assault":2,"robbery":2,"burglary":2,"drugs":2,
-                "harassment":1,"fraud":1,"theft":1,"accident":1,"other":1}
+SEVERITY_MAP = {"murder": 10, "assault": 6, "robbery": 7, "burglary": 5, "drugs": 3,
+                "harassment": 4, "fraud": 2, "theft": 4, "accident": 2, "other": 1}
 
 def fetch_rss(name, url):
     items=[]
@@ -107,14 +110,34 @@ def extract_location_regex(text):
     return None,None
 
 def check_ollama():
+    global OLLAMA_MODEL
     try:
         r = urllib.request.urlopen(OLLAMA_URL.replace("/api/generate", "") + "/api/tags", timeout=5)
         data = json.loads(r.read())
         models = [m["name"] for m in data.get("models", [])]
-        if not any(OLLAMA_MODEL.split(":")[0] in m for m in models):
-            print(f"  ⚠ Model '{OLLAMA_MODEL}' not found. Falling back to Regex.")
+        if not models:
+            print("  ⚠ Ollama is running, but no models are installed.")
             return False
-        return True
+        
+        # 1. Exact match
+        if OLLAMA_MODEL in models:
+            return True
+            
+        # 2. Match prefix or tag variation (e.g. mistral -> mistral:7b-instruct-v0.3-q4_0)
+        prefix = OLLAMA_MODEL.split(":")[0]
+        matching = [m for m in models if m.startswith(prefix) or prefix in m]
+        if matching:
+            OLLAMA_MODEL = matching[0]
+            return True
+
+        # 3. Fallback to any installed LLM (skip embedding models)
+        llms = [m for m in models if "embed" not in m]
+        if llms:
+            OLLAMA_MODEL = llms[0]
+            return True
+
+        print(f"  ⚠ Model '{OLLAMA_MODEL}' not found. Available: {models}. Falling back to Regex.")
+        return False
     except Exception as e:
         return False
 
@@ -124,7 +147,7 @@ def llm_extract(text: str, timeout: int = 120) -> dict:
         f'News: {snippet}\n\n'
         f'Extract JSON with keys: location (Bengaluru area or null), '
         f'crime_type (theft/assault/murder/fraud/drugs/harassment/burglary/accident/other), '
-        f'severity (high/medium/low), time_of_incident (or null).\n'
+        f'severity (integer 1-10 based on Crime Severity Index), time_of_incident (or null).\n'
         f'Respond with JSON only:'
     )
     payload = json.dumps({
@@ -153,10 +176,10 @@ def llm_extract(text: str, timeout: int = 120) -> dict:
         result = {}
         loc_m = re.search(r'"location"\s*:\s*"([^"]+)"', raw)
         cri_m = re.search(r'"crime_type"\s*:\s*"([^"]+)"', raw)
-        sev_m = re.search(r'"severity"\s*:\s*"([^"]+)"', raw)
+        sev_m = re.search(r'"severity"\s*:\s*"?(\d+)"?|"severity"\s*:\s*"([^"]+)"', raw)
         if loc_m: result["location"] = loc_m.group(1)
         if cri_m: result["crime_type"] = cri_m.group(1)
-        if sev_m: result["severity"] = sev_m.group(1)
+        if sev_m: result["severity"] = sev_m.group(1) or sev_m.group(2)
         if result: return result
         return {"error": "no_json"}
     except Exception as e:
@@ -222,9 +245,17 @@ def main():
                 if not crime_type or not isinstance(crime_type, str):
                     crime_type = extract_crime_type_regex(text)
                 
-                if sev_raw == "high": sev_score = 3
-                elif sev_raw == "medium": sev_score = 2
-                else: sev_score = 1
+                try:
+                    sev_int = int(float(sev_raw))
+                    if 1 <= sev_int <= 10:
+                        sev_score = sev_int
+                    else:
+                        sev_score = SEVERITY_MAP.get(crime_type, 1)
+                except (TypeError, ValueError):
+                    if str(sev_raw).lower() == "high": sev_score = 9
+                    elif str(sev_raw).lower() == "medium": sev_score = 6
+                    elif str(sev_raw).lower() == "low": sev_score = 3
+                    else: sev_score = SEVERITY_MAP.get(crime_type, 1)
             else:
                 crime_type = extract_crime_type_regex(text)
                 loc_name, coords = extract_location_regex(text)
