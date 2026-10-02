@@ -20,92 +20,64 @@ from datetime import datetime, timezone
 LAT_MIN, LAT_MAX = 12.85, 13.10
 LON_MIN, LON_MAX = 77.45, 77.75
 
-# ── FIX #12: VERIFIED LOCATION COORDINATES ────────────────────────────────────
-# Each coordinate manually verified against:
-# - OpenStreetMap Nominatim geocoder
-# - Google Maps landmark coordinates
-# - Karnataka State Police station records
-# Accuracy: within 500m of true location centroid
-LOCATION_COORDS = {
-    # Central Bengaluru
-    "bengaluru":         (12.9716, 77.5946),  # City centre (generic fallback)
-    "majestic":          (12.9773, 77.5713),  # Kempegowda Bus Terminal
-    "chickpet":          (12.9717, 77.5767),  # Chickpet commercial area
-    "gandhi nagar":      (12.9752, 77.5706),  # Gandhi Nagar
-    "kalasipalyam":      (12.9690, 77.5737),  # Kalasipalyam market
-    "avenue road":       (12.9700, 77.5750),  # Avenue Road
-    "cotton pet":        (12.9690, 77.5700),  # Cottonpet
-    "upparpet":          (12.9693, 77.5741),  # Upparpet
-    "kr market":         (12.9634, 77.5763),  # KR Market
-    # North-West
-    "malleswaram":       (13.0031, 77.5696),  # Malleswaram
-    "rajajinagar":       (12.9929, 77.5553),  # Rajajinagar
-    "sadashivanagar":    (13.0056, 77.5726),  # Sadashivanagar
-    "dollars colony":    (13.0167, 77.5791),  # Dollars Colony
-    "yeshwanthpur":      (13.0215, 77.5511),  # Yeshwanthpur
-    "vijayanagar":       (12.9739, 77.5361),  # Vijayanagar
-    "nagarbhavi":        (12.9563, 77.5158),  # Nagarbhavi (edge of area)
-    # North
-    "hebbal":            (13.0356, 77.5970),  # Hebbal flyover area
-    "palace road":       (12.9990, 77.5858),  # Palace Road
-    "jayamahal":         (12.9996, 77.5955),  # Jayamahal
-    "infantry road":     (12.9840, 77.5940),  # Infantry Road
-    "cunningham road":   (12.9912, 77.5961),  # Cunningham Road
-    # North-East
-    "shivajinagar":      (12.9850, 77.6010),  # Shivaji Nagar
-    "russell market":    (12.9844, 77.5998),  # Russell Market
-    "benson town":       (12.9921, 77.6038),  # Benson Town
-    "cox town":          (12.9883, 77.6052),  # Cox Town
-    "richards town":     (12.9894, 77.6132),  # Richards Town
-    "frazer town":       (12.9818, 77.6117),  # Frazer Town
-    "commercial street": (12.9825, 77.6082),  # Commercial Street
-    "mg road":           (12.9756, 77.6085),  # MG Road
-    "brigade road":      (12.9716, 77.6073),  # Brigade Road
-    "residency road":    (12.9724, 77.6009),  # Residency Road
-    "cubbon park":       (12.9763, 77.5929),  # Cubbon Park
-    "ulsoor":            (12.9791, 77.6211),  # Ulsoor Lake area
-    "halasuru":          (12.9791, 77.6211),  # Halasuru (= Ulsoor)
-    "indiranagar":       (12.9719, 77.6412),  # Indiranagar 100ft Road
-    "domlur":            (12.9607, 77.6408),  # Domlur
-    "cv raman nagar":    (12.9854, 77.6652),  # CV Raman Nagar
-    "hal":               (12.9630, 77.6521),  # HAL Airport area
-    "kr puram":          (13.0036, 77.6943),  # KR Puram (edge of area)
-    # South-West
-    "chamrajpet":        (12.9588, 77.5660),  # Chamrajpet
-    "basavanagudi":      (12.9431, 77.5756),  # Basavanagudi (alias)
-    "basavanagudi":      (12.9431, 77.5756),  # Basavanagudi
-    "hanumanthnagar":    (12.9456, 77.5697),  # Hanumanthnagar
-    "jayanagar":         (12.9252, 77.5938),  # Jayanagar 4th Block
-    "banashankari":      (12.9254, 77.5468),  # Banashankari
-    "jp nagar":          (12.9063, 77.5857),  # JP Nagar
-    "bannerghatta":      (12.8906, 77.5945),  # Bannerghatta Road
-    "gottigere":         (12.8763, 77.5972),  # Gottigere
-    "hulimavu":          (12.8914, 77.5936),  # Hulimavu
-    # South-East
-    "koramangala":       (12.9352, 77.6245),  # Koramangala 5th Block
-    "btm layout":        (12.9166, 77.6101),  # BTM Layout
-    "hsr layout":        (12.9116, 77.6389),  # HSR Layout
-    "bommanahalli":      (12.8958, 77.6247),  # Bommanahalli
-    "hongasandra":       (12.8965, 77.6145),  # Hongasandra
-    "bellandur":         (12.9279, 77.6731),  # Bellandur
-    "marathahalli":      (12.9591, 77.6970),  # Marathahalli Bridge
-}
+# ── FIX #12: VERIFIED LOCATION COORDINATES (Loaded from shared gazetteer) ───────
+GAZETTEER_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "bengaluru_gazetteer.json")
 
-# Aliases normalisation (matches AREA_ALIASES in day21_llm_eval.py)
-ALIASES = {
-    "bangalore": "bengaluru", "blr": "bengaluru",
-    "bengalooru": "bengaluru",
-    "shivaji nagar": "shivajinagar",
-    "cubbon": "cubbon park",
-    "k.r. market": "kr market",
-    "hsr": "hsr layout",
-    "btm": "btm layout",
-    "jp nagar": "jp nagar",
-    "j.p. nagar": "jp nagar",
-    "malleshwaram": "malleswaram",
-    "basavangudi": "basavanagudi",
-    "s.g. palya": "koramangala",
-}
+def _load_gazetteer_data():
+    coords_map = {}
+    alias_map = {}
+    if os.path.exists(GAZETTEER_PATH):
+        try:
+            with open(GAZETTEER_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            for k, v in data.get("locations", {}).items():
+                coords_map[k.lower().strip()] = (float(v[0]), float(v[1]))
+            alias_map = {k.lower().strip(): v.lower().strip() for k, v in data.get("aliases", {}).items()}
+            return coords_map, alias_map
+        except Exception:
+            pass
+    # Fallback default dicts
+    fallback_coords = {
+        "bengaluru": (12.9716, 77.5946), "majestic": (12.9773, 77.5713),
+        "chickpet": (12.9717, 77.5767), "gandhi nagar": (12.9752, 77.5706),
+        "kalasipalyam": (12.9690, 77.5737), "avenue road": (12.9700, 77.5750),
+        "cotton pet": (12.9690, 77.5700), "upparpet": (12.9693, 77.5741),
+        "kr market": (12.9634, 77.5763), "malleswaram": (13.0031, 77.5696),
+        "rajajinagar": (12.9929, 77.5553), "sadashivanagar": (13.0056, 77.5726),
+        "dollars colony": (13.0167, 77.5791), "yeshwanthpur": (13.0215, 77.5511),
+        "vijayanagar": (12.9739, 77.5361), "nagarbhavi": (12.9563, 77.5158),
+        "hebbal": (13.0356, 77.5970), "palace road": (12.9990, 77.5858),
+        "jayamahal": (12.9996, 77.5955), "infantry road": (12.9840, 77.5940),
+        "cunningham road": (12.9912, 77.5961), "shivajinagar": (12.9850, 77.6010),
+        "russell market": (12.9844, 77.5998), "benson town": (12.9921, 77.6038),
+        "cox town": (12.9883, 77.6052), "richards town": (12.9894, 77.6132),
+        "frazer town": (12.9818, 77.6117), "commercial street": (12.9825, 77.6082),
+        "mg road": (12.9756, 77.6085), "brigade road": (12.9716, 77.6073),
+        "residency road": (12.9724, 77.6009), "cubbon park": (12.9763, 77.5929),
+        "ulsoor": (12.9791, 77.6211), "halasuru": (12.9791, 77.6211),
+        "indiranagar": (12.9719, 77.6412), "domlur": (12.9607, 77.6408),
+        "cv raman nagar": (12.9854, 77.6652), "hal": (12.9630, 77.6521),
+        "kr puram": (13.0036, 77.6943), "chamrajpet": (12.9588, 77.5660),
+        "basavanagudi": (12.9431, 77.5756), "hanumanthnagar": (12.9456, 77.5697),
+        "jayanagar": (12.9252, 77.5938), "banashankari": (12.9254, 77.5468),
+        "jp nagar": (12.9063, 77.5857), "bannerghatta": (12.8906, 77.5945),
+        "gottigere": (12.8763, 77.5972), "hulimavu": (12.8914, 77.5936),
+        "koramangala": (12.9352, 77.6245), "btm layout": (12.9166, 77.6101),
+        "hsr layout": (12.9116, 77.6389), "bommanahalli": (12.8958, 77.6247),
+        "hongasandra": (12.8965, 77.6145), "bellandur": (12.9279, 77.6731),
+        "marathahalli": (12.9591, 77.6970),
+    }
+    fallback_aliases = {
+        "bangalore": "bengaluru", "blr": "bengaluru", "bengalooru": "bengaluru",
+        "shivaji nagar": "shivajinagar", "cubbon": "cubbon park",
+        "k.r. market": "kr market", "hsr": "hsr layout", "btm": "btm layout",
+        "jp nagar": "jp nagar", "j.p. nagar": "jp nagar",
+        "malleshwaram": "malleswaram", "basavangudi": "basavanagudi",
+        "s.g. palya": "koramangala", "ksr": "majestic", "kempegowda": "majestic",
+    }
+    return fallback_coords, fallback_aliases
+
+LOCATION_COORDS, ALIASES = _load_gazetteer_data()
 
 
 def normalise_location(loc: str) -> str:

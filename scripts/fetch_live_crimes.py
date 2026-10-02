@@ -27,18 +27,38 @@ CRIME_KEYWORDS = ["murder","killed","robbery","robbed","theft","stolen","assault
     "rape","molestation","harassment","burglary","cheating","fraud","drugs","narcotics",
     "arrested","held","nabbed","fir","crime","criminal","gang","stabbed","kidnap",
     "chain snatching","hit and run","eve-teasing"]
-LOCATION_MAP = {
-    "majestic":(12.9773,77.5713),"chickpet":(12.9717,77.5767),"kr market":(12.9634,77.5763),
-    "malleswaram":(13.0031,77.5696),"malleshwaram":(13.0031,77.5696),"rajajinagar":(12.9929,77.5553),
-    "yeshwanthpur":(13.0215,77.5511),"hebbal":(13.0356,77.5970),"shivajinagar":(12.9850,77.6010),
-    "commercial street":(12.9825,77.6082),"mg road":(12.9756,77.6085),"brigade road":(12.9716,77.6073),
-    "cubbon park":(12.9763,77.5929),"ulsoor":(12.9791,77.6211),"frazer town":(12.9818,77.6117),
-    "cox town":(12.9883,77.6052),"indiranagar":(12.9719,77.6412),"koramangala":(12.9352,77.6245),
-    "btm layout":(12.9166,77.6101),"btm":(12.9166,77.6101),"hsr layout":(12.9116,77.6389),
-    "jayanagar":(12.9252,77.5938),"jp nagar":(12.9063,77.5857),"basavanagudi":(12.9431,77.5756),
-    "chamrajpet":(12.9588,77.5660),"marathahalli":(12.9591,77.6970),"whitefield":(12.9698,77.7500),
-    "bengaluru":(12.9716,77.5946),"bangalore":(12.9716,77.5946),
-}
+GAZETTEER_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "bengaluru_gazetteer.json")
+
+def _load_gazetteer():
+    loc_map = {}
+    if os.path.exists(GAZETTEER_PATH):
+        try:
+            with open(GAZETTEER_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            locs = data.get("locations", {})
+            for name, coords in locs.items():
+                loc_map[name.lower().strip()] = (float(coords[0]), float(coords[1]))
+            for alias, canonical in data.get("aliases", {}).items():
+                if canonical in locs:
+                    c_coords = locs[canonical]
+                    loc_map[alias.lower().strip()] = (float(c_coords[0]), float(c_coords[1]))
+            return loc_map
+        except Exception:
+            pass
+    return {
+        "majestic":(12.9773,77.5713),"chickpet":(12.9717,77.5767),"kr market":(12.9634,77.5763),
+        "malleswaram":(13.0031,77.5696),"malleshwaram":(13.0031,77.5696),"rajajinagar":(12.9929,77.5553),
+        "yeshwanthpur":(13.0215,77.5511),"hebbal":(13.0356,77.5970),"shivajinagar":(12.9850,77.6010),
+        "commercial street":(12.9825,77.6082),"mg road":(12.9756,77.6085),"brigade road":(12.9716,77.6073),
+        "cubbon park":(12.9763,77.5929),"ulsoor":(12.9791,77.6211),"frazer town":(12.9818,77.6117),
+        "cox town":(12.9883,77.6052),"indiranagar":(12.9719,77.6412),"koramangala":(12.9352,77.6245),
+        "btm layout":(12.9166,77.6101),"btm":(12.9166,77.6101),"hsr layout":(12.9116,77.6389),
+        "jayanagar":(12.9252,77.5938),"jp nagar":(12.9063,77.5857),"basavanagudi":(12.9431,77.5756),
+        "chamrajpet":(12.9588,77.5660),"marathahalli":(12.9591,77.6970),
+        "bengaluru":(12.9716,77.5946),"bangalore":(12.9716,77.5946),
+    }
+
+LOCATION_MAP = _load_gazetteer()
 CRIME_TYPE_MAP = {
     "murder":"murder","killed":"murder","stabbed":"murder","robbery":"robbery","robbed":"robbery",
     "chain snatching":"robbery","theft":"theft","stolen":"theft","burglary":"burglary",

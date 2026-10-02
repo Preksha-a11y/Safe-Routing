@@ -88,11 +88,8 @@ This artifact summarizes the discrepancies from the verification report that hav
 ### 22. Speed Model Hierarchy Reference Footnote (Low Issue L1)
 - **What was done:** Added an explanatory footnote to Appendix Table A6 (line 966) clarifying that Table A6 lists reference road-hierarchy speeds, while the production routing engine uses the mode base speed ($v_{\text{base}}$) modulated at query time by the time-of-day adaptive crowd penalty function (Equation~\ref{eq:crowd_speed}).
 
-### 23. Geocoding Dictionary Scope (52 vs 55 Entries)
-- **Why it is safe to leave as-is:**
-  1. **Paper Accuracy:** The paper cites 52 entries, which exactly matches the active real-time routing engine (`src/llm_consumer.py`).
-  2. **Separate Pipeline Roles:** `src/llm_consumer.py` (52 entries) handles the live online inference stream, whereas `scripts/merge_rss_crimes.py` (55 entries) is an offline batch script used only for macro dataset merging.
-  3. **No Execution Faults:** Missing or unmatched locations are safely caught by guardrails (`lat/lon = None`) without causing crashes, exceptions, or graph distortion.
+### 23. Unified 55-Entry Geocoding Gazetteer Refactor (Low Issue L2)
+- **What was done:** Created a single centralized, shared gazetteer configuration file at `data/bengaluru_gazetteer.json` containing 55 hand-verified canonical Bengaluru locality centroids and alias normalizations. Seamlessly refactored `src/llm_consumer.py`, `scripts/merge_rss_crimes.py`, and `scripts/fetch_live_crimes.py` to import and load from this shared JSON file with in-memory fallbacks. Updated the manuscript (`ceus_paper_single_column.tex` lines 207 and 230) from "52-entry" to "55-entry verified area dictionary" to achieve 100% synchronization across code and paper.
 
 
 

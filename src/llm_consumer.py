@@ -51,51 +51,62 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral:7b-instruct-q4_0")  # default 
 OLLAMA_TIMEOUT = 60   # seconds -- large models (8-9B) need 30-60s to load into VRAM
 OLLAMA_WARMUP_TIMEOUT = 120  # extra long for first load
 
-# ── BENGALURU LOCATION MAP ─────────────────────────────────────────────────────
-# All areas within our 65 sq km study zone + wider Bengaluru
-LOCATION_MAP = {
-    # Study zone (Majestic -> Koramangala -> Indiranagar)
-    "majestic":          (12.9775, 77.5716),
-    "ksr":               (12.9775, 77.5716),
-    "kempegowda":        (12.9775, 77.5716),
-    "koramangala":       (12.9350, 77.6245),
-    "indiranagar":       (12.9784, 77.6408),
-    "cubbon park":       (12.9763, 77.5929),
-    "cubbon":            (12.9763, 77.5929),
-    "halasuru":          (12.9825, 77.6149),
-    "ulsoor":            (12.9798, 77.6189),
-    "shivajinagar":      (12.9830, 77.6000),
-    "richmond town":     (12.9638, 77.6001),
-    "richmond":          (12.9638, 77.6001),
-    "domlur":            (12.9600, 77.6500),
-    "hsr layout":        (12.9116, 77.6389),
-    "hsr":               (12.9116, 77.6389),
-    "btm layout":        (12.9165, 77.6101),
-    "btm":               (12.9165, 77.6101),
-    "jayanagar":         (12.9250, 77.5938),
-    "jp nagar":          (12.9062, 77.5855),
-    "basavanagudi":      (12.9422, 77.5741),
-    "malleswaram":       (13.0033, 77.5655),
-    "rajajinagar":       (12.9920, 77.5530),
-    # Wider Bengaluru (outside study zone)
-    "whitefield":        (12.9698, 77.7500),
-    "yelahanka":         (13.1005, 77.5963),
-    "hebbal":            (13.0353, 77.5969),
-    "electronic city":   (12.8399, 77.6770),
-    "marathahalli":      (12.9591, 77.6972),
-    "bellandur":         (12.9257, 77.6791),
-    "sarjapur":          (12.9010, 77.6820),
-    "kr puram":          (13.0079, 77.6917),
-    "bannerghatta":      (12.8640, 77.5755),
-    "kengeri":           (12.9032, 77.4877),
-    "yeshwanthpur":      (13.0263, 77.5493),
-    "peenya":            (13.0288, 77.5165),
-    "nagarbhavi":        (12.9690, 77.5058),
-    "banashankari":      (12.9250, 77.5467),
-    "vijayanagar":       (12.9672, 77.5339),
-    "bengaluru":         (12.9716, 77.5946),   # city center fallback
-    "bangalore":         (12.9716, 77.5946),
-}
+# ── BENGALURU LOCATION MAP (Loaded from shared 55-entry gazetteer) ────────────
+GAZETTEER_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "bengaluru_gazetteer.json")
+
+def _load_gazetteer() -> Dict[str, Tuple[float, float]]:
+    loc_map: Dict[str, Tuple[float, float]] = {}
+    if os.path.exists(GAZETTEER_PATH):
+        try:
+            with open(GAZETTEER_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            locs = data.get("locations", {})
+            for name, coords in locs.items():
+                loc_map[name.lower().strip()] = (float(coords[0]), float(coords[1]))
+            # Also resolve aliases directly into coordinate map
+            for alias, canonical in data.get("aliases", {}).items():
+                if canonical in locs:
+                    c_coords = locs[canonical]
+                    loc_map[alias.lower().strip()] = (float(c_coords[0]), float(c_coords[1]))
+            return loc_map
+        except Exception:
+            pass
+    # Fallback to in-memory mapping if JSON is missing
+    return {
+        "bengaluru": (12.9716, 77.5946), "majestic": (12.9773, 77.5713),
+        "ksr": (12.9773, 77.5713), "kempegowda": (12.9773, 77.5713),
+        "chickpet": (12.9717, 77.5767), "gandhi nagar": (12.9752, 77.5706),
+        "kalasipalyam": (12.9690, 77.5737), "avenue road": (12.9700, 77.5750),
+        "cotton pet": (12.9690, 77.5700), "upparpet": (12.9693, 77.5741),
+        "kr market": (12.9634, 77.5763), "malleswaram": (13.0031, 77.5696),
+        "rajajinagar": (12.9929, 77.5553), "sadashivanagar": (13.0056, 77.5726),
+        "dollars colony": (13.0167, 77.5791), "yeshwanthpur": (13.0215, 77.5511),
+        "vijayanagar": (12.9739, 77.5361), "nagarbhavi": (12.9563, 77.5158),
+        "hebbal": (13.0356, 77.5970), "palace road": (12.9990, 77.5858),
+        "jayamahal": (12.9996, 77.5955), "infantry road": (12.9840, 77.5940),
+        "cunningham road": (12.9912, 77.5961), "shivajinagar": (12.9850, 77.6010),
+        "russell market": (12.9844, 77.5998), "benson town": (12.9921, 77.6038),
+        "cox town": (12.9883, 77.6052), "richards town": (12.9894, 77.6132),
+        "frazer town": (12.9818, 77.6117), "commercial street": (12.9825, 77.6082),
+        "mg road": (12.9756, 77.6085), "brigade road": (12.9716, 77.6073),
+        "residency road": (12.9724, 77.6009), "cubbon park": (12.9763, 77.5929),
+        "cubbon": (12.9763, 77.5929), "ulsoor": (12.9791, 77.6211),
+        "halasuru": (12.9791, 77.6211), "indiranagar": (12.9719, 77.6412),
+        "domlur": (12.9607, 77.6408), "cv raman nagar": (12.9854, 77.6652),
+        "hal": (12.9630, 77.6521), "kr puram": (13.0036, 77.6943),
+        "chamrajpet": (12.9588, 77.5660), "basavanagudi": (12.9431, 77.5756),
+        "hanumanthnagar": (12.9456, 77.5697), "jayanagar": (12.9252, 77.5938),
+        "banashankari": (12.9254, 77.5468), "jp nagar": (12.9063, 77.5857),
+        "bannerghatta": (12.8906, 77.5945), "gottigere": (12.8763, 77.5972),
+        "hulimavu": (12.8914, 77.5936), "koramangala": (12.9352, 77.6245),
+        "btm layout": (12.9166, 77.6101), "btm": (12.9166, 77.6101),
+        "hsr layout": (12.9116, 77.6389), "hsr": (12.9116, 77.6389),
+        "bommanahalli": (12.8958, 77.6247), "hongasandra": (12.8965, 77.6145),
+        "bellandur": (12.9279, 77.6731), "marathahalli": (12.9591, 77.6970),
+        "bangalore": (12.9716, 77.5946),
+    }
+
+LOCATION_MAP = _load_gazetteer()
 
 # Crime type normalisation
 CRIME_TYPE_MAP = {
