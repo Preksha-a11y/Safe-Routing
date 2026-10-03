@@ -107,27 +107,42 @@ def is_in_bbox(lat, lon):
     return LAT_MIN <= lat <= LAT_MAX and LON_MIN <= lon <= LON_MAX
 
 
-# ── REGEX LOCATION EXTRACTOR (matches day21_llm_eval.py logic) ───────────────
 BENGALURU_AREAS = list(LOCATION_COORDS.keys())
+CITY_ALIASES = {"bengaluru", "bangalore", "blr", "bengalooru"}
 
 def regex_extract_location(text: str) -> str | None:
     text_l = text.lower()
-    for alias, canonical in ALIASES.items():
-        if alias in text_l:
+    # 1. Try specific aliases (excluding city aliases), sorted by length
+    specific_aliases = [(a, c) for a, c in ALIASES.items() if a not in CITY_ALIASES]
+    specific_aliases.sort(key=lambda x: len(x[0]), reverse=True)
+    for alias, canonical in specific_aliases:
+        if re.search(r'\b' + re.escape(alias) + r'\b', text_l):
             return canonical
-    for area in BENGALURU_AREAS:
-        if area in text_l:
+
+    # 2. Try specific canonical areas, sorted by length
+    specific_areas = [a for a in BENGALURU_AREAS if a not in CITY_ALIASES]
+    specific_areas.sort(key=len, reverse=True)
+    for area in specific_areas:
+        if re.search(r'\b' + re.escape(area) + r'\b', text_l):
             return area
-    if "bengaluru" in text_l or "bangalore" in text_l:
+
+    # 3. Fallback to city centroid if city alias present
+    if any(re.search(r'\b' + re.escape(c) + r'\b', text_l) for c in CITY_ALIASES):
         return "bengaluru"
+
     return None
 
 
-# ── SEVERITY MAP ──────────────────────────────────────────────────────────────
+# CSI severity (1-10) grounded in IPC/BNS max sentencing.
+# Consistent with FIR severity_map in src/clean_crime_data.py.
+# Murder S.302 death/life→10, Rape S.376 life→9, Robbery S.392 10-14yr→8,
+# Kidnapping S.363 7yr→7, Burglary S.380 7yr→6, Assault S.325 3yr→5,
+# Harassment→4, Theft S.379 3yr→3, Drugs NDPS→3, Fraud S.420→2, Accident→2
 SEVERITY_MAP = {
-    "murder":     10, "assault":    6, "robbery":    7,
-    "burglary":   5,  "drugs":      3, "fraud":      2,
-    "theft":      4,  "harassment": 4, "accident":   2, "other": 1,
+    "murder":     10, "sexual_assault": 9, "kidnapping": 7,
+    "robbery":    8,  "burglary":    6, "assault":    5,
+    "drugs":      3,  "harassment":  4, "fraud":      2,
+    "theft":      3,  "accident":    2, "other":      1,
 }
 
 
@@ -358,6 +373,27 @@ def main():
     with open("data/merged_crime_signals.json", "w") as f:
         json.dump(output, f, indent=2)
 
+    # Sync to JSONL event store so crime_graph_rebuild.py reads fresh merged signals
+    jsonl_path = "data/crime_events.jsonl"
+    events_to_write = []
+    for sig in fir_records:
+        events_to_write.append({
+            "lat": sig["lat"], "lon": sig["lon"],
+            "severity": float(sig["severity_score"]),
+            "date_str": sig.get("date", ""),
+            "source": "historical"
+        })
+    for sig in rss_records:
+        events_to_write.append({
+            "lat": sig["lat"], "lon": sig["lon"],
+            "severity": float(sig["severity_score"]),
+            "date_str": sig.get("date", "") or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "source": "rss_stream"
+        })
+    with open(jsonl_path, "w", encoding="utf-8") as f:
+        for ev in events_to_write:
+            f.write(json.dumps(ev) + "\n")
+
     print("\n" + "=" * 60)
     print("PAPER-READY STATEMENT")
     print("=" * 60)
@@ -369,6 +405,7 @@ def main():
     print()
     print("  Saved -> data/merged_crime_signals.json")
     print("  Saved -> data/geocoding_verification.json")
+    print(f"  Synced -> {jsonl_path} ({len(events_to_write)} total events for graph rebuild)")
     print("=" * 60)
 
 

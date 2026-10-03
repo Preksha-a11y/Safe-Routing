@@ -508,7 +508,7 @@ def probe_time_optimal(G: nx.MultiDiGraph,
 
     def time_weight(u, v, edge_data):
         # MultiDiGraph: edge_data is {key: attr_dict} for parallel edges
-        if any(isinstance(k, int) for k in edge_data):
+        if isinstance(edge_data, dict) and any(isinstance(val, dict) for val in edge_data.values()):
             return min(edge_time_cost(ed, mode, tod) for ed in edge_data.values())
         return edge_time_cost(edge_data, mode, tod)
 
@@ -570,7 +570,7 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
 
     def safe_weight(u, v, edge_data):
         # MultiDiGraph: edge_data is {key: attr_dict} for parallel edges
-        if any(isinstance(k, int) for k in edge_data):
+        if isinstance(edge_data, dict) and any(isinstance(val, dict) for val in edge_data.values()):
             return min(
                 edge_safe_cost(ed, tod, mode) + dynamic_safe_delta(ed, mode, _dyn)
                 for ed in edge_data.values()

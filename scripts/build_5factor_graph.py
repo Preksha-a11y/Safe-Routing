@@ -130,6 +130,12 @@ def main():
         data['safe_weight_twilight'] = length * (1.0 + (total_risk_twilight * PENALTY_MULTIPLIER))
         data['safe_weight_night'] = length * (1.0 + (total_risk_night * PENALTY_MULTIPLIER))
 
+        # Update mode-specific referring keys so router's mode lookup receives 5-factor weights
+        for m in ['pedestrian', 'twowheeler', 'auto', 'car']:
+            data[f'safe_weight_{m}_day'] = data['safe_weight_day']
+            data[f'safe_weight_{m}_twilight'] = data['safe_weight_twilight']
+            data[f'safe_weight_{m}_night'] = data['safe_weight_night']
+
     nx.write_graphml(G, out_path)
     print(f"Routing graph with 5-factor literature baseline saved to {out_path}")
 

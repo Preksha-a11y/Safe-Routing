@@ -19,10 +19,11 @@ def main():
         
     df = pd.read_csv(raw_path)
     
-    # Severity Mapping (1-10)
+    # CSI severity (1-10) grounded in IPC/BNS max sentencing.
+    # Consistent with RSS SEVERITY_MAP in scripts/fetch_live_crimes.py.
     severity_map = {
-        'Murder': 10,
-        'Murder (Gain)': 10,
+        # FIR-specific crime categories (from NCRB data)
+        'Murder': 10, 'Murder (Gain)': 10,
         'Dacoity': 9,
         'Robbery': 8,
         'Chain Snatching': 7,
@@ -31,7 +32,12 @@ def main():
         'House Thefts': 4,
         'M.V.Thefts': 3,
         'Servant Thefts': 2,
-        'Ordinary Thefts': 2
+        'Ordinary Thefts': 2,
+        # Generic RSS crime categories (same CSI scale)
+        'murder': 10, 'sexual_assault': 9, 'kidnapping': 7,
+        'robbery': 8, 'burglary': 6, 'assault': 5,
+        'harassment': 4, 'theft': 3, 'drugs': 3,
+        'fraud': 2, 'accident': 2, 'other': 1,
     }
     
     # List of Police Stations in our study area (Majestic -> Koramangala -> Indiranagar)

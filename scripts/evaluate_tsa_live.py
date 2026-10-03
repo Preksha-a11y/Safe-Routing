@@ -269,6 +269,7 @@ for i, q in enumerate(queries):
         pareto_std = namoa_star(G, src, tgt, mode=mode, tod=tod, epsilon=_TOD_EPSILON_BASE.get(tod, 0.005), 
                                 heuristic_fn=make_heuristic(G, tgt, mode), dyn=dyn_live, time_limit_s=15.0)
         std_namoa_latency = time.perf_counter() - t_snamoa
+        b2_failed = False
         if pareto_std:
             std_safest = min(pareto_std, key=lambda L: L.g_safe)
             std_safe, std_tmin, std_pareto_size = std_safest.g_safe, std_safest.g_time / 60.0, len(pareto_std)
@@ -276,12 +277,14 @@ for i, q in enumerate(queries):
             std_gain = (b1_norm - std_norm) / max(b1_norm, 1e-6) * 100
             std_gain_acr = (b1_safe - std_safe) / max(b1_safe, 1e-6) * 100
         else:
-            std_safe, std_tmin, std_norm, std_gain, std_gain_acr, std_pareto_size = b1_safe, b1_tmin, b1_norm, 0.0, 0.0, 0
+            b2_failed = True
+            std_safe, std_tmin, std_norm, std_gain, std_gain_acr, std_pareto_size = float('nan'), float('nan'), float('nan'), float('nan'), float('nan'), 0
 
         # ── B3 (5-Factor Literature Model on 8F Graph) ──────────────────
         t_b3 = time.perf_counter()
         tsa_5f_res = run_tsa(G_5f, G_5f, mode, tod, dyn_live, src, tgt)
         b3_latency = time.perf_counter() - t_b3
+        b3_failed = False
         if tsa_5f_res:
             b3_safest_label, _, _, b3_pareto_size = tsa_5f_res
             b3_eval_safe, b3_eval_time = 0.0, 0.0
@@ -294,7 +297,8 @@ for i, q in enumerate(queries):
             b3_gain = (b1_norm - b3_norm) / max(b1_norm, 1e-6) * 100
             b3_gain_acr = (b1_safe - b3_eval_safe) / max(b1_safe, 1e-6) * 100
         else:
-            b3_eval_safe, b3_time_min, b3_norm, b3_gain, b3_gain_acr, b3_pareto_size = b1_safe, b1_tmin, b1_norm, 0.0, 0.0, 0
+            b3_failed = True
+            b3_eval_safe, b3_time_min, b3_norm, b3_gain, b3_gain_acr, b3_pareto_size = float('nan'), float('nan'), float('nan'), float('nan'), float('nan'), 0
 
         # ── TSA-NAMOA* v2.0 (8-Factor Model) ─────────────────────────────
         t_tsa = time.perf_counter()
@@ -334,6 +338,7 @@ for i, q in enumerate(queries):
             "tsa_vs_b2_optimality_pct": round(std_vs_tsa, 4), "tsa_vs_b3_survivability_gain": round(tsa_vs_b3_survivability_gain_pct, 4),
             "tsa_vs_b3_survivability_acr": round(tsa_vs_b3_survivability_acr, 4),
             "short_circuited": is_sc, "true_sigma": round(true_sigma, 4),
+            "b2_failed": b2_failed, "b3_failed": b3_failed,
         })
 
         if (i + 1) % 20 == 0 or args.dry_run:
@@ -360,42 +365,50 @@ print(f"Time: {now.strftime('%Y-%m-%d %H:%M:%S')} | Queries: {len(results)}")
 print("=" * 75)
 
 if results:
+    import math
+    def safe_mean(vals):
+        clean = [v for v in vals if not (isinstance(v, float) and math.isnan(v))]
+        return mean(clean) if clean else float('nan')
+
+    b2_fail_count = sum(1 for r in results if r.get("b2_failed", False))
+    b3_fail_count = sum(1 for r in results if r.get("b3_failed", False))
+
     for tod_name in ["day", "twilight", "night"]:
         rows = [r for r in results if r["tod"] == tod_name]
         if not rows: continue
         tg  = [r["tsa_gain_acr_pct"] for r in rows]
         tg_rate = [r["tsa_gain_pct"] for r in rows]
-        b3g = [r["b3_gain_acr_pct"] for r in rows]
-        svs = [r["tsa_vs_b3_survivability_acr"] for r in rows]
+        b3g = [r["b3_gain_acr_pct"] for r in rows if not r.get("b3_failed")]
+        svs = [r["tsa_vs_b3_survivability_acr"] for r in rows if not r.get("b3_failed")]
         sig = [r["true_sigma"] for r in rows]
         scs = sum(1 for r in rows if r["short_circuited"])
         print(f"{tod_name.upper():<10} {len(rows):>4}  "
-              f"B3(ACR):{mean(b3g):>+8.2f}%  8F(ACR):{mean(tg):>+8.2f}%  "
+              f"B3(ACR):{safe_mean(b3g):>+8.2f}%  8F(ACR):{mean(tg):>+8.2f}%  "
               f"Rate:{mean(tg_rate):>+8.2f}%  SC:{scs:>3}/{len(rows)}  "
               f"sig:{mean(sig):>5.3f}")
 
     print("-" * 75)
     all_tg  = [r["tsa_gain_acr_pct"] for r in results]
     all_tg_rate = [r["tsa_gain_pct"] for r in results]
-    all_b3g = [r["b3_gain_acr_pct"] for r in results]
-    all_svs = [r["tsa_vs_b3_survivability_acr"] for r in results]
+    all_b3g = [r["b3_gain_acr_pct"] for r in results if not r.get("b3_failed")]
+    all_svs = [r["tsa_vs_b3_survivability_acr"] for r in results if not r.get("b3_failed")]
     all_sg  = [r["true_sigma"] for r in results]
     
     print(f"{'OVERALL':<10} {len(results):>4}  "
-          f"B3(ACR):{mean(all_b3g):>+8.2f}%  8F(ACR):{mean(all_tg):>+8.2f}%  "
+          f"B3(ACR):{safe_mean(all_b3g):>+8.2f}%  8F(ACR):{mean(all_tg):>+8.2f}%  "
           f"Rate:{mean(all_tg_rate):>+8.2f}%  SC:{short_circuit_count:>3}/{len(results)}  "
           f"sig:{mean(all_sg):>5.3f}")
 
-    # Latency breakdown
-    b2_lats  = [r["b2_latency_s"] for r in results]
-    b3_lats  = [r["b3_latency_s"] for r in results]
+    # Latency breakdown (filter NaN from failed baselines)
+    b2_lats  = [r["b2_latency_s"] for r in results if not r.get("b2_failed")]
+    b3_lats  = [r["b3_latency_s"] for r in results if not r.get("b3_failed")]
     tsa_lats = [r["tsa_latency_s"] for r in results]
 
     print(f"\nLatency breakdown (B2 vs B3 vs TSA 8F):")
-    print(f"  Avg B2 (Std NAMOA*) latency: {mean(b2_lats):.3f}s")
-    print(f"  Avg B3 (5F TSA) latency    : {mean(b3_lats):.3f}s")
+    print(f"  Avg B2 (Std NAMOA*) latency: {safe_mean(b2_lats):.3f}s")
+    print(f"  Avg B3 (5F TSA) latency    : {safe_mean(b3_lats):.3f}s")
     print(f"  Avg 8F TSA total latency   : {mean(tsa_lats):.3f}s")
-    print(f"  Errors: {errors} | Short-circuits: {short_circuit_count} ({short_circuit_count/max(len(results),1)*100:.1f}%)")
+    print(f"  Errors: {errors} (TSA) | B2 failed: {b2_fail_count} | B3 failed: {b3_fail_count} | Short-circuits: {short_circuit_count} ({short_circuit_count/max(len(results),1)*100:.1f}%)")
     print(f"  Batch total: {batch_elapsed:.1f}s")
 
 print("=" * 75)

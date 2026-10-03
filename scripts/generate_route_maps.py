@@ -6,6 +6,7 @@ Car mode, day period, 3-5km trip through the crime corridor.
 """
 
 import os, sys, math, time
+sys.stdout.reconfigure(encoding='utf-8')
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")

@@ -29,7 +29,7 @@ def apply_live_crimes(overlay_path="data/risk_overlay.json", graph_path="data/be
     """
     print("============================================================")
     print("CRISP v1.0 - Live Crime Connector (Mistral -> Router)")
-    print(f"Temporal decay: half-life={LIVE_DECAY_HALF_LIFE_HOURS}h | max_age={LIVE_MAX_AGE_HOURS}h")
+    print("Temporal decay: unified 69-day half-life (exp(-0.01 * age_days))")
     print("============================================================")
     
     if not os.path.exists(overlay_path):

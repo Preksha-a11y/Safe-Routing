@@ -93,3 +93,72 @@ This artifact summarizes the discrepancies from the verification report that hav
 
 
 
+
+---
+
+## 6th Iteration of Bug Fixes
+
+### 24. Evaluation Error Handling Asymmetry (High Issue H1)
+- **Files changed:** `scripts/evaluate_tsa_live.py`
+- **What was wrong:** When baselines B2 (Standard NAMOA\*) or B3 (5-Factor TSA) failed to find a route, the code silently substituted B1 (Dijkstra) values — making failures appear as "0% improvement" in the results. When TSA failed, the query was skipped entirely and excluded from the results. This meant TSA's average only reflected its successes, while B2/B3 averages were dragged down by disguised failures — subtly inflating TSA's reported gains.
+- **What was done:**
+  - B2/B3 failures now produce `NaN` values instead of silently copying B1 scores.
+  - Added explicit `b2_failed` and `b3_failed` boolean flags to each result row in the output JSON.
+  - Updated the summary statistics section to filter out `NaN` values before computing means (via a new `safe_mean()` helper).
+  - Error summary line now reports failures per algorithm: `Errors: X (TSA) | B2 failed: Y | B3 failed: Z` instead of a single aggregate count.
+
+### 25. LLM Severity Extraction — Few-Shot Prompt Fix (High Issue H2)
+- **Files changed:** `scripts/fetch_live_crimes.py`
+- **What was wrong:** The LLM prompt was zero-shot and simply said `"severity (integer 1-10 based on Crime Severity Index)"`. Despite requesting an integer, the LLM (Mistral-7B) returned categorical labels (`"high"`, `"medium"`, `"low"`) for 33% of events (269 out of 810 in `crime_events_stream.json`). The fallback mapping collapsed these to just 3 discrete values (high→9, medium→6, low→3), losing the full 1–10 granularity.
+- **What was done:**
+  - Replaced the zero-shot prompt with a two-shot prompt containing concrete examples showing numeric severity output (robbery→8, theft→3).
+  - Added explicit definitions for all 10 CSI levels in the prompt so the LLM has clear guidance for every score value.
+  - The categorical fallback mapping (high→9, medium→6, low→3) remains as a safety net but should rarely trigger.
+
+### 26. Unified CSI Severity Scale — IPC/BNS Grounding & FIR–RSS Alignment (Critical Issue C1)
+- **Files changed:** `scripts/fetch_live_crimes.py`, `scripts/merge_rss_crimes.py`, `src/clean_crime_data.py`
+- **What was wrong:** The RSS pipeline and FIR pipeline used independently defined severity maps with inconsistent scores. Key mismatches:
+  - RSS mapped `theft→4`, but FIR's average across theft subtypes (M.V.Thefts=3, House=4, Ordinary=2, Servant=2) was ~3.
+  - RSS mapped `rape→assault` (severity 6) and `kidnap→assault` (severity 6), but IPC sentencing places rape at life imprisonment (→9) and kidnapping at 7 years (→7).
+  - The severity scale lacked any documented legal grounding.
+- **What was done:**
+  - **IPC/BNS grounding:** All severity scores were justified against Indian Penal Code maximum sentencing (following Statistics Canada CSI methodology: weight proportional to sentence length). Each score now has an IPC section reference: Murder S.302 death/life→10, Rape S.376 life→9, Robbery S.392 10-14yr→8, Kidnapping S.363 7yr→7, Burglary S.380 7yr→6, Assault S.325 3yr→5, Theft S.379 3yr→3.
+  - **RSS SEVERITY_MAP changes:** `theft` 4→3 (aligned with FIR M.V.Thefts=3). Added `sexual_assault→9` and `kidnapping→7` as distinct crime types instead of lumping them under `assault→6`.
+  - **CRIME_TYPE_MAP changes:** `rape` now maps to `sexual_assault` (was `assault`). `kidnap`/`kidnapping` now maps to `kidnapping` (was `assault`).
+  - **FIR severity_map:** No score changes. Added lowercase RSS-style keys as aliases for forward compatibility. Added cross-reference comment to `scripts/fetch_live_crimes.py`.
+  - **Consistency:** All three files now carry identical comments referencing IPC sections and cross-referencing each other, ensuring any future edit stays synchronized.
+  - **No graph rebuild required:** FIR scores are unchanged, so the existing historical graph remains valid.
+
+---
+
+## 7th Iteration of Bug Fixes
+
+### 27. Baseline B3 5-Factor Graph Mode Key Referring Alignment (Critical Issue C1 / Bug 1)
+- **Files changed:** `scripts/build_5factor_graph.py`, `scripts_trisp/build_ablation_graphs.py`
+- **Layman Summary:** The literature 5-factor baseline (B3) uses a single general safety score across all modes (it does not have mode-specific profiles for walking, driving, etc.). When mode-specific features were added to the main 8-factor graph, the 5-factor script wasn't updated to point those mode labels to the 5-factor score. As a result, when routing for a specific mode like "pedestrian", the router kept reading the old 8-factor labels on the 5-factor graph. We fixed this by pointing all mode labels on the 5-factor graph to the 5-factor score.
+- **What was wrong:** `build_5factor_graph.py` computed the 5-factor literature risk and saved it to `safe_weight_day`, `safe_weight_twilight`, and `safe_weight_night`. However, the base graph `bengaluru_routing_graph.graphml` also contained pre-existing 8-factor mode keys (`safe_weight_pedestrian_day`, `safe_weight_twowheeler_day`, etc.). Because `router.edge_safe_cost()` checks mode-specific keys first, queries on `G_5f` were retrieving the old 8-factor weights instead of the newly computed 5-factor weights.
+- **What was done:** Updated `build_5factor_graph.py` and `build_ablation_graphs.py` to update all mode-specific referring keys (`safe_weight_pedestrian_day`, `safe_weight_twowheeler_day`, `safe_weight_auto_day`, `safe_weight_car_day`, etc.) to point to the newly computed 5-factor/ablated risk weights on every edge. No keys were deleted, ensuring complete compatibility while guaranteeing router mode queries evaluate the true 5-factor risk surface.
+
+### 28. Data Pipeline Event Store Synchronization (Critical Issue C2 / Bug 2)
+- **Files changed:** `scripts/merge_rss_crimes.py`
+- **What was wrong:** Step 1 (`fetch_live_crimes.py`) fetched live RSS crimes into `data/crime_events_stream.json` and merged signals into `data/merged_crime_signals.json`. However, Step 2 (`crime_graph_rebuild.py`) reads exclusively from `data/crime_events.jsonl` (the JSONL event store). Neither `fetch_live_crimes.py` nor `merge_rss_crimes.py` wrote to `data/crime_events.jsonl`, causing Step 2 rebuilds to ignore newly fetched live crimes.
+- **What was done:** Updated `merge_rss_crimes.py` to write/sync all active geocoded RSS events into `data/crime_events.jsonl` along with historical FIR records. Now running Step 1 updates `crime_events.jsonl`, enabling Step 2 (`crime_graph_rebuild.py`) to incorporate all live RSS events into the 8-factor graph rebuild.
+
+### 29. Geocoding Alias Precedence & Word Boundary Matching (High Issue H1 / Bug 4)
+- **Files changed:** `scripts/merge_rss_crimes.py`, `scripts/fetch_live_crimes.py`
+- **What was wrong:** 
+  - In `merge_rss_crimes.py`, `regex_extract_location` checked `ALIASES` before specific neighborhoods. Because `ALIASES` contains `"blr": "bengaluru"` and `"bangalore": "bengaluru"`, virtually every Bangalore news article matched `"blr"` or `"bangalore"` first, causing 95% (573 out of 605) of RSS events to collapse to the city centroid `(12.9716, 77.5946)` instead of their true neighborhood.
+  - In `fetch_live_crimes.py`, substring matching without word boundaries (`\b`) caused words like `"half"`, `"shall"`, and `"challenge"` to falsely match `"hal"` and map unrelated events to HAL.
+- **What was done:** Reordered location extraction logic so specific neighborhoods and canonical areas are checked before city-level aliases (`bengaluru`, `bangalore`, `blr`, `bengalooru`), and enforced regex word boundary matching (`\b`) on all area/alias lookups.
+
+### 30. Live Connector Print Statement NameError Fix (Medium Issue M1 / Bug 5)
+- **Files changed:** `scripts/apply_live_crimes.py`
+- **What was wrong:** Line 32 referenced deleted legacy variables `LIVE_DECAY_HALF_LIFE_HOURS` and `LIVE_MAX_AGE_HOURS`, raising a `NameError` when `apply_live_crimes.py` was executed.
+- **What was done:** Updated the print header statement to correctly state the unified 69-day half-life model (`exp(-0.01 * age_days)`).
+
+### 31. Router Probe MultiDiGraph Key Parsing Fix (Low Issue L1 / Bug 6)
+- **Files changed:** `src/router.py`
+- **What was wrong:** In `probe_time_optimal` and `probe_safety_optimal`, the parallel edge dictionary check used `if any(isinstance(k, int) for k in edge_data):`. In GraphML-loaded graphs, keys can be string representations (`"0"`), causing the condition to evaluate to `False` and fall back to single-edge handling.
+- **What was done:** Updated the condition to `if isinstance(edge_data, dict) and any(isinstance(val, dict) for val in edge_data.values()):`, aligning it with `src/baselines.py`.
+
+

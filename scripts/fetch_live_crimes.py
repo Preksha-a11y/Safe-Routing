@@ -11,7 +11,7 @@ except ImportError:
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://localhost:11434")
+OLLAMA_URL   = os.getenv("OLLAMA_URL",   "http://100.101.22.38:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral:7b-instruct-v0.3-q4_0")
 
 RSS_FEEDS = [
@@ -66,11 +66,18 @@ CRIME_TYPE_MAP = {
     "murder":"murder","killed":"murder","stabbed":"murder","robbery":"robbery","robbed":"robbery",
     "chain snatching":"robbery","theft":"theft","stolen":"theft","burglary":"burglary",
     "assault":"assault","attack":"assault","eve-teasing":"harassment","harassment":"harassment",
-    "molestation":"harassment","rape":"assault","fraud":"fraud","cheating":"fraud",
-    "drugs":"drugs","narcotics":"drugs","kidnap":"assault","hit and run":"accident",
+    "molestation":"harassment","rape":"sexual_assault","fraud":"fraud","cheating":"fraud",
+    "drugs":"drugs","narcotics":"drugs","kidnap":"kidnapping","kidnapping":"kidnapping",
+    "hit and run":"accident",
 }
-SEVERITY_MAP = {"murder": 10, "assault": 6, "robbery": 7, "burglary": 5, "drugs": 3,
-                "harassment": 4, "fraud": 2, "theft": 4, "accident": 2, "other": 1}
+# CSI severity (1-10) grounded in IPC/BNS max sentencing.
+# Consistent with FIR severity_map in src/clean_crime_data.py.
+# Murder S.302 death/life→10, Rape S.376 life→9, Robbery S.392 10-14yr→8,
+# Kidnapping S.363 7yr→7, Burglary S.380 7yr→6, Assault S.325 3yr→5,
+# Harassment→4, Theft S.379 3yr→3, Drugs NDPS→3, Fraud S.420→2, Accident→2
+SEVERITY_MAP = {"murder": 10, "sexual_assault": 9, "kidnapping": 7,
+                "robbery": 8, "burglary": 6, "assault": 5, "drugs": 3,
+                "harassment": 4, "fraud": 2, "theft": 3, "accident": 2, "other": 1}
 
 def fetch_rss(name, url):
     items=[]
@@ -102,12 +109,19 @@ def extract_crime_type_regex(text):
         if kw in text: return ct
     return "other"
 
+CITY_ALIASES = {"bengaluru", "bangalore", "blr", "bengalooru"}
+
 def extract_location_regex(text):
-    text_l=text.lower()
-    matches=[(a,c) for a,c in LOCATION_MAP.items() if a in text_l and a not in ("bengaluru","bangalore")]
-    if matches: return max(matches,key=lambda x:len(x[0]))
-    if "bengaluru" in text_l or "bangalore" in text_l: return "bengaluru",LOCATION_MAP["bengaluru"]
-    return None,None
+    text_l = text.lower()
+    matches = [
+        (a, c) for a, c in LOCATION_MAP.items()
+        if a not in CITY_ALIASES and re.search(r'\b' + re.escape(a) + r'\b', text_l)
+    ]
+    if matches:
+        return max(matches, key=lambda x: len(x[0]))
+    if any(re.search(r'\b' + re.escape(city) + r'\b', text_l) for city in CITY_ALIASES):
+        return "bengaluru", LOCATION_MAP["bengaluru"]
+    return None, None
 
 def check_ollama():
     global OLLAMA_MODEL
@@ -144,10 +158,24 @@ def check_ollama():
 def llm_extract(text: str, timeout: int = 120) -> dict:
     snippet = text[:250].replace("\n", " ").strip()
     prompt = (
-        f'News: {snippet}\n\n'
-        f'Extract JSON with keys: location (Bengaluru area or null), '
-        f'crime_type (theft/assault/murder/fraud/drugs/harassment/burglary/accident/other), '
-        f'severity (integer 1-10 based on Crime Severity Index), time_of_incident (or null).\n'
+        f'You are a crime-event extractor for Bengaluru, India. '
+        f'Given a news snippet, return a JSON object with these keys:\n'
+        f'  - location: specific Bengaluru area name, or null\n'
+        f'  - crime_type: one of theft/assault/murder/fraud/drugs/harassment/burglary/robbery/accident/other\n'
+        f'  - severity: integer 1-10 per Crime Severity Index (based on IPC/BNS max sentencing):\n'
+        f'      1=petty offense/loitering, 2=minor fraud/accident,\n'
+        f'      3=theft/pickpocketing/drug possession, 4=harassment/house theft,\n'
+        f'      5=simple assault/battery, 6=burglary/housebreaking,\n'
+        f'      7=kidnapping/abduction, 8=robbery/armed theft/dacoity,\n'
+        f'      9=sexual assault/rape, 10=murder/homicide\n'
+        f'  - time_of_incident: date/time string, or null\n\n'
+        f'Example 1:\n'
+        f'News: Two men arrested for snatching gold chain from woman in Jayanagar, Bengaluru police said Monday.\n'
+        f'{{"location": "jayanagar", "crime_type": "robbery", "severity": 8, "time_of_incident": null}}\n\n'
+        f'Example 2:\n'
+        f'News: Mobile phone stolen from commuter at Majestic bus stand on Friday evening.\n'
+        f'{{"location": "majestic", "crime_type": "theft", "severity": 3, "time_of_incident": "Friday evening"}}\n\n'
+        f'News: {snippet}\n'
         f'Respond with JSON only:'
     )
     payload = json.dumps({
@@ -259,8 +287,8 @@ def main():
             else:
                 crime_type = extract_crime_type_regex(text)
                 loc_name, coords = extract_location_regex(text)
-                sev_score = SEVERITY_MAP.get(crime_type, 1)
-                print("[REGEX FALLBACK]")
+                err_msg = llm_out.get("error", "unknown error")
+                print(f"[REGEX FALLBACK: {err_msg}]")
         else:
             crime_type = extract_crime_type_regex(text)
             loc_name, coords = extract_location_regex(text)
