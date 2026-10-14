@@ -100,6 +100,9 @@ _EMPIRICAL_MAX_SPREAD = 35000.0   # safety-cost units
 
 _EMA_DEFAULT_SEED  = 0.05   # initial relative spread estimate (5% relative trade-off); adapts in ~10 queries
 _EMA_DEFAULT_ALPHA = 0.2     # smoothing factor: adapts in ~10 queries
+# Floor to prevent night EMA from collapsing to near-zero (deserted streets
+# produce tiny spread → σ saturates at 1.0 → permanent short-circuit).
+_EMA_FLOOR = 0.05
 
 _EMA_STATE_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -149,6 +152,8 @@ class ProbeSpreadEMA:
 
         # Look up current EMA for this TOD (seed if first time)
         current_ema = self.ema.get(tod, self.seed)
+        # Clamp at floor to prevent night EMA collapse → σ lock-up at 1.0
+        current_ema = max(_EMA_FLOOR, current_ema)
 
         # Compute σ BEFORE updating EMA
         if current_ema <= 0:

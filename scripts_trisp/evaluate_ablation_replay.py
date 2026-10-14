@@ -172,7 +172,7 @@ def main():
                         
                         if G_8f.has_edge(u, v):
                             edata = min(G_8f[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
-                            ab_eval_safe += (edge_safe_cost(edata, tod) + dynamic_safe_delta(edata, mode, dyn_live))
+                            ab_eval_safe += (edge_safe_cost(edata, tod) + dynamic_safe_delta(edata, mode, dyn_live, tod=tod))
                             ab_eval_time += edge_time_cost(edata, mode, tod)
                             
                     ab_time_min = ab_eval_time / 60.0

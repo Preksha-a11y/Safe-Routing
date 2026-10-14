@@ -95,7 +95,8 @@ def main():
         D_day = D
         # Twilight: rush hour spike -> D_twilight = min(1.0, 1.2 * D)
         D_twilight = min(1.0, 1.2 * D)
-        # Night: low crowd (deserted streets) -> D_night = 0.05 * D
+        # Night: low crowd (deserted streets) -> D_night = 0.25 * D
+        # (0.25 reflects safety *perception* of emptiness, not physical congestion)
         D_night = 0.25 * D
         
         # Pedestrian crowd parameters: D_opt = 0.55, sigma_crowd = 0.25

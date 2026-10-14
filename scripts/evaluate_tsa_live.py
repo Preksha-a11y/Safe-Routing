@@ -373,24 +373,28 @@ api_log = {}
 if os.path.exists(api_log_path):
     with open(api_log_path, "r") as f:
         api_log = json.load(f)
-if result_filename in api_log:
-    print(f"\n✗ ERROR: Key '{result_filename}' already exists in {api_log_path}")
-    print("  API log not updated. Please rename the existing entry to avoid data loss.")
-else:
-    api_log[result_filename] = {
-        "timestamp": now.strftime('%Y-%m-%d %H:%M:%S'),
-        "tod": current_tod, "dow": current_dow,
-        "tomtom_traffic_mult": dyn_live.get("traffic_mult"),
-        "tomtom_traffic_label": dyn_live.get("traffic_label"),
-        "traffic_source": dyn_live.get("traffic_source"),
-        "owm_weather_desc": dyn_live.get("weather_desc"),
-        "owm_r_weather": dyn_live.get("r_weather"),
-        "weather_source": dyn_live.get("weather_source"),
-        "queries_evaluated": len(results),
-    }
-    with open(api_log_path, "w") as f:
-        json.dump(api_log, f, indent=2)
-    print(f"✓ API conditions logged: {api_log_path} [{result_filename}]")
+# Fix 4: Use a timestamped key to avoid collisions when re-running the same
+# TOD/DOW (e.g. after applying fixes). The old guard refused to write on
+# duplicate keys, silently losing API conditions for the re-run.
+log_key = result_filename
+if log_key in api_log:
+    ts_suffix = now.strftime('%Y%m%d_%H%M%S')
+    log_key = f"{os.path.splitext(result_filename)[0]}_{ts_suffix}.json"
+    print(f"\n⚠ Key '{result_filename}' exists in api_log; using '{log_key}' instead.")
+api_log[log_key] = {
+    "timestamp": now.strftime('%Y-%m-%d %H:%M:%S'),
+    "tod": current_tod, "dow": current_dow,
+    "tomtom_traffic_mult": dyn_live.get("traffic_mult"),
+    "tomtom_traffic_label": dyn_live.get("traffic_label"),
+    "traffic_source": dyn_live.get("traffic_source"),
+    "owm_weather_desc": dyn_live.get("weather_desc"),
+    "owm_r_weather": dyn_live.get("r_weather"),
+    "weather_source": dyn_live.get("weather_source"),
+    "queries_evaluated": len(results),
+}
+with open(api_log_path, "w") as f:
+    json.dump(api_log, f, indent=2)
+print(f"✓ API conditions logged: {api_log_path} [{log_key}]")
 
 # Persist EMA probe spread state for next cron run
 save_ema_state()
