@@ -36,11 +36,8 @@ def main():
     ref_date = pd.to_datetime("2023-12-31")
     joined['date_reported'] = pd.to_datetime(joined['date_reported'])
     joined['days_old'] = (ref_date - joined['date_reported']).dt.days
-    # Exponential decay λ=0.01/day as specified in v1.0 research design:
-    # - 1 month (30 days): 74% influence retained
-    # - 6 months (180 days): 16% influence retained
-    # - 1 year (365 days): 2.6% influence (negligible)
-    joined['recency_weight'] = np.exp(-0.01 * joined['days_old'])
+    # Exponential decay λ=0.0231/day (half-life ≈ 30 days):
+    joined['recency_weight'] = np.exp(-0.0231 * joined['days_old'])
     joined['weighted_severity'] = joined['severity_score'] * joined['recency_weight']
     
     print("Aggregating severity scores per edge...")

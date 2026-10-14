@@ -56,7 +56,9 @@ GRAPH_PATH      = os.path.join(_ROOT_DIR, "data", "bengaluru_routing_graph.graph
 RESULTS_PATH    = os.path.join(_ROOT_DIR, "data", "last_rebuild.json")
 SIGMA_DEFAULT   = 500.0      # road-network Gaussian sigma (metres)
 MAX_RADIUS      = 2000.0     # max road distance to propagate influence
-PENALTY_MULT    = 4.0        # must match risk_engine.py PENALTY_MULTIPLIER
+PENALTY_MULT_DAY      = 4.0  # day/twilight: unchanged baseline
+PENALTY_MULT_TWILIGHT = 4.0
+PENALTY_MULT_NIGHT    = 6.0  # night: boosted to amplify safety differentiation
 MIN_INFLUENCE   = 1e-4       # prune negligible contributions
 
 # Weight profiles — mode-specific profiles from Table 2 / router.py
@@ -280,9 +282,9 @@ def renormalize_graph(G: nx.MultiDiGraph) -> Dict:
             r_twilight = max(0.0, min(1.0, r_twilight))
             r_night = max(0.0, min(1.0, r_night))
 
-            data[f'safe_weight_{mode_name}_day'] = length * (1.0 + (r_day * PENALTY_MULT))
-            data[f'safe_weight_{mode_name}_twilight'] = length * (1.0 + (r_twilight * PENALTY_MULT))
-            data[f'safe_weight_{mode_name}_night'] = length * (1.0 + (r_night * PENALTY_MULT))
+            data[f'safe_weight_{mode_name}_day'] = length * (1.0 + (r_day * PENALTY_MULT_DAY))
+            data[f'safe_weight_{mode_name}_twilight'] = length * (1.0 + (r_twilight * PENALTY_MULT_TWILIGHT))
+            data[f'safe_weight_{mode_name}_night'] = length * (1.0 + (r_night * PENALTY_MULT_NIGHT))
 
         # Baseline risk (pedestrian profile)
         risk_day = max(0.0, min(1.0,

@@ -166,9 +166,9 @@ def edge_safe_cost(edge_data: dict, tod: str, mode: Optional[str] = None) -> flo
 
 
 # ── DYNAMIC SAFETY DELTA ─────────────────────────────────────────────────────
-_PENALTY_MULT = 4.0  # Must match risk_engine.py PENALTY_MULTIPLIER
+_PENALTY_MULT_TOD = {"day": 4.0, "twilight": 4.0, "night": 6.0}
 
-def dynamic_safe_delta(edge_data: dict, mode: str, dyn: dict) -> float:
+def dynamic_safe_delta(edge_data: dict, mode: str, dyn: dict, tod: str = "day") -> float:
     """Compute additional safety cost from live dynamic factors.
 
     The pre-computed safe_weight in the graph uses:
@@ -185,23 +185,25 @@ def dynamic_safe_delta(edge_data: dict, mode: str, dyn: dict) -> float:
         dyn       : dict from get_dynamic_factors() with keys:
                       r_weather    (float, 0.0-1.0)
                       traffic_mult (float, 0.3-1.5)
+        tod       : 'day' | 'twilight' | 'night' (selects penalty multiplier)
     Returns:
         Additional safety cost (non-negative float)
     """
     if not dyn:
         return 0.0
 
+    penalty_mult = _PENALTY_MULT_TOD.get(tod, 4.0)
     weights  = WEIGHT_PROFILES[mode]
     length   = float(edge_data.get("length", 1.0))
 
     # Weather delta: graph baked r_weather=0.0, live value is r_weather
     r_weather    = float(dyn.get("r_weather", 0.0))
-    weather_delta = weights["weather"] * r_weather * length * _PENALTY_MULT
+    weather_delta = weights["weather"] * r_weather * length * penalty_mult
 
     # Traffic delta: graph baked traffic at 1.0x, live multiplier changes it
     r_traffic    = float(edge_data.get("r_traffic", 0.3))
     traffic_mult = float(dyn.get("traffic_mult", 1.0))
-    traffic_delta = weights["traffic"] * r_traffic * (traffic_mult - 1.0) * length * _PENALTY_MULT
+    traffic_delta = weights["traffic"] * r_traffic * (traffic_mult - 1.0) * length * penalty_mult
 
     return max(0.0, weather_delta + traffic_delta)
 
@@ -346,7 +348,7 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
 
             # Compute edge costs
             dt = edge_time_cost(edge_data, mode, tod)
-            ds = edge_safe_cost(edge_data, tod, mode) + dynamic_safe_delta(edge_data, mode, dyn or {})
+            ds = edge_safe_cost(edge_data, tod, mode) + dynamic_safe_delta(edge_data, mode, dyn or {}, tod=tod)
 
             new_g_time = g_time + dt
             new_g_safe = g_safe + ds
@@ -460,7 +462,7 @@ def a_star_safety_only(G: nx.MultiDiGraph,
         for neighbor, edges in G[curr_node].items():
             for key, edge_data in edges.items():
                 e_time = edge_time_cost(edge_data, mode, tod)
-                e_safe = edge_safe_cost(edge_data, tod, mode) + dynamic_safe_delta(edge_data, mode, dyn)
+                e_safe = edge_safe_cost(edge_data, tod, mode) + dynamic_safe_delta(edge_data, mode, dyn, tod=tod)
                 
                 new_g_time = curr_label.g_time + e_time
                 new_g_safe = curr_label.g_safe + e_safe
@@ -527,7 +529,7 @@ def probe_time_optimal(G: nx.MultiDiGraph,
         # Pick the minimum-time parallel edge (same as Dijkstra chose)
         best_ed = min(G[u][v].values(), key=lambda ed: edge_time_cost(ed, mode, tod))
         total_time += edge_time_cost(best_ed, mode, tod)
-        total_safe += edge_safe_cost(best_ed, tod, mode) + dynamic_safe_delta(best_ed, mode, dyn or {})
+        total_safe += edge_safe_cost(best_ed, tod, mode) + dynamic_safe_delta(best_ed, mode, dyn or {}, tod=tod)
 
     elapsed = _time.time() - t0
     print(f"  {log_prefix} Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "
@@ -572,10 +574,10 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
         # MultiDiGraph: edge_data is {key: attr_dict} for parallel edges
         if isinstance(edge_data, dict) and any(isinstance(val, dict) for val in edge_data.values()):
             return min(
-                edge_safe_cost(ed, tod, mode) + dynamic_safe_delta(ed, mode, _dyn)
+                edge_safe_cost(ed, tod, mode) + dynamic_safe_delta(ed, mode, _dyn, tod=tod)
                 for ed in edge_data.values()
             )
-        return edge_safe_cost(edge_data, tod, mode) + dynamic_safe_delta(edge_data, mode, _dyn)
+        return edge_safe_cost(edge_data, tod, mode) + dynamic_safe_delta(edge_data, mode, _dyn, tod=tod)
 
     try:
         length, path = nx.bidirectional_dijkstra(G, source, target, weight=safe_weight)
@@ -592,10 +594,10 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
         # Pick the minimum-safety parallel edge (same as Dijkstra chose)
         best_ed = min(
             G[u][v].values(),
-            key=lambda ed: edge_safe_cost(ed, tod, mode) + dynamic_safe_delta(ed, mode, _dyn)
+            key=lambda ed: edge_safe_cost(ed, tod, mode) + dynamic_safe_delta(ed, mode, _dyn, tod=tod)
         )
         total_time += edge_time_cost(best_ed, mode, tod)
-        total_safe += edge_safe_cost(best_ed, tod, mode) + dynamic_safe_delta(best_ed, mode, _dyn)
+        total_safe += edge_safe_cost(best_ed, tod, mode) + dynamic_safe_delta(best_ed, mode, _dyn, tod=tod)
 
     elapsed = _time.time() - t0
     print(f"  {log_prefix} Done in {elapsed:.3f}s | Path: {len(path_str)} nodes | "

@@ -96,7 +96,7 @@ def main():
         # Twilight: rush hour spike -> D_twilight = min(1.0, 1.2 * D)
         D_twilight = min(1.0, 1.2 * D)
         # Night: low crowd (deserted streets) -> D_night = 0.05 * D
-        D_night = 0.05 * D
+        D_night = 0.25 * D
         
         # Pedestrian crowd parameters: D_opt = 0.55, sigma_crowd = 0.25
         D_opt = 0.55
@@ -107,7 +107,9 @@ def main():
         r_crowd_night = 1.0 - np.exp(-((D_night - D_opt) ** 2) / sigma_sq)
         
         length = float(data.get('length', 1.0))
-        PENALTY_MULTIPLIER = 4.0
+        PENALTY_MULTIPLIER_DAY = 4.0       # day/twilight: unchanged baseline
+        PENALTY_MULTIPLIER_TWILIGHT = 4.0
+        PENALTY_MULTIPLIER_NIGHT = 6.0     # night: boosted to amplify safety differentiation
 
         # Calculate routing weights for each mode-specific profile
         for mode_name, w_mode in WEIGHT_PROFILES.items():
@@ -142,9 +144,9 @@ def main():
             r_twilight = max(0.0, min(1.0, r_twilight))
             r_night = max(0.0, min(1.0, r_night))
 
-            data[f'safe_weight_{mode_name}_day'] = length * (1.0 + (r_day * PENALTY_MULTIPLIER))
-            data[f'safe_weight_{mode_name}_twilight'] = length * (1.0 + (r_twilight * PENALTY_MULTIPLIER))
-            data[f'safe_weight_{mode_name}_night'] = length * (1.0 + (r_night * PENALTY_MULTIPLIER))
+            data[f'safe_weight_{mode_name}_day'] = length * (1.0 + (r_day * PENALTY_MULTIPLIER_DAY))
+            data[f'safe_weight_{mode_name}_twilight'] = length * (1.0 + (r_twilight * PENALTY_MULTIPLIER_TWILIGHT))
+            data[f'safe_weight_{mode_name}_night'] = length * (1.0 + (r_night * PENALTY_MULTIPLIER_NIGHT))
 
         # Primary baseline risk (Pedestrian profile)
         total_risk_day = (W_BASE['crime'] * r_crime) + \

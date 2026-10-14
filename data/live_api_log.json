@@ -1,0 +1,74 @@
+{
+  "tsa_live_results_night_monday.json": {
+    "timestamp": "2026-10-05 00:07:47",
+    "tod": "night",
+    "dow": "monday",
+    "tomtom_traffic_mult": 1.0,
+    "tomtom_traffic_label": "free_flow",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "overcast clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_day_monday.json": {
+    "timestamp": "2026-10-05 07:34:19",
+    "tod": "day",
+    "dow": "monday",
+    "tomtom_traffic_mult": 1.0,
+    "tomtom_traffic_label": "free_flow",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "light rain",
+    "owm_r_weather": 0.6,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_dryrun_night.json": {
+    "timestamp": "2026-10-05 21:26:49",
+    "tod": "night",
+    "dow": "monday",
+    "tomtom_traffic_mult": 1.62,
+    "tomtom_traffic_label": "heavy_traffic",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "moderate rain",
+    "owm_r_weather": 0.6,
+    "weather_source": "live_owm",
+    "queries_evaluated": 10
+  },
+  "tsa_live_results_night.json": {
+    "timestamp": "2026-10-05 22:13:29",
+    "tod": "night",
+    "dow": "monday",
+    "tomtom_traffic_mult": 1.44,
+    "tomtom_traffic_label": "moderate_traffic",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "broken clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_day.json": {
+    "timestamp": "2026-10-06 10:39:13",
+    "tod": "day",
+    "dow": "tuesday",
+    "tomtom_traffic_mult": 1.53,
+    "tomtom_traffic_label": "moderate_traffic",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "light rain",
+    "owm_r_weather": 0.6,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_twilight.json": {
+    "timestamp": "2026-10-09 17:53:18",
+    "tod": "twilight",
+    "dow": "friday",
+    "tomtom_traffic_mult": 1.44,
+    "tomtom_traffic_label": "moderate_traffic",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "overcast clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  }
+}

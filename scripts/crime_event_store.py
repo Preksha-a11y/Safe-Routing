@@ -442,18 +442,18 @@ if __name__ == "__main__":
         prune_expired()
 
     elif cmd == "test-decay":
-        # Verify 69-day half-life
+        # Verify 30-day half-life (LAMBDA_T = 0.0231)
         from datetime import timedelta
         today = date.today()
         d0  = _temporal_weight(today.isoformat(), today)
-        d69 = _temporal_weight((today - timedelta(days=69)).isoformat(), today)
-        d460= _temporal_weight((today - timedelta(days=460)).isoformat(), today)
-        print("Decay at  0 days: {:.4f} (expect 1.0000)".format(d0))
-        print("Decay at 69 days: {:.4f} (expect ~0.5000)".format(d69))
-        print("Decay at 460 days:{:.6f} (expect ~0.010)".format(d460))
+        d30 = _temporal_weight((today - timedelta(days=30)).isoformat(), today)
+        d120= _temporal_weight((today - timedelta(days=120)).isoformat(), today)
+        print("Decay at   0 days: {:.4f} (expect 1.0000)".format(d0))
+        print("Decay at  30 days: {:.4f} (expect ~0.5000)".format(d30))
+        print("Decay at 120 days: {:.4f} (expect ~0.0625)".format(d120))
         assert abs(d0   - 1.0) < 0.001, "Day-0 decay wrong"
-        assert abs(d69  - 0.5) < 0.01,  "69-day half-life wrong"
-        assert d460 < 0.015,             "460-day near-zero wrong"
+        assert abs(d30  - 0.5) < 0.02,  "30-day half-life wrong"
+        assert abs(d120 - 0.0625) < 0.01, "120-day cutoff wrong"
         print("[PASS] Decay formula correct")
 
     else:

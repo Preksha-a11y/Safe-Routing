@@ -87,10 +87,15 @@ print("=" * 70)
 
 # ── Output paths ─────────────────────────────────────────────────────────
 if args.dry_run:
-    out_path = os.path.join(_ROOT, f"data/tsa_live_dryrun_{current_tod}_{current_dow}.json")
-    print(f"[DRY-RUN] Output: tsa_live_dryrun_{current_tod}_{current_dow}.json")
+    out_path = os.path.join(_ROOT, f"data/tsa_live_dryrun_{current_tod}.json")
+    print(f"[DRY-RUN] Output: tsa_live_dryrun_{current_tod}.json")
 else:
-    out_path = os.path.join(_ROOT, f"data/tsa_live_results_{current_tod}_{current_dow}.json")
+    out_path = os.path.join(_ROOT, f"data/tsa_live_results_{current_tod}.json")
+
+if os.path.exists(out_path):
+    print(f"\n✗ ERROR: Output file already exists: {out_path}")
+    print("  Refusing to overwrite existing results file. Please move, rename, or remove it first.")
+    sys.exit(1)
 
 # ── Start live factor cache for REAL traffic + weather ───────────────────
 try:
@@ -119,6 +124,8 @@ except Exception as _e:
     BLR_LAT, BLR_LON = 12.9716, 77.5946
 
     traffic_mult = 1.05
+    traffic_source = "fallback_default"
+    traffic_label = "fallback"
     key = os.environ.get("TOMTOM_API_KEY", "")
     if key:
         try:
@@ -130,10 +137,13 @@ except Exception as _e:
             ff  = float(data["flowSegmentData"]["freeFlowSpeed"])
             cur = float(data["flowSegmentData"]["currentSpeed"])
             traffic_mult = round(min(ff / max(cur, 1.0), 2.5), 3)
+            traffic_source = "tomtom_direct"
+            traffic_label = "live_direct"
         except Exception:
             pass
 
     r_weather, weather_desc = 0.0, "Clear"
+    weather_source = "fallback_clear"
     owm_key = os.environ.get("OWM_API_KEY", "")
     if owm_key:
         try:
@@ -145,16 +155,17 @@ except Exception as _e:
             weather_desc = data["weather"][0]["main"]
             rain = data.get("rain", {}).get("1h", 0.0)
             r_weather = round(min(1.0, rain/10.0 + (0.3 if weather_desc in {"Thunderstorm","Snow"} else 0.0)), 3)
+            weather_source = "owm_direct"
         except Exception:
             pass
 
     dyn_live = {
         "r_weather": r_weather, "traffic_mult": traffic_mult,
-        "weather_desc": weather_desc, "traffic_label": "live_direct",
-        "traffic_source": "tomtom_direct", "weather_source": "owm_direct",
+        "weather_desc": weather_desc, "traffic_label": traffic_label,
+        "traffic_source": traffic_source, "weather_source": weather_source,
     }
-    print(f"  TomTom traffic : {traffic_mult:.3f}x")
-    print(f"  OWM weather    : {weather_desc} (r_weather={r_weather})")
+    print(f"  TomTom traffic : {traffic_mult:.3f}x ({traffic_source})")
+    print(f"  OWM weather    : {weather_desc} (r_weather={r_weather}, {weather_source})")
 
 # ── Load graphs ───────────────────────────────────────────────────────────
 print("\nLoading routing graphs...")
@@ -258,7 +269,7 @@ for i, q in enumerate(queries):
         for j in range(len(b1.get("path_nodes", []))-1):
             u, v = b1["path_nodes"][j], b1["path_nodes"][j+1]
             edata = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
-            b1_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live))
+            b1_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live, tod=tod))
             b1_eval_time += edge_time_cost(edata, mode, tod)
             
         b1_safe, b1_tmin = b1_eval_safe, b1_eval_time / 60.0
@@ -291,7 +302,7 @@ for i, q in enumerate(queries):
             for j in range(len(b3_safest_label.path_nodes)-1):
                 u, v = b3_safest_label.path_nodes[j], b3_safest_label.path_nodes[j+1]
                 edata = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
-                b3_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live))
+                b3_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live, tod=tod))
                 b3_eval_time += edge_time_cost(edata, mode, tod)
             b3_time_min, b3_norm = b3_eval_time / 60.0, b3_eval_safe / max(b3_eval_time / 60.0, 1.0)
             b3_gain = (b1_norm - b3_norm) / max(b1_norm, 1e-6) * 100
@@ -354,6 +365,32 @@ for i, q in enumerate(queries):
 with open(out_path, "w") as f:
     json.dump(results, f, indent=2)
 print(f"\n✓ Results saved: {out_path} ({len(results)} queries)")
+
+# ── Save API conditions to shared log (one entry per run) ────────────────
+api_log_path = os.path.join(_ROOT, "data", "live_api_log.json")
+result_filename = os.path.basename(out_path)
+api_log = {}
+if os.path.exists(api_log_path):
+    with open(api_log_path, "r") as f:
+        api_log = json.load(f)
+if result_filename in api_log:
+    print(f"\n✗ ERROR: Key '{result_filename}' already exists in {api_log_path}")
+    print("  API log not updated. Please rename the existing entry to avoid data loss.")
+else:
+    api_log[result_filename] = {
+        "timestamp": now.strftime('%Y-%m-%d %H:%M:%S'),
+        "tod": current_tod, "dow": current_dow,
+        "tomtom_traffic_mult": dyn_live.get("traffic_mult"),
+        "tomtom_traffic_label": dyn_live.get("traffic_label"),
+        "traffic_source": dyn_live.get("traffic_source"),
+        "owm_weather_desc": dyn_live.get("weather_desc"),
+        "owm_r_weather": dyn_live.get("r_weather"),
+        "weather_source": dyn_live.get("weather_source"),
+        "queries_evaluated": len(results),
+    }
+    with open(api_log_path, "w") as f:
+        json.dump(api_log, f, indent=2)
+    print(f"✓ API conditions logged: {api_log_path} [{result_filename}]")
 
 # Persist EMA probe spread state for next cron run
 save_ema_state()

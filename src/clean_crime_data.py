@@ -19,14 +19,15 @@ def main():
         
     df = pd.read_csv(raw_path)
     
-    # CSI severity (1-10) grounded in IPC/BNS max sentencing.
+    # CSI severity (1-10) grounded in Cambridge CSI and IPC/BNS harm hierarchy.
     # Consistent with RSS SEVERITY_MAP in scripts/fetch_live_crimes.py.
     severity_map = {
         # FIR-specific crime categories (from NCRB data)
         'Murder': 10, 'Murder (Gain)': 10,
         'Dacoity': 9,
-        'Robbery': 8,
-        'Chain Snatching': 7,
+        'Kidnapping': 8,
+        'Robbery': 7,
+        'Chain Snatching': 6,
         'HBT( Night)': 6,
         'HBT (Day)': 5,
         'House Thefts': 4,
@@ -34,8 +35,8 @@ def main():
         'Servant Thefts': 2,
         'Ordinary Thefts': 2,
         # Generic RSS crime categories (same CSI scale)
-        'murder': 10, 'sexual_assault': 9, 'kidnapping': 7,
-        'robbery': 8, 'burglary': 6, 'assault': 5,
+        'murder': 10, 'sexual_assault': 9, 'kidnapping': 8,
+        'robbery': 7, 'burglary': 6, 'assault': 5,
         'harassment': 4, 'theft': 3, 'drugs': 3,
         'fraud': 2, 'accident': 2, 'other': 1,
     }

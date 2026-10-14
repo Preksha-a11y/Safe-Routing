@@ -123,18 +123,22 @@ CRIME_TYPE_MAP = {
     "arrested": "general_crime", "fir": "general_crime", "police": "general_crime",
 }
 
-# Severity by crime type (Cambridge CSI-aligned: 1 to 10 scale)
+# Severity by crime type (Cambridge CSI-aligned grounded in IPC/BNS max sentencing)
 SEVERITY_MAP = {
     "homicide": 10,
+    "murder": 10,
     "sexual_assault": 9,
     "kidnapping": 8,
     "robbery": 7,
-    "assault": 6,
-    "burglary": 5,
-    "theft": 4,
+    "burglary": 6,
+    "assault": 5,
+    "harassment": 4,
+    "theft": 3,
     "drugs": 3,
     "fraud": 2,
+    "accident": 2,
     "general_crime": 2,
+    "other": 1,
 }
 
 

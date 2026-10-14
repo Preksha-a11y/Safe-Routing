@@ -36,7 +36,7 @@ import networkx as nx
 from datetime import datetime
 
 # ── PARAMETERS ────────────────────────────────────────────────────────────────
-LAMBDA_DEFAULT  = 0.01      # temporal decay per day (half-life ~69 days)
+LAMBDA_DEFAULT  = 0.0231    # temporal decay per day (half-life ~30 days)
 SIGMA_DEFAULT   = 500.0     # spatial decay radius in metres (road network)
 MAX_RADIUS      = 2000.0    # max road distance to propagate influence (m)
 PENALTY_MULT    = 4.0       # must match risk_engine.py PENALTY_MULTIPLIER

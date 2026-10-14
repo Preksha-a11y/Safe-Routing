@@ -70,13 +70,12 @@ CRIME_TYPE_MAP = {
     "drugs":"drugs","narcotics":"drugs","kidnap":"kidnapping","kidnapping":"kidnapping",
     "hit and run":"accident",
 }
-# CSI severity (1-10) grounded in IPC/BNS max sentencing.
-# Consistent with FIR severity_map in src/clean_crime_data.py.
-# Murder S.302 death/life→10, Rape S.376 life→9, Robbery S.392 10-14yr→8,
-# Kidnapping S.363 7yr→7, Burglary S.380 7yr→6, Assault S.325 3yr→5,
+# CSI severity (1-10) grounded in Cambridge CSI and IPC/BNS harm hierarchy.
+# Murder S.302 death/life→10, Rape S.376 life→9, Kidnapping S.364A/366 life/10yr→8,
+# Robbery S.392 10-14yr→7, Burglary S.380 7yr→6, Assault S.325 3yr→5,
 # Harassment→4, Theft S.379 3yr→3, Drugs NDPS→3, Fraud S.420→2, Accident→2
-SEVERITY_MAP = {"murder": 10, "sexual_assault": 9, "kidnapping": 7,
-                "robbery": 8, "burglary": 6, "assault": 5, "drugs": 3,
+SEVERITY_MAP = {"murder": 10, "sexual_assault": 9, "kidnapping": 8,
+                "robbery": 7, "burglary": 6, "assault": 5, "drugs": 3,
                 "harassment": 4, "fraud": 2, "theft": 3, "accident": 2, "other": 1}
 
 def fetch_rss(name, url):

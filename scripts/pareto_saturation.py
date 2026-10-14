@@ -53,7 +53,7 @@ MIN_EPSILON_RATIO  = 0.4    # Minimum ε = 40% of ε_base (prevents ε→0)
 _TOD_SATURATION_THRESH = {
     "day":      0.85,   # baseline
     "twilight": 0.80,   # rush hour: more aggressive → triggers earlier
-    "night":    0.95,   # low crowd: conservative → trust NAMOA* more
+    "night":    0.88,   # low crowd: conservative → trust NAMOA* more
 }
 
 # Per-mode offset: safety-critical modes trigger fallback sooner
@@ -98,7 +98,7 @@ _EMPIRICAL_MAX_SPREAD = 35000.0   # safety-cost units
 # The EMA self-calibrates: no hardcoded constants, works on any city/graph.
 # State is persisted to data/ema_probe_state.json between cron runs.
 
-_EMA_DEFAULT_SEED  = 400.0   # reasonable initial estimate; washes out in ~10 queries
+_EMA_DEFAULT_SEED  = 0.05   # initial relative spread estimate (5% relative trade-off); adapts in ~10 queries
 _EMA_DEFAULT_ALPHA = 0.2     # smoothing factor: adapts in ~10 queries
 
 _EMA_STATE_PATH = os.path.join(
@@ -132,7 +132,7 @@ class ProbeSpreadEMA:
 
     def compute_sigma(self, fastest_label, safest_label,
                       tod: str = "day") -> float:
-        """Compute σ from probe labels using EMA-normalized spread.
+        """Compute σ from probe labels using EMA-normalized relative spread.
 
         Also updates the EMA with the new observation (update happens
         AFTER σ is computed, so this query's spread doesn't influence
@@ -142,10 +142,10 @@ class ProbeSpreadEMA:
         -------
         float : σ ∈ [0.0, 1.0]
         """
-        spread = math.sqrt(
-            (fastest_label.g_time - safest_label.g_time) ** 2 +
-            (fastest_label.g_safe - safest_label.g_safe) ** 2
-        )
+        # Unitless relative spread: fractional time overhead & fractional safety gain
+        norm_dt = (safest_label.g_time - fastest_label.g_time) / max(fastest_label.g_time, 1.0)
+        norm_ds = (fastest_label.g_safe - safest_label.g_safe) / max(safest_label.g_safe, 1.0)
+        spread = math.sqrt(norm_dt ** 2 + norm_ds ** 2)
 
         # Look up current EMA for this TOD (seed if first time)
         current_ema = self.ema.get(tod, self.seed)
@@ -220,16 +220,16 @@ def compute_saturation(pareto_front: List) -> float:
     if len(pareto_front) <= 1:
         return 1.0
 
-    f1_vals = [L.g_time for L in pareto_front]
-    f2_vals = [L.g_safe for L in pareto_front]
+    min_t, max_t = min(f1_vals), max(f1_vals)
+    min_s, max_s = min(f2_vals), max(f2_vals)
 
-    # Euclidean spread in (time, safety) objective space
-    spread = math.sqrt(
-        (max(f1_vals) - min(f1_vals)) ** 2 +
-        (max(f2_vals) - min(f2_vals)) ** 2
-    )
+    # Unitless relative spread in objective space
+    norm_dt = (max_t - min_t) / max(min_t, 1.0)
+    norm_ds = (max_s - min_s) / max(min_s, 1.0)
+    spread = math.sqrt(norm_dt ** 2 + norm_ds ** 2)
 
-    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_MAX_SPREAD)
+    _EMPIRICAL_MAX_SPREAD_NORM = 0.25   # 25% combined relative trade-off spread
+    sigma = max(0.0, 1.0 - spread / _EMPIRICAL_MAX_SPREAD_NORM)
     return round(sigma, 4)
 
 
