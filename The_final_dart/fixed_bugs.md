@@ -185,6 +185,58 @@ This artifact summarizes the discrepancies from the verification report that hav
 
 ---
 
+## 8th Iteration of Bug Fixes
+
+### 36. Remote Ollama HTTP Transient Connection Resilience & Retry Mechanism
+- **Date & Time of Change:** October 18, 2026, 09:28 PM IST
+- **Files changed:** `scripts/fetch_live_crimes.py`
+- **Line numbers changed:**
+  - **Line 1:**
+    - `- Line 1`: `import sys, os, json, hashlib, html, urllib.request, re`
+    - `+ Line 1`: `import sys, os, json, hashlib, html, urllib.request, re, time`
+  - **Line 157:**
+    - `- Line 157`: `def llm_extract(text: str, timeout: int = 120) -> dict:`
+    - `+ Line 157`: `def llm_extract(text: str, timeout: int = 120, max_retries: int = 2) -> dict:`
+  - **Lines 189–213 (replaced with lines 189–218):**
+    - `- Lines 189–213` (25 lines removed): single-attempt `try...except` block returning `{"error": str(e)}` immediately on any connection error
+    - `+ Lines 189–218` (30 lines added): retry loop with `max_retries = 2`, `last_err` tracking, and a 2-second backoff sleep (`time.sleep(2)`) between transient failures before returning `{"error": str(last_err)}`
+- **What was wrong:** When querying the remote Ollama LLM endpoint over Tailscale (`http://100.101.22.38:11434`), single transient network blips or socket resets (`[WinError 10060] Connection timed out` and `[WinError 10054] Connection forcibly closed by remote host`) caused the pipeline to prematurely abandon LLM extraction and fall back to regex extraction for that article without retrying.
+- **What was done:** Added `max_retries = 2` (3 attempts total) with a 2-second backoff (`time.sleep(2)`) between failed requests inside `llm_extract()`. Transient socket drops are now automatically retried and absorbed, falling back to regex only if all retry attempts are exhausted.
+
+### 37. RSS Cross-Feed & Intra-Batch Deduplication Fix
+- **Date & Time of Change:** October 18, 2026, 10:20 PM IST
+- **Files changed:** `scripts/fetch_live_crimes.py`, `data/crime_events_stream.json`, `data/merged_crime_signals.json`, `data/crime_events.jsonl`
+- **Line numbers changed in `scripts/fetch_live_crimes.py`:**
+  - **Lines 222–226 (added `clean_title` function):**
+    ```python
+    def clean_title(t: str) -> str:
+        # Strips " - The Indian Express", " - NDTV", etc.
+        t = re.sub(r'\s*[-|–—]\s*(The Indian Express|NDTV|Times of India|Hindustan Times|Deccan Herald|The Hindu).*$', '', t, flags=re.I)
+        return t.strip().lower()[:60]
+    ```
+  - **Lines 333–340 (replaced static `existing_titles` check with dynamic `seen_titles` set in Step 4):**
+    - `- Line 333`: `existing_titles={e.get("title","")[:60] for e in existing}`
+    - `- Line 334`: `truly_new=[e for e in new_events if e.get("title","")[:60] not in existing_titles]`
+    - `+ Lines 333–340`:
+      ```python
+      seen_titles = {clean_title(e.get("title", "")) for e in existing}
+      truly_new = []
+      for ev in new_events:
+          ct = clean_title(ev.get("title", ""))
+          if ct and ct not in seen_titles:
+              seen_titles.add(ct)
+              truly_new.append(ev)
+      ```
+- **What was wrong:**
+  1. *Cross-feed publisher suffix mismatch*: Google News RSS feeds append publisher tags (e.g. `" - The Indian Express"`) and use Google redirect URLs, while direct publisher feeds use canonical article URLs and untagged titles. Because `dedup_key` hashed `url + title`, identical stories across feeds yielded different hashes and bypassed Step 2 deduplication.
+  2. *Static list comprehension in Step 4*: `existing_titles` was created only once before checking `new_events`. When two identical stories were fetched in the *same batch*, neither was in `existing_titles`, so both were appended to `crime_events_stream.json` (e.g., duplicate 'Baba' fraud event `593d5875de5f491f` and `1bc9ffd2e0ac13e3`).
+- **What was done:**
+  1. Implemented `clean_title()` to strip trailing news publisher attributions and normalize whitespace before title comparisons.
+  2. Converted Step 4 into an iterative loop that dynamically updates `seen_titles` upon accepting each new event, preventing duplicate articles in the same batch from passing.
+  3. Cleaned `data/crime_events_stream.json` by removing the redundant duplicate event `593d5875de5f491f` and re-ran `scripts/merge_rss_crimes.py` to re-sync `data/merged_crime_signals.json` and `data/crime_events.jsonl` cleanly without duplicates.
+
+---
+
 ## Codebase Caveats & Design Decisions
 
 ### Caveat 1: Car Base Speed Calibration (Flag 1)

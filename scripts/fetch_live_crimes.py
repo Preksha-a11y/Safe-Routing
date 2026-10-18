@@ -1,4 +1,4 @@
-import sys, os, json, hashlib, html, urllib.request, re
+import sys, os, json, hashlib, html, urllib.request, re, time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
@@ -154,7 +154,7 @@ def check_ollama():
     except Exception as e:
         return False
 
-def llm_extract(text: str, timeout: int = 120) -> dict:
+def llm_extract(text: str, timeout: int = 120, max_retries: int = 2) -> dict:
     snippet = text[:250].replace("\n", " ").strip()
     prompt = (
         f'You are a crime-event extractor for Bengaluru, India. '
@@ -186,33 +186,43 @@ def llm_extract(text: str, timeout: int = 120) -> dict:
     url = OLLAMA_URL
     if not url.endswith("/api/generate"):
         url = url.rstrip("/") + "/api/generate"
-    try:
-        req = urllib.request.Request(
-            url, data=payload, method="POST",
-            headers={"Content-Type": "application/json"}
-        )
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = resp.read()
-            raw = json.loads(body)["response"].strip()
-        m = re.search(r'\{.*\}', raw, re.DOTALL)
-        if m:
-            try:
-                return json.loads(m.group(0))
-            except json.JSONDecodeError:
-                pass
-        result = {}
-        loc_m = re.search(r'"location"\s*:\s*"([^"]+)"', raw)
-        cri_m = re.search(r'"crime_type"\s*:\s*"([^"]+)"', raw)
-        sev_m = re.search(r'"severity"\s*:\s*"?(\d+)"?|"severity"\s*:\s*"([^"]+)"', raw)
-        if loc_m: result["location"] = loc_m.group(1)
-        if cri_m: result["crime_type"] = cri_m.group(1)
-        if sev_m: result["severity"] = sev_m.group(1) or sev_m.group(2)
-        if result: return result
-        return {"error": "no_json"}
-    except Exception as e:
-        return {"error": str(e)}
+    last_err = None
+    for attempt in range(max_retries + 1):
+        try:
+            req = urllib.request.Request(
+                url, data=payload, method="POST",
+                headers={"Content-Type": "application/json"}
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = resp.read()
+                raw = json.loads(body)["response"].strip()
+            m = re.search(r'\{.*\}', raw, re.DOTALL)
+            if m:
+                try:
+                    return json.loads(m.group(0))
+                except json.JSONDecodeError:
+                    pass
+            result = {}
+            loc_m = re.search(r'"location"\s*:\s*"([^"]+)"', raw)
+            cri_m = re.search(r'"crime_type"\s*:\s*"([^"]+)"', raw)
+            sev_m = re.search(r'"severity"\s*:\s*"?(\d+)"?|"severity"\s*:\s*"([^"]+)"', raw)
+            if loc_m: result["location"] = loc_m.group(1)
+            if cri_m: result["crime_type"] = cri_m.group(1)
+            if sev_m: result["severity"] = sev_m.group(1) or sev_m.group(2)
+            if result: return result
+            return {"error": "no_json"}
+        except Exception as e:
+            last_err = e
+            if attempt < max_retries:
+                time.sleep(2)
+    return {"error": str(last_err)}
 
 def dedup_key(url,title): return hashlib.sha256((url+title).encode()).hexdigest()[:16]
+
+def clean_title(t: str) -> str:
+    # Strips " - The Indian Express", " - NDTV", etc.
+    t = re.sub(r'\s*[-|–—]\s*(The Indian Express|NDTV|Times of India|Hindustan Times|Deccan Herald|The Hindu).*$', '', t, flags=re.I)
+    return t.strip().lower()[:60]
 
 def main():
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -320,8 +330,13 @@ def main():
     if os.path.exists(stream_path):
         with open(stream_path,encoding="utf-8") as f: existing=json.load(f)
         print(f"  Existing stream: {len(existing)} events")
-    existing_titles={e.get("title","")[:60] for e in existing}
-    truly_new=[e for e in new_events if e.get("title","")[:60] not in existing_titles]
+    seen_titles = {clean_title(e.get("title", "")) for e in existing}
+    truly_new = []
+    for ev in new_events:
+        ct = clean_title(ev.get("title", ""))
+        if ct and ct not in seen_titles:
+            seen_titles.add(ct)
+            truly_new.append(ev)
     print(f"  Truly new (after dedup): {len(truly_new)}")
     for ev in truly_new:
         existing.append({"event_id":dedup_key(ev["url"],ev["title"]),

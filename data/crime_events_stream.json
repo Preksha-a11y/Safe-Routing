@@ -16976,5 +16976,385 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true
+  },
+  {
+    "event_id": "83ad1eb674277489",
+    "source": "rss_live_google_blr_police",
+    "title": "Two Kerala Drug Peddlers Arrested by Kumbalgodu police and seized 317 Kg of Ganja Worth Rs.3.17 Crore in Bengaluru - Cou",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOZkwtci1EMkI3c1Y3a3U4SnI2b3NGbDJuMEJiZE5pc3lLMzRLc2s4R0VSSmxWVHYteVRCdWE5UEdXWHFhNzZRMFdGMVBDWll2WERGZGpGSVdGaWh5QmpVV2tzQ0lya3l0azZ5WWNObWRPakJrLVV",
+    "published_at": "2026-10-14T00:00:00Z",
+    "fetched_at": "2026-10-14T15:44:02.378574+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Two Kerala Drug Peddlers Arrested by Kumbalgodu police and seized 317 Kg of Ganja Worth Rs.3.17 Crore in Bengaluru - Cou",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9025b5047025520b",
+    "source": "rss_live_google_blr_police",
+    "title": "Four arrested in Bengaluru for forcing 13 minors to beg - ThePrint",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWHAxVlliSW54VTZjZVZBeEVzWk5UYkYxSXVqTFpxNkd2dUp3MGJTR2JtNkRmYUh1TU02bTJFVXJTQXM3eVhFb0dpTkVKTkU4THRjNm82UkNUMFJYVEFkSkhmV1QtczNoek9wX2QyYWJXOUo5OVB",
+    "published_at": "2026-10-14T00:00:00Z",
+    "fetched_at": "2026-10-14T15:44:02.378597+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Four arrested in Bengaluru for forcing 13 minors to beg - ThePrint",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "711d1c85093fd017",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru: Two inter-state drug peddlers arrested with 317 kg ganja worth Rs 1.78 crore - ANI News",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPLWYtbERsS0p6R0wtZzlGeGFrbzZSOXdzS0FKZXFrb3BLWE0yRG5sZjRJTXBMNENoaGZpSHN3VDNtVW1GeUJrazJ3Qk84WXpBVkk3QVRpYkZCenFHeDVJb2lHcW1fd094cm5aU09MVHFIT3E0SGl",
+    "published_at": "2026-10-14T00:00:00Z",
+    "fetched_at": "2026-10-14T15:44:02.378603+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru: Two inter-state drug peddlers arrested with 317 kg ganja worth Rs 1.78 crore - ANI News",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "b27b66eeb655d5ba",
+    "source": "rss_live_google_blr_police",
+    "title": "Man killed over Rs.600 dispute in Bengaluru;one arrested - Country and Politics",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUmJYOU1lLVhsZ01fd3Z5dGtHdExReGx2cUFSRUNoMHBIX0trT1BEY09QU0owaWpyZWptcFVhdFFtdGZ5WjNOb1lDb2NzZmlTZUVvNk4zX2xoTWh0RVpTVnNxa3VnZG5MME1KVXV2amJ5SEV4aGp",
+    "published_at": "2026-10-14T00:00:00Z",
+    "fetched_at": "2026-10-14T15:44:02.378607+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Man killed over Rs.600 dispute in Bengaluru;one arrested - Country and Politics",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "10",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9d1dbcca30e64e9b",
+    "source": "rss_live_google_blr_police",
+    "title": "63-year-old ragpicker arrested for murdering wife in Bengaluru - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNQ0Zsci1aOVZqVXhVU1NjVlo5UUM2TFMzaWN0QllabWR1Q3ZCLWdTNFRqNlFqRWZDQXhkLUdTUjVYX293SWt6eUJqMXFYTTJFNHZnWWVXaFZKX0x4TWFkQTVPQ3dVZk5wR3JHdjBVRkdoRHhvSXh",
+    "published_at": "2026-10-14T00:00:00Z",
+    "fetched_at": "2026-10-14T15:44:02.378611+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "63-year-old ragpicker arrested for murdering wife in Bengaluru - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "10",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "d07436f796beff0d",
+    "source": "rss_live_indianexpress_blr",
+    "title": "Bengaluru teen hacked to death with machete over property dispute; uncle held",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-teen-murder-machete-uncle-property-dispute-10920845/",
+    "published_at": "2026-10-14T00:00:00Z",
+    "fetched_at": "2026-10-14T15:44:02.378615+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Bengaluru teen hacked to death with machete over property dispute; uncle held",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "0fcde19cbe29a2ef",
+    "source": "rss_live_google_blr_police",
+    "title": "Three Rajasthan Men Arrested for Rs.6.11 Lakh Dry Fruits Theft in Bengaluru - Country and Politics",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSmtNbThPVDVhdjdWbXlodTNzYURsMVZRTzhOVkhqNDNfMmdVMHlXbExkRDZ5cENENlpqUU56RjdVaDR3aWlFQUZtVWotRjI5V1NLNWl1MkNjVkNIMjAwM3J6QzBrbHFCODQ3MFhVUzMwZ2kyYW9",
+    "published_at": "2026-10-15T00:00:00Z",
+    "fetched_at": "2026-10-15T16:07:49.359959+00:00",
+    "keywords_hit": [
+      "theft"
+    ],
+    "raw_text": "Three Rajasthan Men Arrested for Rs.6.11 Lakh Dry Fruits Theft in Bengaluru - Country and Politics",
+    "location": "bengaluru",
+    "crime_type": "theft",
+    "severity": "3",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "9dc72cc35934da00",
+    "source": "rss_live_google_blr_police",
+    "title": "Two arrested for peddling drugs in Bengaluru; narcotics worth Rs 24 lakh recovered - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUDJjZFlVRlF4MDg1TFJLd1JxNmFnMWF2cXl0d3VvRkdNN0djaVZLd3dFNG54VGI4WlhvTmFlQTFROHJBUlF4ODMzMkFhSDBFSW1BU1N5emFNQzV5bl9xWDVHbWNKZE9HVXJoQl9NWVJuRDVyX2h",
+    "published_at": "2026-10-15T00:00:00Z",
+    "fetched_at": "2026-10-15T16:07:49.360002+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Two arrested for peddling drugs in Bengaluru; narcotics worth Rs 24 lakh recovered - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "10",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "965641b16e042a6b",
+    "source": "rss_live_google_blr_crime",
+    "title": "State to review murder convict’s remission plea - Bangalore Mirror",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQzNmaXExVEFHYXBQNkJzOEFOWXZXaFo3dkhfaGg5YjBFbklCc2QxVWw1MTV6MTJVdHhNSTkxa0sxZ1NhTmtqMGJZZms5b1kzeUd4cGkwLTdNc2ZqenRNUzZPZ214Nzl2MUNNVDRQdnktU25yTTJ",
+    "published_at": "2026-10-16T00:00:00Z",
+    "fetched_at": "2026-10-16T17:30:58.091613+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "State to review murder convict’s remission plea - Bangalore Mirror",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "10",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "8e9510e69d7c0d0f",
+    "source": "rss_live_google_blr_police",
+    "title": "Four arrested for forcing 13 children to beg in Bengaluru - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPU0xwV2hhbkVOMlNybVNRNk9iS3d4YTdVSXdDbWRBa0JPenZjSzdCTWdpQ1lGM0pHTHAzRjdCdDZCcUpPMGhsdHhUSWMzNXo5dUMyZml5cTVQSGgzTDByT1VURUV1eElfam1pMjNTczRuZkZMN3d",
+    "published_at": "2026-10-16T00:00:00Z",
+    "fetched_at": "2026-10-16T17:30:58.091683+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Four arrested for forcing 13 children to beg in Bengaluru - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "7",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "d49fe47b0b0da7e1",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru realtor arrested for shooting former driver in legs; four aides abscond - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQa1J3bnVCVU4xS1BCcElfQWd2LUJvdGJpMXdvbVJsbnJXdHBFclZ3REpub3BJV3ZDcmxXRUpxYUwtaG5jLU9DNTdaUS0yM3dhRDJLSFBwMHdjRThfakpWdXF3WndFVkRmT2lLUXkwTGN1a1NsNXV",
+    "published_at": "2026-10-16T00:00:00Z",
+    "fetched_at": "2026-10-16T17:30:58.091745+00:00",
+    "keywords_hit": [
+      "assault"
+    ],
+    "raw_text": "Bengaluru realtor arrested for shooting former driver in legs; four aides abscond - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "assault",
+    "severity": "5",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1a5780fd10e01d95",
+    "source": "rss_live_google_blr_police",
+    "title": "Mall tag helps solve murder: Man held for killing wife, dumping body on vacant plot in Bengaluru - Deccan Herald",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPakVyMkZ3R2xCS2NFeU9jV1VLZEFqUjlzQzZuOVh6b3pxRlpnYXlaM0wzc0U2dDZ4c0hsdWdWX1BFb1Utcy1RQnlkM1lzU3VRWDJ2T0Z0T3JHMkJxM2NoOFliWFFlbTJBSmpsQnZQT1cyTkNtTkh",
+    "published_at": "2026-10-16T00:00:00Z",
+    "fetched_at": "2026-10-16T17:30:58.091770+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Mall tag helps solve murder: Man held for killing wife, dumping body on vacant plot in Bengaluru - Deccan Herald",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "10",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "377dda7a2ab45bfc",
+    "source": "rss_live_google_robbery",
+    "title": "Bengaluru: Delivery executive attacked, robbed - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdHA5LW4wWEpXV0d0emhLV1ZyN3ItODNOTEVKRWx3a0c4N3gwekhVd090cEQ5WEM3c0x3RXBURi1YaWRwZ3RuVWpOZ2ZlbnpDZzZJdmV4eXBqWk5wNm9OYUNsVDF3X01QUFlNb1BjRGFGN1pMbm4",
+    "published_at": "2026-10-16T00:00:00Z",
+    "fetched_at": "2026-10-16T17:30:58.091793+00:00",
+    "keywords_hit": [
+      "robbery"
+    ],
+    "raw_text": "Bengaluru: Delivery executive attacked, robbed - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "robbery",
+    "severity": "8",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "1bc9ffd2e0ac13e3",
+    "source": "rss_live_indianexpress_blr",
+    "title": "‘Baba’, serial offender held for soliciting money from Bengaluru air passengers",
+    "description": "",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-airport-arrests-money-solicitation-passengers-terminal-2-10925838/",
+    "published_at": "2026-10-17T00:00:00Z",
+    "fetched_at": "2026-10-17T17:59:12.895961+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "‘Baba’, serial offender held for soliciting money from Bengaluru air passengers",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "73dbdbcb84f772bf",
+    "source": "rss_live_google_blr_police",
+    "title": "Tiranga March held in solidarity with arrested, detained protesters in Bengaluru - The Hindu",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQTczdk5JWEI2NTY3eWFjcjJFallWem5CRHN3Q3FJQm1oaFFnR1V1WS1fM05NMUdLVFRyZE1KX2p0UHE2OF9HN005UXFhS0FWMFlnSXYyZE1jOUhuLTJxOEhGZkJUOUNCdlY0aWsyX3NUNGZwRHl",
+    "published_at": "2026-10-18T00:00:00Z",
+    "fetched_at": "2026-10-18T15:40:56.652659+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Tiranga March held in solidarity with arrested, detained protesters in Bengaluru - The Hindu",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "471f4c2bec6a2326",
+    "source": "rss_live_google_blr_police",
+    "title": "Six arrested for extortion of spa owner in Bengaluru - The New Indian Express",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYW1iSnBJNTFYQlVscGVWR2RvUkFyLV9oT3JGNC1ycWdhajBpbWhOc0hHTVJtUGU1emJSUGdzVDRLMmg2WExLdGtadUFsLVp2UmZWUEdsS2xNTHpZdUxzZ0FiVDk1TEZLLXJJRlhVbWlxZ2RkVWh",
+    "published_at": "2026-10-18T00:00:00Z",
+    "fetched_at": "2026-10-18T15:40:56.652777+00:00",
+    "keywords_hit": [
+      "extortion"
+    ],
+    "raw_text": "Six arrested for extortion of spa owner in Bengaluru - The New Indian Express",
+    "location": "bengaluru",
+    "crime_type": "extortion",
+    "severity": "7",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "d6569c4091ffd8ad",
+    "source": "rss_live_google_blr_police",
+    "title": "Two habitual High-Tech Beggars Arrested at Bengaluru Airport - Country and Politics",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcl9wb3Rid1JVNzFMNjJDbXNLRFc1YVVTQWNyU2lodWpRWnpTUTFEUmVXUVRmS2hUcTNVVWZGUTd6cWluRFh6V1lpRUY4NlJ1M0hwcDlpbUpHdU5XZU85d0VHUzdHem5WeFRTR2dsb3ljdl93cmt",
+    "published_at": "2026-10-18T00:00:00Z",
+    "fetched_at": "2026-10-18T15:40:56.652797+00:00",
+    "keywords_hit": [
+      "other"
+    ],
+    "raw_text": "Two habitual High-Tech Beggars Arrested at Bengaluru Airport - Country and Politics",
+    "location": "bengaluru",
+    "crime_type": "other",
+    "severity": "1",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "7f491275b9c0aa10",
+    "source": "rss_live_google_blr_police",
+    "title": "Six including four women arrested for Extorting Spa and Salon Staff in Bengaluru - Country and Politics",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbVY2ckNPaFkxeGM5bTJRWFVPVU5tMUZIX3VpMy01aHhWcDlGYVJlbGVDdnVaZXBnYjdkdkE4eDlibV9NT3ZYVjRBUzVsMTQwNFl1bkZIT3NUcXdkTUtncHYzUkFxUGNvTDE1dWhqQ0YxMERuaER",
+    "published_at": "2026-10-18T00:00:00Z",
+    "fetched_at": "2026-10-18T15:40:56.652814+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Six including four women arrested for Extorting Spa and Salon Staff in Bengaluru - Country and Politics",
+    "location": "bengaluru",
+    "crime_type": "fraud",
+    "severity": "4",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "76afa50f4bcc3b5a",
+    "source": "rss_live_google_blr_police",
+    "title": "Six arrested with 5.48 kg MDMA in Bengaluru - ThePrint",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNGpyWER3NjRJa2N1aHpUb2tDLWhyWVFVU0FXU185Mjk3ODJ4ZU12a3dvaUVXb2lZNS1rOGVJdGNabmFhMkFlQ1BtRXVqYUJlVUFmdzNLTC1vSUQtQVVnMXZYcUlFOWtDMHVuNHhZVEItaDloOXV",
+    "published_at": "2026-10-18T00:00:00Z",
+    "fetched_at": "2026-10-18T15:40:56.652835+00:00",
+    "keywords_hit": [
+      "drugs"
+    ],
+    "raw_text": "Six arrested with 5.48 kg MDMA in Bengaluru - ThePrint",
+    "location": "bengaluru",
+    "crime_type": "drugs",
+    "severity": "10",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
+  },
+  {
+    "event_id": "944793aaaaf84dc3",
+    "source": "rss_live_ndtv_india",
+    "title": "Diesel Tanker Catches Fire On Bengaluru Highway",
+    "description": "",
+    "url": "https://www.ndtv.com/india-news/diesel-tanker-catches-fire-on-bengaluru-highway-12203239#publisher=newsstand",
+    "published_at": "2026-10-18T00:00:00Z",
+    "fetched_at": "2026-10-18T15:40:56.652848+00:00",
+    "keywords_hit": [
+      "accident"
+    ],
+    "raw_text": "Diesel Tanker Catches Fire On Bengaluru Highway",
+    "location": "bengaluru",
+    "crime_type": "accident",
+    "severity": "2",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
   }
 ]
