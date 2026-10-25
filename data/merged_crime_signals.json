@@ -1,13 +1,13 @@
 {
   "version": "v1.0",
-  "generated": "2026-10-18T16:51:11Z",
+  "generated": "2026-10-20T17:26:40Z",
   "summary": {
     "fir_records": 1259,
-    "rss_records": 700,
-    "total_signals": 1959,
+    "rss_records": 702,
+    "total_signals": 1961,
     "rss_geocoding_stats": {
-      "total": 906,
-      "already_coords": 640,
+      "total": 908,
+      "already_coords": 642,
       "from_location": 0,
       "from_regex": 60,
       "failed": 206,
@@ -19608,6 +19608,26 @@
       "location": "bengaluru",
       "geocode_method": "existing_coords",
       "date": "2026-10-18"
+    },
+    {
+      "lat": 12.9773,
+      "lon": 77.5713,
+      "crime_type": "fraud",
+      "severity_score": 2,
+      "source": "rss_stream",
+      "location": "kempegowda",
+      "geocode_method": "existing_coords",
+      "date": "2026-10-19"
+    },
+    {
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "crime_type": "murder",
+      "severity_score": 10,
+      "source": "rss_stream",
+      "location": "bengaluru",
+      "geocode_method": "existing_coords",
+      "date": "2026-10-19"
     }
   ]
 }

@@ -1957,3 +1957,5 @@
 {"lat": 12.9716, "lon": 77.5946, "severity": 4.0, "date_str": "2026-10-18", "source": "rss_stream"}
 {"lat": 12.9716, "lon": 77.5946, "severity": 10.0, "date_str": "2026-10-18", "source": "rss_stream"}
 {"lat": 12.9716, "lon": 77.5946, "severity": 2.0, "date_str": "2026-10-18", "source": "rss_stream"}
+{"lat": 12.9773, "lon": 77.5713, "severity": 2.0, "date_str": "2026-10-19", "source": "rss_stream"}
+{"lat": 12.9716, "lon": 77.5946, "severity": 10.0, "date_str": "2026-10-19", "source": "rss_stream"}

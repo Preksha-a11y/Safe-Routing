@@ -78,6 +78,18 @@ def percentile(sorted_lst, p):
     idx = int(math.ceil(p / 100 * len(sorted_lst))) - 1
     return sorted_lst[max(0, min(idx, len(sorted_lst)-1))]
 
+def save_figure(fig, out_dir, filename_base):
+    """Save both PNG and high-quality JPG for LaTeX elsarticle compatibility."""
+    os.makedirs(out_dir, exist_ok=True)
+    png_path = os.path.join(out_dir, f"{filename_base}.png")
+    fig.savefig(png_path, dpi=300, bbox_inches="tight")
+    jpg_path = os.path.join(out_dir, f"{filename_base}.jpg")
+    try:
+        fig.savefig(jpg_path, dpi=300, bbox_inches="tight", pil_kwargs={"quality": 95})
+    except Exception as e:
+        print(f"  [WARN] Failed saving JPG for {filename_base}: {e}")
+    print(f"  ✓ Saved {filename_base}.png and {filename_base}.jpg")
+
 # ── Figure 01: Algorithm Comparison ──────────────────────────────────────
 def fig01_algorithm_comparison(queries, out_dir):
     try:
@@ -122,7 +134,7 @@ def fig01_algorithm_comparison(queries, out_dir):
         axes[1].grid(axis="y", alpha=0.3)
 
         plt.tight_layout(rect=[0, 0, 1, 0.93])
-        plt.savefig(os.path.join(out_dir, "fig01_algorithm_comparison.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig01_algorithm_comparison")
         plt.close()
     except Exception as e:
         print(f"Error in fig01: {e}")
@@ -145,7 +157,7 @@ def fig02_safety_gain_histogram(queries, out_dir):
         ax.grid(alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig02_safety_gain_histogram.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig02_safety_gain_histogram")
         plt.close()
     except Exception as e:
         print(f"Error in fig02: {e}")
@@ -154,8 +166,19 @@ def fig02_safety_gain_histogram(queries, out_dir):
 def fig03_mode_comparison(queries, out_dir):
     """Grouped bar chart: Safety Gain (%) by Mode for each algorithm."""
     try:
-        modes = sorted(list(set(q.get("mode", "pedestrian") for q in queries)))
-        mode_labels = [m.capitalize() for m in modes]
+        modes_canonical = ["pedestrian", "twowheeler", "auto", "car"]
+        mode_label_map = {
+            "pedestrian": "Pedestrian",
+            "twowheeler": "Two-Wheeler",
+            "auto": "Auto-Rickshaw",
+            "car": "Car"
+        }
+        present_modes = set(q.get("mode", "pedestrian") for q in queries)
+        modes = [m for m in modes_canonical if m in present_modes]
+        if not modes:
+            modes = sorted(list(present_modes))
+        mode_labels = [mode_label_map.get(m, m.capitalize()) for m in modes]
+
         models = [
             ("B1 (Dijkstra)",       "b1",    COLORS["b1"]),
             ("B2 (Standard NAMOA*)","b2_gain_acr_pct",  COLORS["b2"]),
@@ -196,7 +219,7 @@ def fig03_mode_comparison(queries, out_dir):
         ax.set_ylim(-0.5, max(ymax * 1.25, 3.5))
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig03_mode_comparison.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig03_mode_comparison")
         plt.close()
     except Exception as e:
         print(f"Error in fig03: {e}")
@@ -247,7 +270,7 @@ def fig04_tod_comparison(queries, out_dir):
         ax.set_ylim(-0.5, max(ymax * 1.25, 3.5))
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig04_tod_comparison.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig04_tod_comparison")
         plt.close()
     except Exception as e:
         print(f"Error in fig04: {e}")
@@ -314,7 +337,7 @@ def fig05_zone_heatmap(queries, out_dir):
         ax.set_title("TRISP vs Dijkstra Safety Gain by Zone Pair (Directional)", fontsize=12)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig05_zone_heatmap.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig05_zone_heatmap")
         plt.close()
     except Exception as e:
         print(f"Error in fig05: {e}")
@@ -342,7 +365,7 @@ def fig06_pareto_distribution(queries, out_dir):
             ax.grid(axis="y", alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig06_pareto_distribution.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig06_pareto_distribution")
         plt.close()
     except Exception as e:
         print(f"Error in fig06: {e}")
@@ -376,7 +399,7 @@ def fig07_latency_cdf(queries, out_dir):
         ax.set_xlim(left=0)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig07_latency_cdf.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig07_latency_cdf")
         plt.close()
     except Exception as e:
         print(f"Error in fig07: {e}")
@@ -385,6 +408,7 @@ def fig07_latency_cdf(queries, out_dir):
 def fig08_stability_7day(queries, out_dir):
     try:
         days = ["thursday", "friday", "saturday", "sunday", "monday", "tuesday", "wednesday"]
+        day_labels = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"]
         tods = ["day", "twilight", "night"]
         
         fig, ax = plt.subplots(figsize=(9, 5))
@@ -402,14 +426,14 @@ def fig08_stability_7day(queries, out_dir):
             ax.fill_between(x, [m - s for m, s in zip(means, stds)], [m + s for m, s in zip(means, stds)], color=COLORS[tod], alpha=0.15)
             
         ax.set_xticks(x)
-        ax.set_xticklabels([d.capitalize() for d in days])
-        ax.set_ylabel("Mean TRISP Safety Gain (%)")
-        ax.set_title("7-Day Stability of TRISP Safety Gain by Time of Day", fontsize=12)
+        ax.set_xticklabels(day_labels, fontsize=11)
+        ax.set_ylabel("Mean TRISP Safety Gain (%)", fontsize=11)
+        ax.set_title("7-Day Stability of TRISP Safety Gain by Time of Day", fontsize=12, fontweight="bold")
         ax.legend()
         ax.grid(alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig08_stability_7day.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig08_stability_7day")
         plt.close()
     except Exception as e:
         print(f"Error in fig08: {e}")
@@ -428,8 +452,6 @@ def fig09_ablation(queries, out_dir):
 
         for v in variants:
             data = ablation.get(v, [])
-            # Suppose each item has 'cost_increase_pct'
-            # If standard schema is different, we fallback to 0
             inc = [q.get("cost_increase_pct", 0) for q in data] if data else [0]
             means.append(safe_avg(inc))
             errs.append(get_ci_error(inc))
@@ -444,7 +466,7 @@ def fig09_ablation(queries, out_dir):
         ax.grid(axis="y", alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig09_ablation.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig09_ablation")
         plt.close()
     except Exception as e:
         print(f"Error in fig09: {e}")
@@ -477,7 +499,7 @@ def fig10_forest_plot(queries, out_dir):
         ax.grid(alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig10_forest_plot.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig10_forest_plot")
         plt.close()
     except Exception as e:
         print(f"Error in fig10: {e}")
@@ -501,9 +523,11 @@ def fig11_combined_saturation_survivability(queries, out_dir):
         # Panel (a): Saturation / Sigma Distribution
         if sigmas:
             ax1.hist(sigmas, bins=30, color="#6366F1", alpha=0.8, edgecolor="white")
+            ax1.axvline(x=0.85, color="red", linestyle="--", linewidth=1.5, label="Fallback (σ=0.85)")
             ax1.set_xlabel("True Sigma (σ)", fontsize=11)
             ax1.set_ylabel("Number of Queries", fontsize=11)
             ax1.set_title("(a) Distribution of True Sigma Values", fontsize=12, fontweight="bold")
+            ax1.legend(fontsize=9)
             ax1.grid(alpha=0.3)
 
         # Panel (b): B3 Survivability / Failure Scatter
@@ -518,7 +542,7 @@ def fig11_combined_saturation_survivability(queries, out_dir):
         ax2.grid(alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig11_combined_saturation_survivability.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig11_combined_saturation_survivability")
         plt.close()
     except Exception as e:
         print(f"Error in fig11_combined: {e}")
@@ -526,18 +550,22 @@ def fig11_combined_saturation_survivability(queries, out_dir):
 # ── Figure 11 (Standalone): Sigma Distribution ───────────────────────────
 def fig11_sigma_distribution(queries, out_dir):
     try:
-        sigmas = [q.get("true_sigma", 0) for q in queries if "true_sigma" in q]
-        if not sigmas: return
+        twilight_sigmas = [q.get("true_sigma", 0) for q in queries if q.get("tod") == "twilight" and "true_sigma" in q]
+        if not twilight_sigmas:
+            twilight_sigmas = [q.get("true_sigma", 0) for q in queries if "true_sigma" in q]
+        if not twilight_sigmas: return
         
         fig, ax = plt.subplots(figsize=(8, 5))
-        ax.hist(sigmas, bins=30, color="#6366F1", alpha=0.8, edgecolor="white")
-        ax.set_xlabel("True Sigma (σ)")
-        ax.set_ylabel("Number of Queries")
-        ax.set_title("Distribution of True Sigma Values", fontsize=12)
+        ax.hist(twilight_sigmas, bins=30, color="#6366F1", alpha=0.8, edgecolor="white", label=f"Twilight Queries (n={len(twilight_sigmas)})")
+        ax.axvline(x=0.85, color="red", linestyle="--", linewidth=1.8, label="Fallback Threshold (σ = 0.85)")
+        ax.set_xlabel("Saturation Score (σ)", fontsize=11)
+        ax.set_ylabel("Number of Queries", fontsize=11)
+        ax.set_title("Twilight Saturation Distribution", fontsize=12, fontweight="bold")
+        ax.legend(fontsize=10)
         ax.grid(alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig11_sigma_distribution.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig11_sigma_distribution")
         plt.close()
     except Exception as e:
         print(f"Error in fig11: {e}")
@@ -567,7 +595,7 @@ def fig12_b3_failure_scatter(queries, out_dir):
         ax.grid(alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig12_b3_failure_scatter.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig12_b3_failure_scatter")
         plt.close()
     except Exception as e:
         print(f"Error in fig12: {e}")
@@ -597,7 +625,7 @@ def fig12b_b2_failure_scatter(queries, out_dir):
         ax.grid(alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig12b_b2_failure_scatter.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig12b_b2_failure_scatter")
         plt.close()
     except Exception as e:
         print(f"Error in fig12b: {e}")
@@ -643,7 +671,7 @@ def fig13_tod_latency(queries, out_dir):
         ax.set_ylim(0, ymax * 1.15)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig13_tod_latency.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig13_tod_latency")
         plt.close()
     except Exception as e:
         print(f"Error in fig13: {e}")
@@ -681,7 +709,7 @@ def fig14_short_circuit_rate(queries, out_dir):
         ax.set_ylim(0, ymax * 1.25)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig14_short_circuit_rate.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig14_short_circuit_rate")
         plt.close()
     except Exception as e:
         print(f"Error in fig14: {e}")
@@ -715,7 +743,7 @@ def fig15_normalized_cost(queries, out_dir):
         ax.grid(axis="y", alpha=0.3)
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig15_normalized_cost.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig15_normalized_cost")
         plt.close()
     except Exception as e:
         print(f"Error in fig15: {e}")
@@ -779,7 +807,7 @@ def fig16_lozo_cross_validation(queries, out_dir):
             ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.05, f"{val:+.2f}%", ha="center", va="bottom", fontsize=9, fontweight="bold")
 
         plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, "fig16_lozo_cross_validation.png"), dpi=300, bbox_inches="tight")
+        save_figure(fig, out_dir, "fig16_lozo_cross_validation")
         plt.close()
     except Exception as e:
         print(f"Error in fig16: {e}")

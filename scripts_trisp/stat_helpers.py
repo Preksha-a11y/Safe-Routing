@@ -29,6 +29,15 @@ DATA_TRISP_DIR = os.path.join(_ROOT, "data_trisp")
 # Canonical 21-file set: 7 days × 3 TODs
 CANONICAL_DAYS = ["thursday", "friday", "saturday", "sunday", "monday", "tuesday", "wednesday"]
 CANONICAL_TODS = ["day", "twilight", "night"]
+DOW_ABBR_MAP = {
+    "thursday": "thurs",
+    "friday": "fri",
+    "saturday": "sat",
+    "sunday": "sun",
+    "monday": "mon",
+    "tuesday": "tue",
+    "wednesday": "wed",
+}
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -298,7 +307,7 @@ def significance_stars(p):
 
 def load_canonical_results():
     """
-    Load all 21 canonical tsa_live_results_{tod}_{dow}.json files.
+    Load all 21 canonical tsa_live_results_{tod}_{dow}.json or *_f.json files.
     Returns: list of all query dicts (expect ~4200).
     """
     all_queries = []
@@ -306,17 +315,32 @@ def load_canonical_results():
 
     for tod in CANONICAL_TODS:
         for dow in CANONICAL_DAYS:
-            fname = f"tsa_live_results_{tod}_{dow}.json"
-            fpath = os.path.join(DATA_DIR, fname)
-            if not os.path.exists(fpath):
-                print(f"  [WARN] Missing: {fname}")
+            abbr = DOW_ABBR_MAP.get(dow, dow)
+            candidates = [
+                f"tsa_live_results_{tod}_{abbr}_f.json",
+                f"tsa_live_results_{tod}_{dow}_f.json",
+                f"tsa_live_results_{tod}_{dow}.json",
+                f"tsa_live_results_{tod}_{abbr}.json",
+            ]
+            fpath = None
+            fname = None
+            for cand in candidates:
+                p = os.path.join(DATA_DIR, cand)
+                if os.path.exists(p):
+                    fpath = p
+                    fname = cand
+                    break
+
+            if not fpath:
+                print(f"  [WARN] Missing: {tod}_{dow} (tried: {candidates})")
                 continue
             with open(fpath, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            # Tag each query with its source day-of-week
+            # Tag each query with its source day-of-week and canonical tod cohort
             for q in data:
                 q["_dow"] = dow
                 q["_source_file"] = fname
+                q["tod"] = tod
             all_queries.extend(data)
             loaded_files.append(fname)
 

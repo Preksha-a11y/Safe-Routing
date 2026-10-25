@@ -17356,5 +17356,43 @@
     "lat": 12.9716,
     "lon": 77.5946,
     "processed": true
+  },
+  {
+    "event_id": "7bc963ad10f30a8f",
+    "source": "rss_live_google_blr_police",
+    "title": "Two men arrested for soliciting money at Kempegowda Airport in Bengaluru - The Times of India",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNYTJacEVLMDU1SEtIX0pNQnRKVUxHUFJac203OFZfOE04dm1FX25sdFRTcnU3MjYta0o3c2QyWWZSQ2xOZ3Z5T1A4NzdYc2w0RWFYaDI3UGRUa3NYUTAtWHVGZGUtZW5abHUydWh5MHppaHRCelF",
+    "published_at": "2026-10-19T00:00:00Z",
+    "fetched_at": "2026-10-19T16:29:17.062044+00:00",
+    "keywords_hit": [
+      "fraud"
+    ],
+    "raw_text": "Two men arrested for soliciting money at Kempegowda Airport in Bengaluru - The Times of India",
+    "location": "kempegowda",
+    "crime_type": "fraud",
+    "severity": "2",
+    "lat": 12.9773,
+    "lon": 77.5713,
+    "processed": true
+  },
+  {
+    "event_id": "8e4d107254c060c8",
+    "source": "rss_live_google_blr_police",
+    "title": "Bengaluru Advocate Murdered By Tenants Over Unpaid Rent - Rediff",
+    "description": "",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbU1iQzNYLU9TanRpR1F0YTk4Zks4NzJhTFAyRUJYNUc5ZzZpUTBtMDJHeWR3XzhWV1RVZl83NTFweXpOc01wT0NrTTlQRFFiS1A3c0pQX0x0Q1VKcW83a1czR3RaOHF5WEw5X2RxVXAtWFJmMXl",
+    "published_at": "2026-10-19T00:00:00Z",
+    "fetched_at": "2026-10-19T16:29:17.062085+00:00",
+    "keywords_hit": [
+      "murder"
+    ],
+    "raw_text": "Bengaluru Advocate Murdered By Tenants Over Unpaid Rent - Rediff",
+    "location": "bengaluru",
+    "crime_type": "murder",
+    "severity": "10",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "processed": true
   }
 ]

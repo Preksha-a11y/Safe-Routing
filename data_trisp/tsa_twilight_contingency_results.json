@@ -2,25 +2,25 @@
   "twilight_n": 1400,
   "contingency_table": [
     [
-      879,
-      521
+      1007,
+      393
     ],
     [
-      1032,
-      368
+      1137,
+      263
     ]
   ],
-  "b2_improved": 879,
-  "b2_not_improved": 521,
-  "tsa_improved": 1032,
-  "tsa_not_improved": 368,
-  "b2_improvement_rate_pct": 62.79,
-  "tsa_improvement_rate_pct": 73.71,
-  "chi2": 38.5814,
+  "b2_improved": 1007,
+  "b2_not_improved": 393,
+  "tsa_improved": 1137,
+  "tsa_not_improved": 263,
+  "b2_improvement_rate_pct": 71.93,
+  "tsa_improvement_rate_pct": 81.21,
+  "chi2": 33.6447,
   "df": 1,
-  "p_value": 2e-08,
+  "p_value": 1e-07,
   "stars": "***",
-  "cramers_v": 0.1174,
+  "cramers_v": 0.1096,
   "cramers_v_interp": "small",
   "significant_at_0_05": true
 }

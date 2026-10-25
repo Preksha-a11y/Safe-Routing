@@ -226,5 +226,101 @@
     "owm_r_weather": 0.6,
     "weather_source": "live_owm",
     "queries_evaluated": 200
+  },
+  "tsa_live_results_day_20261019_102257.json": {
+    "timestamp": "2026-10-19 10:22:57",
+    "tod": "day",
+    "dow": "monday",
+    "tomtom_traffic_mult": 1.32,
+    "tomtom_traffic_label": "moderate_traffic",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "overcast clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_twilight_20261019_181926.json": {
+    "timestamp": "2026-10-19 18:19:26",
+    "tod": "twilight",
+    "dow": "monday",
+    "tomtom_traffic_mult": 1.44,
+    "tomtom_traffic_label": "moderate_traffic",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "scattered clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_night_20261019_221427.json": {
+    "timestamp": "2026-10-19 22:14:27",
+    "tod": "night",
+    "dow": "monday",
+    "tomtom_traffic_mult": 1.0,
+    "tomtom_traffic_label": "free_flow",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "broken clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_day_20261020_101543.json": {
+    "timestamp": "2026-10-20 10:15:43",
+    "tod": "day",
+    "dow": "tuesday",
+    "tomtom_traffic_mult": 1.0,
+    "tomtom_traffic_label": "free_flow",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "broken clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_twilight_20261020_174403.json": {
+    "timestamp": "2026-10-20 17:44:03",
+    "tod": "twilight",
+    "dow": "tuesday",
+    "tomtom_traffic_mult": 1.0,
+    "tomtom_traffic_label": "free_flow",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "overcast clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_night_20261020_232326.json": {
+    "timestamp": "2026-10-20 23:23:26",
+    "tod": "night",
+    "dow": "tuesday",
+    "tomtom_traffic_mult": 1.0,
+    "tomtom_traffic_label": "free_flow",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "overcast clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_day_20261021_101830.json": {
+    "timestamp": "2026-10-21 10:18:30",
+    "tod": "day",
+    "dow": "wednesday",
+    "tomtom_traffic_mult": 1.18,
+    "tomtom_traffic_label": "light_traffic",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "overcast clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
+  },
+  "tsa_live_results_twilight_20261021_175144.json": {
+    "timestamp": "2026-10-21 17:51:44",
+    "tod": "twilight",
+    "dow": "wednesday",
+    "tomtom_traffic_mult": 1.24,
+    "tomtom_traffic_label": "light_traffic",
+    "traffic_source": "live_tomtom",
+    "owm_weather_desc": "overcast clouds",
+    "owm_r_weather": 0.1,
+    "weather_source": "live_owm",
+    "queries_evaluated": 200
   }
 }

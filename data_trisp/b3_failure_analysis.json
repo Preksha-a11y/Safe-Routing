@@ -1,66 +1,72 @@
 {
   "overall": {
     "label": "Overall",
-    "n": 0,
-    "b3_failures": 0,
+    "n": 4200,
+    "b3_failures": 788,
+    "b3_failure_rate": 18.76,
     "trisp_failures": 0,
-    "b3_failure_rate": 0,
-    "trisp_failure_rate": 0,
-    "b3_avg_degradation": 0,
-    "b3_worst_case": 0
+    "trisp_failure_rate": 0.0,
+    "b3_avg_degradation": -1.2047,
+    "b3_worst_case": -16.0931,
+    "b3_std_degradation": 2.1836
   },
   "by_tod": {
     "day": {
       "label": "TOD: Day",
-      "n": 0,
-      "b3_failures": 0,
+      "n": 1400,
+      "b3_failures": 175,
+      "b3_failure_rate": 12.5,
       "trisp_failures": 0,
-      "b3_failure_rate": 0,
-      "trisp_failure_rate": 0,
-      "b3_avg_degradation": 0,
-      "b3_worst_case": 0
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -2.6943,
+      "b3_worst_case": -16.0931,
+      "b3_std_degradation": 3.904
     },
     "twilight": {
       "label": "TOD: Twilight",
-      "n": 0,
-      "b3_failures": 0,
+      "n": 1400,
+      "b3_failures": 199,
+      "b3_failure_rate": 14.21,
       "trisp_failures": 0,
-      "b3_failure_rate": 0,
-      "trisp_failure_rate": 0,
-      "b3_avg_degradation": 0,
-      "b3_worst_case": 0
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -0.6161,
+      "b3_worst_case": -6.4559,
+      "b3_std_degradation": 0.8999
     },
     "night": {
       "label": "TOD: Night",
-      "n": 0,
-      "b3_failures": 0,
+      "n": 1400,
+      "b3_failures": 414,
+      "b3_failure_rate": 29.57,
       "trisp_failures": 0,
-      "b3_failure_rate": 0,
-      "trisp_failure_rate": 0,
-      "b3_avg_degradation": 0,
-      "b3_worst_case": 0
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -0.858,
+      "b3_worst_case": -4.7177,
+      "b3_std_degradation": 1.024
     }
   },
   "by_distance": {
     "<2km": {
       "label": "Distance: <2km",
-      "n": 0,
-      "b3_failures": 0,
+      "n": 420,
+      "b3_failures": 64,
+      "b3_failure_rate": 15.24,
       "trisp_failures": 0,
-      "b3_failure_rate": 0,
-      "trisp_failure_rate": 0,
-      "b3_avg_degradation": 0,
-      "b3_worst_case": 0
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -1.4361,
+      "b3_worst_case": -4.7177,
+      "b3_std_degradation": 1.1227
     },
     "2-5km": {
       "label": "Distance: 2-5km",
-      "n": 0,
-      "b3_failures": 0,
+      "n": 3780,
+      "b3_failures": 724,
+      "b3_failure_rate": 19.15,
       "trisp_failures": 0,
-      "b3_failure_rate": 0,
-      "trisp_failure_rate": 0,
-      "b3_avg_degradation": 0,
-      "b3_worst_case": 0
+      "trisp_failure_rate": 0.0,
+      "b3_avg_degradation": -1.1843,
+      "b3_worst_case": -16.0931,
+      "b3_std_degradation": 2.2528
     },
     "5-10km": {
       "label": "Distance: 5-10km",

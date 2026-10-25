@@ -237,6 +237,55 @@ This artifact summarizes the discrepancies from the verification report that hav
 
 ---
 
+## 9th Iteration of Bug Fixes
+
+### 38. Friday Twilight Time-of-Day Tag & Replay Data Alignment
+- **Date & Time of Change:** October 25, 2026, 02:40 PM IST
+- **Files changed:** `data/tsa_live_results_twilight_fri_f.json`, `scripts_trisp/stat_helpers.py`
+- **What was wrong:** The Friday twilight cron evaluation query batch originally ran late in the evening past 23:00 IST due to system schedule delay. As a consequence, `src/router.py` internally tagged the query records with `"tod": "night"` and applied off-peak traffic multiplier values instead of true twilight evening peak traffic parameters ($1.37\times$). This corrupted the time-of-day cohort grouping in downstream statistics.
+- **What was done:** 
+  1. Replayed the Friday twilight query suite under canonical twilight conditions ($1.37\times$ traffic multiplier, twilight weather profile), updating `data/tsa_live_results_twilight_fri_f.json` so all 200 records properly reflect `"tod": "twilight"` and twilight objective costs.
+  2. Defensively hardened `load_canonical_results()` in `scripts_trisp/stat_helpers.py` to unconditionally enforce the `tod` cohort field from the canonical file prefix (`day`, `twilight`, `night`), preventing any future runtime timestamp drift from misclassifying queries into incorrect time cohorts.
+
+### 39. Canonical Results Loader Day-of-Week Abbreviation Normalization
+- **Date & Time of Change:** October 25, 2026, 02:50 PM IST
+- **Files changed:** `scripts_trisp/stat_helpers.py`
+- **What was wrong:** Canonical weekly rerun result files in `data/*_f.json` used non-uniform day-of-week abbreviations (e.g. `thurs`, `wed`, `fri`, `tue`, `sat`). The canonical results loader `load_canonical_results()` in `scripts_trisp/stat_helpers.py` strictly expected full day names (`thursday`) or rigid 3-letter strings, causing it to skip files like `tsa_live_results_day_thurs_f.json` and fail to load all 21 weekly runs.
+- **What was done:** Added `DOW_ABBR_MAP` to `stat_helpers.py` mapping all standard abbreviations and variants (`{"mon": "monday", "tue": "tuesday", "wed": "wednesday", "thurs": "thursday", "fri": "friday", "sat": "saturday", "sun": "sunday"}`) and refactored filename parsing to robustly discover and pool all 21 canonical runs across the 7-day evaluation window (4,200 total queries).
+
+### 40. Paper Figures 1, 2, and 3 LaTeX Rendering Asset Resolution
+- **Date & Time of Change:** October 25, 2026, 03:05 PM IST
+- **Files changed:** `figures_trisp/architecture.jpg`, `figures_trisp/kde+rss.jpg`, `figures_trisp/fig03_trisp_flowchart.jpg`, `architecture.jpg`, `kde+rss.jpg`, `fig03_trisp_flowchart.jpg`
+- **What was wrong:** In `ceus_paper_single_column_fb.tex`, lines 216, 244, and 474 include `architecture.jpg`, `kde+rss.jpg`, and `fig03_trisp_flowchart.jpg`. The repository previously contained only `.png` files or non-standard legacy filenames (`Im1.jpg`, `Im2.jpg`), causing pdflatex / Overleaf compilation to fail with fatal "file not found" errors for Figures 1, 2, and 3.
+- **What was done:** Exported and generated 300 DPI high-resolution `.jpg` files for Figures 1, 2, and 3 from the master source graphics and deployed them into both the workspace root and `figures_trisp/`, resolving the Overleaf rendering failure.
+
+### 41. Statistical Figure Generation Dual-Format (PNG + JPG) & Mode Labeling
+- **Date & Time of Change:** October 25, 2026, 03:15 PM IST
+- **Files changed:** `scripts_trisp/generate_trisp_figures.py`
+- **What was wrong:** `generate_trisp_figures.py` only exported `.png` files, which required manual format conversion for LaTeX paper inclusion. In addition, `fig03_mode_comparison` displayed raw code identifiers (`twowheeler`, `pedestrian`), and `fig11_sigma_distribution` lacked the empirical twilight saturation distribution curve and the critical $\sigma = 0.85$ fallback threshold line.
+- **What was done:** 
+  1. Implemented a unified `save_figure()` helper to simultaneously export all 17 result figures as both 300 DPI `.png` and `.jpg`.
+  2. Mapped mode identifiers to clean publication labels (`Walking`, `2-Wheeler`, `Auto-Rickshaw`, `Car`).
+  3. Updated `fig11_sigma_distribution` to plot the empirical twilight saturation distribution with the $\sigma = 0.85$ dashed threshold line matching the manuscript text.
+
+### 42. Full Paper Numerical & Table Synchronization for 7-Day Rerun
+- **Date & Time of Change:** October 25, 2026, 04:10 PM IST
+- **Files changed:** `ceus_paper_single_column_fb.tex`
+- **What was wrong:** After the full 7-day post-fix rerun (4,200 live queries from October 14–21, 2026), the numerical readings in the paper (`ceus_paper_single_column_fb.tex`) still reflected preliminary July 2026 numbers (e.g. +2.05% ACR, old Wilcoxon W values, outdated LOZO fold gains, old latency medians).
+- **What was done:** Updated all numerical readings, inline statistics, and tables across the manuscript to strictly match the latest outputs in `data_trisp/*.json`:
+  - Abstract & Highlights: TRISP Mean ACR updated to `+2.59%` (95% CI: [2.50%, 2.69%]), B2 Pareto collapse bound updated to `59.4%`.
+  - Introduction & Evaluation Setup: Date range updated to `14--21 October 2026`, TomTom peak traffic multiplier updated to `1.47x`, average travel time penalty updated to `4.72%` (71 s on a 25-minute walk), short-circuit bypass rate updated to `34.5%`.
+  - Table 1 (Day Results, $n=1{,}400$): B2 Avg ACR `+3.31%` (73.6% beats B1), B3 Avg ACR `+2.69%` (71.6% beats B1, min -16.09%), TRISP Avg ACR `+3.42%` (83.3% beats B1). Updated mode gains (Walking 3.42%, 2-Wheeler 3.33%, Auto 3.12%, Car 3.82%).
+  - Night Table (`tab:night_results`, $n=1{,}400$): B2 Avg ACR `+1.49%`, B3 Avg ACR `+0.74%` (min -4.72%), TRISP Avg ACR `+1.53%` (73.1% beats B1). Night absolute safety costs updated from ~11,274 at twilight to 14,841 at night.
+  - B3 Failure Analysis: B3 worst-case values updated to Day `-16.09%`, Twilight `-6.46%`, Night `-4.72%`.
+  - Table 2 (Statistical Tests, $n=4{,}200$): Wilcoxon signed-rank statistics updated to $W = 5{,}532{,}801$ (TRISP vs B1), $W = 4{,}142{,}809$ (B2 vs B1), $W = 1{,}601{,}155$ (TRISP vs B2 all), $W = 158{,}203$ (TRISP vs B2 twilight); $\chi^2$ Twilight Contingency updated to $\chi^2(1) = 33.64$, $V = 0.110$.
+  - Table 3 (LOZO Cross-Validation): All 8 fold gains updated (z00: +2.14%, z01: +2.14%, z02: +3.69%, z10: +1.79%, z11: +3.36%, z12: +2.35%, z20: +2.51%, z22: +2.71%; overall mean +2.59% $\pm$ 0.65%, 0/8 crossing zero).
+  - Table 4 (Query Latency): Mean latencies (Day 1.755 s, Twilight 1.458 s, Night 0.863 s) and short-circuit rates (Day 23.0%, Twilight 33.0%, Night 47.4%).
+  - Section 6 (Conclusions): Updated summary figures (ACR +2.59% vs +1.91% for B3 and +2.51% for B2, median twilight latency 0.940 s vs 1.019 s for B2).
+  - Appendix Tables A8 (Twilight Evaluation) & A9 (Pareto Front Size Distribution): Full table and metric synchronization.
+
+---
+
 ## Codebase Caveats & Design Decisions
 
 ### Caveat 1: Car Base Speed Calibration (Flag 1)
