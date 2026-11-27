@@ -7,7 +7,7 @@ Saves the result to data/bengaluru_routing_graph_5f.graphml
 """
 
 import networkx as nx
-import numpy as np
+import math
 import os
 
 def main():
@@ -69,7 +69,7 @@ def main():
     for u, v, k, data in G.edges(keys=True, data=True):
         raw_crime = float(data.get('crime_influence', 0.0))
         if max_crime > 0:
-            r_crime = np.log1p(raw_crime) / np.log1p(max_crime)
+            r_crime = math.log1p(raw_crime) / math.log1p(max_crime)
         else:
             r_crime = 0.0
         
@@ -91,9 +91,9 @@ def main():
         D_opt = 0.55
         sigma_sq = 2.0 * (0.25 ** 2)
         
-        r_crowd_day = 1.0 - np.exp(-((D_day - D_opt) ** 2) / sigma_sq)
-        r_crowd_twilight = 1.0 - np.exp(-((D_twilight - D_opt) ** 2) / sigma_sq)
-        r_crowd_night = 1.0 - np.exp(-((D_night - D_opt) ** 2) / sigma_sq)
+        r_crowd_day = 1.0 - math.exp(-((D_day - D_opt) ** 2) / sigma_sq)
+        r_crowd_twilight = 1.0 - math.exp(-((D_twilight - D_opt) ** 2) / sigma_sq)
+        r_crowd_night = 1.0 - math.exp(-((D_night - D_opt) ** 2) / sigma_sq)
         
         # Combine ONLY the 5 factors
         total_risk_day = (W5_CRIME * r_crime) + \

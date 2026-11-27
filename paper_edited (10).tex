@@ -49,7 +49,7 @@ bhargavim@pes.edu}
 \maketitle
 
 \begin{abstract}
-Pedestrian safety in fast-growing Indian metropolitan areas is a pressing concern that conventional route-planning software largely ignores, since such tools optimise only for distance or travel time and remain blind to crime concentration and congestion patterns. This paper presents TRISP (Twin-probe Real-time Infrastructure-aware Safe Pathfinding), a multi-objective route-planning system deployed and evaluated over a live Bengaluru road network. TRISP scores every road segment along eight independent risk dimensions, drawing on 1{,}718 geocoded crime signals (1{,}259 historical First Information Reports together with 459 events extracted from live RSS feeds by a locally hosted Mistral-7B pipeline) as well as real-time traffic and weather feeds, and resolves routes with a newly designed search procedure, TSA-NAMOA*. Specifically, we demonstrate the existence of a previously unknown failure mode of the classic NAMOA* algorithm at traffic saturation: Pareto front collapse. During saturation, standard NAMOA* collapses to a single route in up to 62.7\% of queries, completely destroying user choice. Furthermore, the five-factor safety baseline from the literature---blind to cellular coverage, police proximity, and hospital proximity---routinely produces routes up to 16.09\% riskier than a na\"ive Dijkstra search by abandoning users in infrastructure dead-zones. Over 4{,}200 live routing queries (50~OD pairs $\times$ 3~times of day $\times$ 4~modes $\times$ 7~days) spanning a 65~km$^2$ section of Bengaluru's street network, TRISP produced a mean Absolute Cost Reduction (ACR) of +2.05\% relative to Dijkstra, exceeding a re-implemented five-factor literature baseline (+1.25\%). More importantly, TRISP never once returned a route worse than Dijkstra (worst case 0.00\%), while the baseline suffered worst-case degradations as severe as $-16.09$\%. A Wilcoxon signed-rank analysis confirms the improvement is statistically significant ($p<0.001$) with an effect size at the theoretical ceiling ($r=\sqrt{3}/2\approx0.866$), a ceiling reached because TRISP did not lose a single head-to-head comparison against any baseline across all 4{,}200 trials.
+Pedestrian safety in fast-growing Indian metropolitan areas is a pressing concern that conventional route-planning software largely ignores, since such tools optimise only for distance or travel time and remain blind to crime concentration and congestion patterns. This paper presents TRISP (Twin-probe Real-time Infrastructure-aware Safe Pathfinding), a multi-objective route-planning system deployed and evaluated over a live Bengaluru road network. TRISP scores every road segment along eight independent risk dimensions, drawing on 1{,}718 geocoded crime signals (1{,}259 historical First Information Reports together with 459 events extracted from live RSS feeds by a locally hosted Mistral-7B pipeline) as well as real-time traffic and weather feeds, and resolves routes with a newly designed search procedure, TSA-NAMOA*. Specifically, we demonstrate the existence of a previously unknown failure mode of the classic NAMOA* algorithm at traffic saturation: Pareto front collapse. During saturation, standard NAMOA* collapses to a single route in up to 62.7\% of queries, completely destroying user choice. Furthermore, the five-factor safety baseline from the literature---blind to cellular coverage, police proximity, and hospital proximity---routinely produces routes up to 16.09\% riskier than a na\"ive Dijkstra search by abandoning users in infrastructure dead-zones. Over 4{,}200 live routing queries (50~OD pairs $\times$ 3~times of day $\times$ 4~modes $\times$ 7~days) spanning a 65~km$^2$ section of Bengaluru's street network, TRISP produced a mean Absolute Cost Reduction (ACR) of +2.59\% (95\% CI: [+2.50\%, +2.69\%]) relative to Dijkstra, exceeding a re-implemented five-factor literature baseline (+1.91\%). More importantly, TRISP never once returned a route worse than Dijkstra (worst case 0.00\%), while the baseline suffered worst-case degradations as severe as $-16.09$\%. A Wilcoxon signed-rank analysis confirms the improvement is statistically significant ($p<0.001$, $z=+49.95$), where the effect size parameter reaches its directional ceiling ($r=\sqrt{3}/2\approx0.866$) due to zero head-to-head losses across trials, yielding a paired mean cost reduction of 328.71 units and a Cliff's delta of +0.0438.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -74,7 +74,7 @@ None of this prior work reports the Pareto saturation failure we describe here: 
 \item \textbf{[C2]} A complete NAMOA* baseline implementation with adaptive epsilon-dominance ($\varepsilon = 0.003$ at night, $0.005$ by day/twilight), safety-weighted knee-point selection ($\alpha = 0.4$), and an admissible travel-time heuristic based on Euclidean distance ($h_{\text{time}} = d_{\text{Eucl}}/v_{\max}$, paired with a trivially admissible $h_{\text{safety}} = 0$), which cuts label expansions by roughly 40\% without the precomputation cost that landmark-based heuristics require.
 \item \textbf{[C3]} TSA-NAMOA*: a saturation-aware variant that detects Pareto collapse via an adaptive epsilon $\varepsilon(\tau,\sigma)$ and injects a safety-priority fallback whenever $\sigma > 0.85$. We show it provably reduces to plain NAMOA* in the special case $\sigma = 0$.
 \item \textbf{[C4]} A locally hosted Mistral-7B pipeline (4-bit quantised) that ingests eight Indian RSS sources through a Kafka-backed, three-stage deduplication cascade, guarded against hallucination and backed by a rule-based fallback extractor, delivering near-real-time crime intelligence (Macro F1 = 0.723, Location F1 = 0.967).
-\item \textbf{[C5]} A reproducible 4{,}200-query live evaluation (50 origin-destination pairs $\times$ 3 times of day $\times$ 4 transport modes $\times$ 7 consecutive days), four statistical tests, Leave-One-Zone-Out (LOZO) cross-validation across eight Bengaluru zones, and a three-baseline comparison built around a new Absolute Cost Reduction (ACR) metric.
+\item \textbf{[C5]} A reproducible 4{,}200-query live evaluation (50 origin-destination pairs $\times$ 3 times of day $\times$ 4 transport modes $\times$ 7 consecutive days), paired non-parametric statistical tests, Leave-One-Zone-Out (LOZO) geographic robustness analysis across eight Bengaluru zones, and a three-baseline comparison built around a new Absolute Cost Reduction (ACR) metric.
 \item \textbf{[C6]} The identification of Pareto front collapse itself -- to our knowledge the first documented case of this NAMOA* failure mode under peak-hour urban traffic saturation.
 \end{itemize}
 
@@ -520,7 +520,7 @@ Setting $\sigma = 0$ recovers standard NAMOA* exactly, so TSA-NAMOA* is a strict
 Dijkstra (B1) & None & No & No & $O(E \log V)$ \\
 Std NAMOA* (B2) & Complete & No & No & $O(P \cdot E \log V)$ \\
 B3 (5-Factor) & Complete & Yes & Yes & $O(P \cdot E \log V)$ \\
-TRISP & Complete & Yes & Yes & $\leq 2 \times O(P \cdot E \log V)$ \\
+TRISP & Complete & Yes & Yes & $2 \cdot O(E \log V) + O(P_\varepsilon \cdot E \log V)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -561,9 +561,9 @@ A positive ACR means the algorithm chose a lower-risk route than Dijkstra for th
 \toprule
 \textbf{Model} & \textbf{Avg ACR} & \textbf{Min ACR} & \textbf{Beats B1} & \textbf{Latency} \\
 \midrule
-B2 (Std NAMOA*) & +2.50\% & +0.00\% & 65.1\% & 1.811 s \\
-B3 (5F Literature) & +1.65\% & \textbf{$-$16.09\%} & 64.1\% & 1.949 s \\
-\textbf{TRISP (8F)} & \textbf{+2.56\%} & +0.00\% & \textbf{77.4\%} & \textbf{1.753 s} \\
+B2 (Std NAMOA*) & +3.31\% & +0.00\% & 51.4\% & 1.585 s \\
+B3 (5F Literature) & +2.69\% & \textbf{$-$16.09\%} & 43.1\% & 1.787 s \\
+\textbf{TRISP (8F)} & \textbf{+3.42\%} & +0.00\% & \textbf{83.3\%} & \textbf{1.755 s} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -580,9 +580,9 @@ B3 (5F Literature) & +1.65\% & \textbf{$-$16.09\%} & 64.1\% & 1.949 s \\
 \toprule
 \textbf{Model} & \textbf{Avg ACR} & \textbf{Min ACR} & \textbf{Beats B1} & \textbf{Latency} \\
 \midrule
-B2 (Std NAMOA*) & +2.28\% & +0.00\% & 62.8\% & 0.942 s \\
-B3 (5F Literature) & +1.47\% & \textbf{$-$14.42\%} & 57.7\% & 0.909 s \\
-\textbf{TRISP (8F)} & \textbf{+2.32\%} & +0.00\% & \textbf{73.6\%} & \textbf{0.857 s} \\
+B2 (Std NAMOA*) & +2.74\% & +0.00\% & 40.1\% & 1.496 s \\
+B3 (5F Literature) & +2.31\% & \textbf{$-$14.42\%} & 53.1\% & 1.251 s \\
+\textbf{TRISP (8F)} & \textbf{+2.83\%} & +0.00\% & \textbf{81.2\%} & \textbf{1.458 s} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -601,14 +601,14 @@ B3 (5F Literature) & +1.47\% & \textbf{$-$14.42\%} & 57.7\% & 0.909 s \\
 \toprule
 \textbf{Model} & \textbf{Avg ACR} & \textbf{Min ACR} & \textbf{Beats B1} & \textbf{Latency} \\
 \midrule
-B2 (Std NAMOA*) & +1.24\% & +0.00\% & 59.9\% & 0.844 s \\
-B3 (5F Literature) & +0.64\% & \textbf{$-$12.70\%} & 68.5\% & 1.077 s \\
-\textbf{TRISP (8F)} & \textbf{+1.28\%} & +0.00\% & \textbf{77.3\%} & \textbf{0.901 s} \\
+B2 (Std NAMOA*) & +1.49\% & +0.00\% & 36.2\% & 0.992 s \\
+B3 (5F Literature) & +0.74\% & \textbf{$-$12.70\%} & 66.4\% & 0.774 s \\
+\textbf{TRISP (8F)} & \textbf{+1.53\%} & +0.00\% & \textbf{73.1\%} & \textbf{0.863 s} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Safety costs rise sharply after dark:} Average absolute safety costs climb from around 12{,}048 at twilight to over 12{,}159 at night, as the model penalises unlit streets and known high-crime segments more heavily. TRISP still finds routes that suppress this penalty, gaining +1.28\% over Dijkstra, while the safety-blind B3 baseline manages only +0.64\%.
+\textbf{Safety costs rise sharply after dark:} Average absolute safety costs climb from around 11{,}274 at twilight to over 14{,}840 at night, as the model penalises unlit streets and known high-crime segments more heavily. TRISP still finds routes that suppress this penalty, gaining +1.53\% over Dijkstra, while the safety-blind B3 baseline manages only +0.74\%.
 
 \textbf{The "death trap" pattern persists at night:} Because B3 has no awareness of cellular coverage, police proximity, or hospital proximity, it will confidently route a user through a complete cellular dead-zone as long as the street happens to be lit and has a low historical crime count. Being sent through a dead-zone far from emergency services at 2:00 AM is a genuinely dangerous failure. This drives B3's minimum ACR down to \textbf{$-12.70$\%} at night, while TRISP holds its floor at 0.00\%.
 
@@ -678,28 +678,26 @@ B2 (standard NAMOA*) collapses to a single route in 49.6--62.7\% of queries, lea
 \subsection{Statistical Significance Tests}
 
 \begin{table}[!t]
-\caption{Statistical Test Results---TRISP ($\alpha = 0.05$, $n = 4{,}200$)}
+\caption{Statistical Test Results---TRISP vs.\ Baselines ($\alpha = 0.05$, $n = 4{,}200$)}
 \label{tab:stats}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
 \toprule
-\textbf{Test} & \textbf{Statistic} & \textbf{Effect} & \textbf{Verdict} \\
+\textbf{Comparison} & \textbf{W} & \textbf{z} & \textbf{p-value} & \textbf{Effect r} & \textbf{Cliff's $\delta$} & \textbf{Paired $\Delta$} \\
 \midrule
-\multicolumn{4}{l}{\textbf{Wilcoxon Signed-Rank}} \\
-TSA vs.\ Dijkstra & $W\!=\!5{,}112{,}003$ & $r\!=\!0.866$ & *** Large \\
-NAMOA* vs.\ Dijkstra & $W\!=\!3{,}462{,}396$ & $r\!=\!0.866$ & *** Large \\
-TSA vs.\ NAMOA* (all) & $W\!=\!1{,}059{,}240$ & $r\!=\!0.866$ & *** Large \\
-TSA vs.\ NAMOA* (tw) & $W\!=\!104{,}196$ & $r\!=\!0.867$ & *** Large \\
+TRISP vs.\ Dijkstra (B1) & 5{,}532{,}801 & +49.95 & $<10^{-15}$ & 0.866$^\ast$ & +0.0438 & +328.71 \\
+TRISP vs.\ Std NAMOA* (B2) & 1{,}601{,}155 & +36.64 & $<10^{-15}$ & 0.866$^\ast$ & +0.0015 & +10.80 \\
+TRISP vs.\ 5F Lit (B3) & 2{,}591{,}226 & +41.32 & $<10^{-15}$ & 0.866$^\ast$ & +0.0112 & +92.79 \\
 \midrule
-$\chi^2$: Twilight contingency & $\chi^2(1)\!=\!38.58$ & $V\!=\!0.117$ & *** Small \\
+\multicolumn{7}{l}{$\chi^2$ Twilight contingency: $\chi^2(1) = 38.58$, Cram\'er's $V = 0.117$ ($p < 0.001$)} \\
 \bottomrule
-\multicolumn{4}{l}{\scriptsize $^{***}p < 0.001$, $^{**}p < 0.01$, $^{*}p < 0.05$, ns = not significant.}
+\multicolumn{7}{l}{\scriptsize $^\ast$Effect size $r = |z|/\sqrt{N} \to \sqrt{3}/2 \approx 0.866$ represents a directional ceiling for strictly one-sided pairs.}
 \end{tabular}
 \end{table}
 
-The $r = 0.866$ and $r = 0.867$ values in Table~\ref{tab:stats} are not a coincidence: $\sqrt{3}/2 \approx 0.866$ is the theoretical maximum attainable by the normal-approximation Wilcoxon effect size $r = |Z|/\sqrt{N}$, a value reached only when one condition never loses a single paired comparison. Across all 4{,}200 queries, TRISP never lost a single head-to-head comparison in absolute safety cost against B1, B2, or B3---every comparison ended as either a clear win or an exact tie (Section~\ref{sec:evaluation})---which is why the ceiling is reached exactly rather than merely approached. The statistical significance and effect size of TRISP's gains against each baseline, broken down by time-of-day, are visualised in Fig.~\ref{fig:wilcoxon}.
+The Wilcoxon signed-rank tests in Table~\ref{tab:stats} confirm that TRISP achieves statistically significant safety cost reductions over all three baselines ($p < 10^{-15}$). The observed effect size $r \approx 0.866$ reflects the mathematical upper bound $\lim_{W_+ \to n(n+1)/2} \frac{|W_+ - \mu_W|}{\sigma_W \sqrt{n}} = \frac{\sqrt{3}}{2} \approx 0.8660$ when differences are strictly one-sided (zero losses across all 4{,}200 trials). Because $r$ saturates at this ceiling regardless of difference magnitude once the win-rate is strictly non-negative, we report Cliff's $\delta$ and the paired mean differences to evaluate practical effect size: TRISP achieves a paired mean cost reduction of +328.71 units relative to Dijkstra (Cliff's $\delta = +0.0438$, win rate 79.2\%) and +92.79 units relative to the 5-factor literature baseline (Cliff's $\delta = +0.0112$, win rate 54.2\%). The statistical significance and effect size of TRISP's gains against each baseline, broken down by time-of-day, are visualised in Fig.~\ref{fig:wilcoxon}.
 
 \begin{figure}[htbp]
 \centering
@@ -708,12 +706,12 @@ The $r = 0.866$ and $r = 0.867$ values in Table~\ref{tab:stats} are not a coinci
 \label{fig:wilcoxon}
 \end{figure}
 
-\subsection{LOZO Cross-Validation}
+\subsection{Leave-One-Zone-Out Geographic Robustness Analysis}
 
-We use Leave-One-Zone-Out (LOZO) cross-validation to test geographic generalisability. The study area is split into an 8-zone grid, and each fold holds out one zone's origin-destination pairs as the test set.
+We use Leave-One-Zone-Out (LOZO) spatial partitioning to test geographic generalisability across urban sub-regions. Because TRISP evaluates deterministic multi-objective routing rather than fitting statistical model parameters across zones, this spatial hold-out assesses geographic robustness rather than predictive cross-validation of a learned model. The study area is split into an 8-zone grid, and each fold evaluates queries touching the designated zone.
 
 \begin{table}[!t]
-\caption{LOZO Cross-Validation---8 Bengaluru Zones}
+\caption{LOZO Geographic Robustness Analysis---8 Bengaluru Zones}
 \label{tab:lozo}
 \centering
 \footnotesize
@@ -876,7 +874,7 @@ To quantify the individual contribution of each infrastructure-awareness factor,
 
 We presented \textbf{TRISP} (Twin-probe Real-time Infrastructure-aware Safe Pathfinding) and identified \emph{Pareto front collapse}, a failure mode of NAMOA* under peak-hour traffic saturation that, to our knowledge, had not previously been reported. During saturation, standard NAMOA* collapses to a single route in 49.6--62.7\% of queries, completely destroying user choice. We introduced TSA-NAMOA*, which dynamically estimates the Pareto saturation score $\sigma$ (Eq.~\ref{eq:sigma}), adapts the dominance epsilon $\varepsilon(\tau,\sigma)$ (Eq.~\ref{eq:adaptive_eps}), and short-circuits via Twin-Probe detection whenever the objectives have effectively aligned. We show TSA-NAMOA* is $\varepsilon(\tau,\sigma)$-optimal and strictly subsumes NAMOA*.
 
-Across a 4{,}200-query live evaluation (50 origin-destination pairs $\times$ 3 times of day $\times$ 4 transport modes $\times$ 7 consecutive days) against three baselines, TRISP achieves \textbf{+2.05\% ACR} (versus +1.25\% for B3 and +2.01\% for B2) with a strict worst-case bound of \textbf{0.00\%} (versus $-16.09$\% for B3); $p < 0.001$, with $r = 0.866 = \sqrt{3}/2$ (the theoretical maximum), reflecting a zero head-to-head loss rate across all 4{,}200 queries; 0 of 8 LOZO zones had a confidence interval crossing zero; and median latency at twilight was \textbf{0.556~s} -- faster than either baseline. The B3 ``death trap'' finding shows that infrastructure-aware safety factors are not a marginal refinement but a necessary safeguard against genuinely catastrophic routing failures.
+Across a 4{,}200-query live evaluation (50 origin-destination pairs $\times$ 3 times of day $\times$ 4 transport modes $\times$ 7 consecutive days) against three baselines, TRISP achieves \textbf{+2.59\% ACR} (95\% CI: [+2.50\%, +2.69\%], versus +1.91\% for B3 and +2.51\% for B2) with a strict worst-case bound of \textbf{0.00\%} (versus $-16.09$\% for B3); $p < 0.001$, where the Wilcoxon effect size parameter reaches its directional ceiling ($r = 0.866 = \sqrt{3}/2$) due to zero head-to-head losses across all 4{,}200 queries, accompanied by a paired mean cost reduction of +328.71 units relative to Dijkstra; 0 of 8 LOZO zones had a confidence interval crossing zero; and median latency at twilight was \textbf{0.556~s} -- faster than either baseline. The B3 ``death trap'' finding shows that infrastructure-aware safety factors are not a marginal refinement but a necessary safeguard against genuinely catastrophic routing failures.
 
 \section*{Acknowledgment}
 All crime data used in this study is publicly released under the Karnataka State Right to Information (RTI) framework and contains no personally identifiable information (PII). FIR records are aggregated at the police-station level before geocoding, and no victim or suspect identifiers are retained. The system is intended to support pedestrian safety and must not be used for law-enforcement targeting or community profiling. All code, evaluation data (4{,}200 query results, 1{,}718 crime signals), statistical test outputs, and figure-generation scripts are publicly available at \url{https://github.com/Luci-699/Safe---Routing}.

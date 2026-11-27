@@ -32,27 +32,36 @@ from router import (
 # ── RESULT FORMAT ─────────────────────────────────────────────────────────────
 def make_result(path: List[str], G: nx.MultiDiGraph,
                 mode: str, tod: str,
-                baseline_name: str) -> dict:
-    """Build a standardised result dict from a node path."""
+                baseline_name: str,
+                path_edges: Optional[List[Tuple[str, str, any]]] = None) -> dict:
+    """Build a standardised result dict from a node path and exact edges."""
     if not path or len(path) < 2:
         return {"error": f"{baseline_name}: no path found"}
 
     total_time = 0.0
     total_safe = 0.0
+    edge_keys = []
 
-    for i in range(len(path) - 1):
-        u, v = path[i], path[i + 1]
-        if G.has_edge(u, v):
-            # NetworkX path is just nodes, we lost the edge key.
-            # Pick the parallel edge that the baseline actually optimized for.
-            if "Safety" in baseline_name or "B2" in baseline_name:
-                ed = min(G[u][v].values(), key=lambda d: edge_safe_cost(d, tod, mode))
-            else:
-                # Default to the time-optimal parallel edge for B1 and others
-                ed = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
-            
+    if path_edges and len(path_edges) == len(path) - 1:
+        for (u, v, k) in path_edges:
+            ed = G[u][v][k]
             total_time += edge_time_cost(ed, mode, tod)
             total_safe += edge_safe_cost(ed, tod, mode)
+            edge_keys.append((u, v, k))
+    else:
+        for i in range(len(path) - 1):
+            u, v = path[i], path[i + 1]
+            if G.has_edge(u, v):
+                # Pick the parallel edge that the baseline actually optimized for.
+                if "Safety" in baseline_name or "B2" in baseline_name:
+                    best_k, ed = min(G[u][v].items(), key=lambda item: edge_safe_cost(item[1], tod, mode))
+                else:
+                    # Default to the time-optimal parallel edge for B1 and others
+                    best_k, ed = min(G[u][v].items(), key=lambda item: edge_time_cost(item[1], mode, tod))
+                
+                total_time += edge_time_cost(ed, mode, tod)
+                total_safe += edge_safe_cost(ed, tod, mode)
+                edge_keys.append((u, v, best_k))
 
     return {
         "baseline":       baseline_name,
@@ -62,6 +71,7 @@ def make_result(path: List[str], G: nx.MultiDiGraph,
         "safety_cost":    round(total_safe, 2),
         "num_edges":      len(path) - 1,
         "path_nodes":     path,
+        "path_edges":     edge_keys,
     }
 
 

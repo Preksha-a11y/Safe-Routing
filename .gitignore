@@ -75,3 +75,6 @@ logs/
 
 # --- Pipeline runtime data ---
 data/seen_events.json
+
+*.pkl
+data/*.pkl

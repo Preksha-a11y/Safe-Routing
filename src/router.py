@@ -27,6 +27,7 @@ import math
 import time
 import networkx as nx
 import os
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Optional, List, Tuple, Dict
 
@@ -81,6 +82,7 @@ class Label:
         f_safe:      g_safe + h_safe (heuristic estimate to target)
         parent:      Parent Label (for path reconstruction)
         path_nodes:  List of node IDs from source to current node
+        path_edges:  List of (u, v, key) tuples representing exact traversed edges (FIX-F)
     """
     node:       str
     g_time:     float
@@ -89,6 +91,7 @@ class Label:
     f_safe:     float
     parent:     Optional["Label"] = field(default=None, repr=False, compare=False)
     path_nodes: List[str] = field(default_factory=list, repr=False, compare=False)
+    path_edges: List[Tuple[str, str, any]] = field(default_factory=list, repr=False, compare=False)
 
     def __lt__(self, other: "Label") -> bool:
         """Priority queue ordering: lexicographic on (f_time + f_safe, g_time)."""
@@ -296,7 +299,8 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
         node=source,
         g_time=0.0, g_safe=0.0,
         f_time=h_s[0], f_safe=h_s[1],
-        parent=None, path_nodes=[source]
+        parent=None, path_nodes=[source],
+        path_edges=[]
     )
     open_set: List[Label] = [init_label]
     heapq.heapify(open_set)
@@ -373,7 +377,8 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
                 g_time=new_g_time, g_safe=new_g_safe,
                 f_time=new_f_time, f_safe=new_f_safe,
                 parent=label,
-                path_nodes=label.path_nodes + [neighbor]
+                path_nodes=label.path_nodes + [neighbor],
+                path_edges=label.path_edges + [(node, neighbor, k)]
             )
 
             # Update cost set at neighbor
@@ -390,9 +395,21 @@ def _namoa_star_unidir(G: nx.MultiDiGraph,
             heapq.heappush(open_set, new_label)
 
     elapsed = time.time() - start_time
+    # FIX-E: Return completion status alongside Pareto front.
+    # 'completed' = True only if the open set was exhausted normally.
+    # 'reason' captures why the search stopped early (timeout / label_budget).
+    completed = len(open_set) == 0
+    reason = "completed"
+    if not completed:
+        if time.time() - start_time > time_limit_s:
+            reason = "timeout"
+        elif labels_expanded >= max_labels:
+            reason = "label_budget"
+        else:
+            reason = "unknown"
     print(f"  {log_prefix} Done in {elapsed:.2f}s | Labels expanded: {labels_expanded:,} "
-          f"| Pareto solutions: {len(pareto_front)}  [unidir]")
-    return pareto_front
+          f"| Pareto solutions: {len(pareto_front)} | status={reason}  [unidir]")
+    return pareto_front, completed, reason
 
 
 # ── PUBLIC WRAPPER ───────────────────────────────────────────────────────
@@ -409,6 +426,11 @@ def namoa_star(G: nx.MultiDiGraph,
                log_prefix: str  = "[NAMOA*]") -> List[Label]:
     """
     Public NAMOA* entry point (unidirectional).
+
+    FIX-E: Now returns (pareto_front, completed, reason) 3-tuple.
+      - pareto_front : List[Label]  — possibly incomplete if search was cut short
+      - completed    : bool         — True only if open set was exhausted
+      - reason       : str          — 'completed' | 'timeout' | 'label_budget'
     """
     return _namoa_star_unidir(
         G, source, target,
@@ -489,6 +511,21 @@ def a_star_safety_only(G: nx.MultiDiGraph,
 
 # ── TWIN-PROBE FUNCTIONS (TSA-NAMOA* v2.0) ───────────────────────────────────
 
+def run_twin_probes(
+    G: nx.MultiDiGraph,
+    source: str,
+    target: str,
+    mode: str = "pedestrian",
+    tod: str = "day",
+    dyn: Optional[dict] = None,
+) -> Tuple[Optional[Label], Optional[Label]]:
+    """Run the time and safety probes concurrently on a shared read-only graph."""
+    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="route-probe") as pool:
+        fastest = pool.submit(probe_time_optimal, G, source, target, mode, tod, dyn)
+        safest = pool.submit(probe_safety_optimal, G, source, target, mode, tod, dyn)
+        return fastest.result(), safest.result()
+
+
 def probe_time_optimal(G: nx.MultiDiGraph,
                        source: str,
                        target: str,
@@ -522,12 +559,14 @@ def probe_time_optimal(G: nx.MultiDiGraph,
 
     # Walk the path to compute both g_time and g_safe
     path_str = [str(n) for n in path]
+    path_edges_list = []
     total_time = 0.0
     total_safe = 0.0
     for i in range(len(path_str) - 1):
         u, v = path_str[i], path_str[i + 1]
         # Pick the minimum-time parallel edge (same as Dijkstra chose)
-        best_ed = min(G[u][v].values(), key=lambda ed: edge_time_cost(ed, mode, tod))
+        best_k, best_ed = min(G[u][v].items(), key=lambda item: edge_time_cost(item[1], mode, tod))
+        path_edges_list.append((u, v, best_k))
         total_time += edge_time_cost(best_ed, mode, tod)
         total_safe += edge_safe_cost(best_ed, tod, mode) + dynamic_safe_delta(best_ed, mode, dyn or {}, tod=tod)
 
@@ -543,6 +582,7 @@ def probe_time_optimal(G: nx.MultiDiGraph,
         f_safe=total_safe,
         parent=None,
         path_nodes=path_str,
+        path_edges=path_edges_list,
     )
 
 
@@ -587,15 +627,17 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
 
     # Walk the path to compute both g_time and g_safe
     path_str = [str(n) for n in path]
+    path_edges_list = []
     total_time = 0.0
     total_safe = 0.0
     for i in range(len(path_str) - 1):
         u, v = path_str[i], path_str[i + 1]
         # Pick the minimum-safety parallel edge (same as Dijkstra chose)
-        best_ed = min(
-            G[u][v].values(),
-            key=lambda ed: edge_safe_cost(ed, tod, mode) + dynamic_safe_delta(ed, mode, _dyn, tod=tod)
+        best_k, best_ed = min(
+            G[u][v].items(),
+            key=lambda item: edge_safe_cost(item[1], tod, mode) + dynamic_safe_delta(item[1], mode, _dyn, tod=tod)
         )
+        path_edges_list.append((u, v, best_k))
         total_time += edge_time_cost(best_ed, mode, tod)
         total_safe += edge_safe_cost(best_ed, tod, mode) + dynamic_safe_delta(best_ed, mode, _dyn, tod=tod)
 
@@ -611,6 +653,7 @@ def probe_safety_optimal(G: nx.MultiDiGraph,
         f_safe=total_safe,
         parent=None,
         path_nodes=path_str,
+        path_edges=path_edges_list,
     )
 
 
@@ -748,12 +791,16 @@ def find_safe_routes(G: nx.MultiDiGraph,
     # ── Build Euclidean heuristic for this query ──────────────────────────────
     h_fn = make_heuristic(G, target, mode)
 
-    pareto = namoa_star(G, source, target, mode=mode, tod=tod,
+    pareto, completed, reason = namoa_star(G, source, target, mode=mode, tod=tod,
                         epsilon=eff_epsilon, dyn=dyn,
                         heuristic_fn=h_fn)
 
     if not pareto:
-        return {"error": "No path found between source and target"}
+        return {
+            "error": "No path found between source and target",
+            "search_completed": completed,
+            "search_reason": reason,
+        }
 
     pareto.sort(key=lambda l: (l.g_time, -l.g_safe))
 
@@ -769,6 +816,9 @@ def find_safe_routes(G: nx.MultiDiGraph,
         "balanced":          format_route_result(balanced, "Balanced", mode),
         "pareto_front_size": len(pareto),
         "pareto_front":      [(round(l.g_time,1), round(l.g_safe,2)) for l in pareto],
+        "search_completed":  completed,
+        "search_reason":     reason,
+        "is_partial_front":  not completed,
         # Dynamic factor metadata (for paper logging)
         "time_period":       tod,
         "weather_desc":      dyn.get("weather_desc", "N/A"),
@@ -791,6 +841,15 @@ def load_routing_graph(path: str = None) -> nx.MultiDiGraph:
         path = _DEFAULT_GRAPH_PATH
     print(f"Loading routing graph from {path}...")
     G = nx.read_graphml(path, node_type=str)
+    G = normalize_routing_graph(G)
+    print(f"Graph loaded: {G.number_of_nodes():,} nodes, "
+          f"{G.number_of_edges():,} edges | "
+          f"Periods: day / twilight / night [OK]")
+    return G
+
+
+def normalize_routing_graph(G: nx.Graph) -> nx.MultiDiGraph:
+    """Prepare a deserialized graph for routing, including derived time costs."""
     if not isinstance(G, nx.MultiDiGraph):
         G = nx.MultiDiGraph(G)
 
@@ -827,9 +886,6 @@ def load_routing_graph(path: str = None) -> nx.MultiDiGraph:
 
         data["safe_weight_twilight_norm"] = data["safe_weight_twilight"] / length
 
-    print(f"Graph loaded: {G.number_of_nodes():,} nodes, "
-          f"{G.number_of_edges():,} edges | "
-          f"Periods: day / twilight / night [OK]")
     return G
 
 

@@ -28,49 +28,17 @@ sys.path.insert(0, _SCRIPT)
 sys.path.insert(0, os.path.join(_ROOT, 'scripts_trisp'))
 
 from router import (
-    load_routing_graph, namoa_star, make_heuristic,
-    probe_time_optimal, probe_safety_optimal,
+    load_routing_graph,
     edge_time_cost, edge_safe_cost, dynamic_safe_delta,
 )
 from evaluation import ODPair
-from pareto_saturation import (
-    compute_sigma_from_probes,
-    adaptive_epsilon, adaptive_saturation_thresh,
-)
+from tsa_routing import run_tsa
 
 parser = argparse.ArgumentParser(description="TRISP Offline Replay-Mode Ablation")
 parser.add_argument("--dry-run", action="store_true", help="First 5 queries only")
 args = parser.parse_args()
 
 def mean(xs): return sum(xs)/len(xs) if xs else 0.0
-
-def run_tsa(G_full, G_sub_graph, p_mode, p_tod, p_dyn, p_src, p_tgt):
-    fast_p = probe_time_optimal(G_sub_graph, p_src, p_tgt, mode=p_mode, tod=p_tod, dyn=p_dyn)
-    safe_p = probe_safety_optimal(G_sub_graph, p_src, p_tgt, mode=p_mode, tod=p_tod, dyn=p_dyn)
-    if not fast_p or not safe_p:
-        return None
-    tsig = compute_sigma_from_probes(fast_p, safe_p, tod=p_tod)
-    sthresh = adaptive_saturation_thresh(p_tod, p_mode)
-    is_shc = tsig > sthresh
-    
-    p_size = 2
-    if is_shc:
-        ts_safest = safe_p
-    else:
-        e_adap = adaptive_epsilon(p_tod, tsig)
-        h_euc = make_heuristic(G_full, p_tgt, p_mode)
-        par = namoa_star(G_full, p_src, p_tgt, mode=p_mode, tod=p_tod, epsilon=e_adap, heuristic_fn=h_euc, dyn=p_dyn, time_limit_s=15.0)
-        if par:
-            cands = list(par)
-            if fast_p.g_time < min(L.g_time for L in cands):
-                cands.append(fast_p)
-            if safe_p.g_safe < min(L.g_safe for L in cands):
-                cands.append(safe_p)
-            p_size = len(cands) # user-facing set = NAMOA* ∪ probes
-            ts_safest = min(cands, key=lambda L: L.g_safe)
-        else:
-            ts_safest = safe_p
-    return ts_safest, is_shc, tsig, p_size
 
 def main():
     print("=" * 70)
@@ -163,8 +131,11 @@ def main():
                     if not ab_res:
                         errors += 1
                         continue
-                    
-                    ab_safest_label, is_sc, true_sigma, pareto_size = ab_res
+
+                    ab_safest_label, is_sc, true_sigma, pareto_size, completed, _ = ab_res
+                    if not completed:
+                        errors += 1
+                        continue
                     
                     ab_eval_safe, ab_eval_time = 0.0, 0.0
                     for j in range(len(ab_safest_label.path_nodes)-1):

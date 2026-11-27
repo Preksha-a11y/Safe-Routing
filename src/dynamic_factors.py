@@ -24,6 +24,7 @@ import urllib.error
 import json
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Dict
 from zoneinfo import ZoneInfo
 
@@ -83,6 +84,7 @@ LIGHT_PERIOD_MULT = {
 #   freeFlow/current = 2.0  -> traffic_mult = 2.0  (severe gridlock)
 # Capped at 2.0 to avoid extreme outliers affecting routing stability.
 TOMTOM_BASE_URL = "https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json"
+TOMTOM_CREDENTIAL_PATH = Path(__file__).resolve().parents[1] / "cache" / "tomtom.dpapi"
 
 TRAFFIC_LABELS = [
     (1.0,  1.1,  "free_flow"),
@@ -106,6 +108,24 @@ TRAFFIC_SCHEDULE = [
 
 
 # ── TOMTOM LIVE TRAFFIC FETCH ─────────────────────────────────────────────────
+def get_tomtom_api_key() -> str:
+    """Read the environment override or the local, user-encrypted Windows key."""
+    key = os.environ.get("TOMTOM_API_KEY", "").strip()
+    if key or os.name != "nt":
+        return key
+    try:
+        import win32crypt
+        from pywintypes import error as CredentialError
+    except ImportError:
+        return ""
+    try:
+        encrypted = TOMTOM_CREDENTIAL_PATH.read_bytes()
+        _, key_bytes = win32crypt.CryptUnprotectData(encrypted, None, None, None, 1)
+        return key_bytes.decode("utf-8").strip()
+    except (OSError, CredentialError, UnicodeError):
+        return ""
+
+
 def fetch_traffic_tomtom(lat: float = BLR_LAT, lon: float = BLR_LON,
                          api_key: str = None, timeout: int = 8) -> Dict:
     """
@@ -121,6 +141,7 @@ def fetch_traffic_tomtom(lat: float = BLR_LAT, lon: float = BLR_LON,
       free_flow_speed: float km/h (or None if unavailable)
       source        : str    'live_tomtom' | 'time_of_day_fallback'
     """
+    api_key = api_key or get_tomtom_api_key()
     if not api_key:
         return None  # Signal to caller: use fallback
 
@@ -135,8 +156,8 @@ def fetch_traffic_tomtom(lat: float = BLR_LAT, lon: float = BLR_LON,
             data = json.loads(resp.read().decode("utf-8"))
 
         flow = data.get("flowSegmentData", {})
-        current_speed   = float(flow.get("currentSpeed",    0))
-        free_flow_speed = float(flow.get("freeFlowSpeed",   1))
+        current_speed   = float(flow["currentSpeed"])
+        free_flow_speed = float(flow["freeFlowSpeed"])
         road_closure    = bool(flow.get("roadClosure",       False))
         confidence      = float(flow.get("confidence",       1.0))
 
@@ -176,7 +197,7 @@ def fetch_traffic_tomtom(lat: float = BLR_LAT, lon: float = BLR_LON,
             print(f"  [TomTom] HTTP error {status}. Using time-of-day fallback.")
         return None
     except Exception as e:
-        print(f"  [TomTom] Network error: {e}. Using time-of-day fallback.")
+        print(f"  [TomTom] Request failed ({type(e).__name__}). Using time-of-day fallback.")
         return None
 
 
@@ -352,8 +373,7 @@ def get_dynamic_factors(lat: float = BLR_LAT, lon: float = BLR_LON,
     time_info = get_time_period(hour)
 
     # 2. Traffic: TomTom live (preferred) -> time-of-day fallback
-    tomtom_key = tomtom_api_key or os.environ.get("TOMTOM_API_KEY", "")
-    tomtom_result = fetch_traffic_tomtom(lat, lon, api_key=tomtom_key) if tomtom_key else None
+    tomtom_result = fetch_traffic_tomtom(lat, lon, api_key=tomtom_api_key)
 
     if tomtom_result is not None:
         # Live TomTom data

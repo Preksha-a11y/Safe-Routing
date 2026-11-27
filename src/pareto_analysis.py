@@ -42,6 +42,9 @@ def benchmark_epsilon(G, source: str, target: str,
         t0 = time.time()
         pareto = namoa_star(G, source, target, mode=mode, tod=tod,
                             epsilon=eps, max_labels=500000, time_limit_s=60.0)
+        # FIX-E: namoa_star now returns 3-tuple
+        if isinstance(pareto, tuple):
+            pareto = pareto[0]
         elapsed = time.time() - t0
 
         if pareto:
@@ -275,7 +278,7 @@ if __name__ == "__main__":
     print("\n" + "="*60)
     print("STUDY 2: Full Pareto Front Table (eps=0.01)")
     print("="*60)
-    pareto = namoa_star(G, majestic, indiranagar,
+    pareto, _, _ = namoa_star(G, majestic, indiranagar,
                         mode="pedestrian", tod="day", epsilon=0.01)
     print_pareto_table(pareto, mode="pedestrian")
 
@@ -325,7 +328,7 @@ if __name__ == "__main__":
     print("STUDY 6: Day vs Night Safety Cost Comparison")
     print("="*60)
     for tod, label in [("day", "2PM"), ("night", "2AM")]:
-        p = namoa_star(G, cubbon, halasuru,
+        p, _, _ = namoa_star(G, cubbon, halasuru,
                        mode="pedestrian", tod=tod, epsilon=0.01)
         if p:
             safest  = min(p, key=lambda l: l.g_safe)
