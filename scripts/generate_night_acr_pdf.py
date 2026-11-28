@@ -423,6 +423,7 @@ def create_guide_pdf(filename):
 if __name__ == "__main__":
     out_pdf = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "docs", "research-notes",
         "Night_ACR_Diagnosis_and_Evaluation_Guide.pdf"
     )
     create_guide_pdf(out_pdf)
