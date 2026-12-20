@@ -41,27 +41,30 @@ sys.path.insert(0, _SCRIPT)
 
 from router import (
     load_routing_graph, namoa_star, make_heuristic,
-    find_knee_point, format_route_result,
-    probe_time_optimal, probe_safety_optimal,
     edge_time_cost, edge_safe_cost, dynamic_safe_delta,
 )
 from evaluation import ODPair, baseline_dijkstra
 from pareto_saturation import (
-    compute_saturation, compute_sigma_from_probes,
-    adaptive_epsilon, adaptive_saturation_thresh,
-    SATURATION_THRESH, _TOD_EPSILON_BASE, save_ema_state,
+    _TOD_EPSILON_BASE, save_ema_state,
+    ProbeSpreadEMA,  # FIX-B: isolated EMA instances per algorithm
 )
 
-# ── CLI ─────────────────────────────────────────────────────────────────
-parser = argparse.ArgumentParser(description="TSA-NAMOA* v2.0 Live Cron Evaluation")
-parser.add_argument("--dry-run", action="store_true", help="First 10 queries only")
-parser.add_argument("--tod", choices=["day", "twilight", "night"], default=None,
-                    help="Override Time-of-Day (default: auto-detected from clock)")
-parser.add_argument("--dow", default=None,
-                    help="Override Day-of-Week (e.g. friday, monday; default: auto-detected)")
-args = parser.parse_args()
+from tsa_routing import run_tsa
 
 def mean(xs): return sum(xs)/len(xs) if xs else 0.0
+
+def parse_args():
+    # ── CLI ─────────────────────────────────────────────────────────────────
+    parser = argparse.ArgumentParser(description="TSA-NAMOA* v2.0 Live Cron Evaluation")
+    parser.add_argument("--dry-run", action="store_true", help="First 10 queries only")
+    parser.add_argument("--tod", choices=["day", "twilight", "night"], default=None,
+                        help="Override Time-of-Day (default: auto-detected from clock)")
+    parser.add_argument("--dow", default=None,
+                        help="Override Day-of-Week (e.g. friday, monday; default: auto-detected)")
+    return parser.parse_args()
+
+
+args = parse_args()
 
 # ── Auto-detect TOD and DOW from current time ────────────────────────────
 now  = datetime.now()
@@ -121,12 +124,13 @@ except Exception as _e:
 
     # Direct fallback
     import urllib.request
+    from dynamic_factors import get_tomtom_api_key
     BLR_LAT, BLR_LON = 12.9716, 77.5946
 
     traffic_mult = 1.05
     traffic_source = "fallback_default"
     traffic_label = "fallback"
-    key = os.environ.get("TOMTOM_API_KEY", "")
+    key = get_tomtom_api_key()
     if key:
         try:
             url = (f"https://api.tomtom.com/traffic/services/4/flowSegmentData/"
@@ -217,34 +221,12 @@ short_circuit_count = 0
 errors         = 0
 t_batch_start  = time.perf_counter()
 
-# Helper function to run TSA-NAMOA*
-def run_tsa(G_full, G_sub_graph, p_mode, p_tod, p_dyn, p_src, p_tgt):
-    fast_p = probe_time_optimal(G_sub_graph, p_src, p_tgt, mode=p_mode, tod=p_tod, dyn=p_dyn)
-    safe_p = probe_safety_optimal(G_sub_graph, p_src, p_tgt, mode=p_mode, tod=p_tod, dyn=p_dyn)
-    if not fast_p or not safe_p:
-        return None
-    tsig = compute_sigma_from_probes(fast_p, safe_p, tod=p_tod)
-    sthresh = adaptive_saturation_thresh(p_tod, p_mode)
-    is_shc = tsig > sthresh
-    
-    p_size = 2
-    if is_shc:
-        ts_safest = safe_p
-    else:
-        e_adap = adaptive_epsilon(p_tod, tsig)
-        h_euc = make_heuristic(G_full, p_tgt, p_mode)
-        par = namoa_star(G_full, p_src, p_tgt, mode=p_mode, tod=p_tod, epsilon=e_adap, heuristic_fn=h_euc, dyn=p_dyn, time_limit_s=15.0)
-        if par:
-            cands = list(par)
-            if fast_p.g_time < min(L.g_time for L in cands):
-                cands.append(fast_p)
-            if safe_p.g_safe < min(L.g_safe for L in cands):
-                cands.append(safe_p)
-            p_size = len(cands) # user-facing set = NAMOA* ∪ probes
-            ts_safest = min(cands, key=lambda L: L.g_safe)
-        else:
-            ts_safest = safe_p
-    return ts_safest, is_shc, tsig, p_size
+# FIX-B: Separate EMA instances for B3 (5-factor) and TRISP (8-factor).
+# Previously both algorithms shared the module-level singleton _probe_ema,
+# so B3's probe spread on the 5-factor graph contaminated TRISP's σ
+# calculation on the 8-factor graph — experimental confounding.
+_ema_b3   = ProbeSpreadEMA()   # fresh EMA for B3 (no persistent state)
+_ema_trisp = ProbeSpreadEMA()  # fresh EMA for TRISP (no persistent state)
 
 for i, q in enumerate(queries):
     # Bug #6: Check if graph file has been updated on disk and reload if needed
@@ -266,68 +248,126 @@ for i, q in enumerate(queries):
             
         # Re-evaluate B1 path under live dynamic conditions for fair comparison
         b1_eval_safe, b1_eval_time = 0.0, 0.0
-        for j in range(len(b1.get("path_nodes", []))-1):
-            u, v = b1["path_nodes"][j], b1["path_nodes"][j+1]
-            edata = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
-            b1_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live, tod=tod))
-            b1_eval_time += edge_time_cost(edata, mode, tod)
+        b1_lookup_failed = False
+        if "path_edges" in b1 and b1["path_edges"]:
+            for (u, v, k) in b1["path_edges"]:
+                if G.has_edge(u, v) and k in G[u][v]:
+                    edata = G[u][v][k]
+                    b1_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live, tod=tod))
+                    b1_eval_time += edge_time_cost(edata, mode, tod)
+                else:
+                    b1_lookup_failed = True
+                    break
+        else:
+            b1_lookup_failed = True
             
-        b1_safe, b1_tmin = b1_eval_safe, b1_eval_time / 60.0
-        b1_norm = b1_safe / max(b1_tmin, 1.0)
+        if b1_lookup_failed:
+            # Cannot faithfully reconstruct exact edges chosen by Dijkstra
+            b1_safe, b1_tmin, b1_norm = float('nan'), float('nan'), float('nan')
+            b1_failed = True
+        else:
+            b1_failed = False
+            b1_safe, b1_tmin = b1_eval_safe, b1_eval_time / 60.0
+            b1_norm = b1_safe / max(b1_tmin, 1.0)
 
         # ── B2 (Standard NAMOA*) ──────────────────────────────────────────
         t_snamoa = time.perf_counter()
-        pareto_std = namoa_star(G, src, tgt, mode=mode, tod=tod, epsilon=_TOD_EPSILON_BASE.get(tod, 0.005), 
+        # FIX-E: namoa_star returns (pareto_front, completed, reason)
+        pareto_std, b2_completed, b2_reason = namoa_star(G, src, tgt, mode=mode, tod=tod, epsilon=_TOD_EPSILON_BASE.get(tod, 0.005), 
                                 heuristic_fn=make_heuristic(G, tgt, mode), dyn=dyn_live, time_limit_s=15.0)
         std_namoa_latency = time.perf_counter() - t_snamoa
         b2_failed = False
+        
+        # FIX-E: Explicitly differentiate complete vs partial vs failed searches.
+        # If the search did not complete cleanly (e.g. timeout or label limit),
+        # exclude from primary complete-front statistics and flag as partial.
         if pareto_std:
-            std_safest = min(pareto_std, key=lambda L: L.g_safe)
-            std_safe, std_tmin, std_pareto_size = std_safest.g_safe, std_safest.g_time / 60.0, len(pareto_std)
-            std_norm = std_safe / max(std_tmin, 1.0)
-            std_gain = (b1_norm - std_norm) / max(b1_norm, 1e-6) * 100
-            std_gain_acr = (b1_safe - std_safe) / max(b1_safe, 1e-6) * 100
+            if not b2_completed:
+                b2_is_partial = True
+                # Partial front: cannot be treated as valid converged Pareto front
+                std_safe, std_tmin, std_norm, std_gain, std_gain_acr, std_pareto_size = float('nan'), float('nan'), float('nan'), float('nan'), float('nan'), len(pareto_std)
+            else:
+                b2_is_partial = False
+                std_safest = min(pareto_std, key=lambda L: L.g_safe)
+                std_safe, std_tmin, std_pareto_size = std_safest.g_safe, std_safest.g_time / 60.0, len(pareto_std)
+                std_norm = std_safe / max(std_tmin, 1.0)
+                std_gain = (b1_norm - std_norm) / max(b1_norm, 1e-6) * 100 if not b1_failed else float('nan')
+                std_gain_acr = (b1_safe - std_safe) / max(b1_safe, 1e-6) * 100 if not b1_failed else float('nan')
         else:
             b2_failed = True
+            b2_is_partial = False
             std_safe, std_tmin, std_norm, std_gain, std_gain_acr, std_pareto_size = float('nan'), float('nan'), float('nan'), float('nan'), float('nan'), 0
 
         # ── B3 (5-Factor Literature Model on 8F Graph) ──────────────────
         t_b3 = time.perf_counter()
-        tsa_5f_res = run_tsa(G_5f, G_5f, mode, tod, dyn_live, src, tgt)
+        tsa_5f_res = run_tsa(G_5f, G_5f, mode, tod, dyn_live, src, tgt,
+                             ema_instance=_ema_b3)
         b3_latency = time.perf_counter() - t_b3
         b3_failed = False
+        b3_is_partial = False
+        b3_completed = False
+        b3_reason = "failed"
         if tsa_5f_res:
-            b3_safest_label, _, _, b3_pareto_size = tsa_5f_res
+            b3_safest_label, _, _, b3_pareto_size, b3_completed, b3_reason = tsa_5f_res
+            b3_is_partial = not b3_completed
             b3_eval_safe, b3_eval_time = 0.0, 0.0
-            for j in range(len(b3_safest_label.path_nodes)-1):
-                u, v = b3_safest_label.path_nodes[j], b3_safest_label.path_nodes[j+1]
-                edata = min(G[u][v].values(), key=lambda d: edge_time_cost(d, mode, tod))
-                b3_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live, tod=tod))
-                b3_eval_time += edge_time_cost(edata, mode, tod)
-            b3_time_min, b3_norm = b3_eval_time / 60.0, b3_eval_safe / max(b3_eval_time / 60.0, 1.0)
-            b3_gain = (b1_norm - b3_norm) / max(b1_norm, 1e-6) * 100
-            b3_gain_acr = (b1_safe - b3_eval_safe) / max(b1_safe, 1e-6) * 100
+            lookup_failed = False
+            
+            # FIX-F: Enforce strict exact edge lookup. If any edge key cannot be verified,
+            # mark the route evaluation invalid rather than silently substituting another physical edge.
+            if hasattr(b3_safest_label, "path_edges") and b3_safest_label.path_edges:
+                for (u, v, k) in b3_safest_label.path_edges:
+                    if G.has_edge(u, v) and k in G[u][v]:
+                        edata = G[u][v][k]
+                        b3_eval_safe += (edge_safe_cost(edata, tod, mode) + dynamic_safe_delta(edata, mode, dyn_live, tod=tod))
+                        b3_eval_time += edge_time_cost(edata, mode, tod)
+                    else:
+                        lookup_failed = True
+                        break
+            else:
+                lookup_failed = True
+
+            b3_edge_lookup_failed = lookup_failed
+
+            if lookup_failed or b3_is_partial:
+                # Incomplete search or unverified edge identity -> invalid for primary comparison
+                b3_safe, b3_time_min, b3_norm, b3_gain, b3_gain_acr = float('nan'), float('nan'), float('nan'), float('nan'), float('nan')
+            else:
+                b3_time_min, b3_norm = b3_eval_time / 60.0, b3_eval_safe / max(b3_eval_time / 60.0, 1.0)
+                b3_gain = (b1_norm - b3_norm) / max(b1_norm, 1e-6) * 100 if not b1_failed else float('nan')
+                b3_gain_acr = (b1_safe - b3_eval_safe) / max(b1_safe, 1e-6) * 100 if not b1_failed else float('nan')
         else:
             b3_failed = True
+            b3_edge_lookup_failed = False
             b3_eval_safe, b3_time_min, b3_norm, b3_gain, b3_gain_acr, b3_pareto_size = float('nan'), float('nan'), float('nan'), float('nan'), float('nan'), 0
 
         # ── TSA-NAMOA* v2.0 (8-Factor Model) ─────────────────────────────
         t_tsa = time.perf_counter()
-        tsa_8f_res = run_tsa(G, G, mode, tod, dyn_live, src, tgt)
+        tsa_8f_res = run_tsa(G, G, mode, tod, dyn_live, src, tgt,
+                             ema_instance=_ema_trisp)
         tsa_latency = time.perf_counter() - t_tsa
         if not tsa_8f_res:
             errors += 1
             continue
-        tsa_safest, is_sc, true_sigma, pareto_size = tsa_8f_res
+        tsa_safest, is_sc, true_sigma, pareto_size, tsa_completed, tsa_reason = tsa_8f_res
         if is_sc: short_circuit_count += 1
+        tsa_is_partial = not tsa_completed
         
-        tsa_safe, tsa_tmin = tsa_safest.g_safe, tsa_safest.g_time / 60.0
-        tsa_norm = tsa_safe / max(tsa_tmin, 1.0)
-        tsa_gain = (b1_norm - tsa_norm) / max(b1_norm, 1e-6) * 100
-        tsa_gain_acr = (b1_safe - tsa_safe) / max(b1_safe, 1e-6) * 100
-        tsa_vs_b3_survivability_gain_pct = (b3_norm - tsa_norm) / max(b3_norm, 1e-6) * 100
-        tsa_vs_b3_survivability_acr = (b3_eval_safe - tsa_safe) / max(b3_eval_safe, 1e-6) * 100
-        std_vs_tsa = (std_norm - tsa_norm) / max(std_norm, 1e-6) * 100
+        # FIX-E: If TSA executed a partial/truncated NAMOA* search without short-circuiting,
+        # flag it and do not report it as a fully validated converged front.
+        if tsa_is_partial and not is_sc:
+            tsa_safe, tsa_tmin, tsa_norm = float('nan'), float('nan'), float('nan')
+            tsa_gain, tsa_gain_acr = float('nan'), float('nan')
+            tsa_vs_b3_survivability_gain_pct, tsa_vs_b3_survivability_acr = float('nan'), float('nan')
+            std_vs_tsa = float('nan')
+        else:
+            tsa_safe, tsa_tmin = tsa_safest.g_safe, tsa_safest.g_time / 60.0
+            tsa_norm = tsa_safe / max(tsa_tmin, 1.0)
+            tsa_gain = (b1_norm - tsa_norm) / max(b1_norm, 1e-6) * 100 if not b1_failed else float('nan')
+            tsa_gain_acr = (b1_safe - tsa_safe) / max(b1_safe, 1e-6) * 100 if not b1_failed else float('nan')
+            tsa_vs_b3_survivability_gain_pct = (b3_norm - tsa_norm) / max(b3_norm, 1e-6) * 100 if not math.isnan(b3_norm) else float('nan')
+            tsa_vs_b3_survivability_acr = (b3_eval_safe - tsa_safe) / max(b3_eval_safe, 1e-6) * 100 if not math.isnan(b3_eval_safe) else float('nan')
+            std_vs_tsa = (std_norm - tsa_norm) / max(std_norm, 1e-6) * 100 if not math.isnan(std_norm) else float('nan')
 
         # ── Build result row ──────────────────────────────────────────────
         results.append({
@@ -350,6 +390,11 @@ for i, q in enumerate(queries):
             "tsa_vs_b3_survivability_acr": round(tsa_vs_b3_survivability_acr, 4),
             "short_circuited": is_sc, "true_sigma": round(true_sigma, 4),
             "b2_failed": b2_failed, "b3_failed": b3_failed,
+            # FIX-E: Explicitly track complete vs partial status and reasons for all algorithms
+            "b2_completed": b2_completed, "b2_reason": b2_reason, "b2_is_partial": b2_is_partial,
+            "b3_completed": b3_completed, "b3_reason": b3_reason, "b3_is_partial": b3_is_partial,
+            "tsa_completed": tsa_completed, "tsa_reason": tsa_reason, "tsa_is_partial": tsa_is_partial,
+            "b3_edge_lookup_failed": b3_edge_lookup_failed,
         })
 
         if (i + 1) % 20 == 0 or args.dry_run:

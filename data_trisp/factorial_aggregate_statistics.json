@@ -1,0 +1,110 @@
+{
+  "n_total": 600,
+  "n_matched": 564,
+  "n_excluded": 36,
+  "n_matched_od_pairs": 49,
+  "exclusions_by_reason": {
+    "B3-A:timeout; B3-B:timeout": 12,
+    "B3-B:timeout": 7,
+    "TRISP-B:timeout; TRISP-A:timeout; B3-A:timeout; B3-B:timeout": 3,
+    "missing_target_node_9811346791": 12,
+    "TRISP-B:timeout; B3-A:timeout; B3-B:timeout": 2
+  },
+  "cell_means": {
+    "B3-A": 12044.2488,
+    "B3-B": 12051.7419,
+    "TRISP-A": 12010.4692,
+    "TRISP-B": 12008.548
+  },
+  "factorial_effects": {
+    "factor_main_effect": -38.4867,
+    "factor_me_95ci": [
+      -60.1196,
+      -19.8823
+    ],
+    "penalty_main_effect": 2.786,
+    "penalty_me_95ci": [
+      0.2787,
+      5.7166
+    ],
+    "interaction_effect": -9.4143,
+    "interaction_95ci": [
+      -15.0948,
+      -4.5871
+    ]
+  },
+  "primary_contrast": {
+    "gain_pct": 0.2964,
+    "gain_pct_95ci": [
+      0.1583,
+      0.4519
+    ],
+    "paired_win_rate_pct": 41.84,
+    "wilcoxon_w": 946.0,
+    "wilcoxon_unit": "od_pair_mean",
+    "wilcoxon_nonzero_od_pairs": 43,
+    "wilcoxon_z": 5.71,
+    "wilcoxon_p": 1.1234193120088023e-08,
+    "cliffs_delta": 0.0062,
+    "cliffs_interp": "negligible"
+  },
+  "by_tod": {
+    "day": {
+      "n_matched": 186,
+      "b3_a": 10348.8,
+      "b3_b": 10348.8,
+      "trisp_a": 10307.1625,
+      "trisp_b": 10307.1625,
+      "gain_pct": 0.4023,
+      "win_rate_pct": 43.55
+    },
+    "twilight": {
+      "n_matched": 189,
+      "b3_a": 10904.9377,
+      "b3_b": 10904.9377,
+      "trisp_a": 10866.7436,
+      "trisp_b": 10866.7436,
+      "gain_pct": 0.3502,
+      "win_rate_pct": 47.62
+    },
+    "night": {
+      "n_matched": 189,
+      "b3_a": 14852.0968,
+      "b3_b": 14874.4571,
+      "trisp_a": 14830.4649,
+      "trisp_b": 14824.7319,
+      "gain_pct": 0.1842,
+      "win_rate_pct": 34.39
+    }
+  },
+  "by_mode": {
+    "pedestrian": {
+      "n_matched": 141,
+      "b3_a": 11597.6794,
+      "trisp_b": 11561.9322,
+      "gain_pct": 0.3082,
+      "win_rate_pct": 44.68
+    },
+    "twowheeler": {
+      "n_matched": 142,
+      "b3_a": 11730.4751,
+      "trisp_b": 11693.7773,
+      "gain_pct": 0.3128,
+      "win_rate_pct": 40.14
+    },
+    "auto": {
+      "n_matched": 143,
+      "b3_a": 12739.5457,
+      "trisp_b": 12705.5491,
+      "gain_pct": 0.2669,
+      "win_rate_pct": 40.56
+    },
+    "car": {
+      "n_matched": 138,
+      "b3_a": 12102.9061,
+      "trisp_b": 12066.5126,
+      "gain_pct": 0.3007,
+      "win_rate_pct": 42.03
+    }
+  }
+}

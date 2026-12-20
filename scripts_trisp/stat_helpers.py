@@ -140,7 +140,7 @@ def cramers_v(chi2_stat, n, r, c):
 def wilcoxon_signed_rank(x, y):
     """
     Wilcoxon signed-rank test: H0: median(x - y) = 0.
-    Returns: (W_plus, p_two_tail, n_effective).
+    Returns: (W_plus, p_two_tail, n_effective, tie_correction).
     Uses normal approximation (valid for n >= 10).
     No scipy required.
     """
@@ -149,7 +149,7 @@ def wilcoxon_signed_rank(x, y):
     n = len(nonzero)
 
     if n == 0:
-        return 0.0, 1.0, 0
+        return 0.0, 1.0, 0, 0.0
 
     # Rank the absolute differences
     sorted_nonzero = sorted(nonzero, key=lambda t: t[0])
@@ -169,12 +169,30 @@ def wilcoxon_signed_rank(x, y):
     # W+ = sum of ranks where difference > 0
     W_plus = sum(ranks[k] for k, (_, d) in enumerate(sorted_nonzero) if d > 0)
 
-    # Normal approximation
+    # Normal approximation with tie correction (FIX-L)
+    # Standard formula: Var(W) = n(n+1)(2n+1)/24
+    # Tie correction:   subtract sum_i(t_i^3 - t_i) / 48
+    # where t_i is the number of observations in each tied group.
     mu_W = n * (n + 1) / 4.0
-    sigma_W = math.sqrt(n * (n + 1) * (2 * n + 1) / 24.0)
+    var_W = n * (n + 1) * (2 * n + 1) / 24.0
+
+    # Compute tie correction from the assigned ranks
+    tie_correction = 0.0
+    i_tc = 0
+    while i_tc < n:
+        j_tc = i_tc
+        while j_tc < n and sorted_nonzero[j_tc][0] == sorted_nonzero[i_tc][0]:
+            j_tc += 1
+        t_size = j_tc - i_tc
+        if t_size > 1:
+            tie_correction += (t_size ** 3 - t_size) / 48.0
+        i_tc = j_tc
+
+    var_W -= tie_correction
+    sigma_W = math.sqrt(max(var_W, 0.0))
 
     if sigma_W == 0:
-        return W_plus, 1.0, n
+        return W_plus, 1.0, n, tie_correction
 
     z = (W_plus - mu_W) / sigma_W
 
@@ -191,27 +209,42 @@ def wilcoxon_signed_rank(x, y):
     p_one_tail = _phi(z)
     p_two_tail = min(1.0, 2 * p_one_tail)
 
-    return W_plus, p_two_tail, n
+    return W_plus, p_two_tail, n, tie_correction
 
 
-def wilcoxon_effect_size(W, n):
-    """Effect size r = |Z| / sqrt(N) from Wilcoxon W+ and n."""
+def wilcoxon_effect_size(W, n, tie_correction=0.0):
+    """Effect size r = |Z| / sqrt(N) from Wilcoxon W+ and n.
+
+    FIX-J/L: Now accepts an optional tie_correction term (sum of
+    (t_i^3 - t_i)/48 for each tied group) to avoid the mathematical
+    ceiling artefact at sqrt(3)/2 ≈ 0.866.
+
+    When all non-zero differences share the same sign, r still
+    converges near 0.866 — that is the directional-consistency ceiling,
+    NOT a measure of practical magnitude.  Report Cliff's delta for
+    magnitude.
+    """
     if n <= 0:
         return 0.0
     mu_W = n * (n + 1) / 4.0
-    sigma_W = math.sqrt(n * (n + 1) * (2 * n + 1) / 24.0)
+    var_W = n * (n + 1) * (2 * n + 1) / 24.0 - tie_correction
+    sigma_W = math.sqrt(max(var_W, 0.0))
     if sigma_W == 0:
         return 0.0
     z = abs(W - mu_W) / sigma_W
     return z / math.sqrt(n)
 
 
-def wilcoxon_z_score(W, n):
-    """Raw Z-score from Wilcoxon W+ and n. More informative than p when p underflows to 0."""
+def wilcoxon_z_score(W, n, tie_correction=0.0):
+    """Raw Z-score from Wilcoxon W+ and n. More informative than p when p underflows to 0.
+
+    FIX-L: Accepts optional tie_correction (same as wilcoxon_effect_size).
+    """
     if n <= 0:
         return 0.0
     mu_W = n * (n + 1) / 4.0
-    sigma_W = math.sqrt(n * (n + 1) * (2 * n + 1) / 24.0)
+    var_W = n * (n + 1) * (2 * n + 1) / 24.0 - tie_correction
+    sigma_W = math.sqrt(max(var_W, 0.0))
     if sigma_W == 0:
         return 0.0
     return (W - mu_W) / sigma_W
@@ -223,13 +256,16 @@ def wilcoxon_z_score(W, n):
 
 def cliffs_delta(x, y):
     """
-    Cliff's delta effect size for paired or unpaired ordinal comparison.
-    δ = (#(xi > yi) - #(xi < yi)) / n²
+    Cliff's delta effect size for distributional comparison (unpaired all-pairs).
+    δ = (#(xi > yi) - #(xi < yi)) / (nx * ny)
     Returns: (delta, interpretation_str)
       |δ| < 0.147 → negligible
       |δ| < 0.33  → small
       |δ| < 0.474 → medium
       else         → large
+
+    Note: This is an unpaired distributional metric comparing full cost distributions.
+    For paired design, also compute paired difference metrics (e.g. mean and median difference).
     """
     n = 0
     more = 0
@@ -258,6 +294,28 @@ def cliffs_delta(x, y):
         interp = "large"
 
     return delta, interp
+
+
+def paired_difference_stats(x, y):
+    """
+    Paired effect statistics for matched-query design:
+    Computes mean difference, median difference, and percentage reduction.
+    """
+    diffs = [xi - yi for xi, yi in zip(x, y)]
+    if not diffs:
+        return {"mean_diff": 0.0, "median_diff": 0.0, "paired_win_rate": 0.0}
+    
+    sorted_d = sorted(diffs)
+    n = len(diffs)
+    med = sorted_d[n // 2] if n % 2 != 0 else (sorted_d[n // 2 - 1] + sorted_d[n // 2]) / 2.0
+    wins = sum(1 for d in diffs if d > 0)
+    
+    return {
+        "mean_diff": sum(diffs) / n,
+        "median_diff": med,
+        "paired_win_rate": wins / n,
+        "n_pairs": n
+    }
 
 
 # ═══════════════════════════════════════════════════════════════════════════

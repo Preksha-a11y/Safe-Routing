@@ -1,0 +1,42 @@
+{
+  "B3-A": {
+    "factors": 5,
+    "penalty_strategy": "uniform",
+    "penalty_multipliers": {
+      "day": 4.0,
+      "twilight": 4.0,
+      "night": 4.0
+    },
+    "description": "5 literature factors with uniform 4.0 penalty"
+  },
+  "B3-B": {
+    "factors": 5,
+    "penalty_strategy": "time_dependent",
+    "penalty_multipliers": {
+      "day": 4.0,
+      "twilight": 4.0,
+      "night": 6.0
+    },
+    "description": "5 literature factors with TOD-dependent penalty (Night=6.0)"
+  },
+  "TRISP-A": {
+    "factors": 8,
+    "penalty_strategy": "uniform",
+    "penalty_multipliers": {
+      "day": 4.0,
+      "twilight": 4.0,
+      "night": 4.0
+    },
+    "description": "8 proposed factors with uniform 4.0 penalty"
+  },
+  "TRISP-B": {
+    "factors": 8,
+    "penalty_strategy": "time_dependent",
+    "penalty_multipliers": {
+      "day": 4.0,
+      "twilight": 4.0,
+      "night": 6.0
+    },
+    "description": "Full TRISP (8 proposed factors + TOD Night=6.0 penalty)"
+  }
+}

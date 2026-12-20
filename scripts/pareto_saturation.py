@@ -211,19 +211,29 @@ def compute_saturation(pareto_front: List) -> float:
 
     Returns
     -------
-    float
+    float or None
         σ ∈ [0.0, 1.0]
         0.0 = fully spread (rich Pareto front, not saturated)
         1.0 = fully collapsed (single route, fully saturated)
+        None = empty front (search failure or no path; NOT saturation)
 
     Notes
     -----
-    Empty or single-element fronts return σ=1.0 (fully saturated).
-    This is correct: if NAMOA* finds only one route, the system IS
-    saturated from the user's perspective (no meaningful choice).
+    - Empty fronts return None: a search failure or unreachable destination
+      is NOT a saturated Pareto front.
+    - Single-element fronts return σ=1.0: topological or congestion collapse
+      means exactly one non-dominated tradeoff exists.
     """
-    if len(pareto_front) <= 1:
+    if not pareto_front:
+        return None
+    if len(pareto_front) == 1:
         return 1.0
+
+    # FIX-A: Extract objective values from pareto_front labels.
+    # Previously referenced undefined f1_vals/f2_vals → NameError on any
+    # pareto_front with >1 element (production crash in tsa_router.py).
+    f1_vals = [L.g_time for L in pareto_front]
+    f2_vals = [L.g_safe for L in pareto_front]
 
     min_t, max_t = min(f1_vals), max(f1_vals)
     min_s, max_s = min(f2_vals), max(f2_vals)
@@ -240,7 +250,8 @@ def compute_saturation(pareto_front: List) -> float:
 
 # ── Twin-Probe Sigma (TSA-NAMOA* v2.0) ────────────────────────────────────
 
-def compute_sigma_from_probes(fastest_label, safest_label, tod: str = "day") -> float:
+def compute_sigma_from_probes(fastest_label, safest_label, tod: str = "day",
+                              ema_instance: Optional[ProbeSpreadEMA] = None) -> float:
     """Compute true σ from two extreme probe routes (Twin-Probe v2.0).
 
     Uses an Exponential Moving Average (EMA) of observed probe spreads
@@ -257,6 +268,10 @@ def compute_sigma_from_probes(fastest_label, safest_label, tod: str = "day") -> 
     fastest_label : Label with (g_time, g_safe) from Probe-1 (time-optimal)
     safest_label  : Label with (g_time, g_safe) from Probe-2 (safety-optimal)
     tod           : 'day' | 'twilight' | 'night'
+    ema_instance  : Optional separate ProbeSpreadEMA to use instead of
+                    the module-level singleton.  Pass this during evaluation
+                    to isolate EMA state between algorithms (FIX-B: prevents
+                    B3's probe spread from contaminating TRISP's σ).
 
     Returns
     -------
@@ -264,7 +279,8 @@ def compute_sigma_from_probes(fastest_label, safest_label, tod: str = "day") -> 
         0.0 = large spread between probes (rich Pareto front expected)
         1.0 = probes converged to same point (fully saturated)
     """
-    return _probe_ema.compute_sigma(fastest_label, safest_label, tod=tod)
+    ema = ema_instance if ema_instance is not None else _probe_ema
+    return ema.compute_sigma(fastest_label, safest_label, tod=tod)
 
 
 # ── Adaptive Epsilon ───────────────────────────────────────────────────────

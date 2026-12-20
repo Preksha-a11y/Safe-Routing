@@ -68,8 +68,7 @@ from router import (
     namoa_star,
     find_knee_point,
     format_route_result,
-    probe_time_optimal,
-    probe_safety_optimal,
+    run_twin_probes,
     MODE_PROFILES,
 )
 from pareto_saturation import (
@@ -183,10 +182,7 @@ def tsa_find_safe_routes(
     # ── Step 4: TWIN PROBE ───────────────────────────────────────────────
     t_probe_start = time.perf_counter()
 
-    fastest_probe = probe_time_optimal(
-        G_sub, source, target, mode=mode, tod=tod, dyn=dyn
-    )
-    safest_probe = probe_safety_optimal(
+    fastest_probe, safest_probe = run_twin_probes(
         G_sub, source, target, mode=mode, tod=tod, dyn=dyn
     )
 
@@ -280,7 +276,8 @@ def tsa_find_safe_routes(
 
     t_namoa_start = time.perf_counter()
     h_fn   = make_heuristic(G_sub, target, mode)
-    pareto = namoa_star(
+    # FIX-E: unpack 3-tuple (pareto_front, completed, reason)
+    pareto, namoa_completed, namoa_reason = namoa_star(
         G_sub, source, target,
         mode      = mode,
         tod       = tod,
@@ -307,7 +304,10 @@ def tsa_find_safe_routes(
             "sigma_namoa": None,
             "short_circuited": False,
             "query_latency_s": round(t_elapsed, 3),
-            "error": "NAMOA* returned empty front — using probe results",
+            "search_completed": namoa_completed,
+            "search_reason": namoa_reason,
+            "is_partial_front": not namoa_completed,
+            "error": f"NAMOA* returned empty front ({namoa_reason}) — using probe results",
         }
 
     # ── Step 7: Post-NAMOA* sigma for comparison ─────────────────────────
@@ -338,7 +338,7 @@ def tsa_find_safe_routes(
 
     # Balanced route: if sigma_namoa > threshold, use NAMOA*'s knee/single path
     # Otherwise, use knee point from full Pareto front
-    if sigma_namoa > sat_thresh and len(pareto) <= 2:
+    if sigma_namoa is not None and sigma_namoa > sat_thresh and len(pareto) <= 2:
         # NAMOA* also saturated — use its single route as balanced
         balanced = min(pareto, key=lambda L: L.g_time)
     else:
@@ -369,6 +369,9 @@ def tsa_find_safe_routes(
                               for i, L in enumerate(pareto)],
         "pareto_front":      [(round(L.g_time,1), round(L.g_safe,2))
                               for L in pareto],
+        "search_completed":  namoa_completed,
+        "search_reason":     namoa_reason,
+        "is_partial_front":  not namoa_completed,
         "time_period":       tod,
         "weather_desc":      dyn.get("weather_desc", "N/A"),
         "weather_r":         dyn.get("r_weather", 0.0),

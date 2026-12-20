@@ -1,0 +1,12 @@
+{
+  "status": "verified",
+  "file_name": "southern-zone-261001.osm.pbf",
+  "source_url": "https://download.geofabrik.de/asia/india/southern-zone/southern-zone-261001.osm.pbf",
+  "md5_url": "https://download.geofabrik.de/asia/india/southern-zone/southern-zone-261001.osm.pbf.md5",
+  "snapshot_date": "2026-10-01",
+  "download_date": "2026-11-20 14:56:07Z",
+  "file_size_bytes": 557857334,
+  "md5": "ee478a7d5581b887625f8fc792c23fd4",
+  "sha256": "7b4ce80586be3988a1be969810c4056a2725698c1eebfc3036bad3211b8302b3",
+  "alignment_notes": "Matches October 2026 live evaluation benchmark (last_rebuild.json ref_date 2026-10-20)."
+}

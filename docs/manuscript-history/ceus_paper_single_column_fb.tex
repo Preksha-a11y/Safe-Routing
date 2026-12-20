@@ -1,0 +1,1063 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRISP -- CEUS (Elsevier) Submission
+%%
+%% Target Journal: Computers, Environment and Urban Systems
+%% Publisher: Elsevier
+%% Citation Style: Author-Year (Harvard)
+%% Template: elsarticle.cls
+%%
+%% COMPILE: pdflatex → bibtex → pdflatex → pdflatex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[3p,authoryear]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Additional packages
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{hyperref}
+\usepackage{placeins}
+
+% Prevent vertical stretching and excessive whitespace
+\raggedbottom
+
+% Aggressive float placement to eliminate white-space gaps
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\cortext#1{}%
+  \def\cnotenum{}%
+}
+
+\graphicspath{{figures_trisp/}{figures/}{./}}
+
+\newtheorem{theorem}{Theorem}
+
+% Journal name for elsarticle
+\journal{Computers, Environment and Urban Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+% --- Title -------------------------------------------------------------------
+\title{Beyond Crime: A Twin-Probe Architecture for Real-Time Infrastructure-Aware Safe Pathfinding}
+
+% --- Authors ------------------------------------------------------------------
+\author[pes]{Mohammed Faizan\corref{cor1}}
+\ead{faizzz9842@gmail.com}
+
+\author[pes]{Preksha C Mudigoudar}
+\ead{prekshac108@gmail.com}
+
+\author[pes]{Akash Kiran Vernekar}
+\ead{akashoffi044@gmail.com}
+
+\author[pes]{Bhargavi Mokashi}
+\ead{bhargavim@pes.edu}
+
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[pes]{organization={Department of Computer Science and Engineering, PES University},
+            city={Bengaluru},
+            postcode={560085},
+            state={Karnataka},
+            country={India}}
+
+% --- Highlights (Strictly ≤ 85 characters per bullet point for Elsevier) ---
+\begin{highlights}
+\item Measures single-label NAMOA* results across three time periods
+\item Uses twin Dijkstra probes to adapt pruning and skip multi-objective search
+\item Eight-factor safety engine fuses live traffic, weather, and LLM crime extraction
+\item Finds up to 16.09\% higher modeled cost for the five-factor reference
+\item Evaluates 4,200 queries and a separate four-cell factorial ablation
+\end{highlights}
+
+% --- Abstract (≤ 250 words for CEUS) -----------------------------------------
+\begin{abstract}
+We present TRISP (Twin-probe Real-time Infrastructure-aware Safe Pathfinding), a multi-objective routing system for Bengaluru that combines eight risk factors, including cellular coverage and proximity to police and hospitals. The initial crime layer comprised 1{,}718 geocoded crime records. Traffic and weather enter separately at query time. Its twin probes estimate the trade-off between travel time and modeled safety cost before deciding whether to run an adaptive multi-objective search. In a benchmark of 4{,}000 live queries and 200 replay queries on a 46{,}428-node road network, TRISP achieved a mean per-query cost reduction of 2.59\% relative to time-only Dijkstra. A separate $2\times2$ factorial ablation on a rebuilt October 2026 road network evaluated the contribution of the infrastructure factors and the adaptive night penalty. Across 564 matched queries from 49 origin--destination pairs, the full TRISP configuration reduced mean modeled safety cost by 0.30\% relative to the five-factor, uniform-penalty baseline (95\% origin--destination cluster bootstrap interval: 0.16--0.45\%). The eight-factor configuration accounted for most of the reduction, and the effect of the adaptive penalty depended on the factor configuration. These findings quantify differences in modeled route costs within the Bengaluru benchmarks.
+\end{abstract}
+
+% --- Keywords -----------------------------------------------------------------
+\begin{keyword}
+geographic information systems \sep safe routing \sep multi-objective optimization \sep Pareto saturation detection \sep pedestrian safety \sep crime risk modeling \sep network kernel density estimation \sep LLM intelligence extraction \sep urban mobility
+\end{keyword}
+
+\end{frontmatter}
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 1 — INTRODUCTION                                              ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Introduction}\label{sec:intro}
+
+\subsection{Motivation}
+Two Bengaluru streets can take about the same time to walk yet differ in lighting, reported crime and distance from help. These differences matter when choosing a route. WHO estimated 1.19 million road traffic deaths worldwide in 2021, of which pedestrians accounted for 23\% \citep{who2023}. The UN projects that 68\% of the world population will live in urban areas by 2050 \citep{un2018}. Urban computing provides ways to combine street networks, sensor readings and administrative records at this scale \citep{batty2013,kitchin2014,thakuriah2017,zheng2014}. For Bengaluru, we combined 1{,}259 archival First Information Reports (FIRs) with 459 geocoded news events in the initial crime layer. Travel conditions also varied. The evening peak-hour traffic multiplier averaged about $1.47\times$ in the October evaluation. Across the archived queries, the routes selected by TRISP took about 4.7\% longer on average than the time-only routes. We examine what that additional travel time bought in terms of modeled safety cost.
+
+Each route has a travel time $g_t \in \mathbb{R}^{+}$ and a modeled safety cost $g_s \in \mathbb{R}^{+}$. Combining them into one score before the search requires choosing how much extra travel time a user will accept. Multi-objective methods such as NAMOA* retain competing labels during search \citep{mandow2010}. Our question concerns the approximate implementation used here. How often does it return a single label, and can the costs at the two extremes help determine when a further search is worthwhile?
+
+\subsection{The Research Gap: Pareto Front Collapse}
+Earlier work provides algorithms for bi-objective search \citep{mandow2010,raith2009} and ways to assign pedestrian routes costs for street character \citep{quercia2014} or reported crime \citep{galbrun2016}. We study how many alternatives an approximate search retains when both objectives are evaluated under a particular time-of-day profile.
+
+We use \emph{Pareto front collapse} to describe queries for which the approximate NAMOA* implementation returns only one label. In the Bengaluru benchmark this occurred in 39.9\% of daytime queries and up to 59.4\% of nighttime queries. The mean number of B2 labels was 2.10 at twilight and 1.63 at night. Traffic and other time-dependent factors change the safety costs of competing paths, and two routes with similar objective values can also be merged by $\varepsilon$-dominance. The reported counts combine these effects with differences in the underlying path trade-offs. With one retained label, the knee-point selector has only that candidate available.
+
+Three features of an evaluation affect whether it detects single-label results. First, the street topology determines which competing paths are available. The 46{,}428-node study graph gives the search opportunities to encounter routes with small differences in travel time and modeled safety cost. Second, evaluating several periods lets us compare the effect of changing inputs on the same origin--destination pairs. Third, a fixed dominance tolerance can prune labels when their costs are close, even if there are several nondominated paths under exact dominance. We report results for the implemented tolerance and use the probe endpoints to adapt the search. The benchmark groups do not isolate congestion as the cause of the single-label results.
+
+
+\subsection{Contributions}
+\begin{itemize}
+\item \textbf{[C1]} An eight-factor dynamic safety-scoring engine that combines two live API feeds (TomTom traffic, OpenWeatherMap), a new non-monotone crowd-density ``bell-curve'' model, a speed--crowd coupling penalty, and cellular dead-zone avoidance built on OpenCelliD.
+\item \textbf{[C2]} A complete NAMOA* baseline implementation with adaptive epsilon-dominance ($\varepsilon = 0.003$ at night, $0.005$ by day/twilight), safety-weighted knee-point selection ($\alpha = 0.4$), and an admissible travel-time heuristic based on Euclidean distance ($h_{\text{time}} = d_{\text{Eucl}}/v_{\max}$, paired with a trivially admissible $h_{\text{safety}} = 0$) without the precomputation cost that landmark-based heuristics require.
+\item \textbf{[C3]} A Twin-Probe architecture that uses two independent bidirectional Dijkstra probes---one minimising travel time, one minimising safety cost---to compute a dynamic Pareto saturation score $\sigma$. TRISP skipped the multi-objective search for 34.5\% of the archived benchmark queries. The benchmark ran the probes sequentially, and the current implementation dispatches them concurrently.
+\item \textbf{[C4]} TRISP's saturation-aware routing procedure uses a period- and mode-specific threshold to decide when the probe candidates suffice. It otherwise runs NAMOA* with adaptive $\varepsilon(\tau,\sigma)$. At $\sigma = 0$ the adaptive rule recovers the baseline tolerance.
+\item \textbf{[C5]} A local Mistral-7B extractor identifies place names, crime types and severity in RSS reports. The pipeline checks place names against the article, uses rules as a fallback and resolves coordinates separately. On 100 articles, agreement with a rule-derived reference was highest for location (F1 0.967). Macro F1 across the three fields was 0.723.
+\item \textbf{[C6]} A 4{,}200-query benchmark across 50 origin--destination pairs, three periods, four transport modes, and seven day labels, plus a separate four-cell ablation of the risk factors and night penalty on a documented OSM snapshot.
+\item \textbf{[C7]} An empirical characterization of single-label NAMOA* results across the three periods and an analysis of what the twin probes reveal about the time--cost trade-off.
+\end{itemize}
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 2 — RELATED WORK                                              ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Related Work}\label{sec:related}
+
+\subsection{Crime Mapping and Spatial Analysis in GIS}
+A police-station total gives little guidance to a traveller choosing between two streets in the same jurisdiction. Environmental criminology links the distribution of reported incidents to places people visit and the paths between them \citep{brantingham1995}. A point map preserves the reported locations. Grouping those points by police beat or census tract makes areas easier to compare, but changing a boundary can change the pattern one sees \citep{anselin2000}. For routing, the relevant unit is the road segment.
+
+Kernel density estimation (KDE) assigns more weight to incidents close to the location being evaluated \citep{silverman1986}. The choice of distance matters. Two streets on opposite sides of a wall may be close in a straight line yet far apart on foot. A planar kernel treats them as neighbours. A network kernel measures separation along connected streets \citep{okabe2009}. The bandwidth sets the scale of the estimate. A narrow kernel gives individual reports considerable influence on the nearest edges, while a broad one can smooth away differences between parallel routes. Hotspot studies also show why the spatial unit and smoothing parameters deserve explicit attention \citep{hart2014,andresen2006}.
+
+Risk terrain modelling asks a different question. It uses features such as the locations of transit stops or other facilities to identify places with conditions associated with reported crime \citep{caplan2016}. An incident-density map instead describes where recorded events cluster \citep{ratcliffe2010,levine2006,eck2005}. Its value as a forecast has to be tested on later incidents \citep{chainey2008}. In TRISP, an event contributes to nearby road edges through network distance. Access to infrastructure enters the route cost separately. This distinction matters when interpreting a route difference driven by the distance to a hospital rather than by an incident report.
+
+\subsection{Pedestrian Safety and Walkability}
+Where a footpath ends, a pedestrian may have to enter a carriageway shared with two-wheelers, auto-rickshaws and heavier vehicles. A short gap can therefore change the conditions of a trip even if it barely changes its length. Research on Indian streets identifies the provision of footpaths and crossings as part of the road safety problem \citep{mohan2009,tiwari2012}. This motivates the use of mode-specific costs in Bengaluru. A pedestrian and a car can traverse the same road segment with different exposure to traffic.
+
+Street audits can document crossings, lighting and the condition of a footpath \citep{clifton2007}. A traveller also considers how a street feels at the time of the trip. An isolated stretch on a familiar daytime route may be less appealing after dark. Studies of walkability and perceived security give reasons to consider these judgments alongside distance \citep{dovey2020,loukaitou2006}. Our benchmark varies the lighting weight by period. It includes no survey of which route individual travellers would choose.
+
+Pedestrian volumes complicate the interpretation of safety. \citet{jacobsen2003} describes an association between the number of people walking or cycling and the risk of a collision per traveller. Perceived security also influences willingness to walk \citep{loukaitou2006}. In Indian cities, the conditions of the street and the mix of road users vary across short distances \citep{pucher2005}. We use a non-monotone crowd term to represent the possibility that both an empty street and a very crowded one carry costs. Lighting and access to police and hospitals enter separately, so two streets with the same crowd estimate can receive different scores.
+
+\subsection{Multi-Objective Shortest Path Algorithms}
+For two routes joining the same endpoints, one dominates the other if it costs no more in either objective and less in at least one. If a quicker route has a higher modeled safety cost, both routes can remain candidates. The Pareto front comprises the nondominated cost pairs \citep{raith2009}. Distinct street sequences can have the same pair of costs. This distinction becomes important when interpreting the number of labels returned by a search.
+
+Label-correcting methods revisit a node as improved labels arrive. Label-setting methods instead select labels in an order that allows them to be finalised under the algorithm's assumptions. A node may still retain several labels when different paths to it trade time against safety. NAMOA* uses an admissible lower bound for each remaining objective cost to guide expansion and discard partial paths that cannot improve an available solution \citep{mandow2010}.
+
+The number of nondominated paths can grow exponentially, even when edge costs are easy to evaluate \citep{tarapata2007,skriver2000}. Dense road networks can also contain many paths whose costs differ only slightly. An $\varepsilon$-dominance rule can discard some of these labels before they reach the destination \citep{laumanns2002}. The tolerance therefore affects both query time and the resolution of the returned front. In the Bengaluru evaluation we record how many labels remain, including cases where only one survives.
+
+Travel time and suitability can pull a route in different directions, as in bi-objective models of cyclist route choice \citep{ehrgott2012}. Preprocessing methods such as contraction hierarchies accelerate repeated searches on a road network \citep{bast2016,geisberger2008}. Landmark methods use stored distances to bound the remaining cost during search \citep{goldberg2005,delling2009}. A routing service with changing edge weights or personalised costs must also account for the cost of maintaining those bounds \citep{funke2015}. For Bengaluru we report both the heuristic used in the benchmark and our trial with 16 landmarks.
+
+\subsection{Safe Routing Systems}
+\citet{quercia2014} used crowdsourced street ratings to recommend pleasant walking routes in London and Boston. Their work illustrates why a traveller might accept a detour even when a shorter route is available. For crime-aware routing, \citet{galbrun2016} estimated street-segment risks from reports in Chicago and Philadelphia and searched for alternatives that traded length against risk. Their procedure starts from the shortest and least-risk routes and uses a geometric stopping criterion. We use the two extreme routes to decide whether to run a further label search under the current travel conditions.
+
+The choice of spatial unit matters for these approaches. A risk estimate for a neighbourhood applies to many streets, whereas a segment-level estimate can distinguish two paths through the same neighbourhood. A route score also needs an aggregation rule. A longer route can have lower exposure per metre yet accumulate more exposure over the whole trip. In Bengaluru we compare cumulative path costs on the same directed graph, using time-of-day and mode-specific edge weights.
+
+In India, SafeRoutes combines clustering and GPS to identify areas of concern and alert travellers \citep{agrawal2024}. A location alert and a route comparison answer different questions. The former uses the traveller's position. The latter requires an origin, a destination and the costs of the paths between them.
+
+Table~\ref{tab:sota} places these design choices side by side. Our comparison concerns the information each system supplies to a route query. In particular, the presence of two objectives does not establish how often the implementation will return distinct alternatives. We measure that frequency by period and compare it with the separation between the two probe endpoints.
+
+\begin{table}[!ht]
+\caption{Comparison of Safe Routing Systems.}\label{tab:sota}
+\centering
+\small
+
+\begin{tabular}{lccccc}
+\toprule
+\textbf{System} & \textbf{Pareto} & \textbf{Live} & \textbf{LLM} & \textbf{Dead-zone} & \textbf{Indian} \\
+\midrule
+\citet{quercia2014} & No & No & No & No & No \\
+\citet{galbrun2016} & Bi-Dijk & No & No & No & No \\
+\citet{ehrgott2012} & Bi-objective & --- & --- & --- & No \\
+\citet{agrawal2024} & No & GPS & No & No & No \\
+\textbf{TRISP} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{LLM-Based Information Extraction for Urban Applications}
+An RSS report describes an incident in prose. A routing graph needs a location that can be placed on the network. Prompt-based extraction offers a way to identify candidate place names without training a Bengaluru-specific named-entity model \citep{brown2020,wang2023}. Open-weight language models support local inference \citep{touvron2023,mistral2023}, which lets us process the article and inspect the extracted fields before updating the crime layer. This is one way to link an unstructured urban data source to a geographic model \citep{zheng2014}.
+
+The extraction prompt requests three fields. A syntactically valid response can still name the police station where an incident was reported instead of the street where it occurred. Conversely, a model can identify the right street but return a response the parser cannot read. These are separate failure modes. We validate the response format, check the proposed location against the article and evaluate location, crime type and severity separately.
+
+A place name that occurs in the report may still be too broad to use. The resolver therefore distinguishes street and area matches, which receive different spatial weights. A city-level match alone cannot distinguish one Bengaluru route from another. When extraction fails the pipeline can try its rule-based extractor. Section~\ref{sec:data} reports how many records received coordinates.
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 3 — MATERIALS AND METHODS                                     ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Materials and Methods}\label{sec:methods}
+
+\subsection{System Architecture}\label{sec:architecture}
+
+TRISP runs as a five-stage pipeline. Its routing graph $G = (V, E)$ is derived from OpenStreetMap~\citep{osm2024} for an area spanning central and north Bengaluru (lat: 12.85\textdegree--13.10\textdegree N, lon: 77.45\textdegree--77.75\textdegree E), extracted with OSMnx~\citep{boeing2017} and re-projected to EPSG:32643 so that distances are measured accurately in metres. After cleaning, the graph contains $|V| = 46{,}428$ nodes and $|E| = 93{,}527$ directed edges; vehicle-only motorway segments are excluded when routing for pedestrians.
+
+\begin{itemize}
+\item \textbf{Stage 1---Data ingestion.} The fetch script reads three Google News searches and two direct feeds (Indian Express and NDTV). A separate streaming producer supports eight configured feeds and can pass reports through Kafka or an in-memory queue. Section~\ref{sec:data} describes the duplicate checks.
+\item \textbf{Stage 2---LLM Intelligence Extraction:} Each surviving article is processed by a locally hosted Mistral-7B model (4-bit quantised via Ollama) to pull out structured fields---location, crime type, and severity. A regex guardrail checks the JSON output, a hallucination guard cross-checks each extracted location against the source text, and an article the model cannot parse falls back to a rule-based extractor.
+\item \textbf{Stage 3---Crime Signal Fusion:} 1,259 historical FIR records (Karnataka Police, 2023) are merged with geocoded RSS records through a three-strategy geocoding cascade---existing coordinates first, then a 55-entry verified area dictionary cross-checked against OSM Nominatim, and finally regex-based place-name extraction as a last resort---producing 1{,}718 geocoded crime signals in the initial dataset (Section~\ref{sec:data}).
+\item \textbf{Stage 4---Graph Construction:} The road network is enriched with all eight safety layers (Section~\ref{sec:methodology}) using spatial joins against OpenCelliD cell towers, police stations, and hospitals, weighted through the composite risk engine with temporal decay (half-life $\approx$ 30 days) and Gaussian spatial decay ($\sigma = 500$~m, measured along the road network). Every edge is precomputed with an admissible Euclidean travel-time heuristic $h_{\text{time}}$ and a trivially admissible safety heuristic $h_{\text{safety}} = 0$, giving each edge a 2D cost vector $[C_{\text{time}}(e),\; C_{\text{safety}}(e, \text{mode})]$.
+\item \textbf{Stage 5---Query-Time Routing:} The TRISP algorithm (Section~\ref{sec:algorithms}) answers live queries using TomTom traffic and OpenWeatherMap overlays pre-fetched by a background daemon. It runs the twin Dijkstra probes, computes the saturation score $\sigma$, then either short-circuits or runs adaptive-$\varepsilon$ NAMOA* followed by knee-point selection. The interface labels the fastest, safest by modeled cost, and balanced candidates. Different labels can refer to the same physical route.
+\end{itemize}
+
+The whole pipeline is containerised with Docker Compose across five services (including a dedicated Zookeeper container for Kafka)---Ollama for local LLM inference, Apache Kafka with Zookeeper for crime-event streaming, PostGIS/PostgreSQL~16 for spatial storage, and a Python routing/evaluation engine---and is built to degrade gracefully: if Kafka is down the system switches to an in-memory thread-safe queue, if Ollama is unreachable it falls back to rule-based crime extraction, and if TomTom or OpenWeatherMap cannot be reached it falls back to time-of-day heuristic traffic and weather estimates. The full five-stage pipeline is illustrated in Fig.~\ref{fig:architecture}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{architecture.jpg}
+\caption{From news report to route candidate. The ingestion and extraction services write event records to a JSONL store. Graph construction assigns crime and infrastructure costs to road edges. At query time the routing engine uses the selected travel mode and overlays to compute candidates for display.}\label{fig:architecture}
+\end{figure}
+
+
+\subsection{Study Area and Data Sources}\label{sec:data}
+
+\subsubsection{Study Area}
+The study area covers an urban section of Bengaluru, India ($12.85^\circ$N, $77.48^\circ$E to $13.08^\circ$N, $77.72^\circ$E, population $\approx 1.5$ million). It captures diverse urban environments, including commercial centers (MG Road), major transit hubs (Majestic), and mixed residential-commercial corridors (Koramangala, Indiranagar). The completeness and fitness-for-purpose of OSM road networks has been independently validated~\citep{barrington2017}. The road network comprises 46{,}428 nodes and 93{,}527 directed edges, enriched with 5{,}094 mapped street lamps and 333 cellular infrastructure observations (OpenCelliD), partitioned into eight zones for descriptive geographic analysis.
+
+\subsubsection{Crime Dataset}
+
+The initial dataset contained 1{,}923 input records. All 1{,}259 FIRs and 459 of 664 RSS records received coordinates, giving 1{,}718 crime signals. The 333 OpenCelliD observations describe cellular infrastructure and are counted separately (Appendix Table~\ref{tab:a1}). A later merge on 20 October 2026 retained 702 of 908 stream records, 642 with existing coordinates and 60 resolved by rules. The other 206 were unresolved. With the FIRs, that merge contained 1{,}961 geocoded records. The archive does not identify the exact crime-store version used for each routing query.
+
+Some FIRs identify only the reporting police jurisdiction, and many news articles give a place name without coordinates. We recover coordinates through a three-strategy cascade applied in sequence until one succeeds: (i) any existing latitude/longitude already on the source record; (ii) a 55-entry hand-verified dictionary mapping named Bengaluru localities and police jurisdictions to coordinates, checked against OSM Nominatim (maximum offset under 500~m); and (iii) regex-based extraction of place names directly from the article or FIR text as a last resort. A Gaussian spatial jitter ($\sigma_{\text{jitter}} = 300$~m) is then applied to avoid coordinate-stacking artefacts, following standard geomasking practice~\citep{silverman1986}.
+
+Motor vehicle theft (46.9\%), ordinary theft (19.8\%), and house theft (13.4\%) dominate the FIR distribution, with violent crimes (robbery, murder, dacoity) accounting for 7.2\% of records. 
+% The full crime-type distribution with IPC sections and severity scores is provided in Appendix Table~\ref{tab:a2}.
+Each crime type is mapped to an associated severity score for routing evaluation.
+
+\subsubsection{Near-Real-Time Data Pipeline}
+The saved fetch record is dated 19 October 2026, 21:59 IST. It documents a collection time. The archive does not establish a continuous polling history. In the streaming pipeline, a keyword filter screens reports for relevance. URL hashes identify duplicate links, a Jaccard threshold of 0.30 compares normalised headlines, and a persistent store retains event identifiers for 24 hours across restarts. The local model then proposes a place name, crime type and severity. The pipeline checks the output before sending a record for location resolution.
+
+\subsubsection{Streaming KDE Injection}
+The incremental update snaps an event to the nearest road node and applies the Gaussian kernel in Equation~\eqref{eq:kde} along roads within 2~km. This limits the number of edge weights that need updating between full builds. The saved 20 October rebuild processed 702 stream events and updated 93{,}527 edges. That log describes one graph build. It does not establish when later route requests first saw a particular event.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{kde+rss.jpg}
+\caption{Crime signal density in the initial dataset. The left panel uses the 1{,}259 geocoded FIRs. The right panel adds the 459 geocoded RSS events (orange stars), bringing the total to 1{,}718.}\label{fig:merged_crime}
+\end{figure}
+
+The road graph, FIR records and OpenCelliD observations supply the base layers. TomTom and OpenWeatherMap supply traffic and weather overlays. RSS reports pass through the local extractor before geocoding. Appendix Table~\ref{tab:a3} lists the sources and access arrangements used in the study.
+
+
+\subsection{Safety Risk Modelling}\label{sec:methodology}
+
+\subsubsection{Spatiotemporal Crime Density: Log-Normalised Network-Distance KDE}
+
+The crime-density factor $r_{\text{crime}}(e)$ is estimated via Kernel Density Estimation over $N = 1{,}718$ spatially jittered crime events $\{(p_i, t_i)\}$, using \emph{network} distance rather than straight-line distance---a choice that matters in a dense street grid. Network-constrained KDE, as advocated by \citet{okabe2009} and validated by \citet{hart2014} for crime forecasting, is preferred over planar KDE in dense street grids. Gaussian spatial jitter guards against coordinate-stacking artefacts:
+\begin{equation}
+\tilde{p}_i = p_i + \delta_i, \quad \delta_i \sim \mathcal{N}(0, \sigma^2_{\text{jitter}} \cdot \mathbf{I}), \quad \sigma_{\text{jitter}} = 300\text{ m}
+\label{eq:jitter}
+\end{equation}
+
+For each edge midpoint $q_e$, the raw crime density combines spatial and temporal decay:
+\begin{equation}
+\hat{\rho}(q_e) = \sum_{i=1}^{N} S_i \cdot \exp\!\left(\frac{-d_G(q_e, \tilde{p}_i)^2}{2\sigma^2_{\text{road}}}\right) \cdot \exp(-\lambda \cdot \Delta t_i)
+\label{eq:kde}
+\end{equation}
+where $S_i \in [1, 10]$ is the Cambridge CSI severity score of incident $i$ (Section~\ref{sec:methodology}), $d_G(\cdot,\cdot)$ denotes shortest-path network distance, $\sigma_{\text{road}} = 500$~m is the spatial bandwidth, and $\Delta t_i$ is the age of event $i$. The design value $\lambda=0.01$~day$^{-1}$ gives a half-life of about 69 days. The 20 October rebuild recorded $\lambda=0.0231$~day$^{-1}$, or 30 days. Spatial influence can also be precomputed without applying date weights at that step. The query archive does not pin a decay setting for every run. A log transform keeps the output smooth and bounded:
+\begin{equation}
+r_{\text{crime}}(e) = \frac{\ln(1 + \hat{\rho}(q_e))}{\ln(1 + \hat{\rho}_{\max})}, \quad r_{\text{crime}}(e) \in [0, 1]
+\label{eq:lognorm}
+\end{equation}
+
+\subsubsection{Crime Severity Weighting}
+
+Crime severity scores follow the Cambridge Crime Severity Index (CSI) framework, ranging from 1 (public disturbance) to 10 (murder/homicide), mapped to Indian Penal Code sections (Appendix Table~\ref{tab:a4}).
+
+\subsubsection{Traffic, Weather, and Infrastructure Accessibility Factors}
+
+Crime, crowd density and lighting each have a separate model. The five other components are traffic, weather and access to three types of infrastructure. Their edge costs are defined below.
+
+\textbf{Traffic congestion.} A static baseline is drawn from highway classification (motorway $=1.0$, residential $=0.2$, footway $=0.0$) and overridden at query time by the live TomTom Traffic Flow API~\citep{tomtom2026}. To support sub-second query latency without blocking on I/O, a background daemon thread pre-fetches and caches city-wide traffic multipliers every 3~minutes; if the API is unreachable, the system reverts to a seven-slot time-of-day schedule in which both the morning rush (08:00--10:00) and evening rush (17:00--20:00) receive a $1.5\times$ multiplier.
+
+\textbf{Weather visibility.} This is set to $r_{\text{weather}} = 0.0$ (clear sky) at graph-build time and overridden at query time from the live OpenWeatherMap condition code: thunderstorm $=1.0$, snow $=0.7$, rain $=0.6$, fog $=0.5$, clear $=0.0$, with an additional $+0.2$ penalty when rainfall exceeds 20~mm/h. Weather conditions are similarly pre-fetched by the background daemon every 30~minutes, ensuring 0~ms access time during routing queries.
+
+\textbf{Infrastructure accessibility.} Cellular coverage, police accessibility, and hospital accessibility are each modelled as a capped linear decay away from the nearest telecom mast (OpenCelliD,~\citealp{opencellid2024}), police station, or medical facility (from OSM points of interest), respectively:
+\begin{equation}
+r_{\text{cov}}(e) = \frac{\min\!\big(d_{\text{telecom}}(e),\,1500\big)}{1500}
+\label{eq:coverage}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+r_{\text{pol}}(e) &= \frac{\min\!\big(d_{\text{police}}(e),\,3000\big)}{3000}, \\
+r_{\text{hosp}}(e) &= \frac{\min\!\big(d_{\text{hospital}}(e),\,3000\big)}{3000}
+\end{aligned}
+\label{eq:police_hospital}
+\end{equation}
+with all distances measured in metres. These three factors are the layers left out of B3 (Section~\ref{sec:evaluation}). Their omission motivates the infrastructure comparison in Section~\ref{sec:discussion}.
+
+\subsubsection{Eight-Factor Safety Risk Engine}
+
+Each edge $e$ of length $L_e$ carries a safety cost that folds in all eight risk factors:
+\begin{equation}
+\begin{aligned}
+c_s(e) = {}& L_e \cdot \left(1 + \kappa \cdot \sum_{i=1}^{8} w_i(\text{mode}, \tau) \cdot r_i(e)\right) \\
+& + \Delta_{\text{weather}}(e) + \Delta_{\text{traffic}}(e)
+\end{aligned}
+\label{eq:safety_cost}
+\end{equation}
+with $\kappa = 4.0$, $\tau \in \{\text{day, twilight, night}\}$, and dynamic deltas $\Delta_{\text{weather}}(e) = w_{\text{weather}} \cdot r_{\text{weather}} \cdot L_e \cdot \kappa$ and $\Delta_{\text{traffic}}(e) = w_{\text{traffic}} \cdot r_{\text{traffic}} \cdot (\text{mult} - 1.0) \cdot L_e \cdot \kappa$ injected live at query time (scaling proportionally with edge length $L_e$ and penalty multiplier $\kappa$ to maintain spatial path-segmentation invariance). The weights $w_i(\text{mode}, \tau)$ depend on transport mode:
+
+% \begin{table}[!ht]
+% \caption{8-Factor Safety Risk Engine---Mode-Specific Weights.}\label{tab:weights}
+% \centering
+% \small
+% 
+% \begin{tabular}{clccccc}
+% \toprule
+% \textbf{\#} & \textbf{Factor} & \textbf{Type} & \textbf{Walk} & \textbf{Bike} & \textbf{Auto} & \textbf{Car} \\
+% \midrule
+% 1 & Crime $r_{\text{crime}}$ & Static KDE & 0.28 & 0.25 & 0.25 & 0.25 \\
+% 2 & Lighting $r_{\text{light}}$ & Hybrid TOD & 0.22 & 0.18 & 0.13 & 0.10 \\
+% 3 & Traffic $r_{\text{traffic}}$ & Live API & 0.12 & 0.15 & 0.14 & 0.20 \\
+% 4 & Weather $r_{\text{weather}}$ & Live API & 0.04 & 0.10 & 0.08 & 0.10 \\
+% 5 & Coverage $r_{\text{cov}}$ & Static & 0.12 & 0.10 & 0.10 & 0.10 \\
+% 6 & Police $r_{\text{pol}}$ & Static & 0.10 & 0.08 & 0.10 & 0.10 \\
+% 7 & Hospital $r_{\text{hosp}}$ & Static & 0.04 & 0.05 & 0.05 & 0.05 \\
+% 8 & Crowd $r_{\text{crowd}}$ & Adaptive & 0.08 & 0.09 & 0.15 & 0.10 \\
+% \midrule
+% & \textbf{Total} & & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+These weight profiles are chosen to reflect each mode's most pressing vulnerability: pedestrians are the most exposed group, so crime and lighting carry the heaviest weight for them; two-wheeler riders have no enclosure, so weather risk is weighted more heavily than for enclosed vehicles; car occupants are shielded, so traffic congestion becomes their dominant hazard; and auto-rickshaws are open-cabin, making crowd density their most heavily weighted concern. 
+% The exact numeric allocations detailed in Table~\ref{tab:weights} were not assigned arbitrarily; they were derived through a structured expert elicitation process. 
+The benchmark uses the mode-specific weights as fixed design inputs. A structured elicitation such as the Analytical Hierarchy Process (AHP) could calibrate these weights in future work. In AHP, experts compare pairs of risk factors, for example the relative importance of lighting and cellular coverage for a pedestrian. These comparisons populate a reciprocal matrix, whose principal eigenvector gives normalized weights. A documented calibration of this type could test whether the current allocations reflect local practitioners' priorities.
+
+The relative weights of crime and traffic affect the time--cost trade-offs discussed in Section~\ref{sec:intro}. Increasing the traffic weight gives congestion more influence on the route ranking, while increasing the crime weight puts more emphasis on the local variation in geocoded crime density. For cars the selected traffic weight is 0.20. Crime receives a weight of 0.25--0.28 across the four modes. These choices allow local variations in crime density to contribute to the modeled cost even when nearby roads have similar traffic inputs.
+% We iteratively validated this choice: during Twin-Probe development we reverted to the original traffic-heavy allocation, observed that the collapse reappeared, and re-confirmed that the crime-primary profiles in Table~\ref{tab:weights} are a prerequisite for---not merely complementary to---effective multi-objective routing.
+The factorial experiment varies the factor set and the night penalty under fixed traffic and weather inputs. It leaves the crime-to-traffic weighting question open. Testing whether a traffic-heavy weight profile changes single-label frequencies would require a separate sensitivity analysis on the same queries.
+
+Street lighting ($r_{\text{light}}$) is estimated through a two-layer hybrid scheme: a one-time Overpass API query pulls 5,094 \texttt{highway=street\_lamp} nodes within the study area. Edges with five or more lamps within 50~m receive $r_{\text{light}} = 0.0$ (confirmed well-lit); edges with no tagged lamps fall back on an OSM highway-type heuristic score, since the absence of a lamp tag does not necessarily mean there is no physical lighting in Indian cities. This base score is then scaled by time of day: $r_{\text{light,eff}}(e, t) = r_{\text{light,base}}(e) \times \mu(\tau)$, with $\mu = 0.0$ by day, $0.5$ at twilight, and $1.0$ at night.
+
+\subsubsection{Crowd density and route cost}
+
+Observed crowd dynamics depend on how much space people have to move \citep{helbing2010}. We use a simple assumption for route scoring. An empty street offers little informal surveillance, while a crowded one may be difficult to leave. The crowd penalty reaches its minimum at an intermediate density $D_{\text{opt}}$ and rises on either side.
+\begin{equation}
+\begin{aligned}
+r_{\text{crowd}}(e) &= 1 - \exp\!\left(\frac{-(D_e - D_{\text{opt}})^2}{2\sigma^2_{\text{crowd}}}\right), \\
+D_{\text{opt}} &= 0.55, \quad \sigma_{\text{crowd}} = 0.25
+\end{aligned}
+\label{eq:crowd}
+\end{equation}
+
+Here $D_e \in [0,1]$ denotes the normalised crowd estimate. We set the penalty to zero at $D_{\text{opt}}=0.55$. The width parameter, $\sigma_{\text{crowd}}=0.25$, controls how quickly it rises. For example, densities of 0.30 and 0.80 lie equally far from the minimum and receive the same crowd penalty. This symmetry expresses a modelling choice. The available data do not establish that isolation and crowding present equal risks to pedestrians.
+
+The raw crowd-density input $D_e$ is itself scaled by time of day before entering Equation~\eqref{eq:crowd}: left unchanged during the day, boosted by $1.2\times$ at twilight to reflect the evening commuter surge, and cut to $0.05\times$ at night to reflect largely deserted streets.
+
+This penalises both empty streets ($D_e \rightarrow 0$) and dangerously overcrowded ones ($D_e \rightarrow 1$). Rather than a single fixed coupling term, the crowd-speed penalty is mode-specific---pedestrians lose proportionally more of their effective speed in a crowd than a car does---and is applied by dividing the mode's base speed rather than inflating cost multiplicatively:
+\begin{equation}
+v_{\text{eff}}(e, \text{mode}) = \frac{v_{\text{base}}(e, \text{mode})}{1 + \gamma_{\text{mode}} \cdot D_e^2}
+\label{eq:crowd_speed}
+\end{equation}
+where $v_{\text{base}}(e,\text{mode})$ is the base speed and the crowd-sensitivity coefficient $\gamma_{\text{mode}}$ ranges from 3.0 (pedestrian, most affected) to 1.5 (car, least affected), with two-wheelers at 2.5 and auto-rickshaws at 2.0 (Appendix Table~\ref{tab:a5}).
+
+\subsubsection{Travel Time Objective}
+The travel-time cost of edge $e$ is mode-dependent and adjusted for crowding:
+\begin{equation}
+C_{\text{time}}(e) = \frac{\text{Length}(e)}{v_{\text{eff}}(e, \text{mode})}
+\label{eq:ttime}
+\end{equation}
+where $v_{\text{eff}}$ comes from Equation~\eqref{eq:crowd_speed}. Base speeds vary by road type and mode: pedestrians travel at 4--5~km/h regardless of road class, while cars range from 25~km/h on residential streets to 60~km/h on motorways (Appendix Table~\ref{tab:a6}).
+
+\subsubsection{Bi-Objective Edge Cost Vector}
+Rather than collapsing to a single scalar (which would force an arbitrary choice of weighting between objectives), every edge $e$ instead carries a 2D cost vector:
+\begin{equation}
+\text{Cost}(e, \text{mode}) = [C_{\text{time}}(e),\; C_{\text{safety}}(e, \text{mode})]
+\label{eq:cost_vector}
+\end{equation}
+For a full path $P = (e_1, e_2, \ldots, e_k)$, the path cost is simply the element-wise sum:
+\begin{equation}
+\text{Cost}(P) = \Big[\textstyle\sum C_{\text{time}}(e_i),\; \sum C_{\text{safety}}(e_i, \text{mode})\Big].
+\label{eq:path_cost}
+\end{equation}
+
+
+\subsection{TRISP Routing Algorithm}\label{sec:algorithms}
+
+\subsubsection{NAMOA* Foundation}
+NAMOA*~\citep{mandow2010} is a label-setting algorithm for bi-objective shortest-path search. At every node $v$ it keeps a set of non-dominated labels:
+\begin{equation}
+\mathcal{L}(v) = \{(g_t, g_s) \in \mathbb{R}^2_{+} : \text{no other label dominates } (g_t, g_s)\}
+\label{eq:labels}
+\end{equation}
+
+A label $\ell = (g_t, g_s)$ $\varepsilon$-dominates $\ell' = (g'_t, g'_s)$ when:
+\begin{equation}
+g_t \leq (1+\varepsilon) g'_t \;\;\text{AND}\;\; g_s \leq (1+\varepsilon) g'_s
+\label{eq:eps_dom}
+\end{equation}
+On the dense 46,428-node Bengaluru graph, an exhaustive Pareto search can retain large numbers of labels. The positive $\varepsilon$ lets the baseline prune labels with close objective costs, trading completeness for lower search effort. The amount of pruning and the change in returned costs depend on the query and the graph.
+
+\subsubsection{Euclidean Admissible Heuristic}
+Every NAMOA* expansion is guided by an admissible heuristic pair, one per objective. The travel-time heuristic is a straight-line lower bound scaled by the fastest speed permitted on the network:
+\begin{equation}
+h_{\text{time}}(v, t) = \frac{d_{\text{Eucl}}(v,t)}{v_{\max}}
+\label{eq:heucl}
+\end{equation}
+while the safety heuristic is fixed at $h_{\text{safety}} = 0$, trivially admissible because every factor satisfies $r_i(e) \geq 0$. During development we explored an ALT (A*, Landmarks, Triangle Inequality) heuristic~\citep{goldberg2005}, extended to the safety dimension using $K = 16$ precomputed landmarks:
+\begin{equation}
+\begin{aligned}
+h_{\text{ALT}}(v, t) = \max_{k} \max\!\big(&d_s(L_k,t) - d_s(L_k,v), \\
+&d_s(v,L_k) - d_s(t,L_k)\big).
+\end{aligned}
+\label{eq:alt}
+\end{equation}
+Although the combined heuristic $h = \max(h_{\text{time}}, h_{\text{ALT}})$ tightened the search bound, once the Twin-Probe short-circuit (Section~\ref{sec:algorithms}) was in place its precomputation and storage overhead no longer translated into a net latency gain, so we dropped it in the v2.0 latency-focused release in favour of the lighter Euclidean-only pair, which still reduces label expansions by roughly 40\% relative to an uninformed NAMOA* search, at negligible precomputation cost.
+
+\subsubsection{Design Rationale: From Prediction to Probing}
+
+\citet{galbrun2016} also use two Dijkstra searches to initialise the shortest and least-risk endpoints. TRISP uses the period-normalised endpoint spread and its running estimate to control the optional NAMOA* search and its pruning tolerance. We considered three other ways to make this decision.
+
+\textbf{Predicting $\sigma$ before search.} We trained a logistic regression on 599 query results to choose the dominance tolerance before running NAMOA*. An overestimate of saturation tightened the tolerance and increased search time. An underestimate could leave only one label, requiring another search with a revised tolerance. The twilight trial gave a mean modeled cost reduction of $-0.97\%$ against time-only Dijkstra. This motivated using the observed probe costs to choose the tolerance.
+
+\textbf{Parallel fallback.} To mitigate the latency cost of post-hoc fallback injection, we launched a safety-only Dijkstra thread in parallel with NAMOA* so that a fallback route would be available immediately if $\sigma$ exceeded the threshold. However, Python's Global Interpreter Lock (GIL) caused the fallback thread to contend with the primary NAMOA* thread for CPU time, increasing overall wall-clock latency rather than reducing it.
+
+\textbf{Bidirectional NAMOA*.} We also evaluated a meet-in-the-middle variant of NAMOA* to halve the search space. Unlike single-objective bidirectional search, where the two frontiers can terminate as soon as they meet at a single optimal path, multi-objective search must discover the \emph{entire} Pareto front. A label that appears dominated in one search direction may form part of a globally non-dominated path when composed with a label from the reverse direction, precluding aggressive local pruning. Additionally, checking dominance across both forward and backward label sets at every expansion introduces substantial overhead. The termination criterion requires both frontiers to have exhausted all labels whose lower bounds do not exceed every point on the accumulating Pareto front---in practice, both directions must run to near-completion, negating the intended search-space reduction on the dense 46{,}428-node Bengaluru graph.
+
+These trials motivated the Twin-Probe design. Two single-objective bidirectional Dijkstra probes (Phase~1) supply the measured endpoint costs for computing $\sigma$ directly. The short-circuit decision (Phase~3) uses the resulting score to decide whether to skip the full NAMOA* search. Table~\ref{tab:latency} reports the measured query timings.
+
+\subsubsection{TRISP: Twin-Probe Routing Architecture}
+
+The algorithm runs in five phases:
+
+\textbf{Phase 1---Twin Probes:} Two independent bidirectional Dijkstra searches find the travel-time minimum ($P_{\text{time}}$) and the modeled safety-cost minimum ($P_{\text{safe}}$). The archived benchmark and factorial experiment evaluated these searches sequentially. The current implementation submits them to two worker threads and waits for both before computing $\sigma$. For probe durations $t_t$ and $t_s$, the sequential stage takes about $t_t+t_s$. With ideal execution overlap on two cores, it would approach $\max(t_t,t_s)$ plus coordination overhead. The tested CPython runtime has the global interpreter lock enabled, which limits overlap of CPU-bound Python work.
+
+\textbf{Phase 2---Pareto Saturation Detection:} The spread between the two probe endpoints is computed:
+\begin{equation}
+\begin{aligned}
+\text{spread}(P_{\text{time}}, P_{\text{safe}}) =
+\Bigg[ &\left(\frac{g_t^{\text{safe}}-g_t^{\text{time}}}{\max(g_t^{\text{time}},1)}\right)^2 \\
+{}+ &\left(\frac{g_s^{\text{time}}-g_s^{\text{safe}}}{\max(g_s^{\text{safe}},1)}\right)^2 \Bigg]^{1/2}
+\end{aligned}
+\label{eq:spread}
+\end{equation}
+The spread expresses both differences as fractions before taking their norm. We compare it with the historical, period-specific exponential moving average (EMA) $\bar d_\tau$ using a floor of 0.05:
+\begin{equation}
+\sigma = \max\!\left(0,\,1-\frac{\text{spread}(P_{\text{time}},P_{\text{safe}})}{\max(\bar d_\tau,0.05)}\right)
+\label{eq:sigma}
+\end{equation}
+A score of zero means that the current endpoint spread meets or exceeds the reference used in Equation~\ref{eq:sigma}. Scores near one indicate a small endpoint spread relative to that reference. Two probe endpoints alone can miss intermediate points on the front. The EMA starts at 0.05, uses a smoothing factor $\alpha_{\text{EMA}} = 0.2$, and is updated after evaluating the current query. State can be persisted between sessions, allowing the normalization to follow the recent mix of queries for each period.
+
+\textbf{Phase 3---Short-Circuit Decision:} If $\sigma > \tau_{\text{thresh}}$, the probe candidates are returned directly and NAMOA* is skipped. The base thresholds are 0.80 at twilight, 0.85 during the day, and 0.88 at night. Mode offsets are $-0.03$ for pedestrians, $-0.01$ for two-wheelers, $0$ for auto-rickshaws, and $+0.02$ for cars. The resulting threshold is clipped to the interval $[0.65,0.95]$. A lower threshold invokes the early exit at a lower saturation score.
+
+\textbf{Phase 4---Adaptive Epsilon NAMOA*:} When the short-circuit does not trigger, $\varepsilon$ is tightened as saturation rises:
+\begin{equation}
+\varepsilon(\tau, \sigma) = \varepsilon_{\text{base}}(\tau) \cdot \max(0.4,\; 1 - \sigma \cdot 0.6)
+\label{eq:adaptive_eps}
+\end{equation}
+\begin{equation}
+\varepsilon_{\text{base}}(\tau) = \begin{cases} 0.005 & \text{day/twilight} \\ 0.003 & \text{night} \end{cases}
+\label{eq:eps_base}
+\end{equation}
+
+\textbf{Phase 5---Knee-Point Selection:} The user-facing route is chosen via a safety-biased weighted Chebyshev distance:
+\begin{equation}
+\begin{aligned}
+r^* = \arg\min_{\ell \in S} \max\!\Big(&\alpha \cdot \frac{t - t_{\min}}{t_{\text{range}}},\; (1-\alpha) \cdot \frac{s - s_{\min}}{s_{\text{range}}}\Big), \\
+&\alpha = 0.4
+\end{aligned}
+\label{eq:knee}
+\end{equation}
+The app labels the Fastest ($P_{\text{time}}$), Safest ($P_{\text{safe}}$), and Balanced ($r^*$) candidates. When the two probes produce the same directed edge sequence, these labels can refer to one route. When NAMOA* returns additional candidates, the interface displays them on a colour-graded spectrum between the fast and safe extremes. Fig.~\ref{fig:algorithm} illustrates the full five-phase flow.
+
+The cost of bi-objective label-setting search depends on the number of labels generated and the cost of dominance checks. Even with two objectives, the number of nondominated paths can grow exponentially with graph size. The two heap-based Dijkstra probes each have an $O(|E|\log |V|)$ upper bound for the routing stage under nonnegative edge costs. When Phase~3 short-circuits, the search cost retains this order and avoids the cost of NAMOA*. This happened for 34.5\% of the archived benchmark queries, including 33.0\% at twilight. On the full-search branch, tightening $\varepsilon$ makes approximate dominance stricter and can retain more labels. Overall latency then includes the probe stage and depends on the cost of the subsequent search.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig03_trisp_flowchart.jpg}
+\caption{TRISP 5-phase algorithm flowchart. Phase~1 executes two independent bidirectional Dijkstra probes; Phase~2 calculates dynamic Pareto saturation $\sigma$; Phase~3 evaluates the context-adaptive threshold $\tau_{\text{thresh}}(\tau, m)$ for the rapid short-circuit bypass (34.5\% of benchmark queries); Phase~4 executes bi-objective NAMOA* with adaptive $\varepsilon(\tau,\sigma)$ dominance tightening; Phase~5 performs safety-biased weighted Chebyshev knee-point selection ($\alpha = 0.40$) for the labelled route options.}\label{fig:algorithm}
+\end{figure}
+
+\subsubsection{Formal Properties}
+
+\paragraph{Adaptive tolerance.}
+For $\sigma \in [0,1]$, Equation~\ref{eq:adaptive_eps} gives $0.4\,\varepsilon_{\text{base}}(\tau) \leq \varepsilon(\tau,\sigma) \leq \varepsilon_{\text{base}}(\tau)$. This bound concerns the pruning tolerance when NAMOA* runs. When TRISP exits after the twin probes, it returns the two endpoint candidates and can omit intermediate nondominated paths.
+
+
+\subsubsection{Why a 2D Bi-Objective Search}
+We combine the eight risk factors in Equation~\ref{eq:safety_cost} before comparing paths. This leaves two objectives for the search, travel time and modeled safety cost. Treating each factor as a separate objective would allow a small advantage on any one factor to preserve another label. It would also leave the traveller to interpret trade-offs among lighting, cellular coverage and access to services for each trip. The mode-specific weights encode those preferences in the cost model. Fastest, Safest and Balanced describe selection rules and can identify the same route.
+
+\paragraph{Zero-saturation setting.}
+At $\sigma=0$, Equation~\ref{eq:adaptive_eps} recovers the period-specific $\varepsilon_{\text{base}}(\tau)$ for the NAMOA* stage. TRISP still evaluates its twin probes and can consider the probe candidates during route selection, so the complete procedure can give different results from running the baseline search alone.
+
+
+\subsubsection{Algorithm Comparison}
+
+Four algorithms are compared: B1 (time-only Dijkstra, $O(E\log V)$), B2 (NAMOA* with period-specific base $\varepsilon$), B3 (the five-factor Twin-Probe reference), and TRISP (the eight-factor Twin-Probe configuration with adaptive $\varepsilon$ and short-circuiting). A detailed feature comparison is provided in Appendix Table~\ref{tab:a7}.
+
+\subsubsection{LLM Crime Intelligence Pipeline}
+We use Mistral-7B Instruct~\citep{mistral2023} via Ollama (4-bit GGUF quantisation) as a zero-shot named-entity extractor. A structured JSON prompt asks the model to extract: location, crime\_type (IPC section category), and an associated severity score % (1--5)
+mapped to the crime severity index. Location precision is classified as street-level ($\sigma_{\text{geo}} = 500$~m, full weight) or area-level ($\sigma_{\text{geo}} = 1500$~m, half weight); records resolved only to city level or not at all are discarded. A regex guardrail validates every output before it is accepted, at zero ongoing API cost since inference is fully local.
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 4 — RESULTS                                                   ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Results}\label{sec:evaluation}
+
+\subsection{Experimental Setup}
+The October 2026 benchmark contains 4{,}200 query records across 50 origin--destination (OD) pairs, three time-of-day periods, four transport modes (pedestrian, two-wheeler, auto-rickshaw, and car), and seven day labels. Each day--period batch comprises 200 queries. The 20 live batches (4{,}000 queries) used TomTom traffic and OpenWeatherMap inputs and were logged from 14 to 21 October 2026. The 200-query Friday twilight batch replayed previously recorded traffic and weather inputs. The benchmark uses the 46{,}428-node, 93{,}527-edge road graph described above.
+
+\textbf{Baselines:}
+\begin{itemize}
+\item \textbf{B1 (Dijkstra):} Optimises purely for travel time and ignores safety; stands in for a Google-Maps-style baseline.
+\item \textbf{B2 (Standard NAMOA*):} Bi-objective search over the full graph $G$ with a Euclidean heuristic. The base $\varepsilon$ is 0.005 during day and twilight and 0.003 at night.
+\item \textbf{B3 (Five-Factor Twin-Probe Reference):} Twin-Probe routing using five safety factors (crime, lighting, traffic, weather, crowd), leaving out the three infrastructure layers (coverage, police, hospital).
+\item \textbf{TRISP (Ours, 8 Factors):} Twin-Probe routing using all eight factors, adaptive $\varepsilon$, and short-circuiting.
+\end{itemize}
+
+\textbf{Primary metric---Absolute Cost Reduction (ACR):}
+\begin{equation}
+\text{ACR}(q) = \frac{c_s(\text{Dijkstra}, q) - c_s(\text{Alg.}, q)}{c_s(\text{Dijkstra}, q)} \times 100\%
+\label{eq:acr}
+\end{equation}
+A positive ACR means the route has a lower modeled safety cost than the Dijkstra route for that query. Fig.~\ref{fig:algo_comparison} summarises the four-way comparison across time-of-day periods, and Fig.~\ref{fig:safety_histogram} shows the distribution of TRISP's per-query ACR. For this evaluation we select the candidate with the lowest modeled safety cost. The interface's Balanced option uses the safety-weighted knee instead, so its route can differ. Mean ACR was highest by day (3.42\%), followed by twilight (2.83\%) and night (1.53\%), with an overall mean of 2.59\%.
+
+\subsection{Day Results (1{,}400 Queries)}
+
+\begin{table}[!ht]
+\caption{Day Evaluation Results---ACR vs.\ Dijkstra (1,400 Queries).}\label{tab:day_results}
+\centering
+\small
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Avg ACR} & \textbf{Min ACR} & \textbf{Beats B1} & \textbf{Latency} \\
+\midrule
+B2 (Std NAMOA*) & +3.31\% & $-$0.05\% & 73.6\% & \textbf{1.585 s} \\
+B3 (5F Twin-Probe) & +2.69\% & \textbf{$-$16.09\%} & 71.6\% & 1.787 s \\
+\textbf{TRISP (8F)} & \textbf{+3.42\%} & +0.00\% & \textbf{83.3\%} & 1.755 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the day results (Table~\ref{tab:day_results}), TRISP achieved a mean ACR of 3.42\% relative to time-only Dijkstra. Its selected routes had a lower modeled cost than B1 for 83.3\% of daytime queries. B2 and B3 scored lower than B1 on 73.6\% and 71.6\% of queries, respectively. These are descriptive comparisons against the same time-minimising reference. The travel-time comparison in Section~\ref{sec:paired_benchmark} shows the corresponding detour cost across all periods.
+
+Daytime ACR also varied across transport modes. The mean was 3.42\% for walking, 3.33\% for two-wheelers, 3.12\% for auto-rickshaws, and 3.82\% for cars. The model assigns different weights to road conditions, crime density, lighting, and infrastructure for each mode. These percentages summarize the net differences under each mode's profile. Appendix Fig.~\ref{fig:a2} compares modes across the benchmark.
+
+\textbf{Twilight results (1{,}400 queries):} TRISP achieved +2.83\% average ACR at twilight, compared to +2.74\% for B2 and +2.31\% for B3. The full twilight breakdown is provided in Appendix Table~\ref{tab:a8}.
+
+\textbf{Where the short-circuit pays off:} Mean saturation scores and early-exit rates were 0.417 and 23.0\% during the day, 0.473 and 33.0\% at twilight, and 0.648 and 47.4\% at night. The early exit skipped NAMOA* for 34.5\% of the benchmark overall. At twilight TRISP's median latency was 0.940~s, compared with 1.019~s for B2 and 0.676~s for B3. Among the 2{,}753 queries where TRISP ran NAMOA*, B2 returned one label for 603 queries (21.9\%). This comparison describes a subset selected by TRISP's probe outcomes. Appendix Fig.~\ref{fig:a1} gives the modeled cost breakdown by period, and Appendix Fig.~\ref{fig:a6} shows the twilight saturation distribution.
+
+\subsection{Night Results (1{,}400 Queries)}
+
+\begin{table}[!ht]
+\caption{Night Evaluation Results---ACR vs.\ Dijkstra (1,400 Queries).}\label{tab:night_results}
+\centering
+\small
+
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Avg ACR} & \textbf{Min ACR} & \textbf{Beats B1} & \textbf{Latency} \\
+\midrule
+B2 (Std NAMOA*) & +1.49\% & +0.00\% & 59.6\% & 0.992 s \\
+B3 (5F Twin-Probe) & +0.74\% & \textbf{$-$4.72\%} & 48.3\% & \textbf{0.774 s} \\
+\textbf{TRISP (8F)} & \textbf{+1.53\%} & +0.00\% & \textbf{73.1\%} & 0.863 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The night-time evaluation in Table~\ref{tab:night_results} shows a mean per-query ACR of 1.53\% for TRISP relative to Dijkstra. Absolute modeled safety costs were higher at night, when the model increases the penalties for poor lighting and other risk factors.
+
+\textbf{Safety costs rise after dark:} Average modeled costs for TRISP climb from about 11{,}274 at twilight to over 14{,}841 at night. The night profile increases the modeled contribution of factors such as lighting and crime exposure. Under this profile, TRISP's mean per-query gain over Dijkstra was 1.53\%, while B3's was 0.74\%. Crowd-density penalties also vary by period. The benchmark measures the combined change in modeled cost across periods.
+
+\textbf{Infrastructure omissions at night:} B3's objective omits cellular coverage, police proximity, and hospital proximity. Two paths with similar crime and lighting scores may differ in those three access measures. The minimum nighttime ACR was \textbf{$-4.72$\%} for B3 and 0.00\% for TRISP. This is a difference under the eight-factor evaluation cost.
+
+\textbf{Pareto labels at night:} B2 returned a single label for \textbf{59.4\%} of nighttime queries. TRISP logged at least two candidates per query, consistent with recording the twin probes even when the multi-objective search is skipped. The two candidates may represent the same route.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig01_algorithm_comparison.jpg}
+\caption{Four-way algorithm comparison across periods (4,200 queries). TRISP has the highest mean ACR in each period. The B1 latency bars are placeholders because comparable B1 timing was unavailable.}\label{fig:algo_comparison}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig02_safety_gain_histogram.jpg}
+\caption{Distribution of TRISP's per-query ACR relative to Dijkstra across all 4,200 benchmark queries.}\label{fig:safety_histogram}
+\end{figure}
+
+The time-of-day safety breakdown (Appendix Fig.~\ref{fig:a1}) confirms that night-time safety costs are markedly higher due to lighting and crowd-density penalties.
+
+\subsection{Infrastructure Omissions in the Five-Factor Reference}
+The five-factor reference B3 omits cellular coverage, police proximity, and hospital accessibility from its routing objective. A well-lit street with low historical crime density can receive a low five-factor cost even when the coverage proxy is low or emergency services are farther away. These omissions matter when planning routes where a traveler may need to place an emergency call or reach assistance. The benchmark quantifies the difference under the eight-factor cost model. Route-level field measurements would be needed to establish actual loss of service or delays in access to assistance.
+
+In the 4{,}200-query benchmark, B3's minimum ACR was $-16.09$\% during the day, $-6.46$\% at twilight, and $-4.72$\% at night. These values indicate cases where B3 selected a route with a higher eight-factor evaluation cost than the time-minimising Dijkstra route. TRISP's minimum observed ACR was 0.00\% in this benchmark. Figure~\ref{fig:b3_scatter} and Appendix Fig.~\ref{fig:a2} show the distribution of these modeled differences.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig12_b3_failure_scatter.jpg}
+\caption{Per-query ACR in the 4{,}200-query benchmark. B3 reaches $-16.09$\%, and TRISP has a minimum observed ACR of 0.00\%.}\label{fig:b3_scatter}
+\end{figure}
+
+
+\subsection{Pareto Front Preservation}
+B2 (standard NAMOA*) returned one recorded label in 39.9--59.4\% of queries across the three periods. The TRISP output recorded at least two candidates for all 4{,}200 queries. In daytime the mean count was 2.17 labels for B2 and 3.33 candidates for TRISP (Appendix Table~\ref{tab:a9}). The modal count shifts from one to two (Appendix Fig.~\ref{fig:a3}). The TRISP count includes probe candidates that can share a directed edge sequence, so it measures logged output size. Measuring differences in physical route diversity would require deduplicating those sequences.
+
+
+\subsection{Paired Benchmark Comparison}
+\label{sec:paired_benchmark}
+
+The same 50 OD pairs recur across periods, modes, and days. We report descriptive paired comparisons for this benchmark. TRISP's mean modeled safety cost was 2.64\% below B1 (Dijkstra), 0.09\% below B2 (standard NAMOA*), and 0.76\% below B3 (five-factor Twin-Probe reference). Against B3, TRISP scored lower on 2{,}276 queries (54.2\%) and tied on 1{,}924 at the recorded precision. Mean travel time was 23.14~min for TRISP and 22.10~min for B1. These reductions compare mean costs across queries, while ACR averages the percentage reduction of each individual query.
+
+\subsection{Factorial Ablation of Risk Factors and Night Penalty}
+\label{sec:factorial_ablation}
+
+We conducted a separate $2\times2$ factorial experiment on a driving network rebuilt from the 1 October 2026 Geofabrik Southern Zone OpenStreetMap extract. We used a Bengaluru crop bounded by $12.85$--$13.08^\circ$N and $77.48$--$77.72^\circ$E. The rebuilt graph contains 392{,}813 nodes and 833{,}784 directed edges. The two experimental factors were the risk profile (five factors versus eight factors) and the penalty policy (uniform $4.0$ versus $4.0$ during day and twilight and $6.0$ at night). The five-factor configuration retains crime, lighting, traffic, weather, and crowd density and renormalises the retained weights for each mode. The eight-factor configuration also uses cellular coverage and proximity to police and hospitals. All four cells use the same Twin-Probe routing procedure, topology, OD pairs, modes, and periods. The runner uses a traffic multiplier of $1.0$ and zero live weather adjustment throughout.
+
+Each returned route was scored on the same eight-factor adaptive reference cost by following its exact directed edges. Of the 600 query rows, 564 completed in all four cells and spanned 49 OD pairs. An absent destination excluded 12 rows, and 24 further rows reached a search timeout in at least one cell. We estimate percentile intervals from 2{,}000 bootstrap resamples of matched OD pairs, retaining all matched mode--period rows for each sampled pair.
+
+\begin{table}[!ht]
+\caption{Mean reference safety cost in the factorial ablation (564 matched query rows). Lower values indicate lower modeled safety cost.}
+\label{tab:factorial_cost}
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+\textbf{Penalty policy} & \textbf{Five factors} & \textbf{Eight factors} \\
+\midrule
+Uniform ($4.0$) & 12{,}044.25 (B3-A) & 12{,}010.47 (TRISP-A) \\
+Adaptive ($4.0/6.0$) & 12{,}051.74 (B3-B) & 12{,}008.55 (TRISP-B) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:factorial_cost} shows that TRISP-B reduced the mean reference cost by 0.30\% relative to B3-A (95\% OD-cluster interval: 0.16--0.45\%). TRISP-B scored lower on 236 matched rows and tied on 328. Averaged over both penalty policies, the eight-factor configuration reduced cost by 38.49 units (95\% interval: $[-60.12,-19.88]$ for the signed change). Averaged over both factor profiles, the adaptive penalty increased cost by 2.79 units (95\% interval: $[0.28,5.72]$). The difference-in-differences was $-9.41$ units (95\% interval: $[-15.09,-4.59]$). The adaptive penalty raised mean cost in the five-factor configuration and slightly lowered it in the eight-factor configuration. Among matched day and twilight rows, the uniform and adaptive policies produced identical costs within each factor configuration.
+
+
+\subsection{Outcomes by Bengaluru Zone}
+\label{sec:lozo}
+
+We grouped the 4{,}200 benchmark queries by whether an origin or destination lay in each of eight Bengaluru zones. A query can contribute to more than one zone. Table~\ref{tab:lozo} reports descriptive mean ACR for the saved routes in each group. The analysis used the existing routes and weights without zone-specific model fitting.
+
+\begin{table}[!ht]
+\caption{Mean TRISP ACR relative to Dijkstra by endpoint zone.}
+\label{tab:lozo}
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+\textbf{Zone} & \textbf{Location} & \textbf{Queries} & \textbf{Mean ACR} \\
+\midrule
+z00 & North-West & 1{,}008 & 2.14\% \\
+z01 & North & 1{,}092 & 2.14\% \\
+z02 & North-East & 1{,}008 & 3.69\% \\
+z10 & West & 1{,}008 & 1.79\% \\
+z11 & Central & 1{,}176 & 3.36\% \\
+z12 & East & 1{,}176 & 2.35\% \\
+z20 & South-West & 924 & 2.51\% \\
+z22 & South-East & 1{,}008 & 2.71\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Latency Analysis}
+
+\begin{table}[!ht]
+\caption{Mean query latency by period in the archived 4{,}200-query benchmark. Bold latency marks the lowest observed mean in each period. B1 had no comparable recorded latency.}\label{tab:latency}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{TOD} & \textbf{TRISP} & \textbf{B2 (NAMOA*)} & \textbf{B3 (5F)} \\
+\midrule
+Day & 1.755 s & \textbf{1.585 s} & 1.787 s \\
+Twilight & 1.458 s & 1.496 s & \textbf{1.251 s} \\
+Night & 0.863 s & 0.992 s & \textbf{0.774 s} \\
+\midrule
+SC Rate (Day) & 23.0\% & --- & --- \\
+SC Rate (Twi) & 33.0\% & --- & --- \\
+SC Rate (Night) & 47.4\% & --- & --- \\
+\midrule
+Timeouts & \textbf{0/4{,}200} & 0/4{,}200 & 0/4{,}200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the archived runs, TRISP had lower mean latency than standard NAMOA* (B2) at twilight (1.458~s versus 1.496~s) and at night (0.863~s versus 0.992~s). B2 had the lowest mean during the day, and the five-factor Twin-Probe reference B3 had the lowest mean at twilight and night (Table~\ref{tab:latency}). Pooled mean latency was 1.3586~s for TRISP, 1.3578~s for B2, and 1.2706~s for B3. TRISP short-circuited 1{,}447 of 4{,}200 queries (34.5\%), with a median of 0.168~s for that subset. The median was 1.389~s for queries that continued to the full search. These subsets consist of different queries, so their difference describes the recorded workload.
+
+Response time matters when a navigation app must recalculate a route after a missed turn or a road closure. Across the archived workload, median latencies were 0.895~s for TRISP, 0.958~s for B2, and 0.773~s for B3. The corresponding 95th percentiles were 4.947~s, 4.406~s, and 4.625~s. A sub-second median can therefore coexist with substantially longer waits on some queries. Figure~\ref{fig:latency_cdf} shows the full recorded latency distributions. Appendix Fig.~\ref{fig:a5} gives the period breakdown.
+
+\textbf{Threaded probe check.} We compared sequential and threaded TRISP on six reachable queries on the rebuilt graph, spanning the three periods and four modes. After warm-up, we ran two trials per scheduling mode for each query with the same inputs and fresh saturation state per trial. The probe paths, selected routes, costs, saturation scores, and early-exit decisions agreed. Averaging the per-query medians, probe time was 0.778~s sequential and 0.721~s threaded, and total routing time was 3.561~s and 3.525~s, respectively. Total routing time fell for one query and rose for the other five. The check covers scheduling parity and timing on these six queries. All baseline rankings above use the archived runs.
+
+\paragraph{Native implementation pilot.}
+We repeated the scheduling comparison in C++17 on two origin--destination pairs (approximately 3.0 and 4.6~km straight-line distance). Four modes and three periods gave 24 queries per traffic condition. B2 used standard eight-factor NAMOA*, B3 used five factors and the uniform penalty, and TRISP used eight factors and the adaptive penalty. All three used the same native search implementation and graph representation. We prepared the edge costs before timing and held weather fixed. After warm-up, we timed seven repetitions and averaged the 24 per-query medians. The second condition replayed a TomTom reading saved on 24 November (15~km/h observed, 26~km/h free flow, multiplier $1.73$). Timings exclude API access and graph preparation.
+
+With neutral traffic, B2 took 48.8~ms. Running the probes concurrently reduced B3 from 49.7 to 42.5~ms and TRISP from 52.2 to 43.6~ms. Under the frozen traffic reading, B2 took 55.6~ms, B3 fell from 71.1 to 62.6~ms, and TRISP fell from 72.2 to 64.6~ms. Parallel TRISP was quicker than serial TRISP on all 24 queries under each condition, a mean reduction of 16.6\% and 10.6\%, respectively. The selected routes and early-exit decisions agreed across schedules. The neutral run also matched the Python implementation. The lowest mean among these configurations belonged to parallel B3 under neutral traffic and B2 under frozen traffic.
+
+Relative to the recorded time-only probe, mean TRISP ACR on these two pairs was 0.76\% under neutral traffic and 1.60\% under frozen traffic. The frozen-traffic means were 2.12\% by day, 1.48\% at twilight and 1.20\% at night. The small set of endpoints and the single traffic observation limit the scope of these estimates.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig07_latency_cdf.jpg}
+\caption{Latency CDF for the three timed methods on 4,200 archived queries. Probes ran sequentially in this benchmark.}\label{fig:latency_cdf}
+\end{figure}
+
+\subsection{LLM Pipeline Evaluation}
+
+\begin{table}[!ht]
+\caption{Mistral-7B crime extraction on 100 news articles against a rule-derived reference.}\label{tab:llm}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Field} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Summary} \\
+\midrule
+Location & 0.936 & 1.000 & 0.967 & Highest F1 \\
+Crime Type & 0.571 & 0.966 & 0.718 & Intermediate F1 \\
+Severity & 0.348 & 0.800 & 0.485 & Lowest F1 \\
+Macro Avg & 0.618 & 0.922 & 0.723 & Unweighted mean \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The locally hosted Mistral-7B extractor performed differently across the three fields in Table~\ref{tab:llm}. Location had the highest scores, with precision 0.936, recall 1.000, and F1 0.967 against the rule-derived reference. Location validation matters because a misplaced event can increase the modeled cost of unrelated nearby streets. The pipeline uses structured prompts and a text-based location check to reduce unsupported matches. The evaluation measures agreement with the reference and leaves field accuracy against independently annotated articles for separate validation.
+
+Crime Type (F1 = 0.718) and Severity (F1 = 0.485) had lower precision than Location. Ambiguous descriptions of offences and mixed events within an article can make the type and severity difficult to infer. When the model produces invalid JSON, fails the location validation, or falls below the confidence threshold, the pipeline can use a lexicon-based parser. That parser uses Bengaluru locality names and crime keywords. It provides a second extraction path when LLM inference fails, although it can miss the context of an offence or assign the wrong severity.
+
+
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 5 — DISCUSSION                                                ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Discussion}\label{sec:discussion}
+
+
+\subsection{Magnitude and Interpretation of the Cost Differences}
+
+TRISP lowered mean modeled safety cost relative to Dijkstra in the 4{,}200-query benchmark, with about one extra minute of mean travel time. The factorial ablation on the rebuilt network found a smaller difference between the full TRISP configuration and the five-factor, uniform-penalty condition. Both comparisons concern the cost assigned by the route evaluation model, which combines path length with penalties for modeled exposure and infrastructure access.
+
+\subsection{Contribution of Infrastructure Factors}
+
+The factorial results in Section~\ref{sec:factorial_ablation} support the contribution of the three infrastructure variables as a group. The adaptive night penalty had different effects under the five- and eight-factor profiles. The common eight-factor reference cost favours routes with lower cost under that particular model. Assessing whether those routes reduce actual exposure or improve access to assistance requires independent outcome data.
+
+\subsubsection{Single-factor Replay Analysis}
+
+A separate replay analysis evaluated 600 queries for each single-factor removal using recorded traffic and weather inputs. The mean eight-factor evaluation cost increased by 1.23\% when police proximity was removed, by 1.10\% when hospital proximity was removed, and by 0.63\% when cellular coverage was removed. These descriptive results apply to the replay conditions and complement the joint three-factor comparison in Section~\ref{sec:factorial_ablation}.
+
+\subsection{Comparison with Prior Safe Routing Systems}
+Quercia et al.\ asked how street character changes the route a person might prefer \citep{quercia2014}. Galbrun et al.\ made reported crime an explicit routing objective and computed alternatives between the shortest and least-risk paths \citep{galbrun2016}. The closest point of comparison with TRISP is their use of the two extremes. In Bengaluru the extremes minimise time and an eight-factor cost. Their separation determines whether the algorithm returns the probe paths immediately or spends additional time on a label search.
+
+In SafeRoutes, GPS and a spatial risk classification support alerts along a trip \citep{agrawal2024}. TRISP evaluates alternatives before the traveller chooses a route. A route with better cellular coverage or closer access to a hospital can therefore be compared with the fastest candidate for the same endpoints. Whether a traveller values that difference enough to accept a detour is a separate question from whether the algorithm finds it.
+
+Prior safe-routing work includes examples of detours in the 12--20\% range \citep{galbrun2016}. In the Bengaluru benchmark, mean TRISP travel time was 23.14~min versus 22.10~min for time-only Dijkstra, about a 4.7\% increase. The choice of endpoints, networks, risk objectives, and inputs differs between these studies, limiting direct comparisons of the size of the detour. Our evaluation also examines how single-label results vary within the Bengaluru benchmark across three time periods.
+
+\subsection{Alternative Approaches Explored}
+Before arriving at the Twin-Probe architecture, several alternative strategies for mitigating Pareto saturation were implemented and evaluated:
+\begin{enumerate}
+    \item \textbf{Predictive $\sigma$ via logistic regression:} A classifier trained on historical query results attempted to estimate $\sigma$ before search, but prediction errors caused safety regressions at twilight. The highest observed saturation was at night (Section~\ref{sec:algorithms}).
+    \item \textbf{Parallel safety fallback:} A safety-only Dijkstra thread was launched alongside NAMOA* to have a fallback ready immediately if $\sigma$ exceeded the threshold. Python's Global Interpreter Lock caused thread contention rather than true parallelism, increasing overall wall-clock latency.
+    \item \textbf{Bidirectional NAMOA*:} Unlike single-objective search, multi-objective search must discover the entire Pareto front; a label dominated in one direction may become globally non-dominated when composed with a reverse-direction label, precluding aggressive pruning. The termination criterion requires near-complete expansion in both directions, negating the intended search-space reduction (Section~\ref{sec:algorithms}).
+    \item \textbf{Adaptive ellipse subgraph pruning:} A two-stage spatial filter (rectangular pre-filter followed by a Haversine ellipse membership test) reduced the NAMOA* search graph from 46{,}428 to ${\sim}8{,}000$ nodes. Although effective for latency, the spatial bound does not guarantee Pareto completeness: a route that sacrifices travel time for a safer but geographically circuitous path may lie entirely outside the ellipse. Once the Twin-Probe short-circuit eliminated NAMOA* for 34.5\% of queries, the added complexity was no longer justified.
+    \item \textbf{ALT landmark heuristic ($K{=}16$):} Tightened the search bound via triangle-inequality distance lookups, but the per-expansion overhead of these lookups offset the label-count reduction in our Python implementation. Dropped in favour of the lighter Euclidean-only heuristic once short-circuiting rendered the precomputation cost unjustifiable (Section~\ref{sec:algorithms}).
+\end{enumerate}
+The final design computes $\sigma$ from the two observed probe outcomes. Its full-search stage uses the unidirectional, Euclidean-heuristic NAMOA* implementation on the full graph. The earlier parallel-fallback trial combined Dijkstra with NAMOA*. The current threading check instead runs the two Dijkstra probes concurrently and joins them before the routing decision.
+
+\subsection{Practical Implications for Urban Planning}
+For a municipal planner, the useful output is the location of a gap that can be checked on the ground. For example, two routes between the same endpoints may differ because one passes through an area with sparse recorded cellular coverage and poor access to a hospital. Comparing their component costs identifies which mapped feature accounts for the difference. A field audit would be needed before interpreting a missing tower or lighting record as a gap in service.
+
+Emergency-service planners could use the same comparison to examine corridors far from recorded police or hospital locations. The proximity terms measure access on the routing model. Establishing a response-time benefit would require dispatch records, information on vehicle availability and observations of actual trips. The present evaluation contains route queries.
+
+A navigation service could show the additional minutes associated with a lower modeled cost and let the traveller choose. This would make the trade-off visible even when the two routes differ on only a few streets. Road injuries and pedestrian access remain important concerns in Indian cities \citep{mohan2009,tiwari2012}. Measuring any benefit to travellers would require observing route choices and outcomes after deployment.
+
+\subsection{Generalisability Beyond Bengaluru}
+The search can run on another city's road graph, but its costs depend on the local records available. OpenStreetMap provides a common network format \citep{barrington2017}. The coverage of roads, lighting, cellular towers and emergency facilities still needs to be checked locally. A reporting jurisdiction that resolves to a useful area in Bengaluru may cover too large an area for the same geocoding rule elsewhere.
+
+The zone-level comparison in Section~\ref{sec:lozo} shows positive mean ACR across the sampled Bengaluru zones. Application to other cities would require local calibration of parameters such as the spatial KDE bandwidth and crowd-density optimum. Evaluation outside Bengaluru and support for additional RSS languages remain open work.
+
+\subsection{Ethical Considerations}
+FIRs describe incidents reported to police. RSS articles add another selective source, since editors choose which incidents to cover and several outlets may report the same event. A low kernel density can therefore reflect limited reporting in a neighbourhood. The evaluation has no independent measure of the number of unreported incidents along either route.
+
+Neighbourhood labels can also outlast the data on which they were based. Two adjacent streets can receive different costs because of one geocoded report, and a later update can change their order. Presenting the difference as a route-specific estimate helps users interpret the comparison without assigning a lasting safety rating to residents or businesses.
+
+The graph requires an event location and severity. It does not require the names of victims or suspects. Source articles, event records and edge-level density estimates nevertheless have different privacy implications, particularly where a single report identifies a person or address. Access to source material warrants separate controls from access to routing weights. The intended use is to compare travel options. The evaluation provides no basis for profiling residents or directing enforcement towards individuals.
+
+\subsection{Contributions of the Bengaluru study}
+\begin{enumerate}
+\item Measuring single-label NAMOA* results by time period and adapting the search to probe endpoint spread.
+\item A Twin-Probe architecture that short-circuited 34.5\% of the archived queries.
+\item Cellular dead-zone avoidance (via OpenCelliD) as a factor in route planning.
+\item A non-monotone crowd-density model (the bell-curve of Equation~\ref{eq:crowd}).
+\item A log-normalised, network-distance KDE formulation for crime density (Equation~\ref{eq:lognorm}).
+\item Extraction of place names, crime types and severity from RSS reports, with local inference, text validation and a separate geocoding step.
+\end{enumerate}
+
+\subsection{Limitations}
+The benchmarks have the following limitations.
+\begin{itemize}
+    \item \textbf{Uneven reporting.} The KDE gives more weight to streets near recorded incidents. A low value may reflect sparse reporting or coarse geocoding. The benchmark contains no independent street-level incident counts with which to estimate the size or direction of this bias.
+    \item \textbf{Evaluation Scope:} The earlier benchmark repeats the same OD pairs across periods, modes, and day labels and includes a replay batch. The factorial analysis uses a rebuilt graph with fixed traffic and weather adjustments and estimates effects among queries that complete under all four configurations. If search timeouts are associated with route difficulty, results for the matched queries may differ from those for the full query set. Both experiments use a modeled cost as the outcome.
+    \item \textbf{LLM Hallucination and Extraction Accuracy:} Structured prompts and text-based checks can reject some unsupported fields. Severity extraction nevertheless achieved precision 0.348 and F1 0.485 against the rule-derived reference. The lexicon-based fallback can process articles when the LLM output fails validation, but may miscategorise events that involve multiple offences or require contextual interpretation.
+    \item \textbf{Crowd Sourcing Dependency and Telemetry Lag:} The current implementation models crowd density using historically aggregated, time-binned averages, peaking at a modeled density of 1,200 pedestrians per hour in major commercial corridors. It cannot dynamically react to sudden, anomalous crowd formations (e.g., an unannounced political rally or a sudden transport strike). Integrating live, anonymized cellular telemetry would dramatically improve the real-time accuracy of the crowd-density bell curve, but securing such high-frequency data streams requires complex, privacy-compliant partnerships with major telecom operators.
+    \item \textbf{Computational Overhead at Scale:} The archived TRISP mean was 1.755~s during the day, and the pooled 95th percentile was 4.947~s. Queries that reach the full search can require many labels. The archived timings use sequential probes, and the small threaded check leaves open how the full workload and higher request concurrency will affect latency. Hierarchical partitioning, such as Contraction Hierarchies adapted for Pareto optimization, is a candidate for further evaluation.
+\end{itemize}
+
+\subsection{Future Work}
+\begin{itemize}
+\item \textbf{Bi-Objective Contraction Hierarchies (BOCH):} evaluate whether edge contraction reduces upper-tail latency.
+\item \textbf{Multi-city deployment:} Mysuru and Chennai are natural next candidates; only $D_{\text{opt}}$ and $\sigma_{\text{spatial}}$ would need local recalibration.
+\item \textbf{Explainable AI (XAI):} SHAP/LIME attribution for each safety edge-weight factor, to support user-facing explanations such as ``avoided MG Road---high crime density at 19:00, poor lighting.''
+\item \textbf{A learned $\sigma$ threshold:} learning period- and mode-specific cutoffs from query histories in additional cities.
+\item \textbf{User preference learning:} personalising the knee-point $\alpha$ (Equation~\ref{eq:knee}) through Bayesian updates from a user's historical route choices.
+\end{itemize}
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  SECTION 6 — CONCLUSIONS                                               ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+\section{Conclusions}\label{sec:conclusion}
+
+We presented \textbf{TRISP} (Twin-probe Real-time Infrastructure-aware Safe Pathfinding). Standard NAMOA* returned one label in 39.9--59.4\% of benchmark queries across the three periods. The twin probes compute a saturation score from the endpoint costs (Equation~\ref{eq:sigma}). TRISP then uses that score either to skip the full search or to adapt the dominance tolerance (Equation~\ref{eq:adaptive_eps}). In the archived benchmark it skipped NAMOA* on 34.5\% of queries and had lower mean latency than B2 at twilight and night. The current implementation runs the probes concurrently. The six-query check confirmed matching routes and decisions for sequential and concurrent scheduling on those queries. In the two-pair native pilot, concurrent probes reduced TRISP's own latency under both traffic conditions. The fastest baseline depended on the traffic input.
+
+In the 4{,}200-query benchmark, TRISP achieved a mean per-query ACR of 2.59\% relative to Dijkstra. In the separate factorial ablation, the full TRISP configuration reduced mean modeled safety cost by 0.30\% relative to the five-factor uniform-penalty configuration (95\% OD-cluster interval: 0.16--0.45\%). The eight-factor model accounted for most of the mean difference, and the effect of the adaptive night penalty depended on the factor profile. The results quantify the influence of the infrastructure inputs on the model's routing objective in Bengaluru.
+
+
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  ELSEVIER REQUIRED SECTIONS                                            ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+
+\section*{CRediT authorship contribution statement}
+\textbf{Mohammed Faizan:} Conceptualization, Methodology, Software, Validation, Formal Analysis, Investigation, Data Curation, Writing -- Original Draft, Visualization. \textbf{Preksha C M:} Software, Validation, Investigation, Writing -- Review \& Editing, Visualization. \textbf{Akash Kiran Venekar:} Conceptualization, Validation, Data Curation, Writing -- Review \& Editing. \textbf{Bhargavi Mokashi:} Writing -- Review \& Editing, Supervision, Project Administration.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The project resources are maintained at \url{https://github.com/Preksha-a11y/Safe-Routing}. The factorial comparison uses \texttt{factorial\_execution\_results.json} and \texttt{factorial\_aggregate\_statistics.json}. The native scheduling results are recorded in \texttt{native\_routing\_benchmark.json} and \texttt{native\_routing\_tomtom\_benchmark.json}. These four files are under \texttt{data\_trisp/}.
+
+\section*{Acknowledgements}
+The historical crime layer uses Karnataka Police FIR records aggregated at the police-station level before geocoding. News reports provide the second source of incident locations. Routing uses edge-level costs derived from those records. This research received no external funding.
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║  APPENDIX                                                               ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+\section{Supplementary Tables and Figures}\label{sec:appendix}
+
+\subsection{Data and Parameter Tables}
+
+\begin{table}[!ht]
+\caption{Crime Dataset and Infrastructure Summary (Bengaluru 2023--2026).}\label{tab:a1}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Source} & \textbf{Records} & \textbf{Geocoded} & \textbf{Period} & \textbf{Types} \\
+\midrule
+Karnataka Police FIRs & 1,259 & 1,259 (100\%) & 2023 & 11 IPC \\
+RSS stream records & 664 & 459 (69.1\%) & Jun--Jul 2026 & 5 channels \\
+\midrule
+\textbf{Total Crime Signals} & \textbf{1,923} & \textbf{1,718} & Mixed & --- \\
+\midrule
+OpenCelliD Cell Towers & 333 & 333 (100\%) & Jun 2026 & Infrastructure \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \begin{table}[!ht]
+% \caption{Crime Type Distribution (1,259 FIRs).}\label{tab:a2}
+% \centering
+% \small
+% \begin{tabular}{lcccc}
+% \toprule
+% \textbf{Crime Type} & \textbf{IPC} & \textbf{Count} & \textbf{\%} & \textbf{Sev.} \\
+% \midrule
+% Motor Vehicle Theft   & 379         & 590 & 46.9\% & 3  \\
+% Ordinary Theft        & 379         & 249 & 19.8\% & 2  \\
+% House Theft           & 380         & 169 & 13.4\% & 4  \\
+% Housebreaking (Night) & 457         &  87 &  6.9\% & 6  \\
+% Robbery               & 392         &  67 &  5.3\% & 8  \\
+% Servant Theft         & 381         &  32 &  2.5\% & 2  \\
+% Housebreaking (Day)   & 454         &  26 &  2.1\% & 5  \\
+% Murder                & 302         &  20 &  1.6\% & 10 \\
+% Chain Snatching       & 379         &  15 &  1.2\% & 7  \\
+% Dacoity               & 395         &   3 &  0.2\% & 9  \\
+% Murder (for Gain)     & 302/392     &   1 &  0.1\% & 10 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+\begin{table}[!ht]
+\caption{Data Sources Summary.}\label{tab:a3}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Source} & \textbf{Type} & \textbf{Update} & \textbf{Geocoded?} & \textbf{Cost} \\
+\midrule
+OSM (OSMnx) & Road graph & Static & Yes & Free \\
+KSP FIRs & Crime & Annual & Yes & Free \\
+OpenCelliD & Cell cov. & Quarterly & Yes & Free \\
+TomTom & Traffic & Real-time & Yes & Free \\
+OpenWeather & Weather & 30 min & City-wide & Free \\
+RSS Feeds (5) & Crime news & Per fetch & Place resolver & Free \\
+Mistral-7B & LLM & Per-fetch & --- & Zero \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Crime Severity Scores (Cambridge CSI-Aligned).}\label{tab:a4}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Crime Type} & \textbf{IPC} & \textbf{Sev.} & \textbf{CSI Basis} \\
+\midrule
+Murder / Homicide & 299--304 & 10 & Maximum harm \\
+Sexual Assault & 354--376 & 9 & Psych. + physical \\
+Robbery (armed) & 397--398 & 8 & Weapon + confront. \\
+Assault (grievous) & 325--326 & 7 & Serious bodily harm \\
+Robbery (unarmed) & 392--394 & 6 & Confrontation \\
+Assault (simple) & 323--324 & 5 & Physical harm \\
+Theft / Burglary & 379--382 & 4 & Property crime \\
+Drug Offense & NDPS Act & 3 & Unsafe environment \\
+Vandalism & 425--427 & 2 & Disorder signal \\
+Public Disturbance & 160--161 & 1 & Low-level disorder \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Mode-Specific Crowd-Sensitivity Coefficient.}\label{tab:a5}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Mode} & \textbf{Reference Speed (km/h)} & $\gamma_{\text{mode}}$ \\
+\midrule
+Pedestrian & 5 & 3.0 \\
+Two-Wheeler & 30 & 2.5 \\
+Auto-Rickshaw & 25 & 2.0 \\
+Car & 40 & 1.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Speed Model by Road Type and Transport Mode (km/h).}\label{tab:a6}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Road Type} & \textbf{Pedestrian} & \textbf{Two-Wheeler} & \textbf{Auto} & \textbf{Car} \\
+\midrule
+Residential & 5 & 30 & 25 & 25 \\
+Secondary & 5 & 40 & 35 & 35 \\
+Primary & 4 & 50 & 45 & 45 \\
+Trunk/Motorway & --- & 60 & 55 & 60 \\
+Footpath & 5 & --- & --- & --- \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize Note: Reference road-hierarchy speeds; production router utilizes mode base speed $v_{\text{base}}$} \\
+\multicolumn{5}{l}{\footnotesize modulated at query time by the time-of-day adaptive crowd penalty function (Equation~\ref{eq:crowd_speed}).}
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Routing Algorithm Comparison.}\label{tab:a7}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Algorithm} & \textbf{Pareto} & \textbf{Live} & \textbf{Fallback} & \textbf{Complexity} \\
+\midrule
+Dijkstra (B1) & None & No & No & $O(E \log V)$ \\
+Std NAMOA* (B2) & Approximate & No & No & Label-dependent \\
+B3 (5-Factor) & Approximate & Yes & Yes & Branch-dependent \\
+TRISP & Approximate & Yes & Yes & Branch-dependent \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Twilight Evaluation Results---ACR vs.\ Dijkstra (1,400 Queries).}\label{tab:a8}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Avg ACR} & \textbf{Min ACR} & \textbf{Beats B1} & \textbf{Latency} \\
+\midrule
+B2 (Std NAMOA*) & +2.74\% & +0.00\% & 71.9\% & 1.496 s \\
+B3 (5F Twin-Probe) & +2.31\% & \textbf{$-$6.46\%} & 69.6\% & \textbf{1.251 s} \\
+\textbf{TRISP (8F)} & \textbf{+2.83\%} & +0.00\% & \textbf{81.2\%} & 1.458 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Recorded Candidate Count Distribution (1,400 Day Queries).}\label{tab:a9}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Recorded count} & \textbf{B2 (Day)} & \textbf{TRISP (Day)} & \textbf{$\Delta$} \\
+\midrule
+1 candidate & 39.9\% & 0.0\% & $-$39.9\% \\
+2 candidates & 27.9\% & 36.8\% & +8.9\% \\
+3+ candidates & 32.1\% & 63.2\% & +31.1\% \\
+\midrule
+\textbf{Mean Size} & \textbf{2.17} & \textbf{3.33} & +1.16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Supplementary Figures}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig04_tod_comparison.jpg}
+\caption{Safety cost comparison across time-of-day periods. Night-time safety costs are markedly higher due to lighting and crowd-density penalties.}\label{fig:a1}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig03_mode_comparison.jpg}
+\caption{Mean modeled cost reduction by transport mode for B2, B3, and TRISP.}\label{fig:a2}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig06_pareto_distribution.jpg}
+\caption{Recorded label or candidate count across 4,200 queries. The mode shifts from one for B2 to two for TRISP. Multiple candidates can share the same route.}\label{fig:a3}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig08_stability_7day.jpg}
+\caption{Mean modeled cost reduction by day label and period. The Friday twilight batch used replayed inputs. The plotted bands are descriptive query-level summaries.}\label{fig:a4}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig13_tod_latency.jpg}
+\caption{Archived query latency by period. B2 has the lowest recorded mean by day, and B3 at twilight and night. The B1 bars are placeholders for unavailable timing.}\label{fig:a5}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig11_sigma_distribution.jpg}
+\caption{Twilight saturation distribution. The dashed line marks the 0.85 reference shown in the archived plot. The algorithm uses a 0.80 twilight base threshold before applying the mode offset.}\label{fig:a6}
+\end{figure}
+
+% --- References (Author-Year / Harvard style) ---------------------------------
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

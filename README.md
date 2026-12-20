@@ -1,4 +1,16 @@
 # Nearly Real-Time Safe Routing for Indian Urban Streets
+
+## Current manuscript and project documents
+
+The current CEUS manuscript is available as [editable LaTeX](trisp_ceus_revised.tex) and [Word](trisp_ceus_revised.docx). The LaTeX source uses the bibliography and figure directories at the project root.
+
+- [Previous manuscript drafts and PDF exports](docs/manuscript-history/)
+- [Architecture and original problem statement](docs/project/)
+- [Research notes, audits and diagnostic guide](docs/research-notes/)
+- [Benchmark results](data_trisp/) and [background papers](research/)
+
+## Historical project overview
+
 ### A Crime-Aware Bi-Objective Framework with Adaptive Pareto Saturation Detection
 
 [![IEEE Access](https://img.shields.io/badge/Paper-IEEE%20Access-blue)](https://ieeeaccess.ieee.org/)

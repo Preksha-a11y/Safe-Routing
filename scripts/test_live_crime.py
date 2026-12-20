@@ -39,7 +39,7 @@ def main():
     print(f"\nRouting from {start_node} to {end_node} (Pedestrian, Day)...")
     
     # 2. Base routing before crime
-    front_before = namoa_star(G, start_node, end_node, mode="pedestrian", tod="day")
+    front_before, _, _ = namoa_star(G, start_node, end_node, mode="pedestrian", tod="day")
     best_before = find_knee_with_threshold(front_before) if front_before else None
     
     print("\n--- BEFORE LIVE CRIME ---")
@@ -63,7 +63,7 @@ def main():
     update_live_crime(G, lat=crime_lat, lon=crime_lon, severity=50000.0) # huge severity to force reroute
     
     # 5. Routing after crime
-    front_after = namoa_star(G, start_node, end_node, mode="pedestrian", tod="day")
+    front_after, _, _ = namoa_star(G, start_node, end_node, mode="pedestrian", tod="day")
     best_after = find_knee_with_threshold(front_after) if front_after else None
     
     print("\n--- AFTER LIVE CRIME ---")

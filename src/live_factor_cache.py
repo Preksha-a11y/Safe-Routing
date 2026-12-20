@@ -30,9 +30,7 @@ def _fetch_traffic() -> dict:
     """Fetch TomTom traffic. Returns partial update dict."""
     try:
         from dynamic_factors import fetch_traffic_tomtom
-        result = fetch_traffic_tomtom(
-            api_key=os.environ.get("TOMTOM_API_KEY", "")
-        )
+        result = fetch_traffic_tomtom()
         if result is None:
             # Fallback to time-of-day traffic multiplier
             from dynamic_factors import get_traffic_multiplier
